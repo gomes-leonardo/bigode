@@ -22,6 +22,7 @@ import { CapaSexto, FIM as FIM_SEXTO, VideoSexto } from "./video/sexto/Video";
 import { CapaPix, FIM as FIM_PIX, VideoPix } from "./video/pix/Video";
 import { CapaPulo, FIM as FIM_PULO, VideoPulo } from "./video/pulo/Video";
 import { CapaBaratas, FIM as FIM_BARATAS, VideoBaratas } from "./video/baratas/Video";
+import { CapaEmpregos, FIM as FIM_EMPREGOS, VideoEmpregos } from "./video/empregos/Video";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -47,6 +48,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="PuloCapa" component={CapaPulo} width={1080} height={1920} />
     <Composition id="BaratasExtintas" component={VideoBaratas} durationInFrames={FIM_BARATAS} fps={30} width={1080} height={1920} />
     <Still id="BaratasCapa" component={CapaBaratas} width={1080} height={1920} />
+    <Composition id="IAEmpregos" component={VideoEmpregos} durationInFrames={FIM_EMPREGOS} fps={30} width={1080} height={1920} />
+    <Still id="IAEmpregosCapa" component={CapaEmpregos} width={1080} height={1920} />
     <Composition id="PatoMetade" component={VideoPato} durationInFrames={FIM_PATO} fps={30} width={1080} height={1920} />
     <Still id="PatoCapa" component={CapaPato} width={1080} height={1920} />
     <Composition id="Coracao20" component={VideoCoracao} durationInFrames={FIM_CORACAO} fps={30} width={1080} height={1920} />

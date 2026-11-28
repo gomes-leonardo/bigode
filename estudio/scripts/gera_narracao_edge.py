@@ -26,6 +26,8 @@ async def main():
             try:
                 kw = dict(rate="-6%", pitch="-6Hz") if d["id"] in GRAVES else dict(rate=RATE)
                 await edge_tts.Communicate(texto, VOZ, proxy=proxy, **kw).save(out)
+                if os.path.getsize(out) == 0:  # às vezes o serviço devolve um arquivo vazio sem acusar erro
+                    raise RuntimeError("arquivo vazio")
                 break
             except Exception as e:
                 print("erro", d["id"], type(e).__name__, e, flush=True)

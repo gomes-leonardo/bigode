@@ -41,6 +41,10 @@ CONF = {
     # "longe da sua casa", das vespas que somem e antes do fecho que volta ao começo (loop)
     "baratas": dict(dentro=0.22, paragrafo=0.3,
                     depois={0: 0.3, 1: 0.4, 3: 0.32, 6: 0.42, 8: 0.42, 9: 0.28}),
+    # e se a IA substituísse todos os empregos: pausas curtas (até 45 s), com respiro depois do dado do FMI, antes e
+    # depois da hipótese, quando a roda trava e antes da frase que fecha o loop
+    "empregos": dict(dentro=0.22, paragrafo=0.3,
+                     depois={0: 0.3, 1: 0.32, 2: 0.4, 5: 0.42, 8: 0.36, 9: 0.32}),
     "gtamundo": dict(dentro=0.2, paragrafo=0.27,
                      depois={2: 0.36, 3: 0.5, 4: 0.4, 6: 0.36, 11: 0.36, 15: 0.4, 17: 0.4, 20: 0.36, 23: 0.45, 24: 0.42,
                              30: 0.45, 31: 0.36, 32: 0.55}),

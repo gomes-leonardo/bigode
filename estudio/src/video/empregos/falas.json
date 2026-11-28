@@ -1,0 +1,101 @@
+[
+ {
+  "id": 0,
+  "texto": "Quase quarenta por cento dos empregos do mundo estão expostos à IA.",
+  "paragrafo": 0,
+  "fimParagrafo": true,
+  "citacao": false,
+  "caracteres": 67,
+  "virgulas": 0
+ },
+ {
+  "id": 1,
+  "texto": "Exposto não é substituído: em cerca de metade, a IA pode ajudar.",
+  "paragrafo": 1,
+  "fimParagrafo": true,
+  "citacao": false,
+  "caracteres": 64,
+  "virgulas": 2
+ },
+ {
+  "id": 2,
+  "texto": "Agora, só como hipótese: e se nenhum emprego sobrasse?",
+  "paragrafo": 2,
+  "fimParagrafo": true,
+  "citacao": false,
+  "caracteres": 54,
+  "virgulas": 2
+ },
+ {
+  "id": 3,
+  "texto": "Sem emprego, ninguém recebe salário.",
+  "paragrafo": 3,
+  "fimParagrafo": false,
+  "citacao": false,
+  "caracteres": 36,
+  "virgulas": 1
+ },
+ {
+  "id": 4,
+  "texto": "Sem salário, ninguém compra.",
+  "paragrafo": 3,
+  "fimParagrafo": false,
+  "citacao": false,
+  "caracteres": 28,
+  "virgulas": 1
+ },
+ {
+  "id": 5,
+  "texto": "E as empresas cheias de IA não teriam pra quem vender.",
+  "paragrafo": 3,
+  "fimParagrafo": true,
+  "citacao": false,
+  "caracteres": 54,
+  "virgulas": 0
+ },
+ {
+  "id": 6,
+  "texto": "Daí vêm ideias como a renda básica: dinheiro fixo pra todo mundo.",
+  "paragrafo": 4,
+  "fimParagrafo": true,
+  "citacao": false,
+  "caracteres": 65,
+  "virgulas": 1
+ },
+ {
+  "id": 7,
+  "texto": "Na Finlândia, dois mil desempregados receberam quinhentos e sessenta euros por mês, por dois anos.",
+  "paragrafo": 5,
+  "fimParagrafo": false,
+  "citacao": false,
+  "caracteres": 98,
+  "virgulas": 2
+ },
+ {
+  "id": 8,
+  "texto": "Relataram menos estresse; no emprego, o efeito foi pequeno.",
+  "paragrafo": 5,
+  "fimParagrafo": true,
+  "citacao": false,
+  "caracteres": 59,
+  "virgulas": 2
+ },
+ {
+  "id": 9,
+  "texto": "Outra ideia: imposto sobre robôs pra bancar essa renda.",
+  "paragrafo": 6,
+  "fimParagrafo": true,
+  "citacao": false,
+  "caracteres": 55,
+  "virgulas": 1
+ },
+ {
+  "id": 10,
+  "texto": "No fim, são as pessoas com salário que compram.",
+  "paragrafo": 7,
+  "fimParagrafo": true,
+  "citacao": false,
+  "caracteres": 47,
+  "virgulas": 1
+ }
+]

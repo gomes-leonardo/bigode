@@ -94,3 +94,19 @@ ORDEM DE TRABALHO (sem iterar sozinho)
 13. Se só o áudio falhar, corrija o áudio e remuxe com ffmpeg (sem re-render). Se a imagem falhar, no MÁXIMO 1
     re-render corrigindo só o item reprovado. Avisos de gosto não geram re-render: entregue e liste.
 14. Entregue em estudio/entregas/: mp4, capa, storyboard.png, phone.jpg, saída do checar.sh, hash do commit.
+
+## Kit de cenas (30/11)
+
+Peças reutilizáveis em `estudio/src/kit/` (ver `src/kit/README.md`; referências `kit-*` e stills em `estudio/kit-stills/`).
+a. Todo vídeo novo usa o kit e NÃO reimplementa planeta, câmera, cronômetro, selo, gancho, legenda ou personagem.
+b. Frame 0 e revelação de vídeo de espaço = `<CenaEspaco>` + `<Planeta3D>` iluminado (nunca círculo SVG chapado).
+   O resto do vídeo pode ser 2D/2.5D.
+c. O `<SeloSegue>` termina no t0 da última fala: `t0Ultimalinha={criarVoz(voz).ultimaLinha().t0}`.
+d. Todos os tempos (cenas, cortes, câmera, cronômetro, selo, SFX) vêm de `src/kit/lib/voz.ts`, nunca de segundos chutados.
+e. Se faltar algo no kit, estenda o componente do kit com uma prop nova (com default que não muda o atual) em vez de
+   copiar o componente para dentro do vídeo.
+f. Antes do render final, gere 3 stills de prévia (frame 0, primeiro frame da revelação, último frame) e corrija no
+   código o que falhar (texto fora da caixa, esfera sem luz/sombra, selo cobrindo legenda). Não conta como render.
+   `python3 scripts/checar_kit.py <still> cx cy raio_px` confere lado iluminado × lado escuro da esfera.
+g. Continua valendo UM render final só (Regras de produção v2, itens 12–13).
+Render com 3D: `npx remotion still|render ... --gl=swangle` (o kit usa WebGL).

@@ -30,6 +30,7 @@ import { CapaSaturno3, FIM as FIM_SATURNO3, VideoSaturno3 } from "./video/saturn
 import { CapaLua2, FIM as FIM_LUA2, VideoLua2 } from "./video/lua/Video";
 import { CapaDormir, FIM as FIM_DORMIR, VideoDormir } from "./video/dormir/Video";
 import { CapaMandela, FIM as FIM_MANDELA, VideoMandela } from "./video/mandela/Video";
+import { ComposicoesKit } from "./kit/Referencias";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -83,5 +84,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Fase5Camera" component={TesteCamera} defaultProps={{ hud: true }} durationInFrames={DURACAO_TESTE_CAMERA} fps={FPS} width={W} height={H} />
     <Composition id="Fase5CameraLimpo" component={TesteCamera} defaultProps={{ hud: false }} durationInFrames={DURACAO_TESTE_CAMERA} fps={FPS} width={W} height={H} />
     <Composition id="Fase2Manuseio" component={TesteManuseio} durationInFrames={DURACAO_TESTE_MANUSEIO} fps={FPS} width={W} height={H} />
+    <ComposicoesKit />
   </>
 );

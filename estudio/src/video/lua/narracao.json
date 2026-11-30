@@ -1,0 +1,747 @@
+[
+ {
+  "id": 0,
+  "texto": "Se a Lua caísse na Terra, o impacto seria a parte boa.",
+  "arquivo": "voz/lua/00.wav",
+  "inicioMs": 0.0,
+  "duracaoMs": 3118.9,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Se",
+    "startMs": -42.3,
+    "endMs": 154.5
+   },
+   {
+    "text": "a",
+    "startMs": 154.5,
+    "endMs": 200.8
+   },
+   {
+    "text": "Lua",
+    "startMs": 200.8,
+    "endMs": 513.3
+   },
+   {
+    "text": "caísse",
+    "startMs": 513.3,
+    "endMs": 895.2
+   },
+   {
+    "text": "na",
+    "startMs": 895.2,
+    "endMs": 1022.6
+   },
+   {
+    "text": "Terra,",
+    "startMs": 1022.6,
+    "endMs": 1346.6
+   },
+   {
+    "text": "o",
+    "startMs": 1520.2,
+    "endMs": 1566.5
+   },
+   {
+    "text": "impacto",
+    "startMs": 1566.5,
+    "endMs": 2087.4
+   },
+   {
+    "text": "seria",
+    "startMs": 2087.4,
+    "endMs": 2365.1
+   },
+   {
+    "text": "a",
+    "startMs": 2365.1,
+    "endMs": 2399.9
+   },
+   {
+    "text": "parte",
+    "startMs": 2399.9,
+    "endMs": 2689.2
+   },
+   {
+    "text": "boa.",
+    "startMs": 2689.2,
+    "endMs": 3024.9
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "texto": "Porque ele nunca ia acontecer.",
+  "arquivo": "voz/lua/01.wav",
+  "inicioMs": 3348.9,
+  "duracaoMs": 1745.3,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Porque",
+    "startMs": 3307.2,
+    "endMs": 3561.8
+   },
+   {
+    "text": "ele",
+    "startMs": 3561.8,
+    "endMs": 3735.4
+   },
+   {
+    "text": "nunca",
+    "startMs": 3735.4,
+    "endMs": 4267.8
+   },
+   {
+    "text": "ia",
+    "startMs": 4267.8,
+    "endMs": 4429.9
+   },
+   {
+    "text": "acontecer.",
+    "startMs": 4429.9,
+    "endMs": 4997.0
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "texto": "Maré é uma força que cresce com o cubo da distância.",
+  "arquivo": "voz/lua/02.wav",
+  "inicioMs": 5324.1,
+  "duracaoMs": 2741.2,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Maré",
+    "startMs": 5274.3,
+    "endMs": 5644.7
+   },
+   {
+    "text": "é",
+    "startMs": 5644.7,
+    "endMs": 5748.8
+   },
+   {
+    "text": "uma",
+    "startMs": 5748.8,
+    "endMs": 5910.9
+   },
+   {
+    "text": "força",
+    "startMs": 5910.9,
+    "endMs": 6316.0
+   },
+   {
+    "text": "que",
+    "startMs": 6316.0,
+    "endMs": 6443.3
+   },
+   {
+    "text": "cresce",
+    "startMs": 6443.3,
+    "endMs": 6802.1
+   },
+   {
+    "text": "com",
+    "startMs": 6802.1,
+    "endMs": 6952.5
+   },
+   {
+    "text": "o",
+    "startMs": 6952.5,
+    "endMs": 7010.4
+   },
+   {
+    "text": "cubo",
+    "startMs": 7010.4,
+    "endMs": 7299.7
+   },
+   {
+    "text": "da",
+    "startMs": 7299.7,
+    "endMs": 7403.9
+   },
+   {
+    "text": "distância.",
+    "startMs": 7403.9,
+    "endMs": 7971.0
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "texto": "Corta a distância pela metade, e a maré fica oito vezes mais forte.",
+  "arquivo": "voz/lua/03.wav",
+  "inicioMs": 8295.3,
+  "duracaoMs": 3914.6,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Corta",
+    "startMs": 8244.0,
+    "endMs": 8498.6
+   },
+   {
+    "text": "a",
+    "startMs": 8498.6,
+    "endMs": 8533.3
+   },
+   {
+    "text": "distância",
+    "startMs": 8533.3,
+    "endMs": 8984.7
+   },
+   {
+    "text": "pela",
+    "startMs": 8984.7,
+    "endMs": 9146.8
+   },
+   {
+    "text": "metade,",
+    "startMs": 9146.8,
+    "endMs": 9667.6
+   },
+   {
+    "text": "e",
+    "startMs": 9829.6,
+    "endMs": 9887.5
+   },
+   {
+    "text": "a",
+    "startMs": 9887.5,
+    "endMs": 9945.4
+   },
+   {
+    "text": "maré",
+    "startMs": 9945.4,
+    "endMs": 10223.2
+   },
+   {
+    "text": "fica",
+    "startMs": 10223.2,
+    "endMs": 10524.1
+   },
+   {
+    "text": "oito",
+    "startMs": 10524.1,
+    "endMs": 10871.3
+   },
+   {
+    "text": "vezes",
+    "startMs": 10871.3,
+    "endMs": 11299.5
+   },
+   {
+    "text": "mais",
+    "startMs": 11299.5,
+    "endMs": 11669.9
+   },
+   {
+    "text": "forte.",
+    "startMs": 11669.9,
+    "endMs": 12156.0
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "texto": "O oceano inteiro começa a subir atrás dela.",
+  "arquivo": "voz/lua/04.wav",
+  "inicioMs": 12439.9,
+  "duracaoMs": 2611.4,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "O",
+    "startMs": 12393.5,
+    "endMs": 12463.0
+   },
+   {
+    "text": "oceano",
+    "startMs": 12463.0,
+    "endMs": 13030.1
+   },
+   {
+    "text": "inteiro",
+    "startMs": 13030.1,
+    "endMs": 13527.8
+   },
+   {
+    "text": "começa",
+    "startMs": 13527.8,
+    "endMs": 13909.7
+   },
+   {
+    "text": "a",
+    "startMs": 13909.7,
+    "endMs": 13921.3
+   },
+   {
+    "text": "subir",
+    "startMs": 13921.3,
+    "endMs": 14303.3
+   },
+   {
+    "text": "atrás",
+    "startMs": 14303.3,
+    "endMs": 14650.5
+   },
+   {
+    "text": "dela.",
+    "startMs": 14650.5,
+    "endMs": 14963.0
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "texto": "Litoral some.",
+  "arquivo": "voz/lua/05.wav",
+  "inicioMs": 15281.3,
+  "duracaoMs": 1029.4,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Litoral",
+    "startMs": 15267.3,
+    "endMs": 15799.7
+   },
+   {
+    "text": "some.",
+    "startMs": 15799.7,
+    "endMs": 16239.5
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "texto": "E não uma vez: toda vez que ela passa por cima.",
+  "arquivo": "voz/lua/06.wav",
+  "inicioMs": 16460.6,
+  "duracaoMs": 2596.6,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 16412.7,
+    "endMs": 16493.7
+   },
+   {
+    "text": "não",
+    "startMs": 16493.7,
+    "endMs": 16690.5
+   },
+   {
+    "text": "uma",
+    "startMs": 16690.5,
+    "endMs": 16864.1
+   },
+   {
+    "text": "vez:",
+    "startMs": 16864.1,
+    "endMs": 17211.3
+   },
+   {
+    "text": "toda",
+    "startMs": 17442.8,
+    "endMs": 17732.2
+   },
+   {
+    "text": "vez",
+    "startMs": 17732.2,
+    "endMs": 18021.5
+   },
+   {
+    "text": "que",
+    "startMs": 18021.5,
+    "endMs": 18091.0
+   },
+   {
+    "text": "ela",
+    "startMs": 18091.0,
+    "endMs": 18218.3
+   },
+   {
+    "text": "passa",
+    "startMs": 18218.3,
+    "endMs": 18472.9
+   },
+   {
+    "text": "por",
+    "startMs": 18472.9,
+    "endMs": 18600.2
+   },
+   {
+    "text": "cima.",
+    "startMs": 18600.2,
+    "endMs": 18970.6
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "texto": "A crosta entorta junto.",
+  "arquivo": "voz/lua/07.wav",
+  "inicioMs": 19287.2,
+  "duracaoMs": 1536.9,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "A",
+    "startMs": 19269.4,
+    "endMs": 19361.8
+   },
+   {
+    "text": "crosta",
+    "startMs": 19362.0,
+    "endMs": 19813.4
+   },
+   {
+    "text": "entorta",
+    "startMs": 19813.4,
+    "endMs": 20311.0
+   },
+   {
+    "text": "junto.",
+    "startMs": 20311.0,
+    "endMs": 20750.8
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "texto": "Terremoto e vulcão viram rotina.",
+  "arquivo": "voz/lua/08.wav",
+  "inicioMs": 20974.1,
+  "duracaoMs": 2024.1,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Terremoto",
+    "startMs": 20921.4,
+    "endMs": 21500.1
+   },
+   {
+    "text": "e",
+    "startMs": 21500.1,
+    "endMs": 21546.4
+   },
+   {
+    "text": "vulcão",
+    "startMs": 21546.4,
+    "endMs": 22044.1
+   },
+   {
+    "text": "viram",
+    "startMs": 22044.1,
+    "endMs": 22368.1
+   },
+   {
+    "text": "rotina.",
+    "startMs": 22368.1,
+    "endMs": 22900.6
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "texto": "Aí, a uns dezoito mil quilômetros, a Terra vence.",
+  "arquivo": "voz/lua/09.wav",
+  "inicioMs": 23228.3,
+  "duracaoMs": 3415.0,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Aí,",
+    "startMs": 23179.1,
+    "endMs": 23607.4
+   },
+   {
+    "text": "a",
+    "startMs": 23781.0,
+    "endMs": 23908.3
+   },
+   {
+    "text": "uns",
+    "startMs": 23908.3,
+    "endMs": 24081.9
+   },
+   {
+    "text": "dezoito",
+    "startMs": 24081.9,
+    "endMs": 24614.3
+   },
+   {
+    "text": "mil",
+    "startMs": 24614.3,
+    "endMs": 24857.4
+   },
+   {
+    "text": "quilômetros,",
+    "startMs": 24857.4,
+    "endMs": 25505.5
+   },
+   {
+    "text": "a",
+    "startMs": 25656.0,
+    "endMs": 25760.2
+   },
+   {
+    "text": "Terra",
+    "startMs": 25760.2,
+    "endMs": 26095.8
+   },
+   {
+    "text": "vence.",
+    "startMs": 26095.8,
+    "endMs": 26593.4
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "texto": "Ela despedaça a Lua antes de encostar nela.",
+  "arquivo": "voz/lua/10.wav",
+  "inicioMs": 26873.3,
+  "duracaoMs": 2473.2,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Ela",
+    "startMs": 26815.1,
+    "endMs": 27081.3
+   },
+   {
+    "text": "despedaça",
+    "startMs": 27081.3,
+    "endMs": 27613.7
+   },
+   {
+    "text": "a",
+    "startMs": 27613.7,
+    "endMs": 27613.7
+   },
+   {
+    "text": "Lua",
+    "startMs": 27613.7,
+    "endMs": 28076.7
+   },
+   {
+    "text": "antes",
+    "startMs": 28076.7,
+    "endMs": 28481.7
+   },
+   {
+    "text": "de",
+    "startMs": 28481.7,
+    "endMs": 28539.6
+   },
+   {
+    "text": "encostar",
+    "startMs": 28539.6,
+    "endMs": 28944.7
+   },
+   {
+    "text": "nela.",
+    "startMs": 28944.7,
+    "endMs": 29257.2
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "texto": "E a Lua vira um anel.",
+  "arquivo": "voz/lua/11.wav",
+  "inicioMs": 29496.5,
+  "duracaoMs": 1365.1,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 29452.4,
+    "endMs": 29556.5
+   },
+   {
+    "text": "a",
+    "startMs": 29556.5,
+    "endMs": 29637.5
+   },
+   {
+    "text": "Lua",
+    "startMs": 29637.6,
+    "endMs": 30054.2
+   },
+   {
+    "text": "vira",
+    "startMs": 30054.2,
+    "endMs": 30332.0
+   },
+   {
+    "text": "um",
+    "startMs": 30332.0,
+    "endMs": 30436.1
+   },
+   {
+    "text": "anel.",
+    "startMs": 30436.1,
+    "endMs": 30794.9
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "texto": "A gente nunca chega no impacto.",
+  "arquivo": "voz/lua/12.wav",
+  "inicioMs": 31091.6,
+  "duracaoMs": 1708.0,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "A",
+    "startMs": 31042.9,
+    "endMs": 31135.5
+   },
+   {
+    "text": "gente",
+    "startMs": 31135.5,
+    "endMs": 31459.5
+   },
+   {
+    "text": "nunca",
+    "startMs": 31459.5,
+    "endMs": 31829.9
+   },
+   {
+    "text": "chega",
+    "startMs": 31829.9,
+    "endMs": 32177.1
+   },
+   {
+    "text": "no",
+    "startMs": 32177.2,
+    "endMs": 32235.0
+   },
+   {
+    "text": "impacto.",
+    "startMs": 32235.0,
+    "endMs": 32732.7
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "texto": "Já morreu na maré.",
+  "arquivo": "voz/lua/13.wav",
+  "inicioMs": 32949.6,
+  "duracaoMs": 1168.3,
+  "pausaMs": 230,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Já",
+    "startMs": 32900.8,
+    "endMs": 33167.1
+   },
+   {
+    "text": "morreu",
+    "startMs": 33167.1,
+    "endMs": 33583.7
+   },
+   {
+    "text": "na",
+    "startMs": 33583.7,
+    "endMs": 33676.3
+   },
+   {
+    "text": "maré.",
+    "startMs": 33676.3,
+    "endMs": 34046.7
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "texto": "Você preferia ver o anel, ou não ver nada?",
+  "arquivo": "voz/lua/14.wav",
+  "inicioMs": 34347.9,
+  "duracaoMs": 2267.5,
+  "pausaMs": 0,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Você",
+    "startMs": 34296.6,
+    "endMs": 34493.4
+   },
+   {
+    "text": "preferia",
+    "startMs": 34493.4,
+    "endMs": 34933.2
+   },
+   {
+    "text": "ver",
+    "startMs": 34933.2,
+    "endMs": 35095.2
+   },
+   {
+    "text": "o",
+    "startMs": 35095.2,
+    "endMs": 35153.1
+   },
+   {
+    "text": "anel,",
+    "startMs": 35153.1,
+    "endMs": 35546.6
+   },
+   {
+    "text": "ou",
+    "startMs": 35697.1,
+    "endMs": 35835.9
+   },
+   {
+    "text": "não",
+    "startMs": 35836.0,
+    "endMs": 35986.4
+   },
+   {
+    "text": "ver",
+    "startMs": 35986.4,
+    "endMs": 36160.1
+   },
+   {
+    "text": "nada?",
+    "startMs": 36160.1,
+    "endMs": 36530.4
+   }
+  ]
+ }
+]

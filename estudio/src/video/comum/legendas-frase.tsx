@@ -41,6 +41,8 @@ export const blocosPorFrase = (linhas: LinhaLeg[], quebras: Record<number, numbe
       const [a, b] = emLinhas(g, Math.ceil(letras(g) / 2));
       return [...divide(a), ...divide(b)];
     };
+    // um pedaço de até 3 letras ("Aí,") não vira bloco sozinho (piscaria): junta com o seguinte da mesma frase
+    for (let i = 0; i < grupos.length - 1; i++) if (letras(grupos[i]) <= 3) { grupos.splice(i, 2, [...grupos[i], ...grupos[i + 1]]); i--; }
     const blocos = grupos.flatMap(divide);
     // fim do bloco: começo do próximo da mesma frase; o último segura até a próxima frase (pausa <= 400 ms)
     const proxLinha = linhas[li + 1];

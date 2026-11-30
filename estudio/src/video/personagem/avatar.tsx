@@ -19,7 +19,7 @@ const BRANCO = "#FFFFFF", AZUL = "#3D7BFF";
 const f1 = (n: number) => n.toFixed(1);
 const rad = (d: number) => (d * Math.PI) / 180;
 
-export type Expr = "choque" | "panico" | "esperanca" | "neutro" | "aperto" | "medo";
+export type Expr = "choque" | "panico" | "esperanca" | "neutro" | "aperto" | "medo" | "fechado";
 /** ângulos em graus a partir de "para baixo"; positivo = para fora do corpo. [segmento de cima, dobra do de baixo] */
 export type Pose = { bE: [number, number]; bD: [number, number]; pE: [number, number]; pD: [number, number] };
 export const POSES = {
@@ -129,6 +129,10 @@ export const Avatar: React.FC<{
   const ix = Math.max(-13, Math.min(13, olhar[0] * 0.6)), iy = Math.max(-lim, Math.min(lim, olhar[1] * 0.4));
   const EY = -44;
   const olho = (ex: number) => {
+    if (expr === "fechado") {
+      // olhos fechados (pálpebra em arco para baixo e cílios curtos)
+      return <path key={ex} d={`M${ex - 42} ${EY - 4} Q${ex} ${EY + 22} ${ex + 42} ${EY - 4} M${ex - 30} ${EY + 8} L${ex - 38} ${EY + 20} M${ex + 30} ${EY + 8} L${ex + 38} ${EY + 20}`} fill="none" stroke={A.contorno} strokeWidth={9} strokeLinecap="round" />;
+    }
     if (expr === "aperto") {
       // olhos apertados (força contra a pressão): dois traços curvos
       return <path key={ex} d={`M${ex - 44} ${EY - 6} Q${ex} ${EY - 30} ${ex + 44} ${EY - 6} M${ex - 40} ${EY + 4} Q${ex} ${EY - 14} ${ex + 40} ${EY + 4}`} fill="none" stroke={A.contorno} strokeWidth={9} strokeLinecap="round" />;
@@ -157,6 +161,7 @@ export const Avatar: React.FC<{
     neutro: ["M-136 -104 Q-86 -128 -38 -110", "M38 -110 Q86 -128 136 -104"],
     aperto: ["M-140 -126 Q-92 -114 -40 -94", "M40 -94 Q92 -114 140 -126"],
     medo: ["M-140 -108 Q-94 -122 -42 -152", "M42 -152 Q94 -122 140 -108"],
+    fechado: ["M-136 -100 Q-86 -118 -38 -104", "M38 -104 Q86 -118 136 -100"],
   }[expr];
   const BOCA_CHOQUE = "M-56 116 C-54 82 54 82 56 116 C58 172 32 208 0 208 C-32 208 -58 172 -56 116 Z";
   const BOCA_GRITO = "M-70 108 C-66 70 66 70 70 108 C72 182 40 216 0 216 C-40 216 -72 182 -70 108 Z";
@@ -197,6 +202,10 @@ export const Avatar: React.FC<{
           <path d={d} fill="none" stroke={A.labio} strokeWidth={9} strokeLinejoin="round" />
         </g>
       );
+    }
+    if (expr === "fechado") {
+      // boca pequena e redonda, entreaberta (debaixo d'água)
+      return <ellipse cx={0} cy={140} rx={20} ry={24} fill={A.boca} stroke={A.labio} strokeWidth={8} />;
     }
     if (expr === "aperto") {
       return (

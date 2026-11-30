@@ -48,3 +48,49 @@ ORDEM DE TRABALHO (sem iterar sozinho)
 13. Se só o áudio falhar, corrija o áudio e remuxe com ffmpeg (sem re-render). Se a imagem falhar, no MÁXIMO 1
     re-render corrigindo só o item reprovado. Avisos de gosto não geram re-render: entregue e liste.
 14. Entregue em estudio/entregas/: mp4, capa, storyboard.png, phone.jpg, saída do checar.sh, hash do commit.
+
+## Regras extras (melhorias-animate)
+
+Mesmas regras do bloco anterior, salvas como "melhorias-animate" a pedido do Studio (30/11). Valem por cima da skill
+edicao-shorts-dark; em conflito, vale esta lista.
+
+REGRAS EXTRAS DE PRODUÇÃO (valem por cima da skill edicao-shorts-dark; em conflito, vale esta lista)
+
+VOZ E TEMPO (o tempo de tudo sai da voz, nunca de segundos chutados)
+1. edge-tts, uma linha por arquivo, TODAS com rate="+8%", pitch="+0Hz" (ignore a variação de pitch/rate da skill).
+   Use boundary="WordBoundary" (no edge-tts 7 o padrão é por frase). Corte o silêncio do início e do fim de cada mp3.
+2. Junte as linhas com pausa fixa: vírgula 0,15 s, ponto 0,25 s, NUNCA acima de 0,3 s (inclusive antes da revelação).
+   Grave voz/voice.json: [{id, texto, t0, t1, palavras:[{w,t0,t1}]}] com o tempo no vídeo final.
+3. Toda cena, corte, legenda e SFX é calculado a partir do voice.json (ex.: cena da linha 4 começa em linha4.t0 - 3 frames).
+   Cada linha tem uma palavra-chave; o auge da ação (impacto, zoom, revelação) cai no t0 dessa palavra.
+   Só se o WordBoundary falhar, use faster-whisper com language="pt".
+
+QUADRO E CORTE
+4. A cena nova já está COMPLETA no primeiro frame do corte (nada de tela vazia esperando elemento entrar).
+   O que já existia antes do passo está na tela desde o início; só o efeito do passo anima.
+5. Todo corte tem um motivo: próximo passo (corte seco) | causa→efeito | escala (mesmo objeto 5–20× maior/menor)
+   | ponto de vista | volta de imagem (reusa o enquadramento do frame 0, mudado). Sem crossfade lento.
+6. A constante do roteiro fica na mesma posição da tela na parte rápida. A cor reservada só aparece nela.
+7. Tudo que importa dentro de x 60–940, y 250–1500; nada importante < 100 px; legenda ≥ 50 px, ≤ 3,5 palavras/s.
+
+SOM
+8. Música sem letra sob a voz a −20/−25 dB, ducking com rampa de 4–6 frames (não liga/desliga seco).
+9. Antes da revelação: a música some por 0,3 s (a voz segue no ritmo normal) e volta com o hit mais alto do vídeo
+   na primeira palavra da revelação. Nenhum outro SFX tão alto quanto esse.
+10. Mix final: loudnorm em 2 passadas no áudio inteiro → −14 LUFS integrado, true peak ≤ −1,5 dBFS.
+
+ORDEM DE TRABALHO (sem iterar sozinho)
+11. ANTES do render (barato): monte voice.json; valide em código que nenhum gap entre linhas passa de 0,3 s;
+    meça todo texto com measureText/fitText do @remotion/layout-utils e lance erro se passar da caixa segura ou
+    sobrepor outro texto; renderize 1 still por linha no meio dela + frame 0 + último frame e junte em storyboard.png.
+    Corrija o que estiver errado no código. Isso NÃO conta como render.
+12. UM render final. Depois rode UMA vez scripts/checar.sh e cole a saída na resposta:
+    - duração 35–45 s; diferença áudio×vídeo ≤ 0,1 s (ffprobe)
+    - voz: silencedetect=noise=-40dB:d=0.3 no voice.wav (ignorando início/fim) → 0 ocorrências
+    - imagem parada: freezedetect=n=0.003:d=2 → 0 ocorrências
+    - loudness: ebur128 → I entre −15 e −13 LUFS, TP ≤ −1
+    - frame 0 tem o texto do gancho (still f000.png) e último frame no mesmo enquadramento do frame 0
+    - folha de celular: fps=1,scale=360:-2,tile=6x8 → phone.jpg
+13. Se só o áudio falhar, corrija o áudio e remuxe com ffmpeg (sem re-render). Se a imagem falhar, no MÁXIMO 1
+    re-render corrigindo só o item reprovado. Avisos de gosto não geram re-render: entregue e liste.
+14. Entregue em estudio/entregas/: mp4, capa, storyboard.png, phone.jpg, saída do checar.sh, hash do commit.

@@ -1,15 +1,17 @@
 # Narração linha a linha (skill edicao-shorts-dark, passo 2): cada linha com seu rate/pitch/volume, gerada pela API
 # Python do edge-tts pedindo os tempos por palavra (WordBoundary). Grava NN.mp3 e NN.json (palavras com startMs/endMs).
-# uso: python gera_linhas_edge.py <linhas.json> <pasta_saida> [so=3,7]
+# uso: python gera_linhas_edge.py <linhas.json> <pasta_saida> [so=3,7] [voz=pt-BR-AntonioNeural]
 #   linhas.json: [{"id": 0, "texto": "...", "tts": "(opcional: texto só para a pronúncia)", "rate": "+8%", "pitch": "+0Hz",
 #                  "vol": "+0%", "pausa_ms": 300}, ...]
 import asyncio, json, os, sys
 import edge_tts
 
-VOZ = "pt-BR-ThalitaMultilingualNeural"
+# voz padrão do projeto: Thalita; outra só quando o vídeo pede (argumento voz=pt-BR-AntonioNeural)
+extras = dict(a.split("=", 1) for a in sys.argv[3:] if "=" in a)
+VOZ = extras.get("voz", "pt-BR-ThalitaMultilingualNeural")
 linhas = json.load(open(sys.argv[1], encoding="utf-8"))
 pasta = sys.argv[2]
-so = {int(x) for x in sys.argv[3].split("=", 1)[1].split(",")} if len(sys.argv) > 3 and sys.argv[3].startswith("so=") else None
+so = {int(x) for x in extras["so"].split(",")} if "so" in extras else None
 os.makedirs(pasta, exist_ok=True)
 proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 

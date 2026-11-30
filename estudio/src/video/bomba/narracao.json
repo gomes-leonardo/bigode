@@ -1,0 +1,560 @@
+[
+ {
+  "id": 0,
+  "texto": "Aqui, a maior explosão da história.",
+  "arquivo": "voz/bomba/00.wav",
+  "inicioMs": 0.0,
+  "duracaoMs": 2319.5,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Aqui,",
+    "startMs": -50.5,
+    "endMs": 451.8
+   },
+   {
+    "text": "a",
+    "startMs": 652.6,
+    "endMs": 708.4
+   },
+   {
+    "text": "maior",
+    "startMs": 708.4,
+    "endMs": 1188.3
+   },
+   {
+    "text": "explosão",
+    "startMs": 1188.3,
+    "endMs": 1712.9
+   },
+   {
+    "text": "da",
+    "startMs": 1712.9,
+    "endMs": 1791.0
+   },
+   {
+    "text": "história.",
+    "startMs": 1791.0,
+    "endMs": 2226.2
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "texto": "E no Sol?",
+  "arquivo": "voz/bomba/01.wav",
+  "inicioMs": 2469.5,
+  "duracaoMs": 624.3,
+  "pausaMs": 400,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 2420.8,
+    "endMs": 2513.4
+   },
+   {
+    "text": "no",
+    "startMs": 2513.4,
+    "endMs": 2640.7
+   },
+   {
+    "text": "Sol?",
+    "startMs": 2640.7,
+    "endMs": 2999.5
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "texto": "A bomba viajaria 150 milhões de quilômetros até lá.",
+  "arquivo": "voz/bomba/02.wav",
+  "inicioMs": 3493.8,
+  "duracaoMs": 3585.7,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "A",
+    "startMs": 3450.0,
+    "endMs": 3554.1
+   },
+   {
+    "text": "bomba",
+    "startMs": 3554.1,
+    "endMs": 3970.8
+   },
+   {
+    "text": "viajaria",
+    "startMs": 3970.8,
+    "endMs": 4526.3
+   },
+   {
+    "text": "150 milhões",
+    "startMs": 4526.4,
+    "endMs": 5915.3
+   },
+   {
+    "text": "de",
+    "startMs": 5915.3,
+    "endMs": 6007.8
+   },
+   {
+    "text": "quilômetros",
+    "startMs": 6007.8,
+    "endMs": 6482.4
+   },
+   {
+    "text": "até",
+    "startMs": 6482.4,
+    "endMs": 6737.0
+   },
+   {
+    "text": "lá",
+    "startMs": 6737.0,
+    "endMs": 6956.9
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "texto": "E se chegasse inteira?",
+  "arquivo": "voz/bomba/03.wav",
+  "inicioMs": 7379.5,
+  "duracaoMs": 1178.0,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 7333.7,
+    "endMs": 7391.6
+   },
+   {
+    "text": "se",
+    "startMs": 7391.6,
+    "endMs": 7530.4
+   },
+   {
+    "text": "chegasse",
+    "startMs": 7530.5,
+    "endMs": 7981.9
+   },
+   {
+    "text": "inteira?",
+    "startMs": 7981.9,
+    "endMs": 8468.0
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "texto": "O Sol é tão grande que caberiam nele 1,3 milhão de Terras.",
+  "arquivo": "voz/bomba/04.wav",
+  "inicioMs": 8857.5,
+  "duracaoMs": 3804.3,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "O",
+    "startMs": 8809.8,
+    "endMs": 8913.9
+   },
+   {
+    "text": "Sol",
+    "startMs": 8913.9,
+    "endMs": 9261.1
+   },
+   {
+    "text": "é",
+    "startMs": 9261.2,
+    "endMs": 9284.3
+   },
+   {
+    "text": "tão",
+    "startMs": 9284.3,
+    "endMs": 9550.5
+   },
+   {
+    "text": "grande",
+    "startMs": 9550.5,
+    "endMs": 9955.6
+   },
+   {
+    "text": "que",
+    "startMs": 9955.6,
+    "endMs": 10048.2
+   },
+   {
+    "text": "caberiam",
+    "startMs": 10048.2,
+    "endMs": 10430.1
+   },
+   {
+    "text": "nele",
+    "startMs": 10430.1,
+    "endMs": 10696.4
+   },
+   {
+    "text": "um",
+    "startMs": 10696.4,
+    "endMs": 10823.7
+   },
+   {
+    "text": "milhão",
+    "startMs": 10823.7,
+    "endMs": 11240.4
+   },
+   {
+    "text": "e",
+    "startMs": 11240.4,
+    "endMs": 11286.6
+   },
+   {
+    "text": "trezentas",
+    "startMs": 11286.6,
+    "endMs": 11876.9
+   },
+   {
+    "text": "mil",
+    "startMs": 11876.9,
+    "endMs": 12096.8
+   },
+   {
+    "text": "Terras",
+    "startMs": 12096.8,
+    "endMs": 12594.5
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "texto": "Digamos que fosse a Tsar Bomba:",
+  "arquivo": "voz/bomba/05.wav",
+  "inicioMs": 12961.8,
+  "duracaoMs": 1563.0,
+  "pausaMs": 0,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Digamos",
+    "startMs": 12905.5,
+    "endMs": 13380.0
+   },
+   {
+    "text": "que",
+    "startMs": 13380.0,
+    "endMs": 13484.2
+   },
+   {
+    "text": "fosse",
+    "startMs": 13484.2,
+    "endMs": 13762.0
+   },
+   {
+    "text": "a",
+    "startMs": 13762.0,
+    "endMs": 13819.8
+   },
+   {
+    "text": "Tsar",
+    "startMs": 13819.8,
+    "endMs": 14039.8
+   },
+   {
+    "text": "Bomba:",
+    "startMs": 14039.8,
+    "endMs": 14444.8
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "texto": "cinquenta megatons.",
+  "arquivo": "voz/bomba/06.wav",
+  "inicioMs": 14524.8,
+  "duracaoMs": 1505.2,
+  "pausaMs": 300,
+  "enfase": true,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "cinquenta",
+    "startMs": 14464.7,
+    "endMs": 15075.8
+   },
+   {
+    "text": "megatons.",
+    "startMs": 15075.8,
+    "endMs": 15936.9
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "texto": "Parece muito?",
+  "arquivo": "voz/bomba/07.wav",
+  "inicioMs": 16330.1,
+  "duracaoMs": 911.6,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Parece",
+    "startMs": 16285.7,
+    "endMs": 16690.8
+   },
+   {
+    "text": "muito?",
+    "startMs": 16690.8,
+    "endMs": 17165.3
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "texto": "O Sol solta isso quase 2 bilhões de vezes",
+  "arquivo": "voz/bomba/08.wav",
+  "inicioMs": 17541.6,
+  "duracaoMs": 2898.0,
+  "pausaMs": 0,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "O",
+    "startMs": 17495.7,
+    "endMs": 17576.7
+   },
+   {
+    "text": "Sol",
+    "startMs": 17576.8,
+    "endMs": 17831.4
+   },
+   {
+    "text": "solta",
+    "startMs": 17831.4,
+    "endMs": 18421.7
+   },
+   {
+    "text": "isso",
+    "startMs": 18421.7,
+    "endMs": 18653.2
+   },
+   {
+    "text": "quase",
+    "startMs": 18664.7,
+    "endMs": 19011.9
+   },
+   {
+    "text": "2 bilhões",
+    "startMs": 19011.9,
+    "endMs": 19764.3
+   },
+   {
+    "text": "de",
+    "startMs": 19764.3,
+    "endMs": 19856.8
+   },
+   {
+    "text": "vezes",
+    "startMs": 19856.8,
+    "endMs": 20366.1
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "texto": "por segundo.",
+  "arquivo": "voz/bomba/09.wav",
+  "inicioMs": 20439.7,
+  "duracaoMs": 968.9,
+  "pausaMs": 400,
+  "enfase": true,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "por",
+    "startMs": 20379.9,
+    "endMs": 20546.5
+   },
+   {
+    "text": "segundo.",
+    "startMs": 20546.5,
+    "endMs": 21324.3
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "texto": "E se fossem todas as 12 mil bombas nucleares do planeta?",
+  "arquivo": "voz/bomba/10.wav",
+  "inicioMs": 21808.6,
+  "duracaoMs": 3206.1,
+  "pausaMs": 600,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 21753.8,
+    "endMs": 21834.8
+   },
+   {
+    "text": "se",
+    "startMs": 21834.8,
+    "endMs": 21950.6
+   },
+   {
+    "text": "fossem",
+    "startMs": 21950.6,
+    "endMs": 22332.5
+   },
+   {
+    "text": "todas",
+    "startMs": 22332.5,
+    "endMs": 22645.0
+   },
+   {
+    "text": "as",
+    "startMs": 22645.0,
+    "endMs": 22830.2
+   },
+   {
+    "text": "12 mil",
+    "startMs": 22830.2,
+    "endMs": 23397.3
+   },
+   {
+    "text": "bombas",
+    "startMs": 23397.3,
+    "endMs": 23779.2
+   },
+   {
+    "text": "nucleares",
+    "startMs": 23779.2,
+    "endMs": 24323.2
+   },
+   {
+    "text": "do",
+    "startMs": 24323.2,
+    "endMs": 24415.8
+   },
+   {
+    "text": "planeta",
+    "startMs": 24415.8,
+    "endMs": 24925.1
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "texto": "Só um clarão minúsculo.",
+  "arquivo": "voz/bomba/11.wav",
+  "inicioMs": 25614.7,
+  "duracaoMs": 1654.4,
+  "pausaMs": 200,
+  "enfase": false,
+  "revela": true,
+  "palavras": [
+   {
+    "text": "Só",
+    "startMs": 25555.5,
+    "endMs": 25937.1
+   },
+   {
+    "text": "um",
+    "startMs": 25937.1,
+    "endMs": 26055.5
+   },
+   {
+    "text": "clarão",
+    "startMs": 26055.5,
+    "endMs": 26502.9
+   },
+   {
+    "text": "minúsculo.",
+    "startMs": 26502.9,
+    "endMs": 27173.9
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "texto": "E o Sol engoliria tudo, sem nem perceber.",
+  "arquivo": "voz/bomba/12.wav",
+  "inicioMs": 27469.1,
+  "duracaoMs": 2985.5,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": true,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 27409.9,
+    "endMs": 27554.7
+   },
+   {
+    "text": "o",
+    "startMs": 27554.7,
+    "endMs": 27633.6
+   },
+   {
+    "text": "Sol",
+    "startMs": 27633.6,
+    "endMs": 28041.5
+   },
+   {
+    "text": "engoliria",
+    "startMs": 28041.5,
+    "endMs": 28646.8
+   },
+   {
+    "text": "tudo,",
+    "startMs": 28646.8,
+    "endMs": 29041.6
+   },
+   {
+    "text": "sem",
+    "startMs": 29265.2,
+    "endMs": 29488.9
+   },
+   {
+    "text": "nem",
+    "startMs": 29488.9,
+    "endMs": 29752.1
+   },
+   {
+    "text": "perceber.",
+    "startMs": 29752.1,
+    "endMs": 30331.0
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "texto": "Outra?",
+  "arquivo": "voz/bomba/13.wav",
+  "inicioMs": 30754.6,
+  "duracaoMs": 492.7,
+  "pausaMs": 0,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Outra?",
+    "startMs": 30709.6,
+    "endMs": 31149.5
+   }
+  ]
+ }
+]

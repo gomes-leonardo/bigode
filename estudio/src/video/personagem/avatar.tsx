@@ -19,7 +19,7 @@ const BRANCO = "#FFFFFF", AZUL = "#3D7BFF";
 const f1 = (n: number) => n.toFixed(1);
 const rad = (d: number) => (d * Math.PI) / 180;
 
-export type Expr = "choque" | "panico" | "esperanca" | "neutro" | "aperto" | "medo" | "fechado";
+export type Expr = "choque" | "panico" | "esperanca" | "neutro" | "aperto" | "medo" | "fechado" | "irritado";
 /** ângulos em graus a partir de "para baixo"; positivo = para fora do corpo. [segmento de cima, dobra do de baixo] */
 export type Pose = { bE: [number, number]; bD: [number, number]; pE: [number, number]; pD: [number, number] };
 export const POSES = {
@@ -43,7 +43,7 @@ const QUADRIL = 88, Y_QUADRIL = 1090, COXA = 500, CANELA = 470;
 type Seg = { a: [number, number]; b: [number, number]; w: number; cor: string };
 /** direção de um segmento num lado (-1 = esquerda da tela, 1 = direita) */
 const dir = (lado: number, ang: number): [number, number] => [lado * Math.sin(rad(ang)), Math.cos(rad(ang))];
-const membros = (p: Pose) => {
+const membros = (p: Pose, coxa = COXA) => {
   const lados: [number, [number, number], [number, number]][] = [[-1, p.bE, p.pE], [1, p.bD, p.pD]];
   return lados.map(([l, b, pe]) => {
     const ombro: [number, number] = [l * OMBRO, Y_OMBRO];
@@ -52,7 +52,7 @@ const membros = (p: Pose) => {
     const pulso: [number, number] = [cot[0] + d2[0] * ANTEBRACO, cot[1] + d2[1] * ANTEBRACO];
     const quad: [number, number] = [l * QUADRIL, Y_QUADRIL];
     const e1 = dir(l, pe[0]), e2 = dir(l, pe[0] + pe[1]);
-    const joelho: [number, number] = [quad[0] + e1[0] * COXA, quad[1] + e1[1] * COXA];
+    const joelho: [number, number] = [quad[0] + e1[0] * coxa, quad[1] + e1[1] * coxa];
     const tornozelo: [number, number] = [joelho[0] + e2[0] * CANELA, joelho[1] + e2[1] * CANELA];
     // ângulo de tela (graus) do antebraço e da canela, para orientar mão e tênis
     const angMao = (Math.atan2(d2[1], d2[0]) * 180) / Math.PI;
@@ -112,10 +112,16 @@ export const Avatar: React.FC<{
   x: number; y: number; s: number; pose: Pose; expr: Expr;
   olhar?: [number, number]; rot?: number; esmaga?: [number, number]; aro?: boolean; vento?: number; boia?: boolean; id?: string;
   roupa: Roupa;
-}> = ({ x, y, s, pose, expr, olhar = [0, 0], rot = 0, esmaga = [1, 1], aro = false, vento = 0, boia = false, id = "av", roupa }) => {
+  /** sentado de frente: a coxa encurta (vem para a câmera) */
+  sentado?: boolean;
+  /** 0..1: pálpebra de cima descendo (sono) */
+  palpebra?: number;
+  /** 0..1: olheiras */
+  olheiras?: number;
+}> = ({ x, y, s, pose, expr, olhar = [0, 0], rot = 0, esmaga = [1, 1], aro = false, vento = 0, boia = false, id = "av", roupa, sentado = false, palpebra = 0, olheiras = 0 }) => {
   const A = paleta(roupa);
   const jaqueta = roupa.estilo === "jaqueta";
-  const M = membros(pose);
+  const M = membros(pose, sentado ? 150 : COXA);
   const braco = (m: (typeof M)[number]): Seg[] => [
     { a: m.ombro, b: m.cot, w: 104, cor: A.moletom },
     { a: m.cot, b: m.pulso, w: 94, cor: A.moletom },
@@ -149,8 +155,15 @@ export const Avatar: React.FC<{
           <circle cx={ex + ix} cy={EY + iy} r={expr === "panico" || expr === "medo" ? 9 : 11} fill={A.contorno} />
           <circle cx={ex + ix + 8} cy={EY + iy - 8} r={5.5} fill={BRANCO} />
         </g>
+        {palpebra > 0 && (
+          <g clipPath={`url(#${cid})`}>
+            <rect x={ex - w - 4} y={f1(EY - h * 1.3)} width={2 * w + 8} height={f1(h * 2.35 * palpebra)} fill={A.pele} />
+            <path d={`M${ex - w} ${f1(EY - h * 1.3 + h * 2.35 * palpebra)} L${ex + w} ${f1(EY - h * 1.3 + h * 2.35 * palpebra)}`} stroke={A.contorno} strokeWidth={7} />
+          </g>
+        )}
         <path d={d} fill="none" stroke={A.contorno} strokeWidth={5} />
         <path d={`M${ex - w - 3} ${EY + 2} C${f1(ex - w * 0.55)} ${f1(EY - h * 1.32)} ${f1(ex + w * 0.55)} ${f1(EY - h * 1.32)} ${ex + w + 3} ${EY - 2}`} fill="none" stroke={A.contorno} strokeWidth={10} strokeLinecap="round" />
+        {olheiras > 0 && <path d={`M${ex - 42} ${EY + 30} Q${ex} ${EY + 62} ${ex + 42} ${EY + 30}`} fill="none" stroke="#3E2016" strokeWidth={13} strokeLinecap="round" opacity={f1(Math.min(1, olheiras) * 0.75)} />}
       </g>
     );
   };
@@ -162,6 +175,7 @@ export const Avatar: React.FC<{
     aperto: ["M-140 -126 Q-92 -114 -40 -94", "M40 -94 Q92 -114 140 -126"],
     medo: ["M-140 -108 Q-94 -122 -42 -152", "M42 -152 Q94 -122 140 -108"],
     fechado: ["M-136 -100 Q-86 -118 -38 -104", "M38 -104 Q86 -118 136 -100"],
+    irritado: ["M-142 -132 Q-94 -122 -36 -92", "M36 -92 Q94 -122 142 -132"],
   }[expr];
   const BOCA_CHOQUE = "M-56 116 C-54 82 54 82 56 116 C58 172 32 208 0 208 C-32 208 -58 172 -56 116 Z";
   const BOCA_GRITO = "M-70 108 C-66 70 66 70 70 108 C72 182 40 216 0 216 C-40 216 -72 182 -70 108 Z";
@@ -202,6 +216,10 @@ export const Avatar: React.FC<{
           <path d={d} fill="none" stroke={A.labio} strokeWidth={9} strokeLinejoin="round" />
         </g>
       );
+    }
+    if (expr === "irritado") {
+      // boca fechada, curvada para baixo
+      return <path d="M-52 146 Q0 116 52 146" fill="none" stroke={A.contorno} strokeWidth={10} strokeLinecap="round" />;
     }
     if (expr === "fechado") {
       // boca pequena e redonda, entreaberta (debaixo d'água)

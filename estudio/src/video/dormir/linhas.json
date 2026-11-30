@@ -1,0 +1,16 @@
+[
+ {"id": 0, "texto": "Você decide nunca mais dormir.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 1, "texto": "Seu cérebro não aceita.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 2, "texto": "Em 1964, um garoto de dezessete anos tentou.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 3, "texto": "Dia um, só cansaço.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 4, "texto": "Dia dois, ele lê a mesma frase três vezes.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 5, "texto": "Dia três, perde a paciência com tudo.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 6, "texto": "Dia quatro, começa a ver coisas que não estão ali.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 7, "texto": "Dia dez, ele ganha de todo mundo no fliperama.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 8, "texto": "Por fora, parece bem.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 9, "texto": "Dia onze, ele para.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 10, "texto": "Mas ninguém fica acordado de verdade.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 11, "texto": "Nem ele.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250, "tts": "Ninguém mesmo, nem ele.", "recorta_de": "nem"},
+ {"id": 12, "texto": "O cérebro dorme em pedaços de segundos, de olho aberto.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 13, "texto": "Quantos desses pedaços você já teve hoje?", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 0}
+]

@@ -1,0 +1,10 @@
+[OK]    duração do vídeo: 33.233333 s (faixa 28-34 s)
+[OK]    áudio x vídeo: 33.300000 s x 33.233333 s (diferença 0.067 s, limite 0,1 s)
+[OK]    voz (silencedetect -40 dB, 0,3 s): 0 silêncio(s) no meio 
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[OK]    loudness: I -14.0 LUFS (faixa -15 a -13), true peak -1.5 dBTP (limite -1)
+[OK]    frame 0 com o texto do gancho (f000.png): 15.2% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 6.1/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/dormir-phone.jpg
+---
+RESULTADO: APROVADO

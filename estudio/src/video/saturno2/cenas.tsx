@@ -302,25 +302,25 @@ export const CENAS: Cena[] = [
     },
   },
   // 9. Revelação: "E o planeta que fez isso com você é tão leve que boiaria numa banheira." zoom out até Saturno
-  //    inteiro, e ele cai numa banheira comum e boia
+  //    inteiro; a banheira comum já sobe no começo da fala (v3: o céu não fica vazio) e ele cai nela e boia
   {
     n: 9, de: L(12), ate: L(13), C: ({ f }) => {
       const de = L(12), leve = P(12, "leve"), boi = P(12, "boiaria"), ban = P(12, "banheira");
       const afasta = EASE_SAIDA_EXPO(prog(f, de, leve));
       const r = lerp(330, 150, afasta);
-      const tub = EASE_SAIDA_EXPO(prog(f, boi, boi + 12));
+      // a banheira aparece no lugar dela com um spring (subindo de baixo ela passaria por trás da legenda)
+      const tub = entra(f, de + 2, 200);
       const u = prog(f, boi + 2, ban) ** 2; // cai acelerando
       const boia = f < ban ? 0 : Math.exp(-(f - ban) / 18) * Math.sin((f - ban) / 3.2);
-      const sy = lerp(lerp(800, 560, afasta), 834, u) + 40 * boia;
+      const sy = lerp(lerp(650, 560, afasta), 834, u) + 40 * boia;
       const onda = f < ban ? 0 : Math.exp(-(f - ban) / 20) * Math.sin((f - ban) / 2.6);
-      const yTub = lerp(1700, 900, tub);
       return (
         <>
           <Camera z={punch(f, ban) * (1 + 0.04 * EASE_SUAVE(prog(f, ban, L(13))))} cy={950}>
             <Espaco />
-            {tub > 0 && <Banheira x={505} y={yTub} s={0.92} onda={onda} parte="tras" />}
+            {tub > 0 && <g opacity={f1(Math.min(1, tub * 1.5))}><Banheira x={505} y={900} s={0.92 * (0.55 + 0.45 * tub)} onda={onda} parte="tras" /></g>}
             <Saturno x={505} y={sy} r={r} id="satBanho" inc={-14 + 6 * boia} />
-            {tub > 0 && <Banheira x={505} y={yTub} s={0.92} onda={onda} parte="frente" />}
+            {tub > 0 && <g opacity={f1(Math.min(1, tub * 1.5))}><Banheira x={505} y={900} s={0.92 * (0.55 + 0.45 * tub)} onda={onda} parte="frente" /></g>}
             <Respingo x={505} y={800} k={prog(f, ban, ban + 22)} />
           </Camera>
           <Manchete y={300} k={entra(f, ban)} linhas={[{ t: "MENOS DENSO", tam: 96 }, { t: "QUE A ÁGUA", tam: 96, cor: COR.acento }]} fonte="FONTE: NASA" />

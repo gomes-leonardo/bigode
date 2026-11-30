@@ -1,7 +1,9 @@
-// Short "Você pula em Saturno" v2 (roteiro novo do Studio; 1080x1920, 30 fps), feito pela skill
+// Short "Você pula em Saturno" v3 (roteiro novo do Studio; 1080x1920, 30 fps), feito pela skill
 // .claude/skills/edicao-shorts-dark: narração linha a linha em <Sequence> (início = fim da anterior + pausa de até 300 ms),
-// música sem letra com ducking e um drop de 0,3 s antes da revelação, SFX nos cortes, nos números, no vento, na pressão e
-// na revelação, legendas frase a frase.
+// trilha de fundo sem letra e sem silêncio absoluto (-20 dB da voz sob a fala), SFX nos cortes, nos números, no vento,
+// na pressão e na revelação, legendas frase a frase.
+// v3 (pedido do Studio): as três pausas que soavam como ~1 s caíram para 100 ms, a trilha nova tem corpo nos médios
+// (a da v2 sumia no celular), sem o drop (ele deixava 0,3 s de silêncio total) e a banheira entra já no começo da fala.
 import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
@@ -38,13 +40,8 @@ const SFX: { f: number; som: string; vol: number }[] = [
   { f: P(12, "banheira"), som: "hit", vol: 0.55 },
   { f: DURACAO - 12, som: "boing", vol: 0.4 },
 ];
-// música: 0,3 nas pausas e 0,12 sob a fala (ducking); some 0,3 s logo antes da revelação (drop)
-const DROP = [L(12) - 9, L(12)];
-const volumeMusica = (f: number) => {
-  const base = 0.3 - (0.3 - 0.12) * falaAtiva(f);
-  const drop = Math.min(1, Math.max(0, (DROP[0] - f) / 2) + Math.max(0, (f - DROP[1] + 1) / 2));
-  return base * drop;
-};
+// trilha: 0,10 sob a fala (-20 dB da voz) e 0,16 nas pausas; nunca some (sem drop: nada de silêncio absoluto)
+const volumeMusica = (f: number) => 0.16 - (0.16 - 0.1) * falaAtiva(f);
 
 const Quadro: React.FC = () => {
   const f = useCurrentFrame();
@@ -57,7 +54,7 @@ const Quadro: React.FC = () => {
   );
 };
 
-export const VideoSaturno2: React.FC = () => {
+export const VideoSaturno3: React.FC = () => {
   useFontes();
   return (
     <AbsoluteFill style={{ backgroundColor: COR.preto }}>
@@ -67,7 +64,7 @@ export const VideoSaturno2: React.FC = () => {
           <Audio src={staticFile(l.arquivo)} volume={GANHO} />
         </Sequence>
       ))}
-      <Audio src={staticFile("musica/saturno2-trilha.wav")} volume={(f) => GANHO * volumeMusica(f)} />
+      <Audio src={staticFile("musica/saturno3-trilha.wav")} volume={(f) => GANHO * volumeMusica(f)} />
       {SFX.map((s, i) => (
         <Sequence key={i} name={`sfx ${s.som}`} from={s.f} layout="none">
           <Audio src={staticFile(`sfx/saturno2/${s.som}.wav`)} volume={GANHO * s.vol} />
@@ -78,7 +75,7 @@ export const VideoSaturno2: React.FC = () => {
 };
 
 /** capa fixa: a mesma composição do frame 0 */
-export const CapaSaturno2: React.FC = () => {
+export const CapaSaturno3: React.FC = () => {
   useFontes();
   return (
     <AbsoluteFill style={{ backgroundColor: COR.preto }}>

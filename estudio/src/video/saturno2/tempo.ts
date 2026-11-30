@@ -1,4 +1,4 @@
-// Tempos do Short de Saturno v2: tudo sai da narração montada linha a linha (scripts/monta_linhas.py), que grava o
+// Tempos do Short de Saturno (v3 = v2 com as três pausas apontadas pelo Studio encurtadas): tudo sai da narração montada linha a linha (scripts/monta_linhas.py), que grava o
 // início, a duração e as palavras (ms) de cada linha. Cena, legenda e SFX sincronizam por aqui.
 import narracao from "./narracao.json";
 
@@ -6,10 +6,10 @@ export const FPS = 30;
 export type Palavra = { text: string; startMs: number; endMs: number };
 export type Linha = { id: number; texto: string; arquivo: string; inicioMs: number; duracaoMs: number; pausaMs: number; enfase: boolean; revela: boolean; palavras: Palavra[] };
 export const LINHAS = narracao as Linha[];
-// 33,07 s (992 quadros, múltiplo de 16: o áudio AAC fecha no mesmo quadro do vídeo): a fala termina em 32,83 s e o loop
-// volta ao frame 0 com 0,24 s de respiro, dentro do limite de 300 ms entre frases; a trilha (16 compassos,
-// scripts/som_saturno2.py) fecha junto com o vídeo e emenda no começo
-export const DURACAO = 992;
+// 32,53 s (976 quadros, múltiplo de 16: o áudio AAC fecha no mesmo quadro do vídeo): a fala termina em 32,32 s e o loop
+// volta ao frame 0 com 0,21 s de respiro, dentro do limite de 300 ms entre frases; a trilha (16 compassos,
+// scripts/som_saturno3.py) fecha junto com o vídeo e emenda no começo
+export const DURACAO = 976;
 export const msF = (ms: number) => Math.round((ms / 1000) * FPS);
 /** quadro em que começa a linha `id` */
 export const L = (id: number) => msF(LINHAS[id].inicioMs);

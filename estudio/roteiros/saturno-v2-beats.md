@@ -8,6 +8,24 @@ entre frases do mesmo item e 270 ms entre itens (limite pedido: 300 ms). Nenhuma
 Arquivo final: `entregas/saturno-v2-final-1080x1920.mp4` (33,07 s, 992 quadros a 30 fps). Capa: `entregas/saturno-v2-capa.jpg`.
 Composição `SaturnoV2` (capa `SaturnoV2Capa`) em `src/video/saturno2/`.
 
+## v3 (ajuste pedido pelo Studio)
+
+Arquivo: `entregas/saturno-v3-final-1080x1920.mp4` (32,53 s, 976 quadros), mesma capa (`entregas/saturno-v2-capa.jpg`,
+o frame 0 não mudou). Composição `SaturnoV3` (capa `SaturnoV3Capa`), mesmo código de `src/video/saturno2/`.
+Só mudou o que foi pedido:
+
+- As três pausas apontadas caíram de 270 ms para 100 ms: "...existe chão." → "No topo das nuvens...", "...qualquer
+  núcleo." → "E o planeta..." e "...numa banheira." → "Ainda acha...". A voz é a mesma (os wav saíram idênticos); entre
+  o fim de uma fala e o começo da outra ficam agora 156, 171 e 166 ms sem voz (medido com a voz abaixo de -35 dBFS).
+- Trilha de fundo nova (`scripts/som_saturno3.py`, sintetizada, sem amostras de terceiros): mesmo clima (Mi menor,
+  16 compassos, 118,03 BPM, fecha com o vídeo), mas com corpo nos médios. A da v2 era quase toda grave e perdia 5,8 dB
+  num alto-falante de celular (acima de 300 Hz); a nova perde 1,1 dB. Toca a -20 dB da voz sob a fala (volume 0,10) e
+  0,16 nas pausas, sem o drop (que deixava 0,3 s de silêncio total antes da revelação). O nível mais baixo do vídeo
+  inteiro, em janelas de 50 ms, agora é -40 dBFS (na v2 era silêncio digital).
+- A banheira aparece já no começo de "E o planeta que fez isso com você...", logo depois do corte (antes só entrava em
+  "boiaria"); Saturno cai nela em "banheira", como antes.
+- Mix final: -13,8 LUFS integrado, pico real -1,9 dBTP; áudio e vídeo com 32,533 s.
+
 ## Personagem (regra: SEMPRE contrasta com o fundo)
 
 O mesmo rosto do canal (`src/video/personagem/avatar.tsx`), corpo inteiro, só a roupa muda: moletom amarelo saturado

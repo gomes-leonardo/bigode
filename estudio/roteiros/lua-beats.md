@@ -70,8 +70,8 @@ baixos sob a voz (a primeira onda entra só depois de "Litoral some"). Mix final
 - Limite de Roche da Lua como corpo fluido (deformável): d = 2,44 × R da Terra × (densidade da Terra / densidade da
   Lua)^(1/3) = 2,44 × 6.371 km × (5,51 / 3,34)^(1/3) ≈ 18.400 km, medido do centro da Terra ("uns dezoito mil
   quilômetros"). Como corpo rígido seria ~9.500 km. Raios e densidades: NASA (Earth e Moon Fact Sheets).
-- Marés da crosta (marés terrestres) existem hoje, em escala de centímetros; com a Lua muito mais perto elas crescem
-  pela mesma regra de 1/d³.
+- Marés da crosta (marés terrestres) existem hoje: o chão sobe e desce algumas dezenas de centímetros por dia; com a
+  Lua muito mais perto elas crescem pela mesma regra de 1/d³.
 - Mapa-múndi: Natural Earth 1:110m (domínio público), via world-atlas.
 
 ## Checagem (skill, passo 7)

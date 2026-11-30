@@ -61,7 +61,7 @@ export const Gancho: React.FC<{ t: number; punchEm?: number; pergunta?: number }
 
 export type Cena = { n: number; de: number; ate: number; C: React.FC<{ f: number }> };
 export const CENAS: Cena[] = [
-  // 0. Gancho: "Essa é a maior bomba que a humanidade já explodiu." + "E no Sol?" (zoom-punch)
+  // 0. Gancho: "E se jogássemos uma bomba nuclear no Sol?" + "A maior da história." (zoom-punch)
   { n: 0, de: 0, ate: L(2), C: ({ f }) => <Gancho t={f} punchEm={L(1)} /> },
   // 1. A viagem: 150 milhões de km da Terra até o Sol (contador, Vênus e Mercúrio passando)
   {
@@ -132,7 +132,8 @@ export const CENAS: Cena[] = [
       );
     },
   },
-  // 4. Tsar Bomba (1961); no "cinquenta megatons", zoom-punch e o cogumelo sobe sobre uma cidade minúscula
+  // 4. A bomba (a maior da história, sem citar o nome: ninguém conhece "Tsar Bomba"); no "cinquenta megatons",
+  // zoom-punch e o cogumelo sobe sobre uma cidade minúscula
   {
     n: 4, de: L(5), ate: L(7), C: ({ f }) => {
       const de = L(5), mega = L(6);
@@ -154,7 +155,7 @@ export const CENAS: Cena[] = [
             )}
           </Camera>
           {f < mega ? (
-            <Manchete y={410} k={entra(f, de + 6)} linhas={[{ t: "TSAR BOMBA", tam: 104, cor: COR.amarelo }, { t: "1961", tam: 70 }]} />
+            <Manchete y={410} k={entra(f, de + 6)} linhas={[{ t: "BOMBA NUCLEAR", tam: 104, cor: COR.amarelo }, { t: "A MAIOR DA HISTÓRIA", tam: 60 }]} />
           ) : (
             <Manchete y={410} k={entra(f, mega)} linhas={[{ t: "50 MEGATONS", tam: 110, cor: COR.amarelo }]} fonte="FONTE: BRITANNICA" />
           )}
@@ -175,7 +176,8 @@ export const CENAS: Cena[] = [
       );
     },
   },
-  // 6. O Sol solta isso quase 2 bilhões de vezes... por segundo (ícones saindo do Sol; zoom-punch e cronômetro)
+  // 6. O Sol solta a energia de quase 2 bilhões dessas bombas... por segundo (ícones de cogumelo saindo do Sol, um por
+  // bomba; zoom-punch e cronômetro)
   {
     n: 6, de: L(8), ate: L(10), C: ({ f }) => {
       const de = L(8), seg = L(9);
@@ -194,7 +196,7 @@ export const CENAS: Cena[] = [
             <Sol x={540} y={820} r={360} f={f} />
             {f >= seg && <g transform={`translate(0 ${((1 - entra(f, seg)) * 300).toFixed(1)})`}><Cronometro x={790} y={1010} s={0.62} f={f - seg} /></g>}
           </Camera>
-          <Manchete y={395} k={entra(f, P(8, "2"))} linhas={[{ t: "≈ 2 BILHÕES", tam: 104, cor: COR.amarelo }, { t: "POR SEGUNDO", tam: 72 }].slice(0, f >= seg ? 2 : 1)} fonte="FONTE: NASA (CONTA NA DESCRIÇÃO)" />
+          <Manchete y={415} k={entra(f, P(8, "2"))} linhas={[{ t: "≈ 2 BILHÕES", tam: 104, cor: COR.amarelo }, { t: "DE BOMBAS", tam: 72 }, { t: "POR SEGUNDO", tam: 72 }].slice(0, f >= seg ? 3 : 2)} fonte="FONTE: NASA (CONTA NA DESCRIÇÃO)" />
         </>
       );
     },

@@ -6,8 +6,9 @@ export const FPS = 30;
 export type Palavra = { w: string; t0: number; t1: number };
 export type Linha = { id: number; texto: string; t0: number; t1: number; palavras: Palavra[] };
 export const LINHAS = voz as Linha[];
-// 30,3 s: a fala termina em 30,09 s e o loop volta ao frame 0 com 0,21 s de respiro (pausa máxima: 0,3 s)
-export const DURACAO = 909;
+// 33,43 s: a fala (Thalita, com as duas pausas de pensar de 1,0 s) termina em 33,20 s e o loop volta ao frame 0 com
+// 0,23 s de respiro (pausa máxima: 0,3 s)
+export const DURACAO = 1003;
 export const sF = (s: number) => Math.round(s * FPS);
 /** quadro em que começa a linha `id` */
 export const L = (id: number) => sF(LINHAS[id].t0);

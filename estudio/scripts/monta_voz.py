@@ -1,7 +1,8 @@
 # Voz pelas "Regras de produção v2 (30/11)" (estudio/CLAUDE.md): cada linha do edge-tts (rate +8 %, pitch +0 Hz, tempos
 # por palavra do WordBoundary) tem o silêncio do começo e do fim cortado (limiar -40 dB em janelas de 10 ms), as pausas
 # internas da própria fala (vírgulas) encurtadas para no máximo 0,15 s, e as linhas são juntadas com pausa fixa de 0,25 s
-# (ponto). Grava a narração inteira (voice.wav, mono 48 kHz, -14 LUFS, pico real <= -1,5 dBTP) e o voice.json:
+# (ponto). Exceção só quando aprovada no roteiro: a linha com "pensar": true leva a pausa_ms dela (ex.: 1000 ms para o
+# espectador pensar) e esse é o único silêncio acima de 0,3 s que a validação aceita. Grava a narração inteira (voice.wav, mono 48 kHz, -14 LUFS, pico real <= -1,5 dBTP) e o voice.json:
 # [{id, texto, t0, t1, palavras: [{w, t0, t1}]}] com os tempos (s) no vídeo final. Valida em código que nenhum silêncio
 # entre falas passa de 0,3 s (o mesmo critério do silencedetect=noise=-40dB:d=0.3 do checar.sh).
 # uso: python monta_voz.py <linhas.json> <pasta_mp3> <voice.wav> <voice.json>
@@ -83,6 +84,9 @@ for k, (l, x, ws) in enumerate(clips):
     # ("Em 1964" do TTS = "Em" + "1964," do roteiro); se não alinhar, ficam as do TTS
     exib = l["texto"].split()
     norm = lambda z: re.sub(r"[^\w]", "", z.lower())
+    if l.get("tts") and len(exib) == len(ws):
+        # o "tts" só muda a pronúncia ("Monópoli") ou a pontuação: palavra por palavra, vale a do roteiro
+        ws = [{**w, "w": exib[k]} for k, w in enumerate(ws)]
     rotulos, j = [], 0
     for w in ws:
         alvo, junta = norm(w["w"]), []
@@ -93,7 +97,8 @@ for k, (l, x, ws) in enumerate(clips):
     palavras = [{"w": rotulos[k] if usar else w["w"], "t0": round(t + w["t0"], 3), "t1": round(t + min(w["t1"], len(x) / SR), 3)} for k, w in enumerate(ws)]
     saida.append({"id": l["id"], "texto": l["texto"], "t0": round(t, 3), "t1": round(t + len(x) / SR, 3), "palavras": palavras})
     partes.append((t, x))
-    t += len(x) / SR + (PAUSA_PONTO if k < len(clips) - 1 else 0)
+    pausa = l["pausa_ms"] / 1000 if l.get("pensar") else PAUSA_PONTO
+    t += len(x) / SR + (pausa if k < len(clips) - 1 else 0)
 voz = np.zeros(int(round(t * SR)) + 1, np.float32)
 for t0, x in partes:
     i0 = int(round(t0 * SR)); voz[i0:i0 + len(x)] += x
@@ -112,7 +117,10 @@ ini = [float(v) for v in re.findall(r"silence_start: (-?[\d.]+)", r)]
 fim = [float(v) for v in re.findall(r"silence_end: ([\d.]+)", r)]
 dur = len(y) / SR
 meio = [(a, b) for a, b in zip(ini, fim + [dur] * (len(ini) - len(fim))) if a > 0.05 and b < dur - 0.05]
-gaps = [round(saida[k + 1]["t0"] - saida[k]["t1"], 3) for k in range(len(saida) - 1)]
-print(f"voz: {dur:.2f} s · {I1:.1f} LUFS · pico {tp1:.1f} dBTP · pausas entre linhas {min(gaps)}-{max(gaps)} s · silêncios >= 0,3 s no meio: {len(meio)}")
-if meio or max(gaps) > 0.3:
-    raise SystemExit(f"ERRO: silêncio acima de 0,3 s na voz: {meio}")
+# pausas de pensar aprovadas: o silêncio entre o fim dessa linha e o começo da próxima
+aprovadas = [(saida[k]["t1"] - 0.06, saida[k + 1]["t0"] + 0.06) for k, l in enumerate(linhas[:-1]) if l.get("pensar")]
+fora = [(a, b) for a, b in meio if not any(a >= x0 and b <= x1 for x0, x1 in aprovadas)]
+gaps = [round(saida[k + 1]["t0"] - saida[k]["t1"], 3) for k in range(len(saida) - 1) if not linhas[k].get("pensar")]
+print(f"voz: {dur:.2f} s · {I1:.1f} LUFS · pico {tp1:.1f} dBTP · pausas entre linhas {min(gaps)}-{max(gaps)} s · pausas de pensar aprovadas: {len(aprovadas)} · silêncios >= 0,3 s fora delas: {len(fora)}")
+if fora or max(gaps) > 0.3:
+    raise SystemExit(f"ERRO: silêncio acima de 0,3 s na voz: {fora}")

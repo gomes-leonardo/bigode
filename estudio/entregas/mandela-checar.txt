@@ -1,6 +1,6 @@
-[OK]    duração do vídeo: 30.300000 s (faixa 28-34 s)
-[OK]    áudio x vídeo: 30.400000 s x 30.300000 s (diferença 0.1 s, limite 0,1 s)
-[OK]    voz (silencedetect -40 dB, 0,3 s): 0 silêncio(s) no meio 
+[OK]    duração do vídeo: 33.433333 s (faixa 28-34 s)
+[OK]    áudio x vídeo: 33.500000 s x 33.433333 s (diferença 0.067 s, limite 0,1 s)
+[OK]    voz (silencedetect -40 dB, 0,3 s): 0 silêncio(s) fora das pausas aprovadas; 2 pausa(s) aprovada(s) [| 5.98-6.98 15.38-16.41]
 [OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
 [OK]    loudness: I -14.0 LUFS (faixa -15 a -13), true peak -1.5 dBTP (limite -1)
 [OK]    frame 0 com o texto do gancho (f000.png): 11.6% de pixels de letra na faixa do título

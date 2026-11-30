@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Checagem final de um Short (estudio/CLAUDE.md, Regras de produção v2, regra 12). Rodar UMA vez depois do render.
-# uso: scripts/checar.sh <video.mp4> <voice.wav> <pasta_saida> [dur_min_s] [dur_max_s]
+# uso: scripts/checar.sh <video.mp4> <voice.wav> <pasta_saida> [dur_min_s] [dur_max_s] [pausas_aprovadas]
 #   (sem dur_min/dur_max vale a faixa padrão da regra: 35-45 s)
+#   pausas_aprovadas: janelas "t0-t1,t0-t1" (s) das pausas longas aprovadas no roteiro (ex.: as pausas de pensar); só
+#   silêncios inteiros dentro delas são aceitos, qualquer outro silêncio >= 0,3 s reprova
 set -u
-V="$1"; VOZ="$2"; OUT="$3"; DMIN="${4:-35}"; DMAX="${5:-45}"
+V="$1"; VOZ="$2"; OUT="$3"; DMIN="${4:-35}"; DMAX="${5:-45}"; PAUSAS_OK="${6:-}"
 mkdir -p "$OUT"
 ok=0; falhas=0
 res() { if [ "$1" = ok ]; then echo "[OK]    $2"; else echo "[FALHA] $2"; falhas=$((falhas+1)); fi; }
@@ -25,9 +27,12 @@ t = sys.stdin.read(); dur = float('$dvoz')
 ini = [float(x) for x in re.findall(r'silence_start: (-?[\d.]+)', t)]
 fim = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', t)] + [dur] * 10
 meio = [(a, b) for a, b in zip(ini, fim) if a > 0.05 and b < dur - 0.05]
-print(len(meio), ' '.join(f'{a:.2f}-{b:.2f}' for a, b in meio))")
-nsil=${sil%% *}
-res "$([ "$nsil" = 0 ] && echo ok || echo x)" "voz (silencedetect -40 dB, 0,3 s): ${nsil} silêncio(s) no meio ${sil#* }"
+ok = [tuple(float(v) for v in j.split('-')) for j in '$PAUSAS_OK'.split(',') if j]
+aceitas = [(a, b) for a, b in meio if any(a >= x0 and b <= x1 for x0, x1 in ok)]
+fora = [(a, b) for a, b in meio if (a, b) not in aceitas]
+print(len(fora), len(aceitas), ' '.join(f'{a:.2f}-{b:.2f}' for a, b in fora), '|', ' '.join(f'{a:.2f}-{b:.2f}' for a, b in aceitas))")
+set -- $sil; nsil=$1; nok=$2; shift 2; det="$*"
+res "$([ "$nsil" = 0 ] && echo ok || echo x)" "voz (silencedetect -40 dB, 0,3 s): ${nsil} silêncio(s) fora das pausas aprovadas; ${nok} pausa(s) aprovada(s) [${det}]"
 
 # 3. imagem parada
 nfz=$(ffmpeg -nostats -i "$V" -vf freezedetect=n=0.003:d=2 -map 0:v -f null - 2>&1 | grep -c "freeze_start")

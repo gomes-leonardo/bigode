@@ -4,14 +4,14 @@
 # corpo nos médios (pad em 260-1000 Hz, arpejo em 520-1300 Hz, chimbal suave), para não sumir no alto-falante de
 # celular. Passa-alta em 110 Hz; normalizada em -14 LUFS (o vídeo
 # toca a 0,07 sob a fala = -23 dB da voz, e a 0,12 nas pausas).
-# uso: python som_mandela.py <pasta_public> [duração do vídeo em s, padrão 909/30]
+# uso: python som_mandela.py <pasta_public> [duração do vídeo em s, padrão 1003/30]
 import os, re, subprocess, sys, wave
 import numpy as np
 from scipy import signal
 
 SR = 48000
 pub = sys.argv[1]
-DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 909 / 30
+DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 1003 / 30
 rr = np.random.default_rng(53)
 def grava(arq, x):
     with wave.open(arq, "wb") as w:

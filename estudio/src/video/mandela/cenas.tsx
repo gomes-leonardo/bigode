@@ -79,7 +79,8 @@ export const Cena: React.FC<{ f: number }> = ({ f }) => {
   const acende = f >= P(4, "monóculo") + 4 ? 0.6 + 0.4 * Math.abs(Math.sin((f - P(4, "monóculo")) / 3)) : 0;
   return (
     <>
-      <rect x={0} y={0} width={1080} height={1920} fill={palido ? COR.amareloPalido : COR.fundo} />
+      <rect x={0} y={0} width={1080} height={1920} fill={COR.fundo} />
+      {palido && <circle cx={cx} cy={cy} r={(1150 * suave(prog(f, L(7) - 2, L(8) - 2))).toFixed(1)} fill={COR.amareloPalido} />}
       {/* fichas e notas caindo em volta (já caindo no primeiro quadro do corte) */}
       {f >= L(2) && f < L(4) && <Fichas t={f - L(2) + 200} />}
       {/* as cópias atrás da moldura, saindo de foco (último plano) */}

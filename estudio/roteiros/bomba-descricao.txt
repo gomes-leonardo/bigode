@@ -4,9 +4,9 @@ E se a gente jogasse uma bomba NUCLEAR no Sol?
 (46 caracteres. Alternativa para teste A/B: "Já imaginou uma bomba NUCLEAR no Sol?", 37 caracteres)
 
 
-ROTEIRO v2 (narração, Thalita, 32,2 s; arquivo entregas/bomba-final-v2-1080x1920.mp4; beat sheet em roteiros/bomba-sol-beats.md)
+ROTEIRO v2/v3 (narração, Thalita, 32,2 s; arquivo atual entregas/bomba-final-v3-1080x1920.mp4, com o personagem humanizado; beat sheet em roteiros/bomba-sol-beats.md)
 
-[quadro 0: personagem azul em choque, bomba voando para o Sol, boom; texto na tela: "O SOL ENGOLIRIA ISSO?"]
+[quadro 0: personagem (pele morena, moletom azul) em choque, bomba voando para o Sol, boom; texto na tela: "O SOL ENGOLIRIA ISSO?"]
 Essa é a maior bomba que a humanidade já explodiu.
 E no Sol?
 A bomba viajaria 150 milhões de quilômetros até lá.

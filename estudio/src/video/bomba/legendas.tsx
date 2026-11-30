@@ -6,9 +6,12 @@ import React from "react";
 import { createTikTokStyleCaptions, type Caption, type TikTokPage } from "@remotion/captions";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { COR, FONTE_TITULO, SEGURO } from "./tema";
-import { LINHAS } from "./tempo";
+import { L, LINHAS } from "./tempo";
 
 const TAM = 80;
+// no gancho (do frame 0 até o corte da linha 2) o rosto do personagem é grande e o zoom-punch o aproxima da faixa da
+// legenda: ali a legenda desce 80 px para não cobrir boca e queixo (continua acima dos 420 px de baixo da área segura)
+const yLegenda = (f: number) => (f < L(2) ? SEGURO.legendaY + 80 : SEGURO.legendaY);
 // 17 letras × 0,66 × 70 px ≈ 785 px: um bloco de até 17 letras cabe nos 800 px da faixa sem a fonte descer de 70 px
 const MAX_LETRAS = 17;
 // texto que já aparece grande na tela não se repete na legenda: "nem perceber" (manchete da revelação) e a pergunta final
@@ -77,7 +80,7 @@ export const Legendas: React.FC = () => {
   const larg = texto.length * TAM * 0.66;
   const cabe = Math.min(1, 800 / larg);
   return (
-    <g transform={`translate(505 ${SEGURO.legendaY}) scale(${((0.88 + 0.12 * k) * cabe).toFixed(3)})`}>
+    <g transform={`translate(505 ${yLegenda(f)}) scale(${((0.88 + 0.12 * k) * cabe).toFixed(3)})`}>
       {/* caixa escura atrás: a palavra amarela continua legível em cima do Sol */}
       <rect x={-larg / 2 - 34} y={-TAM * 0.98} width={larg + 68} height={TAM * 1.42} rx={24} fill={COR.preto} opacity={0.72} />
       <text x={0} y={0} textAnchor="middle" fontFamily={FONTE_TITULO} fontWeight={900} fontSize={TAM} stroke={COR.preto} strokeWidth={TAM * 0.2} strokeLinejoin="round" paintOrder="stroke" fill={COR.branco}>

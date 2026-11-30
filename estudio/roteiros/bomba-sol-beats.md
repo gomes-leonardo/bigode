@@ -1,4 +1,4 @@
-# Já imaginou se jogássemos uma bomba nuclear no Sol? (beat sheet, v2)
+# Já imaginou se jogássemos uma bomba nuclear no Sol? (beat sheet, v3)
 
 Skill: `.claude/skills/edicao-shorts-dark`. Canal "Já imaginou se?" (curiosidades what-if em pt-BR, público 16–30,
 tom curioso e direto). Voz: pt-BR-ThalitaMultilingualNeural (edge-tts), base +8 %.
@@ -7,24 +7,32 @@ v2 (revisão do Leozin: "não prende o suficiente"): personagem azul em todas as
 Tsar Bomba, gancho novo e final com a pergunta "Qual explosão você jogaria no Sol?". A v1 continua em
 `entregas/bomba-final-1080x1920.mp4`.
 
+v3: personagem humanizado (pele morena, cabelo castanho, moletom azul), mesma fala, cenas e áudio da v2. A v2 continua
+em `entregas/bomba-final-v2-1080x1920.mp4`.
+
 ## Personagem (vale para todas as cenas e para a capa)
 
 Regra: **o personagem sempre contrasta com o fundo.** O fundo deste vídeo é o Sol (amarelo/laranja) ou o espaço
-(preto), então o personagem é de cor fria:
+(preto). Desde a v3 o personagem é humanizado (pessoa, não boneco), com tons escolhidos para contrastar com os dois:
 
-| parte | cor |
-|---|---|
-| pele (cabeça, orelhas, pescoço, mãos) | azul `#3D7BFF` (o azul da paleta) |
-| roupa | azul-escuro `#1F3BB0` |
-| contorno | preto `#07080C`, grosso (10 px na escala 1) |
-| olhos | brancos, pupila preta |
-| boca | preta, língua vermelha |
-| gota de suor | branca, contorno preto |
+| parte | cor | por que |
+|---|---|---|
+| pele (rosto, orelhas, pescoço, mãos) | morena média `#A8693F`, sombra `#86502D` | bem mais escura que o Sol e bem mais clara que o espaço |
+| cabelo e sobrancelhas | castanho-escuro `#2B1E17`, mechas `#5B4031` | as mechas mais claras desenham o cabelo em cima do preto |
+| olhos | brancos, íris castanha, pupila preta, brilho branco | proporção humana, sem olho de desenho |
+| moletom com capuz e cordões | azul `#2F55D4`, sombra `#2141A8`, cordões brancos | cor fria contra o Sol |
+| contorno | preto `#07080C`, grosso (8 a 10 px na escala 1) | separa o personagem de qualquer fundo |
 
-Nunca amarelo, laranja ou vermelho no corpo: na v1 a pele era amarela e o personagem sumia em cima do Sol. As cores
-ficam em `PERSONAGEM` (src/video/bomba/tema.ts) e nenhum componente pinta o personagem fora dali. Antes do render,
-conferir num still de cada cena com o personagem (frame 0, "Parece muito?", revelação, final e capa) que ele se
-destaca do fundo.
+Expressões: choque (mãos espalmadas nas bochechas, braços erguidos, boca aberta com dentes, sobrancelhas no alto,
+gota de suor), desconfiado (pálpebras baixas, uma sobrancelha erguida, boca torta) e impressionado (olhos arregalados,
+boca em "o").
+
+Nunca pele clara ou amarelada em cima do Sol sem contorno: na v1 o personagem era amarelo e sumia no Sol. A v2 usou
+pele azul (contrastava, mas não parecia gente). As cores ficam em `PERSONAGEM` (src/video/bomba/tema.ts) e nenhum
+componente pinta o personagem fora dali. Tons de pele e cabelo são naturais e não contam na paleta de 3 cores
+(amarelo, vermelho e azul). Antes do render, conferir num still de cada cena com o personagem (frame 0, "Parece
+muito?", revelação, final e capa) que ele se destaca do fundo e que a legenda não cobre o rosto. No gancho, onde o
+rosto é grande e o zoom-punch o aproxima da legenda, a legenda desce 80 px.
 
 ## Ganchos (3 alternativas; escolhido: B)
 
@@ -41,17 +49,17 @@ mantendo imagem, texto e edição.
 
 | t (s) | fala exata | cena (o que ACONTECE na tela) | texto na tela (≤ 6 palavras) | som |
 |---|---|---|---|---|
-| 0,00–2,80 | Essa é a maior bomba que a humanidade já explodiu. | Frame 0: personagem azul em choque (mãos no rosto, ~50 % da altura) olhando a bomba que voa com rastro de fogo para o Sol gigante; tremida curta e zoom-in lento; linhas de velocidade a partir de 1 s | O SOL ENGOLIRIA ISSO? | boom grave no frame 0; música entra |
+| 0,00–2,80 | Essa é a maior bomba que a humanidade já explodiu. | Frame 0: personagem em choque (mãos espalmadas no rosto, ~50 % da altura) olhando a bomba que voa com rastro de fogo para o Sol gigante; tremida curta e zoom-in lento; linhas de velocidade a partir de 1 s | O SOL ENGOLIRIA ISSO? | boom grave no frame 0; música entra |
 | 2,80–3,72 | E no Sol? | mesma cena, zoom-punch na pergunta | O SOL ENGOLIRIA ISSO? | — |
 | 3,72–7,61 | A bomba viajaria 150 milhões de quilômetros até lá. | Corte: Terra à esquerda, a bomba percorre a trajetória tracejada até o Sol; contador de km sobe; Vênus e Mercúrio aparecem no caminho | 150 MILHÕES DE KM | whoosh no corte; tick no "150" |
 | 7,61–9,08 | E se chegasse inteira? | O Sol enche a tela por baixo, a bomba descendo por cima | — | whoosh |
 | 9,08–12,53 | Dentro do Sol caberiam 1,3 milhão de Terras. | Escala Terra × Sol: zoom-out a partir da Terra (um pontinho) até o disco inteiro do Sol; o rótulo "TERRA" entra no fim do zoom; no "milhão" o disco se enche de Terrinhas | 1,3 MILHÃO DE TERRAS | whoosh; tick no "milhão" |
 | 12,53–15,71 | A Tsar Bomba tinha / cinquenta megatons. | Céu com estrelas e chão preto, sem faixa cinza: a Tsar Bomba (1961) entra; no "cinquenta megatons" zoom-punch e o cogumelo sobe sobre uma cidade | TSAR BOMBA 1961 / 50 MEGATONS | whoosh; tick no "cinquenta" |
-| 15,71–16,92 | Parece muito? | O cogumelo encolhe; o personagem azul entra desconfiado pela esquerda | — | whoosh |
+| 15,71–16,92 | Parece muito? | O cogumelo encolhe; o personagem entra desconfiado pela esquerda | — | whoosh |
 | 16,92–21,09 | O Sol solta isso quase 2 bilhões de vezes / por segundo. | Ícones de cogumelo saindo do Sol sem parar; no "por segundo" zoom-punch com cronômetro de 1 s | ≈ 2 BILHÕES / POR SEGUNDO | whoosh; tick no "2"; hit no zoom-punch |
 | 21,09–24,79 | E se fossem todas as 12 mil bombas nucleares do planeta? | A Terra solta um enxame de bombas que voa até o Sol | 12 MIL BOMBAS | whoosh; tick no "12"; drop (música some 0,3 s) antes da revelação |
 | 24,79–26,65 | Só um clarão minúsculo. | Revelação: zoom-punch; um clarão pequenininho na superfície do Sol, que fica enquanto ela fala e some | — | hit na revelação |
-| 26,65–29,93 | E o Sol engoliria tudo, sem nem perceber. | O Sol segue igual; o personagem azul entra impressionado (azul em cima do amarelo) | NEM PERCEBERIA | — |
+| 26,65–29,93 | E o Sol engoliria tudo, sem nem perceber. | O Sol segue igual; o personagem entra impressionado (pele morena e moletom azul em cima do amarelo) | NEM PERCEBERIA | — |
 | 29,93–32,20 | Qual explosão você jogaria no Sol? | Corte de volta à cena do frame 0, com a pergunta no lugar do título; no loop o título volta e a cena continua (o último quadro emenda no primeiro) | QUAL EXPLOSÃO VOCÊ JOGARIA NO SOL? (a legenda não repete) | whoosh; a música fecha o 16º compasso e emenda no começo |
 
 Contagem: 81 palavras; a frase mais longa tem 11. A fala termina em 31,91 s.
@@ -104,7 +112,7 @@ Na v1, depois de ouvir e transcrever (faster-whisper) cada linha: "No Sol?" viro
 - 12 mil bombas nucleares (12.241 ogivas em janeiro de 2025): SIPRI Yearbook 2025, https://www.sipri.org/media/press-release/2025/nuclear-risks-grow-new-arms-race-looms-new-sipri-yearbook-out-now
 - "o Sol engoliria tudo": mesmo supondo, por exagero, que cada uma das 12.241 ogivas tivesse 50 megatons, o total (2,6 × 10^21 J) é o que o Sol solta em cerca de 7 milionésimos de segundo (2,6 × 10^21 ÷ 3,828 × 10^26).
 
-## Checagem antes do render final (seção 7 da skill), v2
+## Checagem antes do render final (seção 7 da skill), v2 e v3
 
 Stills por beat e em volta dos cortes; os 106 quadros de 370 a 475 (a cena da Tsar Bomba inteira, de "A Tsar Bomba
 tinha" até a entrada do "Parece muito?") extraídos um a um do mp4 final: nenhum tem faixa cinza (abaixo de y = 1300 a
@@ -114,7 +122,7 @@ gigante e cortado ("RRA") no começo do zoom-out da escala; o boom do quadro 0 b
 tem ataque forte, o pico passava de −1 dBTP).
 
 - [x] frase forte falada no quadro 0 ("Essa é a maior bomba que a humanidade já explodiu." começa em 0,00 s)
-- [x] personagem + ação no quadro 0 (personagem azul em choque, bomba com rastro indo para o Sol, boom no quadro 0)
+- [x] personagem + ação no quadro 0 (personagem em choque, bomba com rastro indo para o Sol, boom no quadro 0)
 - [x] texto ≤ 6 palavras ("O SOL ENGOLIRIA ISSO?", 4; pergunta final, 6; manchetes com até 4)
 - [x] pergunta nova a cada 6–8 s (2,8 / 7,6 / 12,5 / 15,7 / 21,1 / 29,9 s)
 - [ ] revelação nos últimos 5 s: a resposta começa 5,5 s antes do fim, porque a pergunta final ocupa os últimos 2,3 s
@@ -125,9 +133,10 @@ tem ataque forte, o pico passava de −1 dBTP).
 - [x] música com ducking (0,3 nas pausas, 0,12 sob a fala; some 0,3 s antes da revelação)
 - [x] SFX nos cortes (whoosh em 8 cortes, tick em 5 números, hit na ênfase e na revelação)
 - [x] nenhum número sem fonte (lista acima)
-- [x] personagem contrasta com o fundo em todas as cenas (frame 0, "Parece muito?", revelação, final e capa)
+- [x] personagem contrasta com o fundo em todas as cenas (frame 0, "Parece muito?", revelação, final e capa); na v3,
+  a legenda do gancho desce 80 px para não cobrir boca e queixo no zoom-punch
 
-Arquivo final (`entregas/bomba-final-v2-1080x1920.mp4`): 1080x1920, 30 fps, H.264 High, AAC 48 kHz estéreo; vídeo
+Arquivo final (`entregas/bomba-final-v3-1080x1920.mp4`; a v2 tem as mesmas medidas): 1080x1920, 30 fps, H.264 High, AAC 48 kHz estéreo; vídeo
 32,200 s (966 quadros), áudio 32,213 s (o AAC fecha em blocos de 21 ms); mixagem −14,0 LUFS integrado, voz −14,2 LUFS,
 pico verdadeiro −1,8 dBTP.
 

@@ -79,54 +79,123 @@ export const Rastro: React.FC<{ x: number; y: number; ang: number; s: number; f:
 
 /** o personagem fixo do canal: rosto grande. expr: choque (mãos no rosto), desconfiado, impressionado */
 export type Expr = "choque" | "desconfiado" | "impressionado";
+/** mão espalmada na bochecha (choque): dedos para cima, polegar para o lado do rosto. Um contorno só para a mão inteira:
+ *  as peças saem primeiro em preto com traço grosso e depois por cima em cor de pele, sem traço. */
+const Mao: React.FC = () => {
+  const P = PERSONAGEM;
+  const dedos: [number, number][] = [[-39, 78], [-13, 94], [13, 90], [39, 74]];
+  const pecas = (cor: string, traco: number) => (
+    <>
+      {dedos.map(([dx, h], i) => <rect key={i} x={dx - 13} y={-28 - h} width={26} height={h + 30} rx={13} fill={cor} stroke={cor} strokeWidth={traco} />)}
+      <rect x={-56} y={-46} width={112} height={112} rx={38} fill={cor} stroke={cor} strokeWidth={traco} />
+      <rect x={-14} y={-46} width={28} height={88} rx={14} transform="translate(58 18) rotate(34)" fill={cor} stroke={cor} strokeWidth={traco} />
+    </>
+  );
+  return (
+    <g>
+      {pecas(P.contorno, 16)}
+      {pecas(P.pele, 0)}
+      {[-26, 0, 26].map((dx) => <path key={dx} d={`M${dx} -38 L${dx} -66`} stroke={P.peleSombra} strokeWidth={5} strokeLinecap="round" />)}
+    </g>
+  );
+};
+
+/** Personagem humanizado (v3): pele morena média, cabelo castanho-escuro, moletom azul, contorno preto. Sempre em
+ *  contraste com o fundo: bem mais escuro que o Sol e bem mais claro que o espaço (cores em PERSONAGEM, tema.ts). */
 export const Personagem: React.FC<{ x: number; y: number; s: number; expr: Expr; olhar?: [number, number] }> = ({ x, y, s, expr, olhar = [10, -12] }) => {
-  const [ox, oy] = olhar;
-  const pupila = expr === "choque" ? 13 : expr === "impressionado" ? 17 : 21;
+  const P = PERSONAGEM;
+  // a íris anda só o que cabe num olho humano
+  const ix = Math.max(-13, Math.min(13, olhar[0] * 0.6)), iy = Math.max(-7, Math.min(7, olhar[1] * 0.4));
+  const abre = expr === "choque" ? 1 : expr === "impressionado" ? 0.8 : 0.62;
+  const EY = -44; // linha dos olhos
+  const olho = (ex: number) => {
+    const w = 46, h = 30 * abre + 10;
+    const d = `M${ex - w} ${EY} C${f1(ex - w * 0.55)} ${f1(EY - h * 1.3)} ${f1(ex + w * 0.55)} ${f1(EY - h * 1.3)} ${ex + w} ${EY} C${f1(ex + w * 0.55)} ${f1(EY + h * 1.05)} ${f1(ex - w * 0.55)} ${f1(EY + h * 1.05)} ${ex - w} ${EY} Z`;
+    const id = `olho-${expr}-${ex < 0 ? "e" : "d"}`;
+    const palpebra = expr === "desconfiado" ? EY - h * 0.1 : null; // pálpebra de cima baixada
+    return (
+      <g key={ex}>
+        <defs><clipPath id={id}><path d={d} /></clipPath></defs>
+        <path d={d} fill={COR.branco} />
+        <g clipPath={`url(#${id})`}>
+          <circle cx={ex + ix} cy={EY + iy} r={23} fill={P.iris} />
+          <circle cx={ex + ix} cy={EY + iy} r={11} fill={P.contorno} />
+          <circle cx={ex + ix + 8} cy={EY + iy - 8} r={5.5} fill={COR.branco} />
+          {palpebra !== null && <rect x={ex - w - 4} y={f1(EY - 2 * h)} width={2 * w + 8} height={f1(palpebra - (EY - 2 * h))} fill={P.pele} />}
+        </g>
+        <path d={d} fill="none" stroke={P.contorno} strokeWidth={5} />
+        {palpebra === null ? (
+          <path d={`M${ex - w - 3} ${EY + 2} C${f1(ex - w * 0.55)} ${f1(EY - h * 1.32)} ${f1(ex + w * 0.55)} ${f1(EY - h * 1.32)} ${ex + w + 3} ${EY - 2}`} fill="none" stroke={P.contorno} strokeWidth={10} strokeLinecap="round" />
+        ) : (
+          <path d={`M${ex - w - 2} ${f1(palpebra + 4)} Q${ex} ${f1(palpebra - 6)} ${ex + w + 2} ${f1(palpebra + 2)}`} fill="none" stroke={P.contorno} strokeWidth={10} strokeLinecap="round" />
+        )}
+      </g>
+    );
+  };
+  const sobrancelhas = {
+    choque: ["M-138 -110 Q-86 -152 -36 -122", "M36 -122 Q86 -152 138 -110"],
+    impressionado: ["M-136 -106 Q-86 -142 -38 -116", "M38 -116 Q86 -142 136 -106"],
+    desconfiado: ["M-136 -108 Q-86 -146 -38 -122", "M38 -100 Q86 -106 136 -102"],
+  }[expr];
+  const ROSTO = "M0 -238 C118 -238 192 -160 192 -40 C192 64 156 146 100 196 C66 226 32 238 0 238 C-32 238 -66 226 -100 196 C-156 146 -192 64 -192 -40 C-192 -160 -118 -238 0 -238 Z";
+  const BOCA = "M-56 116 C-54 82 54 82 56 116 C58 172 32 208 0 208 C-32 208 -58 172 -56 116 Z";
+  const orelha = <>
+    <path d="M-184 -50 C-234 -72 -252 6 -226 48 C-212 70 -192 70 -182 56" fill={P.pele} stroke={P.contorno} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M-204 -28 C-224 -16 -222 24 -206 36" fill="none" stroke={P.peleSombra} strokeWidth={6} strokeLinecap="round" />
+  </>;
   return (
     <g transform={`translate(${f1(x)} ${f1(y)}) scale(${s})`}>
-      {/* tronco desce até sair do quadro: sem borda reta "flutuando" acima da faixa de baixo */}
-      <path d="M-340 1600 L-340 760 C-340 430 -230 300 0 300 C230 300 340 430 340 760 L340 1600 Z" fill={PERSONAGEM.roupa} stroke={PERSONAGEM.contorno} strokeWidth={10} />
-      <path d="M-90 300 L0 390 L90 300" fill="none" stroke={COR.preto} strokeWidth={10} strokeLinejoin="round" />
-      <rect x={-70} y={170} width={140} height={150} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
-      <circle cx={-228} cy={10} r={42} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
-      <circle cx={228} cy={10} r={42} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
-      <circle cx={0} cy={0} r={230} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
-      <path d="M-196 -112 L-158 -232 L-96 -168 L-44 -254 L8 -176 L70 -246 L112 -166 L172 -222 L196 -106 C120 -170 -120 -170 -196 -112 Z" fill={COR.preto} />
-      {/* sobrancelhas */}
-      {expr === "desconfiado" ? (
-        <>
-          <path d="M-150 -150 Q-88 -196 -30 -150" stroke={COR.preto} strokeWidth={20} fill="none" strokeLinecap="round" />
-          <path d="M34 -112 L150 -118" stroke={COR.preto} strokeWidth={20} fill="none" strokeLinecap="round" />
-        </>
-      ) : (
-        <>
-          <path d="M-150 -150 Q-88 -205 -30 -160" stroke={COR.preto} strokeWidth={20} fill="none" strokeLinecap="round" />
-          <path d="M30 -160 Q88 -205 150 -150" stroke={COR.preto} strokeWidth={20} fill="none" strokeLinecap="round" />
-        </>
-      )}
-      {/* olhos */}
-      {[-88, 88].map((ex) => (
-        <g key={ex}>
-          <ellipse cx={ex} cy={-36} rx={62} ry={72} fill={COR.branco} stroke={COR.preto} strokeWidth={8} />
-          <circle cx={ex + ox} cy={-36 + oy} r={pupila} fill={COR.preto} />
-          {expr === "desconfiado" && ex > 0 && <path d={`M${ex - 66} -50 L${ex + 66} -50 L${ex + 66} -112 L${ex - 66} -112 Z`} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={8} />}
-        </g>
-      ))}
-      {/* boca */}
+      {/* capuz atrás do pescoço, moletom (desce até sair do quadro) e a sombra do lado direito */}
+      <path d="M-176 336 C-170 262 -96 230 0 230 C96 230 170 262 176 336 Z" fill={P.roupaSombra} stroke={P.contorno} strokeWidth={8} />
+      <path d="M-350 1600 L-350 720 C-350 500 -280 362 -130 326 L130 326 C280 362 350 500 350 720 L350 1600 Z" fill={P.roupa} stroke={P.contorno} strokeWidth={10} />
+      <path d="M214 372 C300 430 345 560 345 720 L345 1600 L262 1600 L262 720 C262 580 250 460 214 372 Z" fill={P.roupaSombra} />
+      {/* pescoço com a gola em U e a sombra do queixo; cordões do capuz */}
+      <path d="M-78 150 L-90 330 C-60 376 60 376 90 330 L78 150 Z" fill={P.pele} stroke={P.contorno} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M-80 168 C-40 230 40 230 80 168 L84 238 C40 266 -40 266 -84 238 Z" fill={P.peleSombra} />
+      {[-1, 1].map((l) => <g key={l}>
+        <path d={`M${l * 36} 370 L${l * 46} 540`} stroke={COR.branco} strokeWidth={8} strokeLinecap="round" />
+        <rect x={l * 46 - 7} y={530} width={14} height={30} rx={5} fill={COR.branco} stroke={P.contorno} strokeWidth={3} />
+      </g>)}
+      {/* orelhas, rosto (preenchimento, sombra, contorno) e cabelo com mechas */}
+      {orelha}
+      <g transform="scale(-1 1)">{orelha}</g>
+      <path d={ROSTO} fill={P.pele} />
+      <path d="M132 -196 C176 -150 192 -90 192 -40 C192 64 156 146 100 196 C70 222 40 234 12 237 C70 200 128 140 150 40 C164 -30 158 -120 132 -196 Z" fill={P.peleSombra} />
+      <path d={ROSTO} fill="none" stroke={P.contorno} strokeWidth={8} />
+      <path d="M-198 -20 C-214 -130 -196 -206 -150 -240 C-138 -276 -88 -300 -44 -284 C-12 -310 52 -312 80 -282 C124 -292 172 -258 182 -214 C208 -170 214 -90 200 -20 C194 -80 184 -128 168 -158 C144 -150 118 -158 104 -176 C72 -160 30 -166 8 -186 C-18 -166 -64 -162 -92 -178 C-112 -160 -146 -156 -168 -164 C-186 -128 -196 -80 -198 -20 Z" fill={P.cabelo} stroke={P.contorno} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M-128 -214 C-96 -250 -48 -262 -8 -252" fill="none" stroke={P.cabeloLuz} strokeWidth={9} strokeLinecap="round" />
+      <path d="M40 -258 C84 -260 126 -238 146 -206" fill="none" stroke={P.cabeloLuz} strokeWidth={9} strokeLinecap="round" />
+      {/* sobrancelhas, olhos, nariz e boca */}
+      {sobrancelhas.map((d, i) => <path key={i} d={d} stroke={P.cabelo} strokeWidth={17} fill="none" strokeLinecap="round" />)}
+      {olho(-84)}
+      {olho(84)}
+      <path d="M6 -30 C10 6 20 34 30 56 C24 72 4 77 -16 70" fill="none" stroke={P.contorno} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
       {expr === "choque" && (
         <g>
-          <ellipse cx={0} cy={122} rx={64} ry={92} fill={COR.preto} />
-          <ellipse cx={0} cy={180} rx={42} ry={24} fill={COR.vermelho} />
+          <defs><clipPath id="boca-choque"><path d={BOCA} /></clipPath></defs>
+          <path d={BOCA} fill={P.boca} />
+          <g clipPath="url(#boca-choque)">
+            <rect x={-46} y={78} width={92} height={30} rx={8} fill={COR.branco} />
+            <ellipse cx={0} cy={198} rx={36} ry={20} fill={P.lingua} />
+          </g>
+          <path d={BOCA} fill="none" stroke={P.labio} strokeWidth={10} strokeLinejoin="round" />
         </g>
       )}
-      {expr === "desconfiado" && <path d="M-62 132 Q0 112 66 118" stroke={COR.preto} strokeWidth={18} fill="none" strokeLinecap="round" />}
-      {expr === "impressionado" && <ellipse cx={0} cy={128} rx={30} ry={40} fill={COR.preto} />}
-      {/* gota de suor e mãos no rosto (choque) */}
-      {expr !== "desconfiado" && <path d="M178 -150 C196 -116 206 -96 196 -82 C188 -70 168 -72 164 -88 C160 -104 170 -124 178 -150 Z" fill={PERSONAGEM.suor} stroke={PERSONAGEM.contorno} strokeWidth={5} />}
+      {expr === "impressionado" && <ellipse cx={0} cy={140} rx={24} ry={32} fill={P.boca} stroke={P.labio} strokeWidth={8} />}
+      {expr === "desconfiado" && (
+        <>
+          <path d="M-50 136 C-18 128 18 124 52 112" fill="none" stroke={P.contorno} strokeWidth={9} strokeLinecap="round" />
+          <path d="M-26 152 C-8 158 12 156 28 148" fill="none" stroke={P.peleSombra} strokeWidth={7} strokeLinecap="round" />
+        </>
+      )}
+      {expr !== "desconfiado" && <path d="M160 -104 C172 -84 180 -70 172 -58 C166 -48 152 -50 149 -62 C146 -74 152 -88 160 -104 Z" fill={P.suor} stroke={P.contorno} strokeWidth={4} />}
+      {/* choque: braços (mangas do moletom) subindo e as mãos espalmadas nas bochechas */}
       {expr === "choque" && [-1, 1].map((l) => (
-        <g key={l} transform={`translate(${l * 214} 118) rotate(${l * -14})`}>
-          <rect x={-58} y={-96} width={116} height={176} rx={52} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
-          {[-28, 0, 28].map((dx) => <path key={dx} d={`M${dx} -96 L${dx} -40`} stroke={COR.preto} strokeWidth={6} strokeLinecap="round" />)}
+        <g key={l} transform={`scale(${l} 1)`}>
+          {/* antebraço do pulso até o cotovelo arredondado (sem corte reto) */}
+          <path d="M140 238 L270 238 L352 600 C358 640 332 670 296 670 C264 670 240 650 232 618 Z" fill={P.roupa} stroke={P.contorno} strokeWidth={10} strokeLinejoin="round" />
+          <path d="M268 240 L140 236 L146 280 L270 286 Z" fill={P.roupaSombra} stroke={P.contorno} strokeWidth={6} strokeLinejoin="round" />
+          <g transform="translate(200 160) rotate(6) scale(-1.15 1.15)"><Mao /></g>
         </g>
       ))}
     </g>

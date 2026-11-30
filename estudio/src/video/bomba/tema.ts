@@ -13,10 +13,15 @@ export const COR = {
   grafite: "#22252E",
   fumaca: "#9AA0AC",
 };
-// Personagem: SEMPRE em contraste com o fundo. O Sol é amarelo/laranja e o espaço é preto, então o personagem é frio:
-// pele azul e roupa azul-escura (tons do azul da paleta, nenhuma cor nova), contorno preto grosso e gota de suor branca.
-// Nunca amarelo, laranja ou vermelho no corpo (some em cima do Sol, como na v1).
-export const PERSONAGEM = { pele: COR.azul, roupa: "#1F3BB0", contorno: COR.preto, suor: COR.branco };
+// Personagem humanizado e SEMPRE em contraste com o fundo. O Sol é amarelo/laranja e o espaço é preto: pele morena média
+// (bem mais escura que o Sol e bem mais clara que o espaço), cabelo castanho-escuro com mechas mais claras (para não sumir
+// no preto), moletom azul (cor fria) e contorno preto. Pele clara ou amarelada some em cima do Sol (o problema da v1).
+// Tons de pele e de cabelo são naturais e não contam como cor da paleta (amarelo, vermelho e azul).
+export const PERSONAGEM = {
+  pele: "#A8693F", peleSombra: "#86502D", cabelo: "#2B1E17", cabeloLuz: "#5B4031",
+  iris: "#4A2E1C", boca: "#3A1214", labio: "#7A3A2A", lingua: "#E2586C",
+  roupa: "#2F55D4", roupaSombra: "#2141A8", contorno: COR.preto, suor: COR.branco,
+};
 export const FONTE_TITULO = FONTE; // Montserrat 900
 export const EASE_SAIDA_EXPO = Easing.bezier(0.16, 1, 0.3, 1); // easeOutExpo
 export const EASE_SUAVE = Easing.bezier(0.45, 0, 0.55, 1);

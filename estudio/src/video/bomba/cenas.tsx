@@ -45,13 +45,15 @@ export const Gancho: React.FC<{ t: number; punchEm?: number; pergunta?: number }
           const px = bx + Math.cos(a) * 150 - Math.sin(a) * off, py = by + Math.sin(a) * 150 + Math.cos(a) * off;
           return o > 0 ? <path key={k} d={`M${px.toFixed(1)} ${py.toFixed(1)} l${(Math.cos(a) * 160).toFixed(1)} ${(Math.sin(a) * 160).toFixed(1)}`} stroke={COR.branco} strokeWidth={8} strokeLinecap="round" opacity={o} /> : null;
         })}
-        <Personagem x={330} y={900} s={1.0} expr="choque" olhar={[16, -18]} />
+        {/* y = 920: o topo do cabelo (y 608) fica abaixo da caixa da pergunta final (até y 602) e o queixo (y 1158) acima da legenda */}
+        <Personagem x={330} y={920} s={1.0} expr="choque" olhar={[16, -18]} />
       </Camera>
       {pergunta === undefined ? (
         <Manchete y={405} linhas={[{ t: "O SOL ENGOLIRIA", tam: 100 }, { t: "ISSO?", tam: 118, cor: COR.amarelo }]} />
       ) : (
-        // 3 linhas de até 13 letras: fonte grande sem encolher; caixa entre y 267 e 622 (abaixo dos 260 px de cima, acima do cabelo)
-        <Manchete y={445} k={pergunta} linhas={[{ t: "QUAL EXPLOSÃO", tam: 92 }, { t: "VOCÊ JOGARIA", tam: 92 }, { t: "NO SOL?", tam: 108, cor: COR.amarelo }]} />
+        // 3 linhas de até 13 letras: fonte grande sem encolher; caixa entre y ~262 e ~602 (abaixo dos 260 px de cima e acima
+        // do cabelo do personagem)
+        <Manchete y={432} k={pergunta} linhas={[{ t: "QUAL EXPLOSÃO", tam: 88 }, { t: "VOCÊ JOGARIA", tam: 88 }, { t: "NO SOL?", tam: 104, cor: COR.amarelo }]} />
       )}
     </>
   );

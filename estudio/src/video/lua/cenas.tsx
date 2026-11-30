@@ -1,14 +1,13 @@
-// As cenas da Lua (roteiro novo do Studio), presas às palavras da narração (tempo.ts). Regras da skill
-// edicao-shorts-dark: mostrar a ação, algo novo a cada 1,5-2,5 s, entradas com spring/easeOutExpo, zoom-punch na
-// ênfase e na revelação, cortes secos. Um mecanismo só: a maré cresce com o inverso do cubo da distância, então quanto
-// mais perto a Lua, mais o mar e a crosta são puxados; a uns 18.000 km a Terra despedaça a Lua (limite de Roche) e ela
-// vira um anel, sem impacto nenhum. O último plano volta ao enquadramento do primeiro, agora com o anel no céu (loop).
+// As cenas da Lua v2 (roteiro refeito pelo Studio, sem personagem), presas às palavras da narração (tempo.ts). Regras da
+// skill edicao-shorts-dark: mostrar a ação, algo novo a cada 1,5-2,5 s, entradas com spring/easeOutExpo, zoom-punch na
+// ênfase e na revelação, cortes secos. A pergunta que carrega o vídeo: "caiu e não chegou, como?". Os telhados da cidade
+// são o plano fixo: a Lua normal, depois crescendo, depois tomando metade do céu, e no fim o anel no lugar dela com a rua
+// submersa (o último plano é o enquadramento do primeiro: loop).
 import React from "react";
 import { spring } from "remotion";
-import { Avatar, POSES, mistura, type Expr, type Pose } from "./avatar";
-import { AnelCeu, AnelEscombros, Bolhas, Ceu, Cidade, Cubo, Lua, LuaRachada, Manchete, Mapa, Mar, Onda, Pessoas, Proporcional, ReguaH, Terra, TerraCorte, rnd } from "./pecas";
+import { AnelCeu, AnelEscombros, Carro, Ceu, Fenda, Lua, LuaRachada, Manchete, Mar, Poste, Praia, Racha, Relogio, Rua, Telhados, Terra } from "./pecas";
 import { COR, EASE_SAIDA_EXPO, EASE_SUAVE, FONTE_TITULO } from "./tema";
-import { DURACAO, FPS, L, P } from "./tempo";
+import { DURACAO, FPS, L, Lfim, P } from "./tempo";
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const prog = (f: number, a: number, b: number) => clamp((f - a) / Math.max(1, b - a));
@@ -30,274 +29,204 @@ const Rotulo: React.FC<{ x: number; y: number; t: string; tam?: number; cor?: st
   <text x={x} y={y} textAnchor={ancora} fontFamily={FONTE_TITULO} fontWeight={900} fontSize={tam} fill={cor} stroke={COR.preto} strokeWidth={tam * 0.18} strokeLinejoin="round" paintOrder="stroke">{t}</text>
 );
 const Miudo: React.FC<{ x: number; y: number; t: string; op?: number }> = ({ x, y, t, op = 1 }) => (
-  <text x={x} y={y} textAnchor="middle" fontFamily={FONTE_TITULO} fontWeight={800} fontSize={30} fill={COR.fumaca} opacity={op}>{t}</text>
+  <text x={x} y={y} textAnchor="middle" fontFamily={FONTE_TITULO} fontWeight={800} fontSize={30} fill={COR.fumaca} opacity={op} stroke={COR.preto} strokeWidth={6} paintOrder="stroke">{t}</text>
 );
 
-// ---------- primeiro plano (frame 0) e a volta dele no fim (loop) ----------
-// O mundo (rua, prédios e o personagem de pé) fica numa camada só; a câmera parte do rosto (41 % da altura) e abre até o
-// plano da rua. A Lua (ou, no fim, o anel) é a camada de longe, desenhada em coordenadas de tela.
-// t = quadros desde o começo do vídeo; no fim, negativo (t = f - DURACAO): o anel no céu, plano aberto, e a câmera fecha
-// no rosto até o enquadramento do frame 0.
-const S_MUNDO = 0.36, PE = 1500, FACE_Y = PE - 2130 * S_MUNDO; // rosto do personagem no mundo: y 733
-const Z_PERTO = 1.42 / S_MUNDO, Y_PERTO = 930;
+// ---------- os telhados (frame 0, a Lua crescendo, a Lua enorme e o fim) ----------
+/** o plano fixo dos telhados; `ceu` desenha o que está no céu (a Lua ou o anel); `agua` = nível da rua submersa */
+const Telhado: React.FC<{ z: number; ceu: React.ReactNode; agua?: number; f: number; treme?: number }> = ({ z, ceu, agua, f, treme = 0 }) => (
+  <Camera z={z} dx={treme * Math.sin(f * 2.6)} dy={treme * Math.cos(f * 3.1)} cy={900}>
+    <Ceu cor={COR.ceuLua} />
+    {ceu}
+    <Telhados topo={1130} semente={2} />
+    {agua !== undefined && <Mar nivel={agua} f={f} amp={14} op={0.82} />}
+  </Camera>
+);
+/** a Lua "normal" do primeiro plano */
+const LUA0 = { x: 760, y: 600, r: 90 };
+
+/** frame 0 e o primeiro plano: a Lua normal sobre os telhados, o título, zoom lento */
 export const Gancho: React.FC<{ t: number }> = ({ t }) => {
-  const fim = t < 0;
-  const abre = fim ? 1 - EASE_SUAVE(prog(t, -64, -10)) : EASE_SAIDA_EXPO(prog(t, 40, 66));
-  const z = lerp(Z_PERTO, 1, abre);
-  const yFace = lerp(Y_PERTO, FACE_Y, abre);
-  const cresce = fim ? 1 : 1 + 0.06 * (t / 94); // a Lua vindo
-  const luaR = lerp(700, 380, abre) * cresce, luaY = lerp(470, 690, abre);
-  const treme = t >= 1 && t < 22 ? 12 * Math.exp(-(t - 1) / 5) : 0;
-  const expr: Expr = fim ? "esperanca" : t < 40 ? "choque" : "medo";
-  const tituloK = fim ? 0 : 1 - prog(t, 36, 42);
+  const treme = t >= 1 && t < 20 ? 10 * Math.exp(-(t - 1) / 5) : 0;
   return (
     <>
-      <g transform={`translate(${f1(treme * Math.sin(t * 2.6))} ${f1(treme * Math.cos(t * 3.1))})`}>
-        <Ceu cor={COR.ceuLua} />
-        {fim ? <AnelCeu y={lerp(380, 520, abre)} /> : <Lua x={560} y={luaY} r={luaR} id="luaGancho" />}
-        <g transform={`translate(505 ${f1(yFace)}) scale(${z.toFixed(4)}) translate(-505 ${f1(-FACE_Y)})`}>
-          <Cidade base={PE} esc={1.25} f={t} semente={7} />
-          <rect x={-300} y={PE} width={1680} height={900} fill={COR.predio} />
-          <path d={`M-300 ${PE} L1380 ${PE}`} stroke={COR.preto} strokeWidth={6} />
-          <Pessoas base={PE + 4} n={7} esc={0.9} f={t} x0={-40} x1={1120} />
-          <Avatar id="g" x={505} y={FACE_Y} s={S_MUNDO} pose={POSES.emPe} expr={expr} olhar={[0, -14]} aro={abre > 0.5} />
-        </g>
-      </g>
-      {tituloK > 0 && <Manchete y={330} k={tituloK} linhas={[{ t: "A LUA", tam: 118 }, { t: "ESTÁ VINDO", tam: 118, cor: COR.acento }]} />}
+      <Telhado z={1 + 0.05 * EASE_SUAVE(clamp(t / 96))} f={t} treme={treme} ceu={<Lua x={LUA0.x} y={LUA0.y} r={LUA0.r} id="lua0" />} />
+      <Manchete y={330} linhas={[{ t: "A LUA", tam: 118 }, { t: "ESTÁ VINDO", tam: 118, cor: COR.acento }]} />
     </>
   );
 };
 
-/** pontos da trajetória da Lua (espiral para dentro) que para antes da Terra */
-const espiral = (E: { x: number; y: number }, d0: number, d1: number, a0: number, varre: number, n = 50): [number, number][] =>
-  Array.from({ length: n + 1 }, (_, j) => {
-    const u = j / n, d = lerp(d0, d1, u), a = a0 - varre * u;
-    return [E.x + Math.cos(a) * d, E.y + Math.sin(a) * d];
-  });
-
 export type Cena = { n: number; de: number; ate: number; C: React.FC<{ f: number }> };
 export const CENAS: Cena[] = [
-  // 0. "Se a Lua caísse na Terra, o impacto seria a parte boa." frame 0: rosto em choque, a Lua enorme; a câmera abre:
-  //    a Lua grande e baixa sobre a cidade, o personagem parado olhando
+  // 0. "Se a Lua caísse na Terra, ela nunca chegaria aqui." Lua no céu noturno sobre os telhados, tamanho normal
   { n: 0, de: 0, ate: L(1), C: ({ f }) => <Gancho t={f} /> },
-  // 1. "Porque ele nunca ia acontecer." a trajetória da Lua é desenhada e para antes da Terra; o impacto é riscado
+  // 1. "Hoje ela está a quase quatrocentos mil quilômetros." linha fina ligando Terra e Lua, com a distância escrita
   {
     n: 1, de: L(1), ate: L(2), C: ({ f }) => {
-      const de = L(1), ac = P(1, "acontecer");
-      const E = { x: 540, y: 980 }, RT = 150, LX = 880, LY = 400;
-      const a0 = Math.atan2(LY - E.y, LX - E.x), d0 = Math.hypot(LX - E.x, LY - E.y), d1 = 2.9 * RT;
-      const pts = espiral(E, d0, d1, a0, (130 * Math.PI) / 180);
-      const k = EASE_SUAVE(prog(f, de - 6, ac - 2));
-      const m = Math.max(1, Math.round(k * (pts.length - 1)));
-      const d = pts.slice(0, m + 1).map(([x, y], i) => `${i ? "L" : "M"}${f1(x)} ${f1(y)}`).join(" ");
-      const [ex, ey] = pts[pts.length - 1];
-      const alvoA = Math.atan2(ey - E.y, ex - E.x), ax = E.x + Math.cos(alvoA) * RT, ay = E.y + Math.sin(alvoA) * RT;
-      const risca = EASE_SAIDA_EXPO(prog(f, ac, ac + 8));
+      const de = L(1), q = P(1, "quatrocentos");
+      const linha = EASE_SAIDA_EXPO(prog(f, de - 4, de + 22));
+      const kT = entra(f, q - 2);
       return (
         <>
-          <Camera z={1 + 0.04 * EASE_SUAVE(prog(f, de, L(2)))} cy={900}>
+          <Camera z={1 + 0.04 * EASE_SUAVE(prog(f, de, L(2)))} cy={760}>
             <Ceu />
-            <Terra x={E.x} y={E.y} r={RT} id="terra1" />
-            {/* mira do impacto na superfície */}
-            <g transform={`translate(${f1(ax)} ${f1(ay)})`}>
-              <circle r={34} fill="none" stroke={COR.preto} strokeWidth={14} />
-              <circle r={34} fill="none" stroke={COR.acento} strokeWidth={6} />
-              <path d="M-52 0 L-20 0 M20 0 L52 0 M0 -52 L0 -20 M0 20 L0 52" stroke={COR.acento} strokeWidth={6} />
-            </g>
-            <path d={d} fill="none" stroke={COR.preto} strokeWidth={22} strokeLinecap="round" strokeDasharray="30 24" />
-            <path d={d} fill="none" stroke={COR.branco} strokeWidth={11} strokeLinecap="round" strokeDasharray="30 24" />
-            {/* a linha para: barra de fim */}
-            {k >= 1 && <path d={`M${f1(ex - 30)} ${f1(ey - 18)} L${f1(ex + 30)} ${f1(ey + 18)}`} stroke={COR.acento} strokeWidth={12} strokeLinecap="round" />}
-            <Lua x={LX} y={LY} r={92} id="lua1" />
-            <g transform={`translate(${E.x} ${E.y + 20})`}>
-              <Rotulo x={0} y={0} t="IMPACTO" tam={52} />
-              {risca > 0 && <path d={`M-120 -18 L${f1(-120 + 240 * risca)} -18`} stroke={COR.acento} strokeWidth={12} strokeLinecap="round" />}
-            </g>
+            <path d={`M232 760 L${f1(232 + (898 - 232) * linha)} 760`} stroke={COR.branco} strokeWidth={5} strokeDasharray="14 12" />
+            <Terra x={150} y={760} r={80} id="terra1" />
+            <Lua x={930} y={760} r={30} id="lua1" />
+            <g transform={`translate(560 690) scale(${f1(0.8 + 0.2 * kT)})`} opacity={f1(kT)}><Rotulo x={0} y={0} t="384.400 KM" tam={84} cor={COR.acento} /></g>
+            <Miudo x={560} y={850} t="DISTÂNCIA MÉDIA TERRA-LUA · NASA" op={kT} />
+            <Rotulo x={150} y={900} t="TERRA" tam={40} />
+            <Rotulo x={930} y={845} t="LUA" tam={40} />
           </Camera>
         </>
       );
     },
   },
-  // 2. "Maré é uma força que cresce com o cubo da distância." a fórmula na tela (maré proporcional a 1/d³) e três
-  //    cubinhos empilhando
+  // 2. "Ela começa a se aproximar. Primeiro, só fica maior no céu." mesmo enquadramento dos telhados, a Lua crescendo
+  //    devagar em três etapas
   {
-    n: 2, de: L(2), ate: L(3), C: ({ f }) => {
-      const de = L(2), forca = P(2, "força"), cresce = P(2, "cresce"), cubo = P(2, "cubo"), dist = P(2, "distância");
-      const kM = entra(f, de - 4), kP = entra(f, forca - 2), kF = entra(f, cresce - 2), kD = entra(f, dist - 2);
+    n: 2, de: L(2), ate: L(4), C: ({ f }) => {
+      const etapas = [P(2, "aproximar"), P(3, "fica"), P(3, "céu")];
+      const k = etapas.reduce((s, e) => s + EASE_SUAVE(prog(f, e, e + 12)), 0); // 0..3
+      const r = lerp(LUA0.r, 300, k / 3), x = lerp(LUA0.x, 560, k / 3), y = lerp(LUA0.y, 600, k / 3);
+      return <Telhado z={1.05 + 0.02 * EASE_SUAVE(prog(f, L(2), L(4)))} f={f} ceu={<Lua x={x} y={y} r={r} id="lua2" />} />;
+    },
+  },
+  // 3. "Na metade do caminho, a maré já é oito vezes maior." praia vista de lado: a marca da maré de hoje na areia e a
+  //    água passando muito acima dela
+  {
+    n: 3, de: L(4), ate: L(5), C: ({ f }) => {
+      const de = L(4), oito = P(4, "oito");
+      const MARCA = 960;
+      const sobe = EASE_SUAVE(prog(f, oito - 6, oito + 22));
+      const nivel = lerp(1050, 520, sobe) + 6 * Math.sin(f / 5);
       return (
         <>
-          <Camera z={1 + 0.05 * EASE_SUAVE(prog(f, de, L(3)))} cy={760}>
+          <Camera z={punch(f, oito) * (1 + 0.04 * EASE_SUAVE(prog(f, de, L(5))))} cy={860}>
             <Ceu />
-            <g transform={`translate(505 470) scale(${f1(0.8 + 0.2 * kM)})`} opacity={f1(kM)}><Rotulo x={0} y={40} t="MARÉ" tam={130} /></g>
-            {kP > 0 && <g opacity={f1(kP)}><Proporcional x={505} y={590} s={1.5 * (0.8 + 0.2 * kP)} cor={COR.acento} /></g>}
-            {kF > 0 && (
-              <g transform={`translate(430 790) scale(${f1(0.8 + 0.2 * kF)})`} opacity={f1(kF)}>
-                <Rotulo x={0} y={0} t="1/d" tam={150} />
-                <Rotulo x={150} y={-70} t="3" tam={84} cor={COR.acento} />
-              </g>
-            )}
-            {/* três cubinhos caindo e empilhando ao lado do expoente */}
-            {[0, 1, 2].map((i) => {
-              const k = entra(f, cubo + i * 5, 220);
-              if (k <= 0) return null;
-              return <Cubo key={i} x={790} y={860 - i * 84 - (1 - k) * 260} a={84} cor={COR.acento} escura="#C99A1E" clara="#FFE08A" />;
-            })}
-            {kD > 0 && (
-              <g opacity={f1(kD)}>
-                <Terra x={250} y={1040} r={44} id="terra2" />
-                <Lua x={760} y={1040} r={26} id="lua2" />
-                <path d="M310 1040 L720 1040" stroke={COR.branco} strokeWidth={6} />
-                <path d="M310 1040 L340 1022 M310 1040 L340 1058 M720 1040 L690 1022 M720 1040 L690 1058" stroke={COR.branco} strokeWidth={6} strokeLinecap="round" />
-                <Rotulo x={515} y={1012} t="d = DISTÂNCIA" tam={40} />
-              </g>
-            )}
+            <Lua x={190} y={340} r={150} id="lua3" />
+            <Praia marca={MARCA} />
+            <Rotulo x={760} y={MARCA - 30} t="MARÉ DE HOJE" tam={44} />
+            <Mar nivel={nivel} f={f} amp={14} op={0.88} />
           </Camera>
+          {f >= oito - 2 && <Manchete y={300} k={entra(f, oito - 2)} linhas={[{ t: [{ t: "MARÉ " }, { t: "8×", cor: COR.acento }], tam: 120 }]} fonte="METADE DA DISTÂNCIA: 2 × 2 × 2 = 8" />}
         </>
       );
     },
   },
-  // 3. "Corta a distância pela metade, e a maré fica oito vezes mais forte." a régua cai pela metade e a onda cresce de
-  //    1 para 8
+  // 4. "A água entra na rua, volta, e entra de novo. Duas vezes por dia." rua de bairro litorâneo: a água sobe até os
+  //    carros, escoa e sobe outra vez; o relógio marca as duas marés altas do dia
   {
-    n: 3, de: L(3), ate: L(4), C: ({ f }) => {
-      const de = L(3), metade = P(3, "metade"), mare = P(3, "maré"), oito = P(3, "oito");
-      const corta = EASE_SAIDA_EXPO(prog(f, metade, metade + 12));
-      const TX = 180, TY = 560, RT = 110;
-      const luaX = lerp(900, 540, corta);
-      const x0 = TX + RT + 12, xCheio = 900 - 70 - 12, xMeio = (x0 + xCheio) / 2;
-      const cai = prog(f, metade, metade + 22);
-      const nivel = f < mare ? 1 : Math.min(8, 1 + Math.floor(8 * prog(f, mare, oito + 1)));
-      const alt = 46 + 38 * (nivel - 1);
+    n: 4, de: L(5), ate: L(7), C: ({ f }) => {
+      const e1 = P(5, "entra", 0), volta = P(5, "volta"), e2 = P(5, "entra", 1), duas = L(6);
+      const alto = 1450, baixo = 1760;
+      const nivel = f < volta ? lerp(baixo, alto, EASE_SUAVE(prog(f, e1 - 8, e1 + 10))) : f < e2 ? lerp(alto, baixo, EASE_SUAVE(prog(f, volta, e2 - 2))) : lerp(baixo, alto, EASE_SUAVE(prog(f, e2 - 2, e2 + 14)));
+      const h = 24 * prog(f, duas, Lfim(6) + 4); // o ponteiro dá duas voltas (24 h) enquanto ela fala
+      const marcas = [12.4, 24.8].filter((m) => h >= m && f >= duas);
       return (
         <>
-          <Camera z={punch(f, oito) * (1 + 0.04 * EASE_SUAVE(prog(f, de, L(4))))} cy={800}>
-            <Ceu />
-            <Terra x={TX} y={TY} r={RT} id="terra3" />
-            <Lua x={luaX} y={TY} r={70} id="lua3" />
-            <ReguaH x0={x0} x1={xMeio} y={TY + 170} />
-            {/* a metade de fora da régua cai e gira */}
-            {cai < 1 && (
-              <g transform={`translate(${f1(xMeio)} ${f1(TY + 170 + 900 * cai * cai)}) rotate(${f1(40 * cai)}) translate(${f1(-xMeio)} ${f1(-(TY + 170))})`} opacity={f1(1 - cai)}>
-                <ReguaH x0={xMeio} x1={xCheio} y={TY + 170} />
-              </g>
-            )}
-            <Rotulo x={f < metade ? (x0 + xCheio) / 2 : (x0 + xMeio) / 2} y={TY + 260} t={f < metade ? "d" : "d/2"} tam={64} cor={COR.acento} />
-            <Onda x={505} base={1130} larg={640} alt={alt} f={f} />
-          </Camera>
-          {f >= mare - 2 && <Manchete y={300} k={entra(f, mare - 2)} linhas={[{ t: [{ t: "MARÉ " }, { t: `${nivel}×`, cor: COR.acento }], tam: 120 }]} fonte="METADE DA DISTÂNCIA: 2 × 2 × 2 = 8" />}
-        </>
-      );
-    },
-  },
-  // 4. "O oceano inteiro começa a subir atrás dela." mapa-múndi: a água se acumula embaixo da Lua e vai atrás dela
-  {
-    n: 4, de: L(4), ate: L(5), C: ({ f }) => {
-      const de = L(4), inteiro = P(4, "inteiro"), comeca = P(4, "começa"), atras = P(4, "atrás");
-      const MX = 40, MY = 640;
-      const luaX = lerp(250, 470, EASE_SUAVE(prog(f, de, atras))) + lerp(0, 330, EASE_SUAVE(prog(f, atras, L(5) + 4)));
-      const bojoX = luaX - MX - 70 * prog(f, atras, atras + 10);
-      const bojo = 0.25 * prog(f, inteiro, comeca) + 0.75 * EASE_SUAVE(prog(f, comeca, atras + 6));
-      return (
-        <>
-          <Camera z={1 + 0.05 * EASE_SUAVE(prog(f, de, L(5)))} cy={820}>
-            <Ceu />
-            <Mapa x={MX} y={MY} s={1} bojoX={bojoX} bojo={bojo} f={f} id="mapa4" />
-            <path d={`M${f1(luaX)} 500 L${f1(luaX)} ${MY + 150}`} stroke={COR.branco} strokeWidth={5} strokeDasharray="10 14" opacity={0.7} />
-            <Lua x={luaX} y={430} r={84} id="lua4" />
-            <Miudo x={540} y={1080} t="MAPA: NATURAL EARTH" op={0.8} />
-          </Camera>
-        </>
-      );
-    },
-  },
-  // 5. "Litoral some. E não uma vez: toda vez que ela passa por cima." cidade costeira submergindo e voltando, a cada
-  //    passagem da Lua; o contador sobe
-  {
-    n: 5, de: L(5), ate: L(7), C: ({ f }) => {
-      const de = L(5), some = P(5, "some"), PER = 29;
-      const picos = [0, 1, 2, 3].map((i) => some + i * PER);
-      // nível do mar: sobe até cobrir a cidade em cada pico (a Lua por cima) e desce entre eles
-      const onda = (x: number) => Math.max(0, Math.cos((2 * Math.PI * (x - some)) / PER));
-      const nivel = f < some - PER / 2 ? lerp(1110, 900, prog(f, de, some - PER / 2)) : 1110 - 560 * onda(f) ** 1.3;
-      const conta = picos.filter((p) => f >= p).length;
-      const luaX = -160 + ((((f - some + PER / 2) % PER) + PER) % PER / PER) * 1340;
-      return (
-        <>
-          <Camera z={(1 + 0.04 * EASE_SUAVE(prog(f, de, L(7)))) * (conta > 0 ? punch(f, picos[conta - 1]) : 1)} cy={820}>
+          <Camera z={1.02 + 0.04 * EASE_SUAVE(prog(f, L(5), L(7)))} cy={1000}>
             <Ceu cor={COR.ceuLua} />
-            <Lua x={luaX} y={360} r={90} id="lua5" />
-            <Cidade base={1060} esc={0.8} f={f} semente={9} x0={400} x1={1180} />
-            {/* água um pouco transparente: a cidade continua visível embaixo dela (submersa) */}
-            <Mar nivel={nivel} f={f} amp={16} op={0.8} />
-            <path d="M380 1060 L1400 1060 L1400 2200 L380 2200 Z" fill={COR.terra} stroke={COR.preto} strokeWidth={6} />
+            <Lua x={190} y={290} r={170} id="lua4" />
+            <Rua />
+            <Mar nivel={nivel + 8 * Math.sin(f / 4)} f={f} amp={12} op={0.82} />
           </Camera>
-          {conta > 0 && <Manchete y={300} k={entra(f, picos[0])} linhas={[{ t: `${conta}×`, tam: 130, cor: COR.acento }]} />}
+          {f >= duas - 2 && <g transform={`translate(860 330) scale(${f1(entra(f, duas - 2))})`}><Relogio x={0} y={0} r={110} h={h} marcas={marcas} /></g>}
         </>
       );
     },
   },
-  // 6. "A crosta entorta junto. Terremoto e vulcão viram rotina." corte da Terra esticando na direção da Lua, rachaduras
-  //    acendendo, vulcões em erupção e o quadro tremendo
+  // 5. "Mais perto, o chão cede. Terremoto de manhã, vulcão de tarde." asfalto rachando, poste tombando (de manhã), depois
+  //    corte para uma fenda com luz laranja saindo (fim de tarde)
   {
-    n: 6, de: L(7), ate: L(9), C: ({ f }) => {
-      const de = L(7), ent = P(7, "entorta"), junto = P(7, "junto"), terr = L(8), vul = P(8, "vulcão"), rot = P(8, "rotina");
-      const estica = EASE_SUAVE(prog(f, de, ent + 6)) * (0.85 + 0.15 * Math.sin((f - de) / 5));
-      const racha = prog(f, ent, junto + 12);
-      const erupcao = prog(f, vul - 4, vul + 8);
-      const treme = [terr, rot].reduce((s, t0) => s + (f >= t0 && f < t0 + 22 ? 14 * Math.exp(-(f - t0) / 6) : 0), 0);
-      return (
-        <>
-          <Camera z={punch(f, terr) * (1 + 0.05 * EASE_SUAVE(prog(f, de, L(9))))} dx={treme * Math.sin(f * 2.9)} dy={treme * Math.cos(f * 3.3)} cy={780}>
-            <Ceu />
-            <Lua x={1040} y={760} r={170} id="lua6" />
-            <TerraCorte x={450} y={800} r={300} estica={estica} racha={racha} erupcao={erupcao} f={f} id="corte6" />
+    n: 5, de: L(7), ate: L(9), C: ({ f }) => {
+      const chao = P(7, "chão"), cede = P(7, "cede"), terr = L(8), vul = P(8, "vulcão");
+      const racha = prog(f, chao - 4, cede + 8);
+      const abre = 6 + 30 * prog(f, cede, terr + 20);
+      const treme = f >= terr && f < vul ? 14 * Math.exp(-(f - terr) / 10) * (0.6 + 0.4 * Math.sin(f)) : 0;
+      const tomba = 84 * prog(f, terr + 4, terr + 24) ** 2;
+      if (f < vul) {
+        return (
+          <Camera z={1.02 + 0.04 * EASE_SUAVE(prog(f, L(7), vul))} dx={treme * Math.sin(f * 2.9)} dy={treme * Math.cos(f * 3.3)} cy={1000}>
+            <rect x={-300} y={-300} width={1680} height={2600} fill={COR.ceuManha} />
+            <circle cx={200} cy={330} r={80} fill={COR.sol} stroke={COR.preto} strokeWidth={8} />
+            <Telhados topo={820} semente={8} />
+            <rect x={-300} y={1080} width={1680} height={60} fill={COR.calcada} stroke={COR.preto} strokeWidth={5} />
+            <rect x={-300} y={1140} width={1680} height={1000} fill={COR.asfalto} stroke={COR.preto} strokeWidth={5} />
+            <path d="M-300 1480 L1380 1480" stroke={COR.acento} strokeWidth={14} strokeDasharray="90 70" />
+            <Carro x={60} y={1330} cor={COR.calcada} />
+            <Racha y={1420} k={racha} abre={abre} />
+            <Poste x={820} y={1100} ang={tomba} />
           </Camera>
-        </>
+        );
+      }
+      return (
+        <Camera z={punch(f, vul) * (1 + 0.04 * EASE_SUAVE(prog(f, vul, L(9))))} cy={1000}>
+          <rect x={-300} y={-300} width={1680} height={2600} fill={COR.ceuTarde} />
+          <circle cx={820} cy={760} r={110} fill={COR.sol} stroke={COR.preto} strokeWidth={8} />
+          <Telhados topo={860} semente={13} />
+          {/* chão e fenda acima da faixa da legenda */}
+          <rect x={-300} y={940} width={1680} height={1300} fill={COR.terra} stroke={COR.preto} strokeWidth={5} />
+          <Fenda y={1070} k={EASE_SAIDA_EXPO(prog(f, vul, vul + 16))} f={f} />
+        </Camera>
       );
     },
   },
-  // 7. "Aí, a uns dezoito mil quilômetros, a Terra vence." régua marcando 18.000 km; a Lua começa a rachar
+  // 6. "A Lua ocupa metade do céu." os mesmos telhados do começo, agora com a Lua tomando metade do quadro
   {
-    n: 7, de: L(9), ate: L(10), C: ({ f }) => {
-      const de = L(9), dez = P(9, "dezoito"), terra = P(9, "Terra"), vence = P(9, "vence");
-      const TX = 230, TY = 760, RT = 140, roche = 2.9 * RT;
-      const luaX = lerp(880, TX + roche, EASE_SUAVE(prog(f, de, dez + 10)));
-      const circ = entra(f, dez - 2);
-      const regua = EASE_SAIDA_EXPO(prog(f, dez, dez + 14));
-      const estica = prog(f, terra, vence + 8);
+    n: 6, de: L(9), ate: L(10), C: ({ f }) => {
+      const cresce = EASE_SAIDA_EXPO(prog(f, L(9) - 2, P(9, "metade") + 6));
+      const r = lerp(300, 480, cresce), y = lerp(600, 620, cresce), x = lerp(560, 540, cresce);
+      return <Telhado z={1.04 + 0.03 * EASE_SUAVE(prog(f, L(9), L(10)))} f={f} ceu={<Lua x={x} y={y} r={r} id="lua6" />} />;
+    },
+  },
+  // 7. "Aí a Terra puxa um lado dela mais forte do que ela consegue aguentar." close na Lua: o lado virado para a Terra
+  //    estufa (a Terra puxa mais o lado de perto: seta longa; o lado de longe: seta curta) e as rachaduras abrem
+  {
+    n: 7, de: L(10), ate: L(11), C: ({ f }) => {
+      const puxa = P(10, "puxa"), forte = P(10, "forte"), ag = P(10, "aguentar");
+      const estufa = EASE_SUAVE(prog(f, puxa, ag + 10));
+      const CX = 430, CY = 700, R = 440;
+      const kS = entra(f, puxa - 2);
       return (
         <>
-          <Camera z={punch(f, vence) * (1 + 0.04 * EASE_SUAVE(prog(f, de, L(10))))} cy={800}>
+          <Camera z={1 + 0.05 * EASE_SUAVE(prog(f, L(10), L(11)))} cy={720}>
             <Ceu />
-            {circ > 0 && <circle cx={TX} cy={TY} r={f1(roche * (0.9 + 0.1 * circ))} fill="none" stroke={COR.acento} strokeWidth={6} strokeDasharray="18 16" opacity={f1(circ * 0.9)} />}
-            <Terra x={TX} y={TY} r={RT} id="terra7" />
-            <g transform={`translate(${f1(luaX)} ${TY}) scale(${f1(1 + 0.12 * estica)} ${f1(1 - 0.06 * estica)}) translate(${f1(-luaX)} ${-TY})`}>
-              <Lua x={luaX} y={TY} r={78} id="lua7" />
-              <LuaRachada x={luaX} y={TY} r={78} k={prog(f, terra - 2, vence + 6)} />
+            {/* a Terra, logo ali à direita, fora do quadro */}
+            <circle cx={1500} cy={700} r={480} fill={COR.mar} stroke={COR.preto} strokeWidth={10} />
+            <g transform={`translate(${CX - R} ${CY}) scale(${f1(1 + 0.2 * estufa)} ${f1(1 - 0.05 * estufa)}) translate(${-(CX - R)} ${-CY})`}>
+              <Lua x={CX} y={CY} r={R} id="lua7" />
+              <LuaRachada x={CX} y={CY} r={R} k={prog(f, forte - 4, ag + 6)} lado={0} />
             </g>
-            <ReguaH x0={TX} x1={TX + roche * regua} y={TY + 210} />
-            {regua > 0.6 && <Rotulo x={TX + roche / 2} y={TY + 300} t="18.000 KM" tam={72} cor={COR.acento} />}
-            <Miudo x={505} y={TY + 360} t="LIMITE DE ROCHE, DO CENTRO DA TERRA" op={regua} />
+            {/* o puxão diferencial: forte no lado de perto, fraco no de longe */}
+            {kS > 0 && (
+              <g opacity={f1(kS)}>
+                {[[CX + R * (1 + 0.2 * estufa) - 70, 1, 230], [CX - R + 40, 0.42, 110]].map(([x0, esp, comp], i) => (
+                  <g key={i} transform={`translate(${f1(x0 as number)} ${CY}) scale(${f1(0.7 + 0.3 * kS)})`}>
+                    <path d={`M0 ${-22 * (esp as number) - 8} L${f1((comp as number) - 60)} ${-22 * (esp as number) - 8} L${f1((comp as number) - 60)} -46 L${comp} 0 L${f1((comp as number) - 60)} 46 L${f1((comp as number) - 60)} ${22 * (esp as number) + 8} L0 ${22 * (esp as number) + 8} Z`} fill={COR.acento} stroke={COR.preto} strokeWidth={8} strokeLinejoin="round" />
+                  </g>
+                ))}
+              </g>
+            )}
           </Camera>
         </>
       );
     },
   },
-  // 8. Revelação: "Ela despedaça a Lua antes de encostar nela. E a Lua vira um anel." a Lua se abre em escombros que
-  //    correm pela órbita e viram um anel em volta da Terra
+  // 8. Revelação: "A Lua racha e se desmancha num anel de pedras. Ela nunca encosta aqui." a Lua se abre em milhares de
+  //    blocos que se espalham num anel em volta da Terra
   {
-    n: 8, de: L(10), ate: L(12), C: ({ f }) => {
-      const desp = P(10, "despedaça"), antes = P(10, "antes"), vira = P(11, "vira"), anelF = P(11, "anel");
-      const CX = 470, CY = 820, RX = 430, RY = 120, INC = -10;
-      const luaAng = 0, luaR = 100;
-      const quebra = prog(f, desp, desp + 14);
-      const espalha = EASE_SUAVE(prog(f, antes, anelF));
-      const anel = prog(f, vira, anelF + 4);
+    n: 8, de: L(11), ate: L(13), C: ({ f }) => {
+      const racha = P(11, "racha"), desm = P(11, "desmancha"), anelF = P(11, "anel"), pedras = P(11, "pedras"), nunca = P(12, "nunca");
+      const CX = 470, CY = 820, RX = 430, RY = 120, INC = -10, luaR = 100;
+      const quebra = prog(f, racha, racha + 14);
+      const espalha = EASE_SUAVE(prog(f, desm - 4, pedras + 4));
+      const anel = prog(f, anelF - 6, pedras + 6);
       const luaPos = [CX + Math.cos((INC * Math.PI) / 180) * RX, CY + Math.sin((INC * Math.PI) / 180) * RX];
-      const comum = { cx: CX, cy: CY, rx: RX, ry: RY, inc: INC, luaAng, luaR, quebra, espalha, anel, f };
+      const comum = { cx: CX, cy: CY, rx: RX, ry: RY, inc: INC, luaAng: 0, luaR, quebra, espalha, anel, f, n: 150, tam: 0.7 };
       return (
         <>
-          <Camera z={punch(f, desp) * punch(f, anelF) * lerp(1.25, 0.98, EASE_SUAVE(prog(f, L(10), anelF)))} cx={700} cy={820}>
+          <Camera z={punch(f, racha) * punch(f, anelF) * lerp(1.25, 0.98, EASE_SUAVE(prog(f, L(11), pedras)))} cx={700} cy={820}>
             <Ceu />
             <AnelEscombros {...comum} parte="tras" />
             <Terra x={CX} y={CY} r={170} id="terra8" />
@@ -309,40 +238,16 @@ export const CENAS: Cena[] = [
             )}
             <AnelEscombros {...comum} parte="frente" />
           </Camera>
+          <Miudo x={505} y={1120} t="A ~18.000 KM DA TERRA, A LUA SE DESFAZ (LIMITE DE ROCHE)" op={entra(f, nunca - 4)} />
         </>
       );
     },
   },
-  // 9. "A gente nunca chega no impacto. Já morreu na maré." o personagem submerso (a cidade lá embaixo, debaixo d'água) e
-  //    o anel brilhando no céu, acima da superfície
+  // 9. "Isso te deixa mais tranquilo?" volta aos telhados do primeiro plano, agora com o anel no lugar da Lua e a rua
+  //    submersa (o último quadro emenda no frame 0)
   {
-    n: 9, de: L(12), ate: L(14), C: ({ f }) => {
-      const de = L(12), morreu = L(13);
-      const SUP = 540;
-      let sup = `M-300 ${SUP}`;
-      for (let x = -300; x < 1380; x += 90) sup += ` Q${x + 45} ${f1(SUP - 14 * Math.sin((x + f * 8) / 60))} ${x + 90} ${SUP}`;
-      const deriva = (f - de) / 30;
-      const pose: Pose = mistura(POSES.boiando, { bE: [150, 30], bD: [146, 34], pE: [14, -20], pD: [6, -26] }, 0.5 + 0.5 * Math.sin(deriva * 1.3));
-      return (
-        <>
-          <Camera z={lerp(1, 1.2, EASE_SUAVE(prog(f, morreu - 4, L(14))))} cy={lerp(900, 820, prog(f, morreu - 4, L(14)))}>
-            <Ceu />
-            <AnelCeu y={250} />
-            <path d={`${sup} L1380 2300 L-300 2300 Z`} fill={COR.mar} stroke={COR.preto} strokeWidth={6} />
-            <rect x={-300} y={SUP + 380} width={1680} height={2000} fill={COR.marEscuro} />
-            <rect x={-300} y={SUP + 820} width={1680} height={2000} fill={COR.marFundo} />
-            {/* a cidade inundada lá embaixo */}
-            {Array.from({ length: 9 }, (_, i) => {
-              const w = 90 + 70 * rnd(i + 3), x = -60 + i * 140, h = 240 + 360 * rnd(i + 11);
-              return <rect key={i} x={f1(x)} y={f1(1920 - h)} width={f1(w)} height={f1(h + 200)} fill="#08183F" stroke={COR.preto} strokeWidth={4} />;
-            })}
-            <Bolhas x={505} y={700 + 10 * Math.sin(deriva)} f={f} n={f < morreu ? 12 : 5} />
-            <Avatar id="sub" x={505 + 20 * Math.sin(deriva)} y={760 + 14 * Math.sin(deriva * 1.7)} s={0.3} pose={pose} expr={f < morreu ? "medo" : "fechado"} olhar={[0, -12]} rot={-8 + 10 * Math.sin(deriva * 0.9)} aro />
-          </Camera>
-        </>
-      );
-    },
+    n: 9, de: L(13), ate: DURACAO + 1, C: ({ f }) => (
+      <Telhado z={1 + 0.05 * EASE_SUAVE(prog(f, L(13), DURACAO))} f={f} ceu={<AnelCeu y={420} />} agua={1500} />
+    ),
   },
-  // 10. "Você preferia ver o anel, ou não ver nada?" volta ao primeiro plano, agora com o anel no céu (emenda no frame 0)
-  { n: 10, de: L(14), ate: DURACAO + 1, C: ({ f }) => <Gancho t={f - DURACAO} /> },
 ];

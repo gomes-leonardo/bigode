@@ -1,4 +1,4 @@
-// Tempos do Short da Lua: tudo sai da narração montada linha a linha (scripts/monta_linhas.py), que grava o
+// Tempos do Short da Lua v2: tudo sai da narração montada linha a linha (scripts/monta_linhas.py), que grava o
 // início, a duração e as palavras (ms) de cada linha. Cena, legenda e SFX sincronizam por aqui.
 import narracao from "./narracao.json";
 
@@ -6,10 +6,10 @@ export const FPS = 30;
 export type Palavra = { text: string; startMs: number; endMs: number };
 export type Linha = { id: number; texto: string; arquivo: string; inicioMs: number; duracaoMs: number; pausaMs: number; enfase: boolean; revela: boolean; palavras: Palavra[] };
 export const LINHAS = narracao as Linha[];
-// 36,8 s (1104 quadros, múltiplo de 16: o áudio AAC fecha no mesmo quadro do vídeo): a fala termina em 36,62 s e o
-// loop volta ao frame 0 com 0,18 s de respiro, dentro do limite de 300 ms entre frases; a trilha (16 compassos,
-// scripts/som_lua.py) fecha junto com o vídeo e emenda no começo
-export const DURACAO = 1104;
+// 34,67 s (1040 quadros, múltiplo de 16: o áudio AAC fecha no mesmo quadro do vídeo): a fala termina em 34,53 s e o
+// loop volta ao frame 0 com 0,14 s de respiro, dentro do limite de 300 ms entre frases; a trilha (16 compassos,
+// scripts/som_lua2.py) fecha junto com o vídeo e emenda no começo
+export const DURACAO = 1040;
 export const msF = (ms: number) => Math.round((ms / 1000) * FPS);
 /** quadro em que começa a linha `id` */
 export const L = (id: number) => msF(LINHAS[id].inicioMs);

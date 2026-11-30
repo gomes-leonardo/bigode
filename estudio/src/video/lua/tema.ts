@@ -1,9 +1,8 @@
-// Tema do Short da Lua (roteiro novo do Studio; skill edicao-shorts-dark: paleta de até 3 cores + preto/branco e uma
-// família de fonte). Lua, céu, prédios e o corte da Terra em neutros (cinzas e marrons); cores: azul (mar e marés),
-// amarelo (acento dos textos, janelas acesas, rachaduras e lava) e o ciano do personagem. Nenhum componente inventa cor
-// ou easing fora daqui.
+// Tema do Short da Lua v2 (roteiro refeito pelo Studio, sem personagem; skill edicao-shorts-dark: paleta de até 3 cores
+// + preto/branco e uma família de fonte). Lua, céu, casas, asfalto e areia em neutros; cores: azul (mar e marés),
+// amarelo (acento dos textos e janelas acesas) e laranja (a luz da fenda e a lava). Nenhum componente inventa cor ou
+// easing fora daqui.
 import { Easing } from "remotion";
-import type { Roupa } from "../personagem/avatar";
 import { FONTE } from "../../fontes";
 
 export const COR = {
@@ -31,17 +30,27 @@ export const COR = {
   manto: "#4A3A34",
   nucleoExt: "#8F95A4",
   nucleoInt: "#DCDFE6",
-  // acento dos textos (palavra falada na legenda, números das manchetes), rachaduras e lava
+  // acento dos textos (palavra falada na legenda, números das manchetes)
   acento: "#FFC83D",
+  // fenda e lava
+  laranja: "#FF7A1A",
+  laranjaClaro: "#FFB347",
+  // dia (manhã do terremoto) e fim de tarde (vulcão)
+  ceuManha: "#8FB8F2",
+  ceuTarde: "#E8743B",
+  sol: "#FFE08A",
+  // areia, asfalto, casas e carros
+  areia: "#C9B08A",
+  areiaMolhada: "#8E7A5C",
+  asfalto: "#3A3D46",
+  calcada: "#6B6F7A",
+  casa: "#1B2238",
+  casaClara: "#2A3352",
+  telhado: "#0E1222",
   preto: "#07080C",
   branco: "#FFFFFF",
   fumaca: "#B8BCC8",
 };
-
-// O mesmo personagem do canal (rosto fixo); só a roupa muda. Fundo: Lua cinza, céu azul-noite, prédios escuros e mar
-// azul: jaqueta ciano saturada (estoura no cinza, no preto e no azul-escuro), calça azul-marinho, tênis branco. Em fundo
-// escuro entra a luz de recorte clara (aro), para a calça e a silhueta não sumirem nos prédios.
-export const ROUPA: Roupa = { estilo: "jaqueta", cor: "#14D4EC", sombra: "#0A9DB3", calca: "#1C2550", calcaSombra: "#121836", tenis: "#FFFFFF", sola: "#1C2550", aro: "#D4F8FF" };
 
 export const FONTE_TITULO = FONTE; // Montserrat 900
 export const EASE_SAIDA_EXPO = Easing.bezier(0.16, 1, 0.3, 1); // easeOutExpo

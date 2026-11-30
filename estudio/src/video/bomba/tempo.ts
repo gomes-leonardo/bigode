@@ -6,9 +6,9 @@ export const FPS = 30;
 export type Palavra = { text: string; startMs: number; endMs: number };
 export type Linha = { id: number; texto: string; arquivo: string; inicioMs: number; duracaoMs: number; pausaMs: number; enfase: boolean; revela: boolean; palavras: Palavra[] };
 export const LINHAS = narracao as Linha[];
-// 32,2 s: a fala termina em 31,9 s e sobra um respiro antes do loop; a trilha (16 compassos, scripts/som_bomba.py com
-// duração 32,2 -> 119,25 BPM) fecha junto com o vídeo e emenda no começo
-export const DURACAO = 966;
+// 32,0 s: a fala termina em 31,6 s e sobra um respiro antes do loop; a trilha (16 compassos a 120 BPM,
+// scripts/som_bomba.py) fecha junto com o vídeo e emenda no começo
+export const DURACAO = 960;
 export const msF = (ms: number) => Math.round((ms / 1000) * FPS);
 /** quadro em que começa a linha `id` */
 export const L = (id: number) => msF(LINHAS[id].inicioMs);

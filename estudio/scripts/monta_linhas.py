@@ -26,13 +26,22 @@ LIM = 10 ** (-45 / 20)  # -45 dBFS, como no silenceremove da skill
 clips, dados = [], []
 for l in linhas:
     x = le(f"{pasta_mp3}/{l['id']:02d}.mp3")
+    words = json.load(open(f"{pasta_mp3}/{l['id']:02d}.json", encoding="utf-8"))
+    # "recorta_de": a linha foi gerada dentro de uma frase inteira ("tts") e só fica o trecho a partir dessa palavra.
+    # A voz multilíngue escolhe o idioma pela frase: sozinha, "cinquenta megatons." saía com fonética de inglês.
+    if l.get("recorta_de"):
+        k = next(j for j, w in enumerate(words) if w["text"].lower().startswith(l["recorta_de"].lower()))
+        t0 = max(0.0, words[k]["startMs"] - 15)
+        x = x[int(t0 / 1000 * SR):].copy()
+        nf = int(0.008 * SR); x[:nf] *= np.linspace(0, 1, nf, dtype=np.float32)  # 8 ms de fade-in no corte
+        words = [{**w, "startMs": w["startMs"] - t0, "endMs": w["endMs"] - t0} for w in words[k:]]
     ativo = np.nonzero(np.abs(x) > LIM)[0]
     a = max(0, ativo[0] - int(0.005 * SR)); b = min(len(x), ativo[-1] + int(0.06 * SR))
-    words = json.load(open(f"{pasta_mp3}/{l['id']:02d}.json", encoding="utf-8"))
     corte_ms = a / SR * 1000
-    # o texto da legenda: as palavras do roteiro (com pontuação) quando batem uma a uma com as do TTS
+    # o texto da legenda: as palavras do roteiro (com pontuação) quando batem uma a uma com as faladas (quando o "tts"
+    # só muda a pronúncia ou foi recortado); se a contagem difere ("1,3" lido "um milhão e trezentas mil"), as do TTS
     exib = l["texto"].split()
-    usar_roteiro = not l.get("tts") and len(exib) == len(words)
+    usar_roteiro = len(exib) == len(words)
     ws = [{"text": (exib[k] if usar_roteiro else w["text"]), "startMs": round(w["startMs"] - corte_ms, 1), "endMs": round(w["endMs"] - corte_ms, 1)}
           for k, w in enumerate(words)]
     clips.append(x[a:b]); dados.append({"l": l, "words": ws})

@@ -271,20 +271,20 @@
   "texto": "cinquenta megatons.",
   "arquivo": "voz/bomba/06.wav",
   "inicioMs": 13901.4,
-  "duracaoMs": 1505.2,
+  "duracaoMs": 1675.5,
   "pausaMs": 300,
   "enfase": true,
   "revela": false,
   "palavras": [
    {
     "text": "cinquenta",
-    "startMs": 13841.3,
-    "endMs": 14452.4
+    "startMs": 13916.4,
+    "endMs": 14666.4
    },
    {
     "text": "megatons.",
-    "startMs": 14452.4,
-    "endMs": 15313.5
+    "startMs": 14666.4,
+    "endMs": 15499.7
    }
   ]
  },
@@ -292,7 +292,7 @@
   "id": 7,
   "texto": "Parece muito?",
   "arquivo": "voz/bomba/07.wav",
-  "inicioMs": 15706.6,
+  "inicioMs": 15876.8,
   "duracaoMs": 911.6,
   "pausaMs": 300,
   "enfase": false,
@@ -300,13 +300,13 @@
   "palavras": [
    {
     "text": "Parece",
-    "startMs": 15662.2,
-    "endMs": 16067.3
+    "startMs": 15832.4,
+    "endMs": 16237.5
    },
    {
     "text": "muito?",
-    "startMs": 16067.3,
-    "endMs": 16541.8
+    "startMs": 16237.5,
+    "endMs": 16712.0
    }
   ]
  },
@@ -314,7 +314,7 @@
   "id": 8,
   "texto": "O Sol solta isso quase 2 bilhões de vezes",
   "arquivo": "voz/bomba/08.wav",
-  "inicioMs": 16918.2,
+  "inicioMs": 17088.4,
   "duracaoMs": 2898.0,
   "pausaMs": 0,
   "enfase": false,
@@ -322,43 +322,43 @@
   "palavras": [
    {
     "text": "O",
-    "startMs": 16872.3,
-    "endMs": 16953.3
+    "startMs": 17042.5,
+    "endMs": 17123.5
    },
    {
     "text": "Sol",
-    "startMs": 16953.4,
-    "endMs": 17208.0
+    "startMs": 17123.6,
+    "endMs": 17378.2
    },
    {
     "text": "solta",
-    "startMs": 17208.0,
-    "endMs": 17798.3
+    "startMs": 17378.2,
+    "endMs": 17968.5
    },
    {
     "text": "isso",
-    "startMs": 17798.3,
-    "endMs": 18029.8
+    "startMs": 17968.5,
+    "endMs": 18200.0
    },
    {
     "text": "quase",
-    "startMs": 18041.3,
-    "endMs": 18388.5
+    "startMs": 18211.5,
+    "endMs": 18558.7
    },
    {
     "text": "2 bilhões",
-    "startMs": 18388.5,
-    "endMs": 19140.9
+    "startMs": 18558.7,
+    "endMs": 19311.1
    },
    {
     "text": "de",
-    "startMs": 19140.9,
-    "endMs": 19233.4
+    "startMs": 19311.1,
+    "endMs": 19403.6
    },
    {
     "text": "vezes",
-    "startMs": 19233.4,
-    "endMs": 19742.7
+    "startMs": 19403.6,
+    "endMs": 19912.9
    }
   ]
  },
@@ -366,7 +366,7 @@
   "id": 9,
   "texto": "por segundo.",
   "arquivo": "voz/bomba/09.wav",
-  "inicioMs": 19816.2,
+  "inicioMs": 19986.4,
   "duracaoMs": 968.9,
   "pausaMs": 300,
   "enfase": true,
@@ -374,13 +374,13 @@
   "palavras": [
    {
     "text": "por",
-    "startMs": 19756.4,
-    "endMs": 19923.0
+    "startMs": 19926.6,
+    "endMs": 20093.2
    },
    {
     "text": "segundo.",
-    "startMs": 19923.0,
-    "endMs": 20700.8
+    "startMs": 20093.2,
+    "endMs": 20871.0
    }
   ]
  },
@@ -388,7 +388,7 @@
   "id": 10,
   "texto": "E se fossem todas as 12 mil bombas nucleares do planeta?",
   "arquivo": "voz/bomba/10.wav",
-  "inicioMs": 21085.1,
+  "inicioMs": 21255.4,
   "duracaoMs": 3206.1,
   "pausaMs": 500,
   "enfase": false,
@@ -396,53 +396,53 @@
   "palavras": [
    {
     "text": "E",
-    "startMs": 21030.3,
-    "endMs": 21111.3
+    "startMs": 21200.6,
+    "endMs": 21281.6
    },
    {
     "text": "se",
-    "startMs": 21111.3,
-    "endMs": 21227.1
+    "startMs": 21281.6,
+    "endMs": 21397.4
    },
    {
     "text": "fossem",
-    "startMs": 21227.1,
-    "endMs": 21609.0
+    "startMs": 21397.4,
+    "endMs": 21779.3
    },
    {
     "text": "todas",
-    "startMs": 21609.0,
-    "endMs": 21921.5
+    "startMs": 21779.3,
+    "endMs": 22091.8
    },
    {
     "text": "as",
-    "startMs": 21921.5,
-    "endMs": 22106.7
+    "startMs": 22091.8,
+    "endMs": 22277.0
    },
    {
     "text": "12 mil",
-    "startMs": 22106.7,
-    "endMs": 22673.8
+    "startMs": 22277.0,
+    "endMs": 22844.1
    },
    {
     "text": "bombas",
-    "startMs": 22673.8,
-    "endMs": 23055.7
+    "startMs": 22844.1,
+    "endMs": 23226.0
    },
    {
     "text": "nucleares",
-    "startMs": 23055.7,
-    "endMs": 23599.7
+    "startMs": 23226.0,
+    "endMs": 23770.0
    },
    {
     "text": "do",
-    "startMs": 23599.7,
-    "endMs": 23692.3
+    "startMs": 23770.0,
+    "endMs": 23862.6
    },
    {
     "text": "planeta",
-    "startMs": 23692.3,
-    "endMs": 24201.6
+    "startMs": 23862.6,
+    "endMs": 24371.9
    }
   ]
  },
@@ -450,7 +450,7 @@
   "id": 11,
   "texto": "Só um clarão minúsculo.",
   "arquivo": "voz/bomba/11.wav",
-  "inicioMs": 24791.2,
+  "inicioMs": 24961.4,
   "duracaoMs": 1654.4,
   "pausaMs": 200,
   "enfase": false,
@@ -458,23 +458,23 @@
   "palavras": [
    {
     "text": "Só",
-    "startMs": 24732.0,
-    "endMs": 25113.6
+    "startMs": 24902.2,
+    "endMs": 25283.8
    },
    {
     "text": "um",
-    "startMs": 25113.6,
-    "endMs": 25232.0
+    "startMs": 25283.8,
+    "endMs": 25402.2
    },
    {
     "text": "clarão",
-    "startMs": 25232.0,
-    "endMs": 25679.4
+    "startMs": 25402.2,
+    "endMs": 25849.6
    },
    {
     "text": "minúsculo.",
-    "startMs": 25679.4,
-    "endMs": 26350.4
+    "startMs": 25849.6,
+    "endMs": 26520.6
    }
   ]
  },
@@ -482,7 +482,7 @@
   "id": 12,
   "texto": "E o Sol engoliria tudo, sem nem perceber.",
   "arquivo": "voz/bomba/12.wav",
-  "inicioMs": 26645.6,
+  "inicioMs": 26815.9,
   "duracaoMs": 2985.5,
   "pausaMs": 300,
   "enfase": false,
@@ -490,85 +490,85 @@
   "palavras": [
    {
     "text": "E",
-    "startMs": 26586.4,
-    "endMs": 26731.2
+    "startMs": 26756.7,
+    "endMs": 26901.5
    },
    {
     "text": "o",
-    "startMs": 26731.2,
-    "endMs": 26810.1
+    "startMs": 26901.5,
+    "endMs": 26980.4
    },
    {
     "text": "Sol",
-    "startMs": 26810.1,
-    "endMs": 27218.0
+    "startMs": 26980.4,
+    "endMs": 27388.3
    },
    {
     "text": "engoliria",
-    "startMs": 27218.0,
-    "endMs": 27823.3
+    "startMs": 27388.3,
+    "endMs": 27993.6
    },
    {
     "text": "tudo,",
-    "startMs": 27823.3,
-    "endMs": 28218.1
+    "startMs": 27993.6,
+    "endMs": 28388.4
    },
    {
     "text": "sem",
-    "startMs": 28441.7,
-    "endMs": 28665.4
+    "startMs": 28612.0,
+    "endMs": 28835.7
    },
    {
     "text": "nem",
-    "startMs": 28665.4,
-    "endMs": 28928.6
+    "startMs": 28835.7,
+    "endMs": 29098.9
    },
    {
     "text": "perceber.",
-    "startMs": 28928.6,
-    "endMs": 29507.5
+    "startMs": 29098.9,
+    "endMs": 29677.8
    }
   ]
  },
  {
   "id": 13,
-  "texto": "Qual explosão você jogaria no Sol?",
+  "texto": "O que você jogaria no Sol?",
   "arquivo": "voz/bomba/13.wav",
-  "inicioMs": 29931.1,
-  "duracaoMs": 1975.6,
+  "inicioMs": 30101.4,
+  "duracaoMs": 1516.3,
   "pausaMs": 0,
   "enfase": false,
   "revela": false,
   "palavras": [
    {
-    "text": "Qual",
-    "startMs": 29880.5,
-    "endMs": 30088.9
+    "text": "O",
+    "startMs": 30054.4,
+    "endMs": 30112.3
    },
    {
-    "text": "explosão",
-    "startMs": 30088.9,
-    "endMs": 30713.9
+    "text": "que",
+    "startMs": 30112.3,
+    "endMs": 30274.4
    },
    {
     "text": "você",
-    "startMs": 30713.9,
-    "endMs": 30933.8
+    "startMs": 30274.4,
+    "endMs": 30598.4
    },
    {
     "text": "jogaria",
-    "startMs": 30933.8,
-    "endMs": 31396.7
+    "startMs": 30598.4,
+    "endMs": 31026.7
    },
    {
     "text": "no",
-    "startMs": 31396.7,
-    "endMs": 31500.9
+    "startMs": 31026.7,
+    "endMs": 31130.9
    },
    {
     "text": "Sol?",
-    "startMs": 31500.9,
-    "endMs": 31848.1
+    "startMs": 31130.9,
+    "endMs": 31535.9
    }
   ]
  }

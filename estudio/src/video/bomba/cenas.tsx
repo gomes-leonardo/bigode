@@ -53,7 +53,7 @@ export const Gancho: React.FC<{ t: number; punchEm?: number; pergunta?: number }
       ) : (
         // 3 linhas de até 13 letras: fonte grande sem encolher; caixa entre y ~262 e ~602 (abaixo dos 260 px de cima e acima
         // do cabelo do personagem)
-        <Manchete y={432} k={pergunta} linhas={[{ t: "QUAL EXPLOSÃO", tam: 88 }, { t: "VOCÊ JOGARIA", tam: 88 }, { t: "NO SOL?", tam: 104, cor: COR.amarelo }]} />
+        <Manchete y={432} k={pergunta} linhas={[{ t: "O QUE VOCÊ", tam: 88 }, { t: "JOGARIA", tam: 88 }, { t: "NO SOL?", tam: 104, cor: COR.amarelo }]} />
       )}
     </>
   );
@@ -245,7 +245,7 @@ export const CENAS: Cena[] = [
       );
     },
   },
-  // 9. "Qual explosão você jogaria no Sol?": volta à cena do frame 0 com a pergunta na tela (o último quadro emenda no
+  // 9. "O que você jogaria no Sol?": volta à cena do frame 0 com a pergunta na tela (o último quadro emenda no
   // primeiro; no loop só o texto volta a ser o título)
   { n: 9, de: L(13), ate: DURACAO + 1, C: ({ f }) => <Gancho t={f - DURACAO} pergunta={entra(f, L(13))} /> },
 ];

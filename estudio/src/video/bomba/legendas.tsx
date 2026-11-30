@@ -14,8 +14,9 @@ const TAM = 80;
 const yLegenda = (f: number) => (f < L(2) ? SEGURO.legendaY + 80 : SEGURO.legendaY);
 // 17 letras × 0,66 × 70 px ≈ 785 px: um bloco de até 17 letras cabe nos 800 px da faixa sem a fonte descer de 70 px
 const MAX_LETRAS = 17;
-// texto que já aparece grande na tela não se repete na legenda: "nem perceber" (manchete da revelação) e a pergunta final
-const SEM_LEGENDA_DESDE: Record<number, string> = { 12: "nem", 13: "qual" };
+// texto que já aparece grande na tela não se repete na legenda: "nem perceber" (manchete da revelação, a partir dessa
+// palavra) e a pergunta final inteira (linha 13; "" = desde a primeira palavra)
+const SEM_LEGENDA_DESDE: Record<number, string> = { 12: "nem", 13: "" };
 
 type Token = TikTokPage["tokens"][number];
 const textoDe = (tokens: Token[]) => tokens.map((t) => t.text).join("").trim();
@@ -63,7 +64,7 @@ export const PAGINAS = LINHAS.flatMap((l) => {
   const { pages } = createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: 700, breakOnSilenceAfterMilliseconds: 250 });
   const paginas = juntaCurtas(pages.flatMap(quebra));
   const corte = SEM_LEGENDA_DESDE[l.id];
-  if (!corte) return paginas;
+  if (corte === undefined) return paginas;
   const w = l.palavras.find((p) => p.text.toLowerCase().startsWith(corte));
   if (!w) throw new Error(`"${corte}" não está na linha ${l.id}`);
   return paginas.filter((p) => p.startMs < Math.max(w.startMs, l.inicioMs));

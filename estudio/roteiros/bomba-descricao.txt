@@ -4,22 +4,22 @@ E se a gente jogasse uma bomba NUCLEAR no Sol?
 (46 caracteres. Alternativa para teste A/B: "Já imaginou uma bomba NUCLEAR no Sol?", 37 caracteres)
 
 
-ROTEIRO (narração, Thalita, 32,0 s; beat sheet completo em roteiros/bomba-sol-beats.md)
+ROTEIRO v2 (narração, Thalita, 32,2 s; arquivo entregas/bomba-final-v2-1080x1920.mp4; beat sheet em roteiros/bomba-sol-beats.md)
 
-[quadro 0: personagem em choque, bomba voando para o Sol, boom; texto na tela: "O SOL ENGOLIRIA ISSO?"]
-Aqui, a maior explosão da história.
+[quadro 0: personagem azul em choque, bomba voando para o Sol, boom; texto na tela: "O SOL ENGOLIRIA ISSO?"]
+Essa é a maior bomba que a humanidade já explodiu.
 E no Sol?
 A bomba viajaria 150 milhões de quilômetros até lá.
 E se chegasse inteira?
-O Sol é tão grande que caberiam nele 1,3 milhão de Terras.
-Digamos que fosse a Tsar Bomba: cinquenta megatons.
+Dentro do Sol caberiam 1,3 milhão de Terras.
+A Tsar Bomba tinha cinquenta megatons.
 Parece muito?
 O Sol solta isso quase 2 bilhões de vezes por segundo.
 E se fossem todas as 12 mil bombas nucleares do planeta?
 Só um clarão minúsculo.
 E o Sol engoliria tudo, sem nem perceber.
-Outra?
-[loop: volta para a cena do quadro 0]
+Qual explosão você jogaria no Sol?
+[texto na tela: "QUAL EXPLOSÃO VOCÊ JOGARIA NO SOL?"; loop: volta para a cena do quadro 0]
 
 
 DESCRIÇÃO (YOUTUBE)

@@ -11,8 +11,8 @@ import { LINHAS } from "./tempo";
 const TAM = 80;
 // 17 letras × 0,66 × 70 px ≈ 785 px: um bloco de até 17 letras cabe nos 800 px da faixa sem a fonte descer de 70 px
 const MAX_LETRAS = 17;
-// "nem perceber" já aparece grande na tela (manchete da revelação): não repetir na legenda a partir dessa palavra
-const SEM_LEGENDA_DESDE: Record<number, string> = { 12: "nem" };
+// texto que já aparece grande na tela não se repete na legenda: "nem perceber" (manchete da revelação) e a pergunta final
+const SEM_LEGENDA_DESDE: Record<number, string> = { 12: "nem", 13: "qual" };
 
 type Token = TikTokPage["tokens"][number];
 const textoDe = (tokens: Token[]) => tokens.map((t) => t.text).join("").trim();

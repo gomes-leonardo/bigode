@@ -1,43 +1,63 @@
 [
  {
   "id": 0,
-  "texto": "Aqui, a maior explosão da história.",
+  "texto": "Essa é a maior bomba que a humanidade já explodiu.",
   "arquivo": "voz/bomba/00.wav",
   "inicioMs": 0.0,
-  "duracaoMs": 2319.5,
+  "duracaoMs": 2645.5,
   "pausaMs": 150,
   "enfase": false,
   "revela": false,
   "palavras": [
    {
-    "text": "Aqui,",
-    "startMs": -50.5,
-    "endMs": 451.8
+    "text": "Essa",
+    "startMs": -48.6,
+    "endMs": 330.8
+   },
+   {
+    "text": "é",
+    "startMs": 330.8,
+    "endMs": 420.1
    },
    {
     "text": "a",
-    "startMs": 652.6,
-    "endMs": 708.4
+    "startMs": 420.1,
+    "endMs": 453.6
    },
    {
     "text": "maior",
-    "startMs": 708.4,
-    "endMs": 1188.3
+    "startMs": 453.6,
+    "endMs": 877.7
    },
    {
-    "text": "explosão",
-    "startMs": 1188.3,
-    "endMs": 1712.9
+    "text": "bomba",
+    "startMs": 877.7,
+    "endMs": 1223.7
    },
    {
-    "text": "da",
-    "startMs": 1712.9,
-    "endMs": 1791.0
+    "text": "que",
+    "startMs": 1223.7,
+    "endMs": 1313.0
    },
    {
-    "text": "história.",
-    "startMs": 1791.0,
-    "endMs": 2226.2
+    "text": "a",
+    "startMs": 1313.0,
+    "endMs": 1357.6
+   },
+   {
+    "text": "humanidade",
+    "startMs": 1357.6,
+    "endMs": 1848.7
+   },
+   {
+    "text": "já",
+    "startMs": 1848.7,
+    "endMs": 2038.4
+   },
+   {
+    "text": "explodiu.",
+    "startMs": 2038.4,
+    "endMs": 2563.0
    }
   ]
  },
@@ -45,26 +65,26 @@
   "id": 1,
   "texto": "E no Sol?",
   "arquivo": "voz/bomba/01.wav",
-  "inicioMs": 2469.5,
+  "inicioMs": 2795.5,
   "duracaoMs": 624.3,
-  "pausaMs": 400,
+  "pausaMs": 300,
   "enfase": false,
   "revela": false,
   "palavras": [
    {
     "text": "E",
-    "startMs": 2420.8,
-    "endMs": 2513.4
+    "startMs": 2746.8,
+    "endMs": 2839.4
    },
    {
     "text": "no",
-    "startMs": 2513.4,
-    "endMs": 2640.7
+    "startMs": 2839.4,
+    "endMs": 2966.7
    },
    {
     "text": "Sol?",
-    "startMs": 2640.7,
-    "endMs": 2999.5
+    "startMs": 2966.7,
+    "endMs": 3325.5
    }
   ]
  },
@@ -72,7 +92,7 @@
   "id": 2,
   "texto": "A bomba viajaria 150 milhões de quilômetros até lá.",
   "arquivo": "voz/bomba/02.wav",
-  "inicioMs": 3493.8,
+  "inicioMs": 3719.7,
   "duracaoMs": 3585.7,
   "pausaMs": 300,
   "enfase": false,
@@ -80,43 +100,43 @@
   "palavras": [
    {
     "text": "A",
-    "startMs": 3450.0,
-    "endMs": 3554.1
+    "startMs": 3675.9,
+    "endMs": 3780.0
    },
    {
     "text": "bomba",
-    "startMs": 3554.1,
-    "endMs": 3970.8
+    "startMs": 3780.0,
+    "endMs": 4196.7
    },
    {
     "text": "viajaria",
-    "startMs": 3970.8,
-    "endMs": 4526.3
+    "startMs": 4196.7,
+    "endMs": 4752.2
    },
    {
     "text": "150 milhões",
-    "startMs": 4526.4,
-    "endMs": 5915.3
+    "startMs": 4752.3,
+    "endMs": 6141.2
    },
    {
     "text": "de",
-    "startMs": 5915.3,
-    "endMs": 6007.8
+    "startMs": 6141.2,
+    "endMs": 6233.7
    },
    {
     "text": "quilômetros",
-    "startMs": 6007.8,
-    "endMs": 6482.4
+    "startMs": 6233.7,
+    "endMs": 6708.3
    },
    {
     "text": "até",
-    "startMs": 6482.4,
-    "endMs": 6737.0
+    "startMs": 6708.3,
+    "endMs": 6962.9
    },
    {
     "text": "lá",
-    "startMs": 6737.0,
-    "endMs": 6956.9
+    "startMs": 6962.9,
+    "endMs": 7182.8
    }
   ]
  },
@@ -124,7 +144,7 @@
   "id": 3,
   "texto": "E se chegasse inteira?",
   "arquivo": "voz/bomba/03.wav",
-  "inicioMs": 7379.5,
+  "inicioMs": 7605.4,
   "duracaoMs": 1178.0,
   "pausaMs": 300,
   "enfase": false,
@@ -132,147 +152,117 @@
   "palavras": [
    {
     "text": "E",
-    "startMs": 7333.7,
-    "endMs": 7391.6
+    "startMs": 7559.6,
+    "endMs": 7617.5
    },
    {
     "text": "se",
-    "startMs": 7391.6,
-    "endMs": 7530.4
+    "startMs": 7617.5,
+    "endMs": 7756.3
    },
    {
     "text": "chegasse",
-    "startMs": 7530.5,
-    "endMs": 7981.9
+    "startMs": 7756.4,
+    "endMs": 8207.8
    },
    {
     "text": "inteira?",
-    "startMs": 7981.9,
-    "endMs": 8468.0
+    "startMs": 8207.8,
+    "endMs": 8693.9
    }
   ]
  },
  {
   "id": 4,
-  "texto": "O Sol é tão grande que caberiam nele 1,3 milhão de Terras.",
+  "texto": "Dentro do Sol caberiam 1,3 milhão de Terras.",
   "arquivo": "voz/bomba/04.wav",
-  "inicioMs": 8857.5,
-  "duracaoMs": 3804.3,
+  "inicioMs": 9083.5,
+  "duracaoMs": 3146.0,
   "pausaMs": 300,
   "enfase": false,
   "revela": false,
   "palavras": [
    {
-    "text": "O",
-    "startMs": 8809.8,
-    "endMs": 8913.9
+    "text": "Dentro",
+    "startMs": 9028.7,
+    "endMs": 9422.2
+   },
+   {
+    "text": "do",
+    "startMs": 9422.2,
+    "endMs": 9514.8
    },
    {
     "text": "Sol",
-    "startMs": 8913.9,
-    "endMs": 9261.1
-   },
-   {
-    "text": "é",
-    "startMs": 9261.2,
-    "endMs": 9284.3
-   },
-   {
-    "text": "tão",
-    "startMs": 9284.3,
-    "endMs": 9550.5
-   },
-   {
-    "text": "grande",
-    "startMs": 9550.5,
-    "endMs": 9955.6
-   },
-   {
-    "text": "que",
-    "startMs": 9955.6,
-    "endMs": 10048.2
+    "startMs": 9514.8,
+    "endMs": 9850.5
    },
    {
     "text": "caberiam",
-    "startMs": 10048.2,
-    "endMs": 10430.1
-   },
-   {
-    "text": "nele",
-    "startMs": 10430.1,
-    "endMs": 10696.4
+    "startMs": 9850.5,
+    "endMs": 10394.4
    },
    {
     "text": "um",
-    "startMs": 10696.4,
-    "endMs": 10823.7
+    "startMs": 10394.4,
+    "endMs": 10498.6
    },
    {
     "text": "milhão",
-    "startMs": 10823.7,
-    "endMs": 11240.4
+    "startMs": 10498.6,
+    "endMs": 10892.1
    },
    {
     "text": "e",
-    "startMs": 11240.4,
-    "endMs": 11286.6
+    "startMs": 10892.1,
+    "endMs": 10938.4
    },
    {
     "text": "trezentas",
-    "startMs": 11286.6,
-    "endMs": 11876.9
+    "startMs": 10938.4,
+    "endMs": 11482.4
    },
    {
     "text": "mil",
-    "startMs": 11876.9,
-    "endMs": 12096.8
+    "startMs": 11482.4,
+    "endMs": 11667.5
    },
    {
     "text": "Terras",
-    "startMs": 12096.8,
-    "endMs": 12594.5
+    "startMs": 11667.6,
+    "endMs": 12165.2
    }
   ]
  },
  {
   "id": 5,
-  "texto": "Digamos que fosse a Tsar Bomba:",
+  "texto": "A Tsar Bomba tinha",
   "arquivo": "voz/bomba/05.wav",
-  "inicioMs": 12961.8,
-  "duracaoMs": 1563.0,
+  "inicioMs": 12529.4,
+  "duracaoMs": 1371.9,
   "pausaMs": 0,
   "enfase": false,
   "revela": false,
   "palavras": [
    {
-    "text": "Digamos",
-    "startMs": 12905.5,
-    "endMs": 13380.0
-   },
-   {
-    "text": "que",
-    "startMs": 13380.0,
-    "endMs": 13484.2
-   },
-   {
-    "text": "fosse",
-    "startMs": 13484.2,
-    "endMs": 13762.0
-   },
-   {
-    "text": "a",
-    "startMs": 13762.0,
-    "endMs": 13819.8
+    "text": "A",
+    "startMs": 12474.9,
+    "endMs": 12590.7
    },
    {
     "text": "Tsar",
-    "startMs": 13819.8,
-    "endMs": 14039.8
+    "startMs": 12590.7,
+    "endMs": 12961.0
    },
    {
-    "text": "Bomba:",
-    "startMs": 14039.8,
-    "endMs": 14444.8
+    "text": "Bomba",
+    "startMs": 12961.0,
+    "endMs": 13389.3
+   },
+   {
+    "text": "tinha",
+    "startMs": 13389.3,
+    "endMs": 13817.5
    }
   ]
  },
@@ -280,7 +270,7 @@
   "id": 6,
   "texto": "cinquenta megatons.",
   "arquivo": "voz/bomba/06.wav",
-  "inicioMs": 14524.8,
+  "inicioMs": 13901.4,
   "duracaoMs": 1505.2,
   "pausaMs": 300,
   "enfase": true,
@@ -288,13 +278,13 @@
   "palavras": [
    {
     "text": "cinquenta",
-    "startMs": 14464.7,
-    "endMs": 15075.8
+    "startMs": 13841.3,
+    "endMs": 14452.4
    },
    {
     "text": "megatons.",
-    "startMs": 15075.8,
-    "endMs": 15936.9
+    "startMs": 14452.4,
+    "endMs": 15313.5
    }
   ]
  },
@@ -302,7 +292,7 @@
   "id": 7,
   "texto": "Parece muito?",
   "arquivo": "voz/bomba/07.wav",
-  "inicioMs": 16330.1,
+  "inicioMs": 15706.6,
   "duracaoMs": 911.6,
   "pausaMs": 300,
   "enfase": false,
@@ -310,13 +300,13 @@
   "palavras": [
    {
     "text": "Parece",
-    "startMs": 16285.7,
-    "endMs": 16690.8
+    "startMs": 15662.2,
+    "endMs": 16067.3
    },
    {
     "text": "muito?",
-    "startMs": 16690.8,
-    "endMs": 17165.3
+    "startMs": 16067.3,
+    "endMs": 16541.8
    }
   ]
  },
@@ -324,7 +314,7 @@
   "id": 8,
   "texto": "O Sol solta isso quase 2 bilhões de vezes",
   "arquivo": "voz/bomba/08.wav",
-  "inicioMs": 17541.6,
+  "inicioMs": 16918.2,
   "duracaoMs": 2898.0,
   "pausaMs": 0,
   "enfase": false,
@@ -332,43 +322,43 @@
   "palavras": [
    {
     "text": "O",
-    "startMs": 17495.7,
-    "endMs": 17576.7
+    "startMs": 16872.3,
+    "endMs": 16953.3
    },
    {
     "text": "Sol",
-    "startMs": 17576.8,
-    "endMs": 17831.4
+    "startMs": 16953.4,
+    "endMs": 17208.0
    },
    {
     "text": "solta",
-    "startMs": 17831.4,
-    "endMs": 18421.7
+    "startMs": 17208.0,
+    "endMs": 17798.3
    },
    {
     "text": "isso",
-    "startMs": 18421.7,
-    "endMs": 18653.2
+    "startMs": 17798.3,
+    "endMs": 18029.8
    },
    {
     "text": "quase",
-    "startMs": 18664.7,
-    "endMs": 19011.9
+    "startMs": 18041.3,
+    "endMs": 18388.5
    },
    {
     "text": "2 bilhões",
-    "startMs": 19011.9,
-    "endMs": 19764.3
+    "startMs": 18388.5,
+    "endMs": 19140.9
    },
    {
     "text": "de",
-    "startMs": 19764.3,
-    "endMs": 19856.8
+    "startMs": 19140.9,
+    "endMs": 19233.4
    },
    {
     "text": "vezes",
-    "startMs": 19856.8,
-    "endMs": 20366.1
+    "startMs": 19233.4,
+    "endMs": 19742.7
    }
   ]
  },
@@ -376,21 +366,21 @@
   "id": 9,
   "texto": "por segundo.",
   "arquivo": "voz/bomba/09.wav",
-  "inicioMs": 20439.7,
+  "inicioMs": 19816.2,
   "duracaoMs": 968.9,
-  "pausaMs": 400,
+  "pausaMs": 300,
   "enfase": true,
   "revela": false,
   "palavras": [
    {
     "text": "por",
-    "startMs": 20379.9,
-    "endMs": 20546.5
+    "startMs": 19756.4,
+    "endMs": 19923.0
    },
    {
     "text": "segundo.",
-    "startMs": 20546.5,
-    "endMs": 21324.3
+    "startMs": 19923.0,
+    "endMs": 20700.8
    }
   ]
  },
@@ -398,61 +388,61 @@
   "id": 10,
   "texto": "E se fossem todas as 12 mil bombas nucleares do planeta?",
   "arquivo": "voz/bomba/10.wav",
-  "inicioMs": 21808.6,
+  "inicioMs": 21085.1,
   "duracaoMs": 3206.1,
-  "pausaMs": 600,
+  "pausaMs": 500,
   "enfase": false,
   "revela": false,
   "palavras": [
    {
     "text": "E",
-    "startMs": 21753.8,
-    "endMs": 21834.8
+    "startMs": 21030.3,
+    "endMs": 21111.3
    },
    {
     "text": "se",
-    "startMs": 21834.8,
-    "endMs": 21950.6
+    "startMs": 21111.3,
+    "endMs": 21227.1
    },
    {
     "text": "fossem",
-    "startMs": 21950.6,
-    "endMs": 22332.5
+    "startMs": 21227.1,
+    "endMs": 21609.0
    },
    {
     "text": "todas",
-    "startMs": 22332.5,
-    "endMs": 22645.0
+    "startMs": 21609.0,
+    "endMs": 21921.5
    },
    {
     "text": "as",
-    "startMs": 22645.0,
-    "endMs": 22830.2
+    "startMs": 21921.5,
+    "endMs": 22106.7
    },
    {
     "text": "12 mil",
-    "startMs": 22830.2,
-    "endMs": 23397.3
+    "startMs": 22106.7,
+    "endMs": 22673.8
    },
    {
     "text": "bombas",
-    "startMs": 23397.3,
-    "endMs": 23779.2
+    "startMs": 22673.8,
+    "endMs": 23055.7
    },
    {
     "text": "nucleares",
-    "startMs": 23779.2,
-    "endMs": 24323.2
+    "startMs": 23055.7,
+    "endMs": 23599.7
    },
    {
     "text": "do",
-    "startMs": 24323.2,
-    "endMs": 24415.8
+    "startMs": 23599.7,
+    "endMs": 23692.3
    },
    {
     "text": "planeta",
-    "startMs": 24415.8,
-    "endMs": 24925.1
+    "startMs": 23692.3,
+    "endMs": 24201.6
    }
   ]
  },
@@ -460,7 +450,7 @@
   "id": 11,
   "texto": "Só um clarão minúsculo.",
   "arquivo": "voz/bomba/11.wav",
-  "inicioMs": 25614.7,
+  "inicioMs": 24791.2,
   "duracaoMs": 1654.4,
   "pausaMs": 200,
   "enfase": false,
@@ -468,23 +458,23 @@
   "palavras": [
    {
     "text": "Só",
-    "startMs": 25555.5,
-    "endMs": 25937.1
+    "startMs": 24732.0,
+    "endMs": 25113.6
    },
    {
     "text": "um",
-    "startMs": 25937.1,
-    "endMs": 26055.5
+    "startMs": 25113.6,
+    "endMs": 25232.0
    },
    {
     "text": "clarão",
-    "startMs": 26055.5,
-    "endMs": 26502.9
+    "startMs": 25232.0,
+    "endMs": 25679.4
    },
    {
     "text": "minúsculo.",
-    "startMs": 26502.9,
-    "endMs": 27173.9
+    "startMs": 25679.4,
+    "endMs": 26350.4
    }
   ]
  },
@@ -492,7 +482,7 @@
   "id": 12,
   "texto": "E o Sol engoliria tudo, sem nem perceber.",
   "arquivo": "voz/bomba/12.wav",
-  "inicioMs": 27469.1,
+  "inicioMs": 26645.6,
   "duracaoMs": 2985.5,
   "pausaMs": 300,
   "enfase": false,
@@ -500,60 +490,85 @@
   "palavras": [
    {
     "text": "E",
-    "startMs": 27409.9,
-    "endMs": 27554.7
+    "startMs": 26586.4,
+    "endMs": 26731.2
    },
    {
     "text": "o",
-    "startMs": 27554.7,
-    "endMs": 27633.6
+    "startMs": 26731.2,
+    "endMs": 26810.1
    },
    {
     "text": "Sol",
-    "startMs": 27633.6,
-    "endMs": 28041.5
+    "startMs": 26810.1,
+    "endMs": 27218.0
    },
    {
     "text": "engoliria",
-    "startMs": 28041.5,
-    "endMs": 28646.8
+    "startMs": 27218.0,
+    "endMs": 27823.3
    },
    {
     "text": "tudo,",
-    "startMs": 28646.8,
-    "endMs": 29041.6
+    "startMs": 27823.3,
+    "endMs": 28218.1
    },
    {
     "text": "sem",
-    "startMs": 29265.2,
-    "endMs": 29488.9
+    "startMs": 28441.7,
+    "endMs": 28665.4
    },
    {
     "text": "nem",
-    "startMs": 29488.9,
-    "endMs": 29752.1
+    "startMs": 28665.4,
+    "endMs": 28928.6
    },
    {
     "text": "perceber.",
-    "startMs": 29752.1,
-    "endMs": 30331.0
+    "startMs": 28928.6,
+    "endMs": 29507.5
    }
   ]
  },
  {
   "id": 13,
-  "texto": "Outra?",
+  "texto": "Qual explosão você jogaria no Sol?",
   "arquivo": "voz/bomba/13.wav",
-  "inicioMs": 30754.6,
-  "duracaoMs": 492.7,
+  "inicioMs": 29931.1,
+  "duracaoMs": 1975.6,
   "pausaMs": 0,
   "enfase": false,
   "revela": false,
   "palavras": [
    {
-    "text": "Outra?",
-    "startMs": 30709.6,
-    "endMs": 31149.5
+    "text": "Qual",
+    "startMs": 29880.5,
+    "endMs": 30088.9
+   },
+   {
+    "text": "explosão",
+    "startMs": 30088.9,
+    "endMs": 30713.9
+   },
+   {
+    "text": "você",
+    "startMs": 30713.9,
+    "endMs": 30933.8
+   },
+   {
+    "text": "jogaria",
+    "startMs": 30933.8,
+    "endMs": 31396.7
+   },
+   {
+    "text": "no",
+    "startMs": 31396.7,
+    "endMs": 31500.9
+   },
+   {
+    "text": "Sol?",
+    "startMs": 31500.9,
+    "endMs": 31848.1
    }
   ]
  }

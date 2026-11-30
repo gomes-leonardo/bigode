@@ -22,7 +22,7 @@ const useFontes = () => {
 // SFX: whoosh curto em cada corte, tick em cada número, hit na ênfase e na revelação, boom no frame 0
 const CORTES = [L(2), L(3), L(4), L(5), L(7), L(8), L(10), L(13)];
 const SFX: { f: number; som: string; vol: number }[] = [
-  { f: 0, som: "boom", vol: 0.6 }, // 0,6: com a primeira palavra e a música por cima, 0,9 passava de −1 dBTP
+  { f: 0, som: "boom", vol: 0.45 }, // com a primeira palavra ("Essa", ataque forte) e a música por cima, 0,6 passava de −1 dBTP
   ...CORTES.map((c) => ({ f: Math.max(1, c - 4), som: "whoosh", vol: 0.45 })),
   ...[P(2, "150"), P(4, "milhão"), L(6), P(8, "2"), P(10, "12")].map((f) => ({ f, som: "tick", vol: 0.5 })),
   { f: L(9), som: "hit", vol: 0.55 },

@@ -1,16 +1,16 @@
 [
- {"id": 0, "texto": "Aqui, a maior explosão da história.", "rate": "+12%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 150},
- {"id": 1, "texto": "E no Sol?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 400},
+ {"id": 0, "texto": "Essa é a maior bomba que a humanidade já explodiu.", "rate": "+12%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 150},
+ {"id": 1, "texto": "E no Sol?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 300},
  {"id": 2, "texto": "A bomba viajaria 150 milhões de quilômetros até lá.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 300},
  {"id": 3, "texto": "E se chegasse inteira?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 300},
- {"id": 4, "texto": "O Sol é tão grande que caberiam nele 1,3 milhão de Terras.", "tts": "O Sol é tão grande que caberiam nele um milhão e trezentas mil Terras.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 300},
- {"id": 5, "texto": "Digamos que fosse a Tsar Bomba:", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 0},
+ {"id": 4, "texto": "Dentro do Sol caberiam 1,3 milhão de Terras.", "tts": "Dentro do Sol caberiam um milhão e trezentas mil Terras.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 300},
+ {"id": 5, "texto": "A Tsar Bomba tinha", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 0},
  {"id": 6, "texto": "cinquenta megatons.", "rate": "-10%", "pitch": "+0Hz", "vol": "+10%", "pausa_ms": 300, "enfase": true},
  {"id": 7, "texto": "Parece muito?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 300},
  {"id": 8, "texto": "O Sol solta isso quase 2 bilhões de vezes", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 0},
- {"id": 9, "texto": "por segundo.", "rate": "-10%", "pitch": "+0Hz", "vol": "+10%", "pausa_ms": 400, "enfase": true},
- {"id": 10, "texto": "E se fossem todas as 12 mil bombas nucleares do planeta?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 600},
+ {"id": 9, "texto": "por segundo.", "rate": "-10%", "pitch": "+0Hz", "vol": "+10%", "pausa_ms": 300, "enfase": true},
+ {"id": 10, "texto": "E se fossem todas as 12 mil bombas nucleares do planeta?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 500},
  {"id": 11, "texto": "Só um clarão minúsculo.", "rate": "-5%", "pitch": "-5Hz", "vol": "+0%", "pausa_ms": 200, "revela": true},
  {"id": 12, "texto": "E o Sol engoliria tudo, sem nem perceber.", "rate": "-5%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 300, "revela": true},
- {"id": 13, "texto": "Outra?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 0}
+ {"id": 13, "texto": "Qual explosão você jogaria no Sol?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 0}
 ]

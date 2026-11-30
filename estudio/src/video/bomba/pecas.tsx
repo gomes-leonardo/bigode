@@ -1,7 +1,7 @@
 // Peças em SVG do Short "bomba nuclear no Sol" (formas chapadas, sem glow, sem gradiente, sem partículas genéricas;
 // paleta do tema). O personagem é o fixo do canal: rosto grande que reage (choque, desconfiado, impressionado).
 import React from "react";
-import { COR, FONTE_TITULO } from "./tema";
+import { COR, FONTE_TITULO, PERSONAGEM } from "./tema";
 
 export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const f1 = (n: number) => n.toFixed(1);
@@ -85,12 +85,12 @@ export const Personagem: React.FC<{ x: number; y: number; s: number; expr: Expr;
   return (
     <g transform={`translate(${f1(x)} ${f1(y)}) scale(${s})`}>
       {/* tronco desce até sair do quadro: sem borda reta "flutuando" acima da faixa de baixo */}
-      <path d="M-340 1600 L-340 760 C-340 430 -230 300 0 300 C230 300 340 430 340 760 L340 1600 Z" fill={COR.azul} stroke={COR.preto} strokeWidth={10} />
+      <path d="M-340 1600 L-340 760 C-340 430 -230 300 0 300 C230 300 340 430 340 760 L340 1600 Z" fill={PERSONAGEM.roupa} stroke={PERSONAGEM.contorno} strokeWidth={10} />
       <path d="M-90 300 L0 390 L90 300" fill="none" stroke={COR.preto} strokeWidth={10} strokeLinejoin="round" />
-      <rect x={-70} y={170} width={140} height={150} fill={COR.amarelo} stroke={COR.preto} strokeWidth={10} />
-      <circle cx={-228} cy={10} r={42} fill={COR.amarelo} stroke={COR.preto} strokeWidth={10} />
-      <circle cx={228} cy={10} r={42} fill={COR.amarelo} stroke={COR.preto} strokeWidth={10} />
-      <circle cx={0} cy={0} r={230} fill={COR.amarelo} stroke={COR.preto} strokeWidth={10} />
+      <rect x={-70} y={170} width={140} height={150} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
+      <circle cx={-228} cy={10} r={42} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
+      <circle cx={228} cy={10} r={42} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
+      <circle cx={0} cy={0} r={230} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
       <path d="M-196 -112 L-158 -232 L-96 -168 L-44 -254 L8 -176 L70 -246 L112 -166 L172 -222 L196 -106 C120 -170 -120 -170 -196 -112 Z" fill={COR.preto} />
       {/* sobrancelhas */}
       {expr === "desconfiado" ? (
@@ -109,7 +109,7 @@ export const Personagem: React.FC<{ x: number; y: number; s: number; expr: Expr;
         <g key={ex}>
           <ellipse cx={ex} cy={-36} rx={62} ry={72} fill={COR.branco} stroke={COR.preto} strokeWidth={8} />
           <circle cx={ex + ox} cy={-36 + oy} r={pupila} fill={COR.preto} />
-          {expr === "desconfiado" && ex > 0 && <path d={`M${ex - 66} -50 L${ex + 66} -50 L${ex + 66} -112 L${ex - 66} -112 Z`} fill={COR.amarelo} stroke={COR.preto} strokeWidth={8} />}
+          {expr === "desconfiado" && ex > 0 && <path d={`M${ex - 66} -50 L${ex + 66} -50 L${ex + 66} -112 L${ex - 66} -112 Z`} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={8} />}
         </g>
       ))}
       {/* boca */}
@@ -122,10 +122,10 @@ export const Personagem: React.FC<{ x: number; y: number; s: number; expr: Expr;
       {expr === "desconfiado" && <path d="M-62 132 Q0 112 66 118" stroke={COR.preto} strokeWidth={18} fill="none" strokeLinecap="round" />}
       {expr === "impressionado" && <ellipse cx={0} cy={128} rx={30} ry={40} fill={COR.preto} />}
       {/* gota de suor e mãos no rosto (choque) */}
-      {expr !== "desconfiado" && <path d="M178 -150 C196 -116 206 -96 196 -82 C188 -70 168 -72 164 -88 C160 -104 170 -124 178 -150 Z" fill={COR.azul} stroke={COR.preto} strokeWidth={5} />}
+      {expr !== "desconfiado" && <path d="M178 -150 C196 -116 206 -96 196 -82 C188 -70 168 -72 164 -88 C160 -104 170 -124 178 -150 Z" fill={PERSONAGEM.suor} stroke={PERSONAGEM.contorno} strokeWidth={5} />}
       {expr === "choque" && [-1, 1].map((l) => (
         <g key={l} transform={`translate(${l * 214} 118) rotate(${l * -14})`}>
-          <rect x={-58} y={-96} width={116} height={176} rx={52} fill={COR.amarelo} stroke={COR.preto} strokeWidth={10} />
+          <rect x={-58} y={-96} width={116} height={176} rx={52} fill={PERSONAGEM.pele} stroke={PERSONAGEM.contorno} strokeWidth={10} />
           {[-28, 0, 28].map((dx) => <path key={dx} d={`M${dx} -96 L${dx} -40`} stroke={COR.preto} strokeWidth={6} strokeLinecap="round" />)}
         </g>
       ))}

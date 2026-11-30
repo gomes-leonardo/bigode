@@ -1,8 +1,9 @@
 # Som do Short "bomba nuclear no Sol" (skill edicao-shorts-dark, passo 6), tudo sintetizado (sem licença de terceiros):
-# - música de fundo sem letra, 120 BPM, 16 compassos = 32,0 s (a duração do vídeo), que emenda no começo (loop);
+# - música de fundo sem letra, 16 compassos que ocupam o vídeo inteiro (32,0 s = 120 BPM; 32,2 s = 119,25 BPM) e
+#   emendam no começo (loop);
 #   normalizada em -14 LUFS para que o volume 0,3 do ducking caia em ~-24 LUFS (faixa -22/-26 da skill) e 0,12 sob a fala;
 # - SFX separados: boom (impacto grave do frame 0), whoosh curto (cortes), tick (números) e hit (ênfase/revelação).
-# uso: python som_bomba.py <pasta_public>
+# uso: python som_bomba.py <pasta_public> [duração do vídeo em s, padrão 32.0]
 import re, subprocess, sys, wave
 import numpy as np
 from scipy import signal
@@ -27,9 +28,11 @@ def fade(x, a=0.003, b=0.02):
     return x
 def tt(d): return np.arange(int(d * SR)) / SR
 
-# ---------- música: 120 BPM, Lá menor (Am - F - C - G), 16 compassos ----------
-BPM, COMP = 120, 16
-beat = 60 / BPM; dur = COMP * 4 * beat  # 32,0 s
+# ---------- música: Lá menor (Am - F - C - G), 16 compassos do tamanho exato do vídeo ----------
+DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 32.0
+COMP = 16
+BPM = COMP * 4 * 60 / DUR
+beat = 60 / BPM; dur = COMP * 4 * beat
 n = int(round(dur * SR)); mus = np.zeros(n)
 def nota(f, d, forma="saw", ataque=0.01, sol=0.25):
     t = tt(d); fase = 2 * np.pi * f * t

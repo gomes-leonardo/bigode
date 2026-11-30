@@ -26,7 +26,8 @@ const Camera: React.FC<{ z: number; dx?: number; dy?: number; cx?: number; cy?: 
 const B0 = { x: 790, y: 1030 }, BALVO = { x: 600, y: 700 }; // fora da faixa dos botões (140 px da direita)
 const ANG = (Math.atan2(BALVO.y - B0.y, BALVO.x - B0.x) * 180) / Math.PI;
 /** t = quadros desde o começo do vídeo (no fim, negativo: o quadro anterior ao primeiro) */
-export const Gancho: React.FC<{ t: number; punchEm?: number }> = ({ t, punchEm }) => {
+/** `pergunta` (0..1, entrada com spring) troca o título do frame 0 pela pergunta final; o resto da cena é o mesmo */
+export const Gancho: React.FC<{ t: number; punchEm?: number; pergunta?: number }> = ({ t, punchEm, pergunta }) => {
   const anda = 0.004 * t + 0.0016 * Math.max(0, t - 30); // acelera depois do "explosão"
   const bx = B0.x + (BALVO.x - B0.x) * anda, by = B0.y + (BALVO.y - B0.y) * anda;
   const z = (1 + 0.05 * EASE_SUAVE(clamp(t / 104))) * (punchEm !== undefined ? punch(t, punchEm) : 1);
@@ -46,14 +47,19 @@ export const Gancho: React.FC<{ t: number; punchEm?: number }> = ({ t, punchEm }
         })}
         <Personagem x={330} y={900} s={1.0} expr="choque" olhar={[16, -18]} />
       </Camera>
-      <Manchete y={405} linhas={[{ t: "O SOL ENGOLIRIA", tam: 100 }, { t: "ISSO?", tam: 118, cor: COR.amarelo }]} />
+      {pergunta === undefined ? (
+        <Manchete y={405} linhas={[{ t: "O SOL ENGOLIRIA", tam: 100 }, { t: "ISSO?", tam: 118, cor: COR.amarelo }]} />
+      ) : (
+        // 3 linhas de até 13 letras: fonte grande sem encolher; caixa entre y 267 e 622 (abaixo dos 260 px de cima, acima do cabelo)
+        <Manchete y={445} k={pergunta} linhas={[{ t: "QUAL EXPLOSÃO", tam: 92 }, { t: "VOCÊ JOGARIA", tam: 92 }, { t: "NO SOL?", tam: 108, cor: COR.amarelo }]} />
+      )}
     </>
   );
 };
 
 export type Cena = { n: number; de: number; ate: number; C: React.FC<{ f: number }> };
 export const CENAS: Cena[] = [
-  // 0. Gancho: "Aqui, a maior explosão da história." + "E no Sol?" (zoom-punch)
+  // 0. Gancho: "Essa é a maior bomba que a humanidade já explodiu." + "E no Sol?" (zoom-punch)
   { n: 0, de: 0, ate: L(2), C: ({ f }) => <Gancho t={f} punchEm={L(1)} /> },
   // 1. A viagem: 150 milhões de km da Terra até o Sol (contador, Vênus e Mercúrio passando)
   {
@@ -102,6 +108,8 @@ export const CENAS: Cena[] = [
       const z = 7 - 6 * abre; // de 7x na Terra para 1x (o Sol inteiro)
       const enche = prog(f, P(4, "milhão"), P(4, "milhão") + 34);
       const terra = { x: 150, y: 820 };
+      // o rótulo "TERRA" só aparece no fim do zoom: antes disso ele fica gigante e cortado na borda esquerda ("RRA")
+      const rotulo = clamp((abre - 0.92) / 0.06);
       return (
         <>
           <Camera z={z * punch(f, P(4, "milhão") + 34)} cx={terra.x + (540 - terra.x) * abre} cy={terra.y + (900 - terra.y) * abre}>
@@ -114,8 +122,8 @@ export const CENAS: Cena[] = [
             })}
             <circle cx={terra.x} cy={terra.y} r={3} fill={COR.azul} />
             <circle cx={terra.x} cy={terra.y} r={20} fill="none" stroke={COR.branco} strokeWidth={3} opacity={1 - abre * 0.4} />
-            <path d={`M${terra.x + 14} ${terra.y - 14} L${terra.x + 60} ${terra.y - 70}`} stroke={COR.branco} strokeWidth={3} opacity={abre} />
-            <text x={terra.x + 66} y={terra.y - 80} fontFamily="Montserrat" fontWeight={900} fontSize={34} fill={COR.branco} opacity={abre}>TERRA</text>
+            <path d={`M${terra.x + 14} ${terra.y - 14} L${terra.x + 60} ${terra.y - 70}`} stroke={COR.branco} strokeWidth={3} opacity={rotulo} />
+            <text x={terra.x + 66} y={terra.y - 80} fontFamily="Montserrat" fontWeight={900} fontSize={34} fill={COR.branco} opacity={rotulo}>TERRA</text>
           </Camera>
           <Manchete y={410} k={entra(f, P(4, "milhão"))} linhas={[{ t: "1,3 MILHÃO DE TERRAS", tam: 84, cor: COR.amarelo }]} fonte="FONTE: NASA" />
         </>
@@ -131,8 +139,9 @@ export const CENAS: Cena[] = [
       return (
         <>
           <Camera z={punch(f, mega) * (1 + 0.04 * EASE_SUAVE(prog(f, de, L(7))))}>
-            <rect width={1080} height={1920} fill={COR.preto} />
-            <rect x={0} y={1110} width={1080} height={810} fill={COR.grafite} />
+            <Espaco />
+            {/* chão = preto do fundo (sem estrelas abaixo do horizonte), nunca uma faixa cinza */}
+            <rect x={-200} y={1112} width={1480} height={1100} fill={COR.preto} />
             {f < mega ? (
               <g transform={`translate(${(-500 + 1040 * k).toFixed(1)} 0)`}><Bomba x={0} y={800} ang={0} s={1.45} /></g>
             ) : (
@@ -234,6 +243,7 @@ export const CENAS: Cena[] = [
       );
     },
   },
-  // 9. "Outra?": volta à cena do frame 0 (o último quadro emenda no primeiro)
-  { n: 9, de: L(13), ate: DURACAO + 1, C: ({ f }) => <Gancho t={f - DURACAO} /> },
+  // 9. "Qual explosão você jogaria no Sol?": volta à cena do frame 0 com a pergunta na tela (o último quadro emenda no
+  // primeiro; no loop só o texto volta a ser o título)
+  { n: 9, de: L(13), ate: DURACAO + 1, C: ({ f }) => <Gancho t={f - DURACAO} pergunta={entra(f, L(13))} /> },
 ];

@@ -1,97 +1,135 @@
-# Já imaginou se jogássemos uma bomba nuclear no Sol? (beat sheet)
+# Já imaginou se jogássemos uma bomba nuclear no Sol? (beat sheet, v2)
 
 Skill: `.claude/skills/edicao-shorts-dark`. Canal "Já imaginou se?" (curiosidades what-if em pt-BR, público 16–30,
 tom curioso e direto). Voz: pt-BR-ThalitaMultilingualNeural (edge-tts), base +8 %.
+
+v2 (revisão do Leozin: "não prende o suficiente"): personagem azul em todas as cenas, sem a faixa cinza na cena da
+Tsar Bomba, gancho novo e final com a pergunta "Qual explosão você jogaria no Sol?". A v1 continua em
+`entregas/bomba-final-1080x1920.mp4`.
+
+## Personagem (vale para todas as cenas e para a capa)
+
+Regra: **o personagem sempre contrasta com o fundo.** O fundo deste vídeo é o Sol (amarelo/laranja) ou o espaço
+(preto), então o personagem é de cor fria:
+
+| parte | cor |
+|---|---|
+| pele (cabeça, orelhas, pescoço, mãos) | azul `#3D7BFF` (o azul da paleta) |
+| roupa | azul-escuro `#1F3BB0` |
+| contorno | preto `#07080C`, grosso (10 px na escala 1) |
+| olhos | brancos, pupila preta |
+| boca | preta, língua vermelha |
+| gota de suor | branca, contorno preto |
+
+Nunca amarelo, laranja ou vermelho no corpo: na v1 a pele era amarela e o personagem sumia em cima do Sol. As cores
+ficam em `PERSONAGEM` (src/video/bomba/tema.ts) e nenhum componente pinta o personagem fora dali. Antes do render,
+conferir num still de cada cena com o personagem (frame 0, "Parece muito?", revelação, final e capa) que ele se
+destaca do fundo.
 
 ## Ganchos (3 alternativas; escolhido: B)
 
 | | tipo | frase falada no frame 0 | por que |
 |---|---|---|---|
-| A | pergunta direta | "E se a gente jogasse uma bomba nuclear no Sol?" | repete o título; guardar para teste A/B |
-| **B** | **contraste** | **"Aqui, a maior explosão da história. E no Sol?"** | abre a pergunta sem entregar a resposta; casa com o texto "O SOL ENGOLIRIA ISSO?" e com o padrão dos outliers (Tsar Bomba como régua) |
-| C | consequência absurda | "Uma bomba nuclear no Sol… e ele nem percebeu." | entrega a resposta cedo (a curva cai); guardar para teste A/B |
+| A | pergunta direta | "E se a gente jogasse a maior bomba da história no Sol?" | repete o título; guardar para teste A/B |
+| **B** | **contraste** | **"Essa é a maior bomba que a humanidade já explodiu." / "E no Sol?"** | afirmação direta e verdadeira (Tsar Bomba); "essa" aponta para a bomba que já está voando na tela e casa com o texto "O SOL ENGOLIRIA ISSO?"; a resposta fica para o fim. Superlativo é o gancho do maior outlier da pesquisa (38,6x) |
+| C | consequência absurda | "A maior bomba da história virou só um clarão no Sol." | entrega a resposta no primeiro segundo (a curva cai); guardar para teste A/B |
 
-Teste A/B: mudar só a frase do gancho (A ou C no lugar de B), mantendo imagem, texto e edição.
+Gancho da v1, trocado por ser fraco: "Aqui, a maior explosão da história." Teste A/B: mudar só a frase do gancho,
+mantendo imagem, texto e edição.
 
-## Beat sheet (tempos reais da narração montada; vídeo de 32,0 s = 960 quadros a 30 fps)
+## Beat sheet (tempos reais da narração montada; vídeo de 32,2 s = 966 quadros a 30 fps)
 
 | t (s) | fala exata | cena (o que ACONTECE na tela) | texto na tela (≤ 6 palavras) | som |
 |---|---|---|---|---|
-| 0,00–2,47 | Aqui, a maior explosão da história. | Frame 0: personagem em choque (mãos no rosto, ~50 % da altura) olhando a bomba que voa com rastro de fogo para o Sol gigante; tremida curta e zoom-in lento; linhas de velocidade a partir de 1 s | O SOL ENGOLIRIA ISSO? | boom grave no frame 0; música entra |
-| 2,47–3,49 | E no Sol? | mesma cena, zoom-punch na pergunta | O SOL ENGOLIRIA ISSO? | — |
-| 3,49–7,38 | A bomba viajaria 150 milhões de quilômetros até lá. | Corte: Terra à esquerda, a bomba percorre a trajetória tracejada até o Sol; contador de km sobe; Vênus e Mercúrio aparecem no caminho | 150 MILHÕES DE KM | whoosh no corte; tick no "150" |
-| 7,38–8,86 | E se chegasse inteira? | O Sol enche a tela por baixo, a bomba descendo por cima | — | whoosh |
-| 8,86–12,96 | O Sol é tão grande que caberiam nele 1,3 milhão de Terras. | Escala Terra × Sol: zoom-out a partir da Terra (um pontinho) até o disco inteiro do Sol; no "milhão" o disco se enche de Terrinhas | 1,3 MILHÃO DE TERRAS | whoosh; tick no "milhão" |
-| 12,96–16,33 | Digamos que fosse a Tsar Bomba: / cinquenta megatons. | A Tsar Bomba (1961) entra; no "cinquenta megatons" zoom-punch e o cogumelo sobe sobre uma cidade | TSAR BOMBA 1961 / 50 MEGATONS | whoosh; tick no "cinquenta" |
-| 16,33–17,54 | Parece muito? | O cogumelo encolhe; o personagem entra desconfiado pela esquerda | — | whoosh |
-| 17,54–21,81 | O Sol solta isso quase 2 bilhões de vezes / por segundo. | Ícones de cogumelo saindo do Sol sem parar; no "por segundo" zoom-punch com cronômetro de 1 s | ≈ 2 BILHÕES / POR SEGUNDO | whoosh; tick no "2"; hit no zoom-punch |
-| 21,81–25,61 | E se fossem todas as 12 mil bombas nucleares do planeta? | A Terra solta um enxame de bombas que voa até o Sol | 12 MIL BOMBAS | whoosh; tick no "12"; drop (música some 0,3 s) antes da revelação |
-| 25,61–27,47 | Só um clarão minúsculo. | Revelação: zoom-punch; um clarão pequenininho na superfície do Sol, que fica enquanto ela fala e some | — | hit na revelação |
-| 27,47–30,75 | E o Sol engoliria tudo, sem nem perceber. | O Sol segue igual; o personagem entra impressionado | NEM PERCEBERIA | — |
-| 30,75–32,00 | Outra? | Corte de volta à cena do frame 0 (o último quadro emenda no primeiro) | O SOL ENGOLIRIA ISSO? | whoosh; a música fecha o 16º compasso e emenda no começo |
+| 0,00–2,80 | Essa é a maior bomba que a humanidade já explodiu. | Frame 0: personagem azul em choque (mãos no rosto, ~50 % da altura) olhando a bomba que voa com rastro de fogo para o Sol gigante; tremida curta e zoom-in lento; linhas de velocidade a partir de 1 s | O SOL ENGOLIRIA ISSO? | boom grave no frame 0; música entra |
+| 2,80–3,72 | E no Sol? | mesma cena, zoom-punch na pergunta | O SOL ENGOLIRIA ISSO? | — |
+| 3,72–7,61 | A bomba viajaria 150 milhões de quilômetros até lá. | Corte: Terra à esquerda, a bomba percorre a trajetória tracejada até o Sol; contador de km sobe; Vênus e Mercúrio aparecem no caminho | 150 MILHÕES DE KM | whoosh no corte; tick no "150" |
+| 7,61–9,08 | E se chegasse inteira? | O Sol enche a tela por baixo, a bomba descendo por cima | — | whoosh |
+| 9,08–12,53 | Dentro do Sol caberiam 1,3 milhão de Terras. | Escala Terra × Sol: zoom-out a partir da Terra (um pontinho) até o disco inteiro do Sol; o rótulo "TERRA" entra no fim do zoom; no "milhão" o disco se enche de Terrinhas | 1,3 MILHÃO DE TERRAS | whoosh; tick no "milhão" |
+| 12,53–15,71 | A Tsar Bomba tinha / cinquenta megatons. | Céu com estrelas e chão preto, sem faixa cinza: a Tsar Bomba (1961) entra; no "cinquenta megatons" zoom-punch e o cogumelo sobe sobre uma cidade | TSAR BOMBA 1961 / 50 MEGATONS | whoosh; tick no "cinquenta" |
+| 15,71–16,92 | Parece muito? | O cogumelo encolhe; o personagem azul entra desconfiado pela esquerda | — | whoosh |
+| 16,92–21,09 | O Sol solta isso quase 2 bilhões de vezes / por segundo. | Ícones de cogumelo saindo do Sol sem parar; no "por segundo" zoom-punch com cronômetro de 1 s | ≈ 2 BILHÕES / POR SEGUNDO | whoosh; tick no "2"; hit no zoom-punch |
+| 21,09–24,79 | E se fossem todas as 12 mil bombas nucleares do planeta? | A Terra solta um enxame de bombas que voa até o Sol | 12 MIL BOMBAS | whoosh; tick no "12"; drop (música some 0,3 s) antes da revelação |
+| 24,79–26,65 | Só um clarão minúsculo. | Revelação: zoom-punch; um clarão pequenininho na superfície do Sol, que fica enquanto ela fala e some | — | hit na revelação |
+| 26,65–29,93 | E o Sol engoliria tudo, sem nem perceber. | O Sol segue igual; o personagem azul entra impressionado (azul em cima do amarelo) | NEM PERCEBERIA | — |
+| 29,93–32,20 | Qual explosão você jogaria no Sol? | Corte de volta à cena do frame 0, com a pergunta no lugar do título; no loop o título volta e a cena continua (o último quadro emenda no primeiro) | QUAL EXPLOSÃO VOCÊ JOGARIA NO SOL? (a legenda não repete) | whoosh; a música fecha o 16º compasso e emenda no começo |
 
-Contagem: 79 palavras; a frase mais longa tem 12. A fala termina em 31,25 s.
-Perguntas e ganchos abertos em 2,5 s ("E no Sol?"), 7,4 s ("E se chegasse inteira?"), 13,0 s ("Digamos que fosse a
-Tsar Bomba:"), 16,3 s ("Parece muito?"), 21,8 s ("E se fossem todas…?") e 30,8 s ("Outra?").
-Resposta principal ("o Sol engoliria tudo, sem nem perceber") aos 27,5 s, nos últimos 5 s. Sem CTA; fim com pergunta
-de uma palavra ("Outra?"), que emenda no gancho ("Outra? / Aqui, a maior explosão da história.").
+Contagem: 81 palavras; a frase mais longa tem 11. A fala termina em 31,91 s.
+Perguntas e ganchos abertos em 2,8 s ("E no Sol?"), 7,6 s ("E se chegasse inteira?"), 12,5 s ("A Tsar Bomba
+tinha…", que abre o "quanto?"), 15,7 s ("Parece muito?"), 21,1 s ("E se fossem todas…?") e 29,9 s ("Qual explosão
+você jogaria no Sol?"). Resposta principal ("o Sol engoliria tudo, sem nem perceber") aos 26,7 s, 5,5 s antes do fim,
+porque a pergunta final (pedida na revisão, no lugar de "Outra?") ocupa os últimos 2,3 s. Sem CTA no meio. A pergunta
+final emenda no gancho: "Qual explosão você jogaria no Sol? / Essa é a maior bomba que a humanidade já explodiu."
 
 ## Narração linha a linha (edge-tts, sem SSML: rate, pitch e volume por chamada)
 
 | # | linha | rate | pitch | volume | pausa depois | começa em |
 |---|---|---|---|---|---|---|
-| 0 | Aqui, a maior explosão da história. | +12% | +0Hz | +0% | 150 ms | 0,00 s |
-| 1 | E no Sol? | +8% | +10Hz | +0% | 400 ms | 2,47 s |
-| 2 | A bomba viajaria 150 milhões de quilômetros até lá. | +8% | +0Hz | +0% | 300 ms | 3,49 s |
-| 3 | E se chegasse inteira? | +8% | +10Hz | +0% | 300 ms | 7,38 s |
-| 4 | O Sol é tão grande que caberiam nele 1,3 milhão de Terras. (lido "um milhão e trezentas mil") | +8% | +0Hz | +0% | 300 ms | 8,86 s |
-| 5 | Digamos que fosse a Tsar Bomba: | +8% | +0Hz | +0% | 0 (cola na ênfase) | 12,96 s |
-| 6 | cinquenta megatons. (ênfase) | −10% | +0Hz | +10% | 300 ms | 14,52 s |
-| 7 | Parece muito? | +8% | +10Hz | +0% | 300 ms | 16,33 s |
-| 8 | O Sol solta isso quase 2 bilhões de vezes | +8% | +0Hz | +0% | 0 (cola na ênfase) | 17,54 s |
-| 9 | por segundo. (ênfase) | −10% | +0Hz | +10% | 400 ms | 20,44 s |
-| 10 | E se fossem todas as 12 mil bombas nucleares do planeta? | +8% | +10Hz | +0% | 600 ms (antes da revelação) | 21,81 s |
-| 11 | Só um clarão minúsculo. (revelação) | −5% | −5Hz | +0% | 200 ms | 25,61 s |
-| 12 | E o Sol engoliria tudo, sem nem perceber. (revelação) | −5% | +0Hz | +0% | 300 ms | 27,47 s |
-| 13 | Outra? | +8% | +10Hz | +0% | fim (loop) | 30,75 s |
+| 0 | Essa é a maior bomba que a humanidade já explodiu. (gancho) | +12% | +0Hz | +0% | 150 ms | 0,00 s |
+| 1 | E no Sol? | +8% | +10Hz | +0% | 300 ms | 2,80 s |
+| 2 | A bomba viajaria 150 milhões de quilômetros até lá. | +8% | +0Hz | +0% | 300 ms | 3,72 s |
+| 3 | E se chegasse inteira? | +8% | +10Hz | +0% | 300 ms | 7,61 s |
+| 4 | Dentro do Sol caberiam 1,3 milhão de Terras. (lido "um milhão e trezentas mil") | +8% | +0Hz | +0% | 300 ms | 9,08 s |
+| 5 | A Tsar Bomba tinha | +8% | +0Hz | +0% | 0 (cola na ênfase) | 12,53 s |
+| 6 | cinquenta megatons. (ênfase) | −10% | +0Hz | +10% | 300 ms | 13,90 s |
+| 7 | Parece muito? | +8% | +10Hz | +0% | 300 ms | 15,71 s |
+| 8 | O Sol solta isso quase 2 bilhões de vezes | +8% | +0Hz | +0% | 0 (cola na ênfase) | 16,92 s |
+| 9 | por segundo. (ênfase) | −10% | +0Hz | +10% | 300 ms | 19,82 s |
+| 10 | E se fossem todas as 12 mil bombas nucleares do planeta? | +8% | +10Hz | +0% | 500 ms (antes da revelação) | 21,09 s |
+| 11 | Só um clarão minúsculo. (revelação) | −5% | −5Hz | +0% | 200 ms | 24,79 s |
+| 12 | E o Sol engoliria tudo, sem nem perceber. (revelação) | −5% | +0Hz | +0% | 300 ms | 26,65 s |
+| 13 | Qual explosão você jogaria no Sol? | +8% | +10Hz | +0% | fim (loop) | 29,93 s |
 
-Mudanças em relação ao primeiro rascunho, depois de ouvir e transcrever (faster-whisper) cada linha:
-"No Sol?" virou "E no Sol?" (a transcrição ouvia "Não só?"); "Um clarão minúsculo." a −10Hz saiu abafado e virou
-"Só um clarão minúsculo." a −5Hz; "ogivas" virou "bombas nucleares" (a SIPRI conta ogivas; na fala ficou o termo comum).
-Voz montada em −14 LUFS, pico −1,5 dBTP.
+Mudanças da v2 na fala:
+- gancho novo (linha 0);
+- "Digamos que fosse a Tsar Bomba:" virou "A Tsar Bomba tinha" (o gancho já diz que é a maior bomba, então o
+  "digamos" ficou sem sentido);
+- "Outra?" virou "Qual explosão você jogaria no Sol?";
+- para caber em ~32 s com a pergunta final, que é mais longa: "O Sol é tão grande que caberiam nele 1,3 milhão de
+  Terras." virou "Dentro do Sol caberiam 1,3 milhão de Terras." (mesma fonte), e três pausas voltaram ao padrão da
+  skill (400 para 300 ms depois de "E no Sol?" e de "por segundo."; 600 para 500 ms antes da revelação).
+As outras linhas são os mesmos arquivos da v1. Voz montada em −14 LUFS, pico −1,5 dBTP. A trilha foi refeita com os
+mesmos 16 compassos em 32,2 s (119,25 BPM), para fechar junto com o vídeo.
+
+Na v1, depois de ouvir e transcrever (faster-whisper) cada linha: "No Sol?" virou "E no Sol?" (a transcrição ouvia
+"Não só?"); "Um clarão minúsculo." a −10Hz saiu abafado e virou "Só um clarão minúsculo." a −5Hz; "ogivas" virou
+"bombas nucleares" (a SIPRI conta ogivas; na fala ficou o termo comum).
 
 ## Fontes de cada número
 
 - 150 milhões de km (distância média Terra–Sol, 1 UA = 149.597.870,7 km): NASA/JPL, https://ssd.jpl.nasa.gov/glossary/au.html
-- 1,3 milhão de Terras cabem no volume do Sol: NASA, https://science.nasa.gov/sun/facts
+- 1,3 milhão de Terras caberiam dentro do Sol: NASA, https://science.nasa.gov/sun/facts
 - Tsar Bomba, 1961, a maior explosão já feita pelo ser humano, cerca de 50 megatons: Britannica, https://www.britannica.com/topic/Tsar-Bomba ; Atomic Heritage Foundation, https://ahf.nuclearmuseum.org/ahf/history/tsar-bomba/
 - "quase 2 bilhões de vezes por segundo": conta com fontes. Luminosidade do Sol = 382,8 × 10^24 J/s (NASA, Sun Fact Sheet, https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html). 50 megatons = 50 × 4,184 × 10^15 J = 2,09 × 10^17 J. 3,828 × 10^26 ÷ 2,09 × 10^17 ≈ 1,83 bilhão por segundo.
 - 12 mil bombas nucleares (12.241 ogivas em janeiro de 2025): SIPRI Yearbook 2025, https://www.sipri.org/media/press-release/2025/nuclear-risks-grow-new-arms-race-looms-new-sipri-yearbook-out-now
 - "o Sol engoliria tudo": mesmo supondo, por exagero, que cada uma das 12.241 ogivas tivesse 50 megatons, o total (2,6 × 10^21 J) é o que o Sol solta em cerca de 7 milionésimos de segundo (2,6 × 10^21 ÷ 3,828 × 10^26).
 
-## Checagem antes do render final (seção 7 da skill)
+## Checagem antes do render final (seção 7 da skill), v2
 
-Stills por beat e em volta dos cortes, folha de contato do mp4 final (`entregas/bomba-folha-contato.png`, 1 quadro por
-segundo) e transcrição do áudio final com faster-whisper (bate com o roteiro). Corrigido nessa etapa: bomba fora da faixa
-dos botões, caixa escura atrás da legenda e da linha de fonte (texto em cima do Sol), clarão visível enquanto ela fala
-"clarão minúsculo", blocos de legenda com até 17 letras (fonte nunca abaixo de 70 px) e por frase, legenda escondida
-quando a manchete "NEM PERCEBERIA" mostra as mesmas palavras, tronco do personagem até a borda do quadro, ganho de −3 dB
-(os wav mono tocam nos dois canais) e boom do quadro 0 em 0,6 (pico passava de −1 dBTP).
+Stills por beat e em volta dos cortes; os 106 quadros de 370 a 475 (a cena da Tsar Bomba inteira, de "A Tsar Bomba
+tinha" até a entrada do "Parece muito?") extraídos um a um do mp4 final: nenhum tem faixa cinza (abaixo de y = 1300 a
+média é 8/255, e o que acende são estrelas). Folha de contato do mp4 final (`entregas/bomba-folha-contato-v2.png`) e
+transcrição do áudio final com faster-whisper (bate com o roteiro). Corrigido nessa etapa: o rótulo "TERRA" aparecia
+gigante e cortado ("RRA") no começo do zoom-out da escala; o boom do quadro 0 baixou para 0,45 (com o "Essa", que
+tem ataque forte, o pico passava de −1 dBTP).
 
-- [x] frase forte falada no quadro 0 ("Aqui, a maior explosão da história." começa em 0,00 s)
-- [x] personagem + ação no quadro 0 (personagem em choque, bomba com rastro indo para o Sol, boom no quadro 0)
-- [x] texto ≤ 6 palavras ("O SOL ENGOLIRIA ISSO?", 4; manchetes com até 4)
-- [x] pergunta nova a cada 6–8 s (2,5 / 7,4 / 13,0 / 16,3 / 21,8 / 30,8 s)
-- [x] revelação nos últimos 5 s ("o Sol engoliria tudo, sem nem perceber" aos 27,5 s de 32,0 s)
-- [x] sem CTA no meio (fim com "Outra?")
-- [x] loop (último quadro = composição do quadro 0, diferença média 2/255; a trilha fecha o 16º compasso em 32,0 s)
-- [x] legendas na área segura (y ≈ 1250, no máximo 800 px de largura centrados em x = 505)
+- [x] frase forte falada no quadro 0 ("Essa é a maior bomba que a humanidade já explodiu." começa em 0,00 s)
+- [x] personagem + ação no quadro 0 (personagem azul em choque, bomba com rastro indo para o Sol, boom no quadro 0)
+- [x] texto ≤ 6 palavras ("O SOL ENGOLIRIA ISSO?", 4; pergunta final, 6; manchetes com até 4)
+- [x] pergunta nova a cada 6–8 s (2,8 / 7,6 / 12,5 / 15,7 / 21,1 / 29,9 s)
+- [ ] revelação nos últimos 5 s: a resposta começa 5,5 s antes do fim, porque a pergunta final ocupa os últimos 2,3 s
+- [x] sem CTA no meio
+- [x] loop (último quadro = cena do frame 0 com a pergunta no lugar do título; fora da caixa de texto só 2 % dos
+  pixels mudam; a trilha fecha o 16º compasso em 32,2 s)
+- [x] legendas na área segura (y ≈ 1250, no máximo 800 px centrados em x = 505; blocos de até 17 letras)
 - [x] música com ducking (0,3 nas pausas, 0,12 sob a fala; some 0,3 s antes da revelação)
 - [x] SFX nos cortes (whoosh em 8 cortes, tick em 5 números, hit na ênfase e na revelação)
 - [x] nenhum número sem fonte (lista acima)
+- [x] personagem contrasta com o fundo em todas as cenas (frame 0, "Parece muito?", revelação, final e capa)
 
-Arquivo final: 1080x1920, 30 fps, H.264 High, AAC 48 kHz estéreo, vídeo e áudio com 32,000 s (960 quadros); mixagem
-−14,1 LUFS integrado, voz −14,2 LUFS, pico verdadeiro −1,7 dBTP.
+Arquivo final (`entregas/bomba-final-v2-1080x1920.mp4`): 1080x1920, 30 fps, H.264 High, AAC 48 kHz estéreo; vídeo
+32,200 s (966 quadros), áudio 32,213 s (o AAC fecha em blocos de 21 ms); mixagem −14,0 LUFS integrado, voz −14,2 LUFS,
+pico verdadeiro −1,8 dBTP.
 
 ## Pesquisa de ganchos e formatos (skill social-brain, só pesquisa; YouTube Shorts, 30/11/2026)
 

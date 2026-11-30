@@ -1,0 +1,508 @@
+[
+ {
+  "id": 0,
+  "texto": "Você pulou em Saturno.",
+  "arquivo": "voz/saturno/00.wav",
+  "inicioMs": 0.0,
+  "duracaoMs": 1498.7,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Você",
+    "startMs": -46.3,
+    "endMs": 310.9
+   },
+   {
+    "text": "pulou",
+    "startMs": 310.9,
+    "endMs": 779.6
+   },
+   {
+    "text": "em",
+    "startMs": 779.6,
+    "endMs": 846.6
+   },
+   {
+    "text": "Saturno.",
+    "startMs": 846.6,
+    "endMs": 1415.8
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "texto": "Cadê o chão?",
+  "arquivo": "voz/saturno/01.wav",
+  "inicioMs": 1798.7,
+  "duracaoMs": 818.6,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Cadê",
+    "startMs": 1746.6,
+    "endMs": 2103.7
+   },
+   {
+    "text": "o",
+    "startMs": 2103.8,
+    "endMs": 2148.4
+   },
+   {
+    "text": "chão?",
+    "startMs": 2148.4,
+    "endMs": 2527.9
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "texto": "A gravidade no topo é quase a da Terra.",
+  "arquivo": "voz/saturno/02.wav",
+  "inicioMs": 2917.3,
+  "duracaoMs": 2284.9,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "A",
+    "startMs": 2864.3,
+    "endMs": 2956.9
+   },
+   {
+    "text": "gravidade",
+    "startMs": 2956.9,
+    "endMs": 3547.2
+   },
+   {
+    "text": "no",
+    "startMs": 3547.2,
+    "endMs": 3674.5
+   },
+   {
+    "text": "topo",
+    "startMs": 3674.5,
+    "endMs": 4125.9
+   },
+   {
+    "text": "é",
+    "startMs": 4125.9,
+    "endMs": 4183.8
+   },
+   {
+    "text": "quase",
+    "startMs": 4183.8,
+    "endMs": 4577.3
+   },
+   {
+    "text": "a",
+    "startMs": 4577.3,
+    "endMs": 4600.4
+   },
+   {
+    "text": "da",
+    "startMs": 4600.4,
+    "endMs": 4750.9
+   },
+   {
+    "text": "Terra.",
+    "startMs": 4750.9,
+    "endMs": 5109.7
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "texto": "E Saturno até flutuaria numa banheira.",
+  "arquivo": "voz/saturno/03.wav",
+  "inicioMs": 5352.2,
+  "duracaoMs": 2404.8,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 5297.8,
+    "endMs": 5378.8
+   },
+   {
+    "text": "Saturno",
+    "startMs": 5378.9,
+    "endMs": 5969.1
+   },
+   {
+    "text": "até",
+    "startMs": 5969.1,
+    "endMs": 6212.2
+   },
+   {
+    "text": "flutuaria",
+    "startMs": 6212.2,
+    "endMs": 6953.0
+   },
+   {
+    "text": "numa",
+    "startMs": 6953.0,
+    "endMs": 7149.7
+   },
+   {
+    "text": "banheira.",
+    "startMs": 7149.7,
+    "endMs": 7670.6
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "texto": "Então você também flutuaria, certo?",
+  "arquivo": "voz/saturno/04.wav",
+  "inicioMs": 8057.0,
+  "duracaoMs": 2231.8,
+  "pausaMs": 1000,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Então",
+    "startMs": 8010.9,
+    "endMs": 8369.6
+   },
+   {
+    "text": "você",
+    "startMs": 8369.6,
+    "endMs": 8566.4
+   },
+   {
+    "text": "também",
+    "startMs": 8566.4,
+    "endMs": 8890.5
+   },
+   {
+    "text": "flutuaria,",
+    "startMs": 8890.5,
+    "endMs": 9503.9
+   },
+   {
+    "text": "certo?",
+    "startMs": 9781.7,
+    "endMs": 10221.5
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "texto": "Não.",
+  "arquivo": "voz/saturno/05.wav",
+  "inicioMs": 11288.7,
+  "duracaoMs": 442.0,
+  "pausaMs": 300,
+  "enfase": true,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Não.",
+    "startMs": 11233.1,
+    "endMs": 11649.7
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "texto": "Você atravessa as nuvens e continua caindo.",
+  "arquivo": "voz/saturno/06.wav",
+  "inicioMs": 12030.7,
+  "duracaoMs": 2528.0,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Você",
+    "startMs": 11980.8,
+    "endMs": 12328.0
+   },
+   {
+    "text": "atravessa",
+    "startMs": 12328.0,
+    "endMs": 12791.0
+   },
+   {
+    "text": "as",
+    "startMs": 12791.0,
+    "endMs": 12872.0
+   },
+   {
+    "text": "nuvens",
+    "startMs": 12872.0,
+    "endMs": 13277.1
+   },
+   {
+    "text": "e",
+    "startMs": 13277.1,
+    "endMs": 13427.5
+   },
+   {
+    "text": "continua",
+    "startMs": 13427.6,
+    "endMs": 14006.2
+   },
+   {
+    "text": "caindo.",
+    "startMs": 14006.2,
+    "endMs": 14480.8
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "texto": "O vento chega a mil e oitocentos quilômetros por hora.",
+  "arquivo": "voz/saturno/07.wav",
+  "inicioMs": 14858.6,
+  "duracaoMs": 2861.5,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "O",
+    "startMs": 14813.5,
+    "endMs": 14917.7
+   },
+   {
+    "text": "vento",
+    "startMs": 14917.7,
+    "endMs": 15369.0
+   },
+   {
+    "text": "chega",
+    "startMs": 15369.0,
+    "endMs": 15681.5
+   },
+   {
+    "text": "a",
+    "startMs": 15681.5,
+    "endMs": 15704.7
+   },
+   {
+    "text": "mil",
+    "startMs": 15704.7,
+    "endMs": 15994.0
+   },
+   {
+    "text": "e",
+    "startMs": 15994.0,
+    "endMs": 16063.5
+   },
+   {
+    "text": "oitocentos",
+    "startMs": 16063.5,
+    "endMs": 16607.5
+   },
+   {
+    "text": "quilômetros",
+    "startMs": 16607.5,
+    "endMs": 17174.6
+   },
+   {
+    "text": "por",
+    "startMs": 17174.6,
+    "endMs": 17348.2
+   },
+   {
+    "text": "hora.",
+    "startMs": 17348.2,
+    "endMs": 17626.0
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "texto": "E quanto mais fundo, pior.",
+  "arquivo": "voz/saturno/08.wav",
+  "inicioMs": 17870.1,
+  "duracaoMs": 1665.8,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 17823.4,
+    "endMs": 17904.4
+   },
+   {
+    "text": "quanto",
+    "startMs": 17904.4,
+    "endMs": 18240.0
+   },
+   {
+    "text": "mais",
+    "startMs": 18240.0,
+    "endMs": 18471.5
+   },
+   {
+    "text": "fundo,",
+    "startMs": 18471.5,
+    "endMs": 18922.9
+   },
+   {
+    "text": "pior.",
+    "startMs": 19061.8,
+    "endMs": 19409.0
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "texto": "E o núcleo?",
+  "arquivo": "voz/saturno/09.wav",
+  "inicioMs": 19835.9,
+  "duracaoMs": 707.0,
+  "pausaMs": 700,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 19787.6,
+    "endMs": 19891.7
+   },
+   {
+    "text": "o",
+    "startMs": 19891.7,
+    "endMs": 19972.7
+   },
+   {
+    "text": "núcleo?",
+    "startMs": 19972.8,
+    "endMs": 20458.9
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "texto": "Não tem chão.",
+  "arquivo": "voz/saturno/10.wav",
+  "inicioMs": 21242.9,
+  "duracaoMs": 1029.6,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": true,
+  "palavras": [
+   {
+    "text": "Não",
+    "startMs": 21184.0,
+    "endMs": 21475.7
+   },
+   {
+    "text": "tem",
+    "startMs": 21475.7,
+    "endMs": 21725.7
+   },
+   {
+    "text": "chão.",
+    "startMs": 21725.7,
+    "endMs": 22197.9
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "texto": "A pressão esmaga e vaporiza você, muito antes dele.",
+  "arquivo": "voz/saturno/11.wav",
+  "inicioMs": 22572.4,
+  "duracaoMs": 3989.2,
+  "pausaMs": 300,
+  "enfase": false,
+  "revela": true,
+  "palavras": [
+   {
+    "text": "A",
+    "startMs": 22519.0,
+    "endMs": 22616.2
+   },
+   {
+    "text": "pressão",
+    "startMs": 22616.2,
+    "endMs": 23144.0
+   },
+   {
+    "text": "esmaga",
+    "startMs": 23144.0,
+    "endMs": 23935.6
+   },
+   {
+    "text": "e",
+    "startMs": 23935.6,
+    "endMs": 24019.0
+   },
+   {
+    "text": "vaporiza",
+    "startMs": 24019.0,
+    "endMs": 24671.8
+   },
+   {
+    "text": "você,",
+    "startMs": 24671.8,
+    "endMs": 25102.3
+   },
+   {
+    "text": "muito",
+    "startMs": 25449.5,
+    "endMs": 25796.7
+   },
+   {
+    "text": "antes",
+    "startMs": 25796.8,
+    "endMs": 26088.4
+   },
+   {
+    "text": "dele.",
+    "startMs": 26088.4,
+    "endMs": 26491.2
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "texto": "Você pularia em qual planeta?",
+  "arquivo": "voz/saturno/12.wav",
+  "inicioMs": 26861.6,
+  "duracaoMs": 1756.0,
+  "pausaMs": 0,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Você",
+    "startMs": 26810.7,
+    "endMs": 27042.2
+   },
+   {
+    "text": "pularia",
+    "startMs": 27042.2,
+    "endMs": 27632.5
+   },
+   {
+    "text": "em",
+    "startMs": 27632.5,
+    "endMs": 27736.6
+   },
+   {
+    "text": "qual",
+    "startMs": 27736.6,
+    "endMs": 27991.2
+   },
+   {
+    "text": "planeta?",
+    "startMs": 27991.2,
+    "endMs": 28523.7
+   }
+  ]
+ }
+]

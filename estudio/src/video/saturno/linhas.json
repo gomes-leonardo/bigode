@@ -1,0 +1,15 @@
+[
+ {"id": 0, "texto": "Você pulou em Saturno.", "rate": "+12%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 300},
+ {"id": 1, "texto": "Cadê o chão?", "rate": "+12%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 300},
+ {"id": 2, "texto": "A gravidade no topo é quase a da Terra.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 150},
+ {"id": 3, "texto": "E Saturno até flutuaria numa banheira.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 300},
+ {"id": 4, "texto": "Então você também flutuaria, certo?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 1000},
+ {"id": 5, "texto": "Não.", "rate": "-10%", "pitch": "-10Hz", "vol": "+10%", "pausa_ms": 300, "enfase": true, "tts": "Não. Você atravessa as nuvens.", "recorta_ate": "não"},
+ {"id": 6, "texto": "Você atravessa as nuvens e continua caindo.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 300},
+ {"id": 7, "texto": "O vento chega a mil e oitocentos quilômetros por hora.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 150},
+ {"id": 8, "texto": "E quanto mais fundo, pior.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 300},
+ {"id": 9, "texto": "E o núcleo?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 700, "tts": "E o núcleo? Ele fica bem lá no fundo.", "recorta_ate": "núcleo"},
+ {"id": 10, "texto": "Não tem chão.", "rate": "-10%", "pitch": "-10Hz", "vol": "+0%", "pausa_ms": 300, "revela": true},
+ {"id": 11, "texto": "A pressão esmaga e vaporiza você, muito antes dele.", "rate": "-10%", "pitch": "-10Hz", "vol": "+0%", "pausa_ms": 300, "revela": true},
+ {"id": 12, "texto": "Você pularia em qual planeta?", "rate": "+8%", "pitch": "+10Hz", "vol": "+0%", "pausa_ms": 0}
+]

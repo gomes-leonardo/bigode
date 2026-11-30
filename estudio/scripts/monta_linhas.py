@@ -35,6 +35,16 @@ for l in linhas:
         x = x[int(t0 / 1000 * SR):].copy()
         nf = int(0.008 * SR); x[:nf] *= np.linspace(0, 1, nf, dtype=np.float32)  # 8 ms de fade-in no corte
         words = [{**w, "startMs": w["startMs"] - t0, "endMs": w["endMs"] - t0} for w in words[k:]]
+    # "recorta_ate": o contrário; a linha curta ("Não.") sai do começo de uma frase maior e fica só até essa palavra
+    # (corte no silêncio antes da palavra seguinte)
+    if l.get("recorta_ate"):
+        alvo = l["recorta_ate"].lower()
+        k = next(j for j, w in enumerate(words) if w["text"].lower().strip(".,;:!?") == alvo)
+        t1 = words[k]["endMs"] + 150
+        if k + 1 < len(words): t1 = min(t1, words[k + 1]["startMs"] - 30)
+        x = x[: int(t1 / 1000 * SR)].copy()
+        nf = int(0.010 * SR); x[-nf:] *= np.linspace(1, 0, nf, dtype=np.float32)  # 10 ms de fade-out no corte
+        words = words[: k + 1]
     ativo = np.nonzero(np.abs(x) > LIM)[0]
     a = max(0, ativo[0] - int(0.005 * SR)); b = min(len(x), ativo[-1] + int(0.06 * SR))
     corte_ms = a / SR * 1000

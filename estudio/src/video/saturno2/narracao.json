@@ -1,0 +1,660 @@
+[
+ {
+  "id": 0,
+  "texto": "Você pula em Saturno e o chão nunca chega.",
+  "arquivo": "voz/saturno2/00.wav",
+  "inicioMs": 0.0,
+  "duracaoMs": 2643.0,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Você",
+    "startMs": -52.4,
+    "endMs": 190.7
+   },
+   {
+    "text": "pula",
+    "startMs": 190.7,
+    "endMs": 514.8
+   },
+   {
+    "text": "em",
+    "startMs": 514.8,
+    "endMs": 584.2
+   },
+   {
+    "text": "Saturno",
+    "startMs": 584.2,
+    "endMs": 1278.7
+   },
+   {
+    "text": "e",
+    "startMs": 1278.7,
+    "endMs": 1382.9
+   },
+   {
+    "text": "o",
+    "startMs": 1382.9,
+    "endMs": 1406.0
+   },
+   {
+    "text": "chão",
+    "startMs": 1406.0,
+    "endMs": 1730.1
+   },
+   {
+    "text": "nunca",
+    "startMs": 1730.1,
+    "endMs": 2100.4
+   },
+   {
+    "text": "chega.",
+    "startMs": 2100.4,
+    "endMs": 2563.4
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "texto": "Porque não existe chão.",
+  "arquivo": "voz/saturno2/01.wav",
+  "inicioMs": 2913.0,
+  "duracaoMs": 1276.3,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Porque",
+    "startMs": 2868.3,
+    "endMs": 3169.2
+   },
+   {
+    "text": "não",
+    "startMs": 3169.2,
+    "endMs": 3366.0
+   },
+   {
+    "text": "existe",
+    "startMs": 3366.0,
+    "endMs": 3748.0
+   },
+   {
+    "text": "chão.",
+    "startMs": 3748.0,
+    "endMs": 4118.3
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "texto": "No topo das nuvens, a gravidade é quase a daqui.",
+  "arquivo": "voz/saturno2/02.wav",
+  "inicioMs": 4459.3,
+  "duracaoMs": 2872.6,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "No",
+    "startMs": 4406.8,
+    "endMs": 4580.4
+   },
+   {
+    "text": "topo",
+    "startMs": 4580.4,
+    "endMs": 4858.2
+   },
+   {
+    "text": "das",
+    "startMs": 4858.2,
+    "endMs": 5054.9
+   },
+   {
+    "text": "nuvens,",
+    "startMs": 5054.9,
+    "endMs": 5541.1
+   },
+   {
+    "text": "a",
+    "startMs": 5714.7,
+    "endMs": 5784.1
+   },
+   {
+    "text": "gravidade",
+    "startMs": 5784.1,
+    "endMs": 6362.8
+   },
+   {
+    "text": "é",
+    "startMs": 6362.8,
+    "endMs": 6409.1
+   },
+   {
+    "text": "quase",
+    "startMs": 6409.1,
+    "endMs": 6814.2
+   },
+   {
+    "text": "a",
+    "startMs": 6814.2,
+    "endMs": 6837.4
+   },
+   {
+    "text": "daqui.",
+    "startMs": 6837.4,
+    "endMs": 7265.6
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "texto": "Setenta quilos viram setenta e quatro.",
+  "arquivo": "voz/saturno2/03.wav",
+  "inicioMs": 7481.9,
+  "duracaoMs": 2207.1,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Setenta",
+    "startMs": 7437.0,
+    "endMs": 7969.5
+   },
+   {
+    "text": "quilos",
+    "startMs": 7969.5,
+    "endMs": 8397.7
+   },
+   {
+    "text": "viram",
+    "startMs": 8397.7,
+    "endMs": 8663.9
+   },
+   {
+    "text": "setenta",
+    "startMs": 8663.9,
+    "endMs": 9184.8
+   },
+   {
+    "text": "e",
+    "startMs": 9184.8,
+    "endMs": 9231.0
+   },
+   {
+    "text": "quatro.",
+    "startMs": 9231.0,
+    "endMs": 9624.5
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "texto": "Aí o vento te pega.",
+  "arquivo": "voz/saturno2/04.wav",
+  "inicioMs": 9959.0,
+  "duracaoMs": 1275.1,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Aí",
+    "startMs": 9911.0,
+    "endMs": 10269.7
+   },
+   {
+    "text": "o",
+    "startMs": 10269.8,
+    "endMs": 10327.6
+   },
+   {
+    "text": "vento",
+    "startMs": 10327.6,
+    "endMs": 10651.7
+   },
+   {
+    "text": "te",
+    "startMs": 10651.7,
+    "endMs": 10767.5
+   },
+   {
+    "text": "pega.",
+    "startMs": 10767.5,
+    "endMs": 11137.8
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "texto": "Quinhentos metros por segundo.",
+  "arquivo": "voz/saturno2/05.wav",
+  "inicioMs": 11384.1,
+  "duracaoMs": 1675.6,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Quinhentos",
+    "startMs": 11332.8,
+    "endMs": 11842.0
+   },
+   {
+    "text": "metros",
+    "startMs": 11842.1,
+    "endMs": 12305.0
+   },
+   {
+    "text": "por",
+    "startMs": 12305.0,
+    "endMs": 12443.9
+   },
+   {
+    "text": "segundo.",
+    "startMs": 12443.9,
+    "endMs": 12987.9
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "texto": "Mil e oitocentos por hora.",
+  "arquivo": "voz/saturno2/06.wav",
+  "inicioMs": 13329.8,
+  "duracaoMs": 1614.0,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Mil",
+    "startMs": 13277.8,
+    "endMs": 13578.7
+   },
+   {
+    "text": "e",
+    "startMs": 13578.7,
+    "endMs": 13659.7
+   },
+   {
+    "text": "oitocentos",
+    "startMs": 13659.7,
+    "endMs": 14354.2
+   },
+   {
+    "text": "por",
+    "startMs": 14354.2,
+    "endMs": 14562.5
+   },
+   {
+    "text": "hora.",
+    "startMs": 14562.5,
+    "endMs": 14851.8
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "texto": "Cinco vezes o furacão mais forte daqui.",
+  "arquivo": "voz/saturno2/07.wav",
+  "inicioMs": 15093.8,
+  "duracaoMs": 2420.4,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Cinco",
+    "startMs": 15044.8,
+    "endMs": 15507.7
+   },
+   {
+    "text": "vezes",
+    "startMs": 15507.7,
+    "endMs": 15901.2
+   },
+   {
+    "text": "o",
+    "startMs": 15901.3,
+    "endMs": 16005.4
+   },
+   {
+    "text": "furacão",
+    "startMs": 16005.4,
+    "endMs": 16503.1
+   },
+   {
+    "text": "mais",
+    "startMs": 16503.1,
+    "endMs": 16757.7
+   },
+   {
+    "text": "forte",
+    "startMs": 16757.7,
+    "endMs": 17116.5
+   },
+   {
+    "text": "daqui.",
+    "startMs": 17116.5,
+    "endMs": 17452.2
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "texto": "Você para de cair e passa a ser arremessado.",
+  "arquivo": "voz/saturno2/08.wav",
+  "inicioMs": 17784.2,
+  "duracaoMs": 2201.6,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Você",
+    "startMs": 17738.2,
+    "endMs": 18062.3
+   },
+   {
+    "text": "para",
+    "startMs": 18062.3,
+    "endMs": 18259.0
+   },
+   {
+    "text": "de",
+    "startMs": 18259.0,
+    "endMs": 18328.5
+   },
+   {
+    "text": "cair",
+    "startMs": 18328.5,
+    "endMs": 18710.4
+   },
+   {
+    "text": "e",
+    "startMs": 18710.4,
+    "endMs": 18768.3
+   },
+   {
+    "text": "passa",
+    "startMs": 18768.3,
+    "endMs": 19057.7
+   },
+   {
+    "text": "a",
+    "startMs": 19057.7,
+    "endMs": 19069.2
+   },
+   {
+    "text": "ser",
+    "startMs": 19069.2,
+    "endMs": 19242.8
+   },
+   {
+    "text": "arremessado.",
+    "startMs": 19242.8,
+    "endMs": 19914.1
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "texto": "E quanto mais fundo, mais a pressão fecha.",
+  "arquivo": "voz/saturno2/09.wav",
+  "inicioMs": 20255.8,
+  "duracaoMs": 2429.3,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 20206.8,
+    "endMs": 20299.4
+   },
+   {
+    "text": "quanto",
+    "startMs": 20299.5,
+    "endMs": 20635.1
+   },
+   {
+    "text": "mais",
+    "startMs": 20635.1,
+    "endMs": 20843.4
+   },
+   {
+    "text": "fundo,",
+    "startMs": 20843.4,
+    "endMs": 21260.1
+   },
+   {
+    "text": "mais",
+    "startMs": 21445.3,
+    "endMs": 21630.5
+   },
+   {
+    "text": "a",
+    "startMs": 21630.5,
+    "endMs": 21734.6
+   },
+   {
+    "text": "pressão",
+    "startMs": 21734.6,
+    "endMs": 22128.1
+   },
+   {
+    "text": "fecha.",
+    "startMs": 22128.1,
+    "endMs": 22602.7
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "texto": "Ela esmaga, derrete e vaporiza.",
+  "arquivo": "voz/saturno2/10.wav",
+  "inicioMs": 22955.1,
+  "duracaoMs": 2347.7,
+  "pausaMs": 150,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Ela",
+    "startMs": 22909.1,
+    "endMs": 23152.1
+   },
+   {
+    "text": "esmaga,",
+    "startMs": 23152.1,
+    "endMs": 23615.1
+   },
+   {
+    "text": "derrete",
+    "startMs": 23811.8,
+    "endMs": 24494.7
+   },
+   {
+    "text": "e",
+    "startMs": 24494.7,
+    "endMs": 24564.1
+   },
+   {
+    "text": "vaporiza.",
+    "startMs": 24564.1,
+    "endMs": 25212.3
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "texto": "Muito antes de qualquer núcleo.",
+  "arquivo": "voz/saturno2/11.wav",
+  "inicioMs": 25452.8,
+  "duracaoMs": 1730.9,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Muito",
+    "startMs": 25408.4,
+    "endMs": 25813.5
+   },
+   {
+    "text": "antes",
+    "startMs": 25813.5,
+    "endMs": 26172.3
+   },
+   {
+    "text": "de",
+    "startMs": 26172.3,
+    "endMs": 26276.5
+   },
+   {
+    "text": "qualquer",
+    "startMs": 26276.5,
+    "endMs": 26670.0
+   },
+   {
+    "text": "núcleo.",
+    "startMs": 26670.0,
+    "endMs": 27109.8
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "texto": "E o planeta que fez isso com você é tão leve que boiaria numa banheira.",
+  "arquivo": "voz/saturno2/12.wav",
+  "inicioMs": 27453.8,
+  "duracaoMs": 3566.3,
+  "pausaMs": 270,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "E",
+    "startMs": 27409.6,
+    "endMs": 27502.2
+   },
+   {
+    "text": "o",
+    "startMs": 27502.2,
+    "endMs": 27536.8
+   },
+   {
+    "text": "planeta",
+    "startMs": 27536.8,
+    "endMs": 27988.2
+   },
+   {
+    "text": "que",
+    "startMs": 27988.2,
+    "endMs": 28080.8
+   },
+   {
+    "text": "fez",
+    "startMs": 28080.8,
+    "endMs": 28231.4
+   },
+   {
+    "text": "isso",
+    "startMs": 28231.4,
+    "endMs": 28497.6
+   },
+   {
+    "text": "com",
+    "startMs": 28497.6,
+    "endMs": 28613.2
+   },
+   {
+    "text": "você",
+    "startMs": 28613.2,
+    "endMs": 28891.0
+   },
+   {
+    "text": "é",
+    "startMs": 28891.0,
+    "endMs": 28972.0
+   },
+   {
+    "text": "tão",
+    "startMs": 28972.0,
+    "endMs": 29284.6
+   },
+   {
+    "text": "leve",
+    "startMs": 29284.6,
+    "endMs": 29655.0
+   },
+   {
+    "text": "que",
+    "startMs": 29655.0,
+    "endMs": 29747.6
+   },
+   {
+    "text": "boiaria",
+    "startMs": 29747.6,
+    "endMs": 30291.6
+   },
+   {
+    "text": "numa",
+    "startMs": 30291.6,
+    "endMs": 30453.6
+   },
+   {
+    "text": "banheira.",
+    "startMs": 30453.6,
+    "endMs": 30939.6
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "texto": "Ainda acha que dá pra pular?",
+  "arquivo": "voz/saturno2/13.wav",
+  "inicioMs": 31290.1,
+  "duracaoMs": 1535.1,
+  "pausaMs": 0,
+  "enfase": false,
+  "revela": false,
+  "palavras": [
+   {
+    "text": "Ainda",
+    "startMs": 31248.7,
+    "endMs": 31642.2
+   },
+   {
+    "text": "acha",
+    "startMs": 31642.2,
+    "endMs": 31977.8
+   },
+   {
+    "text": "que",
+    "startMs": 31977.8,
+    "endMs": 32070.4
+   },
+   {
+    "text": "dá",
+    "startMs": 32070.4,
+    "endMs": 32197.8
+   },
+   {
+    "text": "pra",
+    "startMs": 32197.8,
+    "endMs": 32313.5
+   },
+   {
+    "text": "pular?",
+    "startMs": 32313.5,
+    "endMs": 32672.3
+   }
+  ]
+ }
+]

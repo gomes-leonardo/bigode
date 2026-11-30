@@ -1,0 +1,16 @@
+[
+ {"id": 0, "texto": "Você pula em Saturno e o chão nunca chega.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 1, "texto": "Porque não existe chão.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 2, "texto": "No topo das nuvens, a gravidade é quase a daqui.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 150},
+ {"id": 3, "texto": "Setenta quilos viram setenta e quatro.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 4, "texto": "Aí o vento te pega.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 150},
+ {"id": 5, "texto": "Quinhentos metros por segundo.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 6, "texto": "Mil e oitocentos por hora.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 150},
+ {"id": 7, "texto": "Cinco vezes o furacão mais forte daqui.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 8, "texto": "Você para de cair e passa a ser arremessado.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 9, "texto": "E quanto mais fundo, mais a pressão fecha.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 10, "texto": "Ela esmaga, derrete e vaporiza.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 150},
+ {"id": 11, "texto": "Muito antes de qualquer núcleo.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 12, "texto": "E o planeta que fez isso com você é tão leve que boiaria numa banheira.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 270},
+ {"id": 13, "texto": "Ainda acha que dá pra pular?", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 0}
+]

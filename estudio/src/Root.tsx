@@ -26,6 +26,7 @@ import { CapaEmpregos, FIM as FIM_EMPREGOS, VideoEmpregos } from "./video/empreg
 import { CapaBomba, FIM as FIM_BOMBA, VideoBomba } from "./video/bomba/Video";
 import { FolhaAvatarSaturno } from "./video/saturno/teste";
 import { CapaSaturno, FIM as FIM_SATURNO, VideoSaturno } from "./video/saturno/Video";
+import { CapaSaturno2, FIM as FIM_SATURNO2, VideoSaturno2 } from "./video/saturno2/Video";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -58,6 +59,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="SaturnoAvatar" component={FolhaAvatarSaturno} width={1080} height={1920} />
     <Composition id="Saturno" component={VideoSaturno} durationInFrames={FIM_SATURNO} fps={30} width={1080} height={1920} />
     <Still id="SaturnoCapa" component={CapaSaturno} width={1080} height={1920} />
+    <Composition id="SaturnoV2" component={VideoSaturno2} durationInFrames={FIM_SATURNO2} fps={30} width={1080} height={1920} />
+    <Still id="SaturnoV2Capa" component={CapaSaturno2} width={1080} height={1920} />
     <Composition id="PatoMetade" component={VideoPato} durationInFrames={FIM_PATO} fps={30} width={1080} height={1920} />
     <Still id="PatoCapa" component={CapaPato} width={1080} height={1920} />
     <Composition id="Coracao20" component={VideoCoracao} durationInFrames={FIM_CORACAO} fps={30} width={1080} height={1920} />

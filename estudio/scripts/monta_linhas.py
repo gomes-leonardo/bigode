@@ -30,7 +30,10 @@ for l in linhas:
     # "recorta_de": a linha foi gerada dentro de uma frase inteira ("tts") e só fica o trecho a partir dessa palavra.
     # A voz multilíngue escolhe o idioma pela frase: sozinha, "cinquenta megatons." saía com fonética de inglês.
     if l.get("recorta_de"):
-        k = next(j for j, w in enumerate(words) if w["text"].lower().startswith(l["recorta_de"].lower()))
+        alvo = l["recorta_de"].lower()
+        # palavra exata primeiro ("a" não pode casar com "agora"); se não houver, a primeira que começa assim
+        k = next((j for j, w in enumerate(words) if w["text"].lower().strip(".,;:!?") == alvo), None)
+        if k is None: k = next(j for j, w in enumerate(words) if w["text"].lower().startswith(alvo))
         t0 = max(0.0, words[k]["startMs"] - 15)
         x = x[int(t0 / 1000 * SR):].copy()
         nf = int(0.008 * SR); x[:nf] *= np.linspace(0, 1, nf, dtype=np.float32)  # 8 ms de fade-in no corte

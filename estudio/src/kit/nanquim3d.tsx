@@ -719,3 +719,51 @@ export const QuintalNanquim: React.FC<{ tempo: number; paNoChao?: boolean; sombr
     </group>
   );
 };
+
+// ---------------- momento 3D de vídeo longo: lâmpada de geladeira no centro de um estádio escuro ----------------
+const mistura = (a: string, b: string, k: number) => new THREE.Color(a).lerp(new THREE.Color(b), Math.min(1, Math.max(0, k)));
+/** lâmpada pequena de geladeira (bulbo toon emissivo âmbar + rosca), em pé sobre a rosca; `acesa` 0..1 */
+export const LampadaNanquim: React.FC<{ pos?: Vec3; esc?: number; acesa?: number }> = ({ pos = [0, 0, 0], esc = 1, acesa = 1 }) => {
+  const g = React.useMemo(() => ({
+    bulbo: new THREE.LatheGeometry([[0.2, 0.4], [0.22, 0.44], [0.31, 0.52], [0.4, 0.68], [0.43, 0.9], [0.38, 1.1], [0.24, 1.24], [0.001, 1.29]].map(([r, y]) => new THREE.Vector2(r, y)), 32),
+    rosca: new THREE.CylinderGeometry(0.21, 0.21, 0.36, 24), anel: new THREE.TorusGeometry(0.215, 0.028, 8, 24), pe: new THREE.CylinderGeometry(0.09, 0.15, 0.08, 16),
+  }), []);
+  const casca = React.useMemo(() => matContorno(0.03, false, N.ocreS), []);
+  return (
+    <group position={pos} scale={esc}>
+      <mesh geometry={g.bulbo}><meshToonMaterial color={mistura("#6B5540", N.ocreL, acesa)} emissive={N.ocre} emissiveIntensity={0.6 * acesa} gradientMap={gradiente()} side={THREE.DoubleSide} /></mesh>
+      <mesh geometry={g.bulbo} material={casca} />
+      <Solido geo={g.rosca} cor={N.papelS} contorno={0.025} pos={[0, 0.24, 0]} />
+      {[0.12, 0.24, 0.36].map((y) => <Solido key={y} geo={g.anel} cor={N.tintaL} pos={[0, y, 0]} rot={[Math.PI / 2, 0, 0]} sombra={false} />)}
+      <Solido geo={g.pe} cor={N.tinta} pos={[0, 0.03, 0]} />
+    </group>
+  );
+};
+/** estádio vazio e apagado (arquibancada em degraus, gramado com linhas, 4 torres) + a poça de luz da lâmpada no centro */
+export const EstadioNanquim: React.FC<{ poca?: number; acesa?: number }> = ({ poca = 3, acesa = 1 }) => {
+  const g = React.useMemo(() => {
+    const p: THREE.Vector2[] = [];
+    for (let i = 0; i < 11; i++) p.push(new THREE.Vector2(44 + i * 3.6, i * 2.5), new THREE.Vector2(44 + i * 3.6, (i + 1) * 2.5));
+    p.push(new THREE.Vector2(86, 27.5), new THREE.Vector2(89, 0));
+    return { arq: new THREE.LatheGeometry(p, 128), chao: new THREE.CircleGeometry(500, 48), campo: new THREE.PlaneGeometry(1, 1), anel: new THREE.RingGeometry(8.6, 9.3, 64), disco: new THREE.CircleGeometry(1, 40), torre: new THREE.CylinderGeometry(0.9, 1.5, 56, 8), refl: new THREE.BoxGeometry(13, 8, 2.4) };
+  }, []);
+  const deitado: Vec3 = [-Math.PI / 2, 0, 0];
+  const faixa = (x: number, z: number, w: number, h: number, cor: string, op = 1, y = 0.03) => <Solido key={`${x}${z}${w}${cor}`} geo={g.campo} cor={cor} basico opacidade={op} pos={[x, y, z]} rot={deitado} esc={[w, h, 1] as never} sombra={false} />;
+  return (
+    <group>
+      <Solido geo={g.chao} cor="#1C130C" basico rot={deitado} sombra={false} />
+      {faixa(0, 0, 70, 46, "#33251A", 1, 0.02)}
+      {Array.from({ length: 5 }, (_, k) => faixa(-28 + k * 14, 0, 7, 46, "#3C2C1F"))}
+      {faixa(0, 0, 0.5, 46, N.papelS, 0.45, 0.05)}{faixa(0, 23, 70, 0.5, N.papelS, 0.45, 0.05)}{faixa(0, -23, 70, 0.5, N.papelS, 0.45, 0.05)}{faixa(35, 0, 0.5, 46, N.papelS, 0.45, 0.05)}{faixa(-35, 0, 0.5, 46, N.papelS, 0.45, 0.05)}
+      <Solido geo={g.anel} cor={N.papelS} basico opacidade={0.45} pos={[0, 0.05, 0]} rot={deitado} sombra={false} />
+      <group scale={[1.32, 1, 1]}><mesh geometry={g.arq}><meshToonMaterial color={N.tintaL} gradientMap={gradiente()} side={THREE.DoubleSide} /></mesh></group>
+      {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
+        <group key={`${sx}${sz}`} position={[sx * 104, 0, sz * 66]}>
+          <Solido geo={g.torre} cor={N.tintaL} pos={[0, 28, 0]} /><Solido geo={g.refl} cor={N.tinta} pos={[0, 58, 0]} rot={[0.3 * sz, Math.atan2(-sx, -sz), 0]} contorno={0.25} />
+        </group>
+      ))}
+      <Solido geo={g.disco} cor={N.ocre} basico opacidade={0.42 * acesa} pos={[0, 0.07, 0]} rot={deitado} esc={poca} sombra={false} />
+      <Solido geo={g.disco} cor={N.ocreL} basico opacidade={0.55 * acesa} pos={[0, 0.09, 0]} rot={deitado} esc={poca * 0.52} sombra={false} />
+    </group>
+  );
+};

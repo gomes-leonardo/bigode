@@ -1,3 +1,4 @@
+import { CAPITULOS, FRAMES_COMPLETO, QiCap, QiCompleto } from "./longo/qi";
 import React from "react";
 import { Composition, Still } from "remotion";
 import { FPS, H, W } from "./estilo";
@@ -99,5 +100,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="BuracoV2Capa" component={CapaBuraco2} width={1080} height={1920} />
     <Composition id="BuracoV3" component={VideoBuraco3} durationInFrames={FIM_BURACO3} fps={30} width={1080} height={1920} />
     <Still id="BuracoV3Capa" component={CapaBuraco3} width={1080} height={1920} />
+    {CAPITULOS.map((c, i) => <Composition key={c.id} id={`QiCap${i + 1}`} component={QiCap} defaultProps={{ n: i + 1 }} durationInFrames={c.frames} fps={30} width={1920} height={1080} />)}
+    <Composition id="QiCompleto" component={QiCompleto} durationInFrames={FRAMES_COMPLETO} fps={30} width={1920} height={1080} />
   </>
 );

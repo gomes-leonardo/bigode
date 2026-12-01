@@ -19,6 +19,9 @@ Peças prontas: cada vídeo só preenche narração (voice.json), cenas e metada
 `validarVoz()` (gap ≤ 0,3 s, ≤ 3,5 palavras/s). `lib/seguro.ts`: `SEGURO` (x 60–940, y 250–1500), `checarCaixa()`.
 `lib/estilo.ts`: `PALETA`, `FONTE_KIT` (Montserrat 900), `EASE_OUT_EXPO`, `SPRING_*`, `useFontesProntas()`.
 Todo texto é medido e lança erro se sair da área segura. Tempos SEMPRE de `lib/voz.ts`.
+`Personagem2D` também tem `expressao` neutro/susto/riso/medo e `close` (cabeça+tronco ≥ 35% do quadro; erro se não der).
+`lib/densidade.ts`: `contarEventos(timeline, 10, voz.fim())` + `resumoDensidade()` → avisa (sem erro) janela < 8 eventos ou > 2 s parado.
+`SeloSegue` é discreto: marca de canto, sem botão vermelho, sem animação de clique, sem som próprio.
 
 ## Exemplo
 

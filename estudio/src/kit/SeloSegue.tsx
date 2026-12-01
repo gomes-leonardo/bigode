@@ -1,5 +1,8 @@
 // Marca de canto "Segue" (logo circular + palavra). Não é tela própria: entra com spring curto e termina
 // EXATAMENTE no t0 da última fala. Fica abaixo da faixa da legenda e fora da faixa dos botões da direita.
+// DISCRETO por regra: marca de canto em caixa escura com logo + palavra branca. Sem botão vermelho, sem cursor/dedo,
+// sem animação de "clique" (nada de pulsar/apertar), sem som próprio (não importa Audio). Não é pedido de inscrição
+// no meio da história: só existe na janela antes da última fala.
 import React from "react";
 import { measureText } from "@remotion/layout-utils";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";

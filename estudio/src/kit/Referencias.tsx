@@ -70,6 +70,13 @@ const PersonagemRef: React.FC = () => (
   </CenaEspaco>
 );
 
+const PersonagemCloseRef: React.FC = () => <CenaEspaco camada2D={<Personagem2D pose="susto" expressao="susto" close />} />;
+const PersonagemMedoRef: React.FC = () => (
+  <CenaEspaco camada2D={<Personagem2D pose="em-pe" expressao="medo" x={500} y={1480} altura={960} />}>
+    <Planeta3D tipo="lua" raio={0.9} posicao={[X_SEGURO + 0.5, 1.4, -3]} />
+  </CenaEspaco>
+);
+
 // frame 0 composto: Sol 3D iluminado + dolly-in + cronômetro + gancho + legenda da 1ª palavra
 const RAIO_SOL = 0.7;
 const SOL_PX = RAIO_SOL * 358;
@@ -106,6 +113,8 @@ export const FRAMES_STILL: Record<string, number> = {
   "kit-legenda": Math.round((voz.linha(2).t0 + 1.2) * 30),
   "kit-personagem": 20,
   "kit-frame0-composto": 0,
+  "kit-personagem-susto-close": 10,
+  "kit-personagem-medo": 10,
 };
 
 export const ComposicoesKit: React.FC = () => (
@@ -120,6 +129,8 @@ export const ComposicoesKit: React.FC = () => (
     <Composition id="kit-gancho" component={GanchoRef} durationInFrames={30} {...C} />
     <Composition id="kit-legenda" component={LegendaRef} durationInFrames={fimVoz} {...C} />
     <Composition id="kit-personagem" component={PersonagemRef} durationInFrames={60} {...C} />
+ <Composition id="kit-personagem-susto-close" component={PersonagemCloseRef} durationInFrames={60} {...C} />
+    <Composition id="kit-personagem-medo" component={PersonagemMedoRef} durationInFrames={60} {...C} />
     <Composition id="kit-frame0-composto" component={Frame0Ref} durationInFrames={90} {...C} />
   </>
 );

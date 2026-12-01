@@ -111,4 +111,7 @@ f. Antes do render final, gere 3 stills de prévia (frame 0, primeiro frame da r
 g. Continua valendo UM render final só (Regras de produção v2, itens 12–13).
 h. Todo vídeo novo usa Three.js (CenaEspaco/Planeta3D/@remotion/three) nos planos principais, frame 0 e revelação no
    mínimo; 2D só para objetos de apoio e personagem.
+i. Estilo nanquim (a partir do buraco v2): personagem fixo `<Quesito>` (sprites de `scripts/nanquim/sprites.py`), fundo
+   3D toon com contorno sépia de `src/kit/nanquim3d.tsx`, paleta `NANQUIM` (ferrugem só no gorro), traço por
+   `lib/tinta.ts`. Ver "Estilo nanquim" no README do kit. Um `remotion still` por vez (paralelo trava o bundler).
 Render com 3D: `npx remotion still|render ... --gl=swangle` (o kit usa WebGL).

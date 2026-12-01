@@ -50,3 +50,11 @@ export const Video: React.FC = () => (
 ```
 
 Referências: `Referencias.tsx` (ids `kit-*`), stills em `estudio/kit-stills/`. Render 3D: `--gl=swangle` (ou angle).
+
+## Estilo nanquim (a partir do buraco v2)
+- `Quesito` (+ `PecaSolta`, `maoDoQuesito`): protagonista fixo, recorte articulado de sprites do motor de tinta
+  (`scripts/nanquim/sprites.py`). Props: `x/y` (pescoço), `escala`, `vista` F/Q, `expr`, `bE/bD`, `pernas`, `cabeca`,
+  `gorro`, `pompom`, `bigode`, `pa`, `corteY`, `soGorro`. `NANQUIM` = paleta travada (ferrugem só no gorro).
+- `nanquim3d.tsx` (em `<CenaEspaco nanquim cam>`): `Solido` (toon 3 tons + contorno sépia por casca invertida),
+  `GloboNanquim`, `TerraCorteNanquim`, `TunelNanquim`, `MarNanquim`, `IlhaNanquim`, `BocaNoMar`, `QuintalNanquim`;
+  `camOrbita()` e `projetar(cam, ponto)` (ancora sprite 2D em ponto 3D). `lib/tinta.ts` + `Traco`/`SetaTinta`: traço de pena. Um `remotion still` por vez.

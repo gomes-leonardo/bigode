@@ -609,7 +609,7 @@ export const CamadaCronometro: React.FC = () => {
   const t = useT(), pronto = useFontesProntas();
   if (!pronto || t < PLANOS.p21 || t >= PLANOS.p24) return null;
   const grande = t < PLANOS.p23;
-  const tam = grande ? 150 : 84, cx = grande ? 500 : 822, y = grande ? 290 : 450;
+  const tam = grande ? 150 : 84, cx = grande ? 500 : 798, y = grande ? 290 : 450;
   const est = { fontFamily: FONTE_NANQUIM, fontWeight: 700, fontSize: tam } as const;
   const cel = Math.max(...("0123456789".split("").map((d) => measureText({ text: d, ...est, validateFontIsLoaded: true }).width)));
   const w = 4 * cel + measureText({ text: ":", ...est }).width + 52, h = tam * 1.1 + 20;
@@ -621,7 +621,7 @@ export const CamadaCronometro: React.FC = () => {
   const moldura: Pt[] = [[x0 - 6, y - 6], [cx, y - 9], [x1 + 6, y - 6], [x1 + 8, (y + y1) / 2], [x1 + 6, y1 + 6], [cx, y1 + 9], [x0 - 6, y1 + 6], [x0 - 8, (y + y1) / 2]];
   return (
     <div style={{ position: "absolute", inset: 0, transformOrigin: `${cx}px ${y + h / 2}px`, transform: `scale(${e}) rotate(${tique + Math.sin(t * 60) * 1.2 * treme}deg) translate(${Math.sin(t * 47) * 7 * treme}px, 0px)` }}>
-      <Cronometro inicio="42:00" fim="38:11" de={0} a={1} marcas={[{ t: PLANOS.p21, valor: "42:00" }, { t: M.sao, valor: "42:00" }, { t: M.sao + 0.13, valor: "38:11" }]} posicao={{ x: cx, y }} tamanho={tam} cor={N.tinta} fundo={N.papel} contornoPx={0} raio={6} fonte={FONTE_NANQUIM} peso={700} />
+      <Cronometro inicio="42:00" fim="38:11" de={0} a={1} marcas={[{ t: PLANOS.p21, valor: "42:00" }, { t: M.sao - 0.067, valor: "42:00" }, { t: M.sao - 0.002, valor: "38:11" }]} posicao={{ x: cx, y }} tamanho={tam} cor={N.tinta} fundo={N.papel} contornoPx={0} raio={6} fonte={FONTE_NANQUIM} peso={700} />
       <Svg>
         <Traco pts={moldura} w={grande ? 8 : 6} seed="moldura" fechado suave={false} />
         {grande ? (
@@ -651,7 +651,7 @@ export const CamadaCronometro: React.FC = () => {
 
 // ---------------- capa: Seu Quesito espantado na boca do túnel 3D ----------------
 export const CenaCapa: React.FC = () => (
-  <Cena cam={{ pos: [0.3, 0.2, 10], alvo: [0, 0, -30], fov: 34, rolagem: 0.08 }} fundo={CROSTA.corFundo} sobre={<><NoCentro expr="espantado" escala={1.12} y={1010} pose={{ ...CAINDO, ...voo(0.3, 1.1) }} /><Riscos t={0.2} t0={0} forca={1.5} /></>}>
+  <Cena cam={{ pos: [0.3, 0.2, 10], alvo: [0, 0, -30], fov: 34, rolagem: 0.08 }} fundo={CROSTA.corFundo} sobre={<><NoCentro expr="espantado" escala={1.05} y={1150} pose={{ ...CAINDO, ...voo(0.3, 1.1) }} /><Riscos t={0.2} t0={0} forca={1.5} /></>}>
     <TunelNanquim avanco={1.4} {...MANTO} corFundo={N.tintaS} />
   </Cena>
 );

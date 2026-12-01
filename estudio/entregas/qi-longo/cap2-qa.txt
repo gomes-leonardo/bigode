@@ -1,0 +1,5 @@
+QA qi-cap2.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_range=unknown r_frame_rate=30/1 duration=55.533333 nb_frames=1666 
+codec_name=aac sample_rate=48000 duration=55.552000 bit_rate=189375 
+freezedetect n=0.003 d=3: 0 ocorrência(s)
+49390853 bytes

@@ -745,7 +745,7 @@ export const EstadioNanquim: React.FC<{ poca?: number; acesa?: number }> = ({ po
     const p: THREE.Vector2[] = [];
     for (let i = 0; i < 11; i++) p.push(new THREE.Vector2(44 + i * 3.6, i * 2.5), new THREE.Vector2(44 + i * 3.6, (i + 1) * 2.5));
     p.push(new THREE.Vector2(86, 27.5), new THREE.Vector2(89, 0));
-    return { arq: new THREE.LatheGeometry(p, 128), chao: new THREE.CircleGeometry(500, 48), campo: new THREE.PlaneGeometry(1, 1), anel: new THREE.RingGeometry(8.6, 9.3, 64), disco: new THREE.CircleGeometry(1, 40), torre: new THREE.CylinderGeometry(0.9, 1.5, 56, 8), refl: new THREE.BoxGeometry(13, 8, 2.4) };
+    return { degraus: Array.from({ length: 11 }, (_, i) => new THREE.RingGeometry(44 + i * 3.6, 44 + i * 3.6 + (i === 10 ? 3.2 : 0.75), 128)), arq: new THREE.LatheGeometry(p, 128), chao: new THREE.CircleGeometry(500, 48), campo: new THREE.PlaneGeometry(1, 1), anel: new THREE.RingGeometry(8.6, 9.3, 64), disco: new THREE.CircleGeometry(1, 40), torre: new THREE.CylinderGeometry(0.9, 1.5, 56, 8), refl: new THREE.BoxGeometry(13, 8, 2.4) };
   }, []);
   const deitado: Vec3 = [-Math.PI / 2, 0, 0];
   const faixa = (x: number, z: number, w: number, h: number, cor: string, op = 1, y = 0.03) => <Solido key={`${x}${z}${w}${cor}`} geo={g.campo} cor={cor} basico opacidade={op} pos={[x, y, z]} rot={deitado} esc={[w, h, 1] as never} sombra={false} />;
@@ -756,7 +756,10 @@ export const EstadioNanquim: React.FC<{ poca?: number; acesa?: number }> = ({ po
       {Array.from({ length: 5 }, (_, k) => faixa(-28 + k * 14, 0, 7, 46, "#3C2C1F"))}
       {faixa(0, 0, 0.5, 46, N.papelS, 0.45, 0.05)}{faixa(0, 23, 70, 0.5, N.papelS, 0.45, 0.05)}{faixa(0, -23, 70, 0.5, N.papelS, 0.45, 0.05)}{faixa(35, 0, 0.5, 46, N.papelS, 0.45, 0.05)}{faixa(-35, 0, 0.5, 46, N.papelS, 0.45, 0.05)}
       <Solido geo={g.anel} cor={N.papelS} basico opacidade={0.45} pos={[0, 0.05, 0]} rot={deitado} sombra={false} />
-      <group scale={[1.32, 1, 1]}><mesh geometry={g.arq}><meshToonMaterial color={N.tintaL} gradientMap={gradiente()} side={THREE.DoubleSide} /></mesh></group>
+      <group scale={[1.32, 1, 1]}>
+        <mesh geometry={g.arq}><meshToonMaterial color={N.tintaL} gradientMap={gradiente()} side={THREE.DoubleSide} /></mesh>
+        {g.degraus.map((d, i) => <mesh key={i} geometry={d} position={[0, (i + 1) * 2.5 + 0.06, 0]} rotation={deitado}><meshBasicMaterial color={i === 10 ? N.papelS : N.tinta} transparent opacity={i === 10 ? 0.7 : 0.75} side={THREE.DoubleSide} /></mesh>)}
+      </group>
       {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
         <group key={`${sx}${sz}`} position={[sx * 104, 0, sz * 66]}>
           <Solido geo={g.torre} cor={N.tintaL} pos={[0, 28, 0]} /><Solido geo={g.refl} cor={N.tinta} pos={[0, 58, 0]} rot={[0.3 * sz, Math.atan2(-sx, -sz), 0]} contorno={0.25} />

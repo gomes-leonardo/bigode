@@ -189,7 +189,7 @@ const L11: CenaFC = (p) => {
   return <Cena3D c3={camOrbita({ centro: [0, 0.78 + 9 * k, 0], dist, giro: 0.97 + 0.5 * k + 0.25 * depois, elev: 0.44 + 0.2 * k })} poca={2.2 + 4.3 * k} />;
 };
 const L12: CenaFC = ({ f, dur }) => {
-  const c = cam(f, dur, { s: 1.22, x: -40, y: 40 }, { s: 1.12, x: -40, y: -20 });
+  const c = cam(f, dur, { s: 1.1, x: -40, y: 10 }, { s: 1.05, x: -40, y: -10 });
   const vias: Pt[][] = [[[850, 1120], [846, 960], [838, 820], [846, 700], [872, 610]], [[960, 1120], [952, 950], [948, 800], [960, 690], [930, 610]]];
   const em = (v: Pt[], u: number): Pt => { const s = u * (v.length - 1), i = Math.min(v.length - 2, Math.floor(s)), q = s - i; return [v[i][0] + (v[i + 1][0] - v[i][0]) * q, v[i][1] + (v[i + 1][1] - v[i][1]) * q]; };
   return (

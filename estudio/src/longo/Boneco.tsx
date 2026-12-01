@@ -28,7 +28,7 @@ export type BonecoProps = {
   expr?: Expr;
   /** 0 = protagonista; 1..5 = figurantes */
   cab?: 0 | 1 | 2 | 3 | 4 | 5;
-  roupa?: "P" | "S" | "T" | "O";
+  roupa?: "P" | "S" | "T" | "O" | "V";
   /** braço [ombro, cotovelo] em graus; positivo abre para fora/para cima */
   bE?: Par; bD?: Par;
   pE?: Par; pD?: Par;

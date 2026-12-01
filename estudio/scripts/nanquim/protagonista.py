@@ -217,7 +217,15 @@ def extras():
     for e in ("sorriso", "espanto"): exporta(f"ecu_cab_{e}", cabeca(e), (-110, -185, 110, 105), 4.0)
     m = json.load(open(MANIF)); m["pecas"] = pecas; json.dump(m, open(MANIF, "w"), ensure_ascii=False, indent=1); print(len(pecas), "sprites (com extras)")
 
+def verde():
+    """Short "crescer": camiseta verde-limão do avatar (só acrescenta ao manifesto existente)"""
+    global pecas
+    pecas = json.load(open(MANIF))["pecas"]; ROUPA["V"] = ("#B9D94A", "#8DB02A", "#D8EE8C")
+    exporta("tronco_V", tronco("V"), (-115, -25, 115, 265)); exporta("bracoSup_V", braco_sup("V"), (-45, -28, 45, 112))
+    m = json.load(open(MANIF)); m["pecas"] = pecas; json.dump(m, open(MANIF, "w"), ensure_ascii=False, indent=1); print(len(pecas), "sprites (com verde)")
+
 if __name__ == "__main__":
+    if "verde" in sys.argv: verde(); sys.exit()
     if "ecu" in sys.argv: ecu(); sys.exit()
     if "extras" in sys.argv: extras(); sys.exit()
     sprites()

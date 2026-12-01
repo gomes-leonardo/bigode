@@ -1,3 +1,4 @@
+import { CapaCrescer, FIM as FIM_CRESCER, VideoCrescer } from "./video/crescer/Video";
 import { QiThumb } from "./longo/qi/thumb";
 import { CapaPlanetas, FIM as FIM_PLANETAS, VideoPlanetas } from "./video/planetas/Video";
 import { CAPITULOS, FRAMES_COMPLETO, QiCap, QiCompleto } from "./longo/qi";
@@ -106,6 +107,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="QiThumb" component={QiThumb} width={1280} height={720} />
     <Composition id="Planetas" component={VideoPlanetas} durationInFrames={FIM_PLANETAS} fps={30} width={1080} height={1920} />
     <Still id="PlanetasCapa" component={CapaPlanetas} width={1080} height={1920} />
+    <Composition id="Crescer" component={VideoCrescer} durationInFrames={FIM_CRESCER} fps={30} width={1080} height={1920} />
+    <Still id="CrescerCapa" component={CapaCrescer} width={1080} height={1920} />
     <Composition id="QiCompleto" component={QiCompleto} durationInFrames={FRAMES_COMPLETO} fps={30} width={1920} height={1080} />
   </>
 );

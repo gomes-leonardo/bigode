@@ -39,16 +39,16 @@ const AMAZONIA: Regiao = [[-4, -62, 0.78], [-2, -54, 0.6], [-8, -68, 0.6], [-10,
 /** mancha de clima pintada sobre o globo: discos sobrepostos com contorno de tinta por baixo; `k(i)` = escala de cada disco */
 const Mancha: React.FC<{ reg: Regiao; v: Vista; cor: string | ((i: number) => string); k?: (i: number) => number; dLat?: number; dLon?: number; faixas?: string; borda?: string }> = ({ reg, v, cor, k = () => 1, dLat = 0, dLon = 0, faixas, borda = N.tinta }) => (
   <group>
-    {reg.map(([la, lo, r], i) => (k(i) > 0.01 ? <Chapa key={`b${i}`} lat={la + dLat} lon={lo + dLon} v={v} cor={borda} sx={(r + 0.07) * k(i)} alt={1.004} /> : null))}
-    {reg.map(([la, lo, r], i) => (k(i) > 0.01 ? <Chapa key={`f${i}`} lat={la + dLat} lon={lo + dLon} v={v} cor={typeof cor === "string" ? cor : cor(i)} sx={r * k(i)} alt={1.007 + i * 0.0005} /> : null))}
-    {faixas ? reg.flatMap(([la, lo, r], i) => (k(i) > 0.9 ? [-0.3, 0.05, 0.36].map((d, j) => <Chapa key={`d${i}${j}`} lat={la + dLat + d * r * 9} lon={lo + dLon + (j - 1) * 1.5} v={v} cor={faixas} sx={r * 0.55} sy={0.035} alt={1.011} geo={G.quad} rot={0.25 - j * 0.2} />) : [])) : null}
+    {reg.map(([la, lo, r], i) => (k(i) > 0.01 ? <Chapa key={`b${i}`} lat={la + dLat} lon={lo + dLon} v={v} cor={borda} sx={(r + 0.07) * k(i)} alt={1.003} /> : null))}
+    {reg.map(([la, lo, r], i) => (k(i) > 0.01 ? <Chapa key={`f${i}`} lat={la + dLat} lon={lo + dLon} v={v} cor={typeof cor === "string" ? cor : cor(i)} sx={r * k(i)} alt={1.02 + i * 0.004} /> : null))}
+    {faixas ? reg.flatMap(([la, lo, r], i) => (k(i) > 0.9 ? [-0.3, 0.05, 0.36].map((d, j) => <Chapa key={`d${i}${j}`} lat={la + dLat + d * r * 9} lon={lo + dLon + (j - 1) * 1.5} v={v} cor={faixas} sx={r * 0.55} sy={0.035} alt={1.05} geo={G.quad} rot={0.25 - j * 0.2} />) : [])) : null}
   </group>
 );
 const ESTRELAS = Array.from({ length: 40 }, (_, k) => [(k * 211) % 1080, (k * 367) % 1920, 2 + (k % 3)] as [number, number, number]);
 const Ceu: React.FC<{ desloca?: number }> = ({ desloca = 0 }) => (
   <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
     {ESTRELAS.map(([x, y, r], k) => <circle key={k} cx={(x + desloca * (1 + (k % 3)) + 1080) % 1080} cy={y} r={r} fill={N.tintaL} opacity={0.35} />)}
-    <ellipse cx={540} cy={880} rx={500} ry={150} fill="none" stroke={N.tintaL} strokeWidth={3} strokeDasharray="14 18" opacity={0.3} />
+    <ellipse cx={540} cy={916} rx={500} ry={150} fill="none" stroke={N.tintaL} strokeWidth={3} strokeDasharray="14 18" opacity={0.3} />
   </svg>
 );
 const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{children}</svg>;
@@ -56,7 +56,7 @@ const Letra: React.FC<{ x: number; y: number; tam: number; children: React.React
   <text x={x} y={y} fontFamily={FONTE_NANQUIM} fontWeight={700} fontSize={tam} fill={cor} textAnchor="middle" stroke={borda} strokeWidth={tam * 0.16} paintOrder="stroke fill" strokeLinejoin="round">{children}</text>
 );
 /** câmera: o centro do globo fica sempre no mesmo ponto do quadro (540, 880) */
-const camGlobo = (dist: number, giro = 0, elev = 0.04, e = 0): Cam => camOrbita({ centro: [0, 0, 0], dist, giro, elev, fov: fovP(30, e), deslocPx: [0, -80] });
+const camGlobo = (dist: number, giro = 0, elev = 0.04, e = 0): Cam => camOrbita({ centro: [0, 0, 0], dist, giro, elev, fov: fovP(30, e), deslocPx: [0, -44] });
 const Terra: React.FC<{ cam: Cam; v: Vista; luz?: Vec3; children?: React.ReactNode; sobre?: React.ReactNode; ceu?: number; fundo?: string }> = ({ cam, v, luz = [-0.5, 0.5, 0.7], children, sobre, ceu = 0, fundo = N.papel }) => (
   <CenaEspaco nanquim cam={cam} estrelas={0} fundo={fundo} direcaoLuz={luz} fundo2D={<Ceu desloca={ceu} />} camada2D={sobre}>
     <GloboNanquim raio={R} lat={v.lat} lon={v.lon} />
@@ -72,7 +72,7 @@ export const P01: React.FC = () => {
   return (<Terra cam={camGlobo(D0 - 3 * (t / PLANOS.p02), 0.06 * t + tranco, 0.04, e)} v={v} ceu={t * 14}><Manchas v={v} /></Terra>);
 };
 /** arco da seta de rotação em volta do equador (2D na frente do globo) */
-const arco = (ao: boolean): Pt[] => { const pts = Array.from({ length: 15 }, (_, k) => { const a = ((200 - k * (220 / 14)) * Math.PI) / 180; return [540 + Math.cos(a) * 420, 900 - Math.sin(a) * 130] as Pt; }); return ao ? pts.reverse() : pts; };
+const arco = (ao: boolean): Pt[] => { const pts = Array.from({ length: 15 }, (_, k) => { const a = ((200 - k * (220 / 14)) * Math.PI) / 180; return [540 + Math.cos(a) * 420, 936 - Math.sin(a) * 130] as Pt; }); return ao ? pts.reverse() : pts; };
 const Seta: React.FC<{ ao: boolean; k: number; cor?: string }> = ({ ao, k, cor = N.ocre }) => {
   const pts = arco(ao), fim = pts[pts.length - 1], ant = pts[pts.length - 2], a = Math.atan2(fim[1] - ant[1], fim[0] - ant[0]);
   const ponta = (da: number): Pt => [fim[0] - Math.cos(a + da) * 80, fim[1] - Math.sin(a + da) * 80];
@@ -179,7 +179,7 @@ export const P12: React.FC = () => {
     <Terra cam={camGlobo(25 - 2.5 * k, -0.1 + 0.16 * k, 0.12, punch(t, M.verde, 0.6))} v={v} ceu={t * 10}>
       <Mancha reg={SAARA} v={v} cor={AREIA} faixas={N.ocreS} />
       <Mancha reg={SAARA.map(([a, b, r]) => [a, b, r * 0.98] as [number, number, number])} v={v} cor={(i) => (i % 2 ? VERDE : VERDE_L)} k={verde} borda={VERDE} />
-      {SAARA.flatMap(([la, lo, r], i) => (verde(i) > 0.9 ? [0, 1, 2, 3].map((j) => <Chapa key={`${i}${j}`} lat={la + (j - 1.5) * r * 3} lon={lo + ((j * 7) % 5 - 2) * r * 2.4} v={v} cor={"#5E7F1E"} sx={0.09} alt={1.014} />) : []))}
+      {SAARA.flatMap(([la, lo, r], i) => (verde(i) > 0.9 ? [0, 1, 2, 3].map((j) => <Chapa key={`${i}${j}`} lat={la + (j - 1.5) * r * 3} lon={lo + ((j * 7) % 5 - 2) * r * 2.4} v={v} cor={"#5E7F1E"} sx={0.09} alt={1.05} />) : []))}
     </Terra>
   );
 };

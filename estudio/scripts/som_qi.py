@@ -110,6 +110,62 @@ def cap3(C, arq):
     for nn in ("D2", "A2", "D3"): mx.nota(nn, ult + 0.6, 4, 0.55, g=1.5)
     mx.sala(0.2, 2.4); mx.grava(arq, dur, rms_db=-21)
 
+def zera(mx, a, b, r=0.02):
+    """silêncio planejado de verdade no stem: zera [a, b] com rampa curta"""
+    t = np.arange(mx.n) / SR; g = 1 - np.clip((t - a) / r, 0, 1) * np.clip((b - t) / r, 0, 1); mx.L *= g; mx.R *= g
+
+def cap4(C, arq):
+    """nota sustentada, quase silêncio"""
+    dur = C["frames"] / 30; mx = Mix(dur); n = mx.n; t = np.arange(n) / SR; ult = C["linhas"][-1]["t1"]; y = np.zeros(n)
+    for f, a, bat in ((220.0, 0.5, 0.06), (220.6, 0.4, 0.09), (110.0, 0.28, 0.04), (329.63, 0.1, 0.11), (440.0, 0.07, 0.07)):
+        y += a * np.sin(2 * np.pi * f * t) * (0.7 + 0.3 * np.sin(2 * np.pi * bat * t + f))
+    y *= np.minimum(1, t / 3.0)
+    mx.L += y; mx.R += np.roll(y, 173)
+    for nome, tt in (("A2", 18.2), ("E3", 33.0), ("A2", 39.2)): mx.nota(nome, tt, 5, 0.4, g=1.3)
+    for nn in ("A2", "E3", "A3", "C4"): mx.nota(nn, ult + 0.5, 4, 0.5, g=1.5)
+    mx.sala(0.25, 2.6); mx.grava(arq, dur, rms_db=-23)
+
+def cap5(C, arq):
+    """pulso rápido que PARA no muro (L08)"""
+    dur = C["frames"] / 30; mx = Mix(dur); L = {l["id"]: l for l in C["linhas"]}; muro = L["L08"]["t0"]; b = 60 / 132
+    t = 0.15; k = 0
+    while t < muro - 0.05:
+        passo = k % 8; grau = ("D3", "D3", "A3", "D3", "F3", "D3", "A3", "C4")[passo]
+        mx.nota(grau, t, b * 0.22, 0.42 + 0.1 * (passo == 0), g=0.9)
+        if passo % 2 == 0: mx.poe(bumbo(0.12), t, 0, 0.32)
+        mx.poe(chiado(0.03), t, 0.3 if passo % 2 else -0.3, 0.05)
+        if passo == 0 and (k // 8) % 2 == 1: mx.nota(("D2", "Bb1", "F2", "C2")[(k // 16) % 4], t, b * 3, 0.5)
+        t += b / 2; k += 1
+    mx.sala(0.15, 1.2); zera(mx, muro - 0.01, dur + 5); mx.grava(arq, dur)
+
+def cap6(C, arq):
+    """10 s de nada; depois piano lento e espaçado"""
+    dur = C["frames"] / 30; mx = Mix(dur); ult = C["linhas"][-1]["t1"]; b = 60 / 54
+    prog = [("D2", "A2", "F3"), ("Bb1", "F2", "D3"), ("F2", "C3", "A3"), ("C2", "G2", "E3")]
+    t = 10.6; k = 0
+    while t < ult - 1:
+        a = prog[(k // 4) % 4]; mx.nota(a[k % 3], t, b * 2.4, 0.4 if k % 4 else 0.5)
+        if k % 4 == 2: mx.nota(("A4", "F4", "C5", "G4")[(k // 4) % 4], t + b * 0.5, b * 2, 0.36, g=0.8)
+        t += b; k += 1
+    for nn in ("D2", "A2", "F3", "A3", "D4"): mx.nota(nn, ult + 0.6, 4.5, 0.5)
+    mx.sala(0.26, 2.6); zera(mx, -1, 9.97); mx.grava(arq, dur)
+
+MENOR = {"A": "Ab", "E": "Eb", "D": "C#"}
+def cap7(C, arq):
+    """tema do cap 1 em tom menor; 8 s de silêncio antes da pergunta; depois o tema volta em maior, de manhã"""
+    global ACORDES, MELODIA
+    dur = C["frames"] / 30; mx = Mix(dur); L = {l["id"]: l for l in C["linhas"]}; ult = C["linhas"][-1]["t1"]
+    A0, M0 = ACORDES, MELODIA; men = lambda nome: MENOR.get(nome[:-1], nome[:-1]) + nome[-1]
+    ACORDES = [tuple(men(x) for x in a) for a in A0]; MELODIA = [[(men(nome), q, d) for nome, q, d in c] for c in M0]
+    tema(mx, 0.3, 70, 2, L["L18"]["t1"] - 2.0, ralo=(1,))
+    for nn in ("F2", "C3", "Ab3", "C4"): mx.nota(nn, L["L18"]["t0"] + 0.2, 3, 0.45)
+    ACORDES, MELODIA = A0, M0
+    mx.sala(0.24, 2.2); zera(mx, L["L18"]["t1"] + 0.12, L["L19"]["t0"] - 0.06)
+    volta = Mix(dur); tema(volta, L["L19"]["t0"] + 0.1, 80, 1, ult - 2.0, mao=0.8)
+    for k, n in enumerate(("F2", "C3", "A3", "F4", "A4", "C5", "F5")): volta.nota(n, ult - 3.0 + k * 0.16, 4.2, 0.5)
+    volta.sala(0.22); mx.L += volta.L; mx.R += volta.R
+    mx.grava(arq, dur)
+
 def efeitos(C, arq):
     dur = C["frames"] / 30; mx = Mix(dur)
     for s in C["sfx"]:
@@ -120,6 +176,13 @@ def efeitos(C, arq):
             for i in range(0, n, 480):
                 fc = 350 + 2600 * (i / n) ** 1.5; b, a = signal.butter(2, [fc * 0.7 / (SR / 2), fc * 1.4 / (SR / 2)], "band"); y[i:i + 480] = signal.lfilter(b, a, r)[i:i + 480]
             mx.poe(y * np.sin(np.pi * t / t[-1]) ** 2 * 0.16, s["t"] - 0.2, 0.0)
+        elif s["tipo"] == "estalo":  # estalo seco (a régua parte): clique + madeira curta
+            n = int(SR * 0.09); t = np.arange(n) / SR; b, a = signal.butter(2, [900 / (SR / 2), 5200 / (SR / 2)], "band")
+            mx.poe((signal.lfilter(b, a, rs.randn(n)) * np.exp(-t * 90) * 1.3 + np.sin(2 * np.pi * 310 * t) * np.exp(-t * 60) * 0.5) * 0.5, s["t"])
+        elif s["tipo"] == "baque":  # o muro cai: baque grave e curto
+            t = np.arange(int(SR * 0.7)) / SR; b, a = signal.butter(2, 400 / (SR / 2))
+            y = np.sin(2 * np.pi * (52 * t + 34 * (1 - np.exp(-t * 30)) / 30)) * np.exp(-t * 7) * 0.6; y[: int(SR * 0.05)] += signal.lfilter(b, a, rs.randn(int(SR * 0.05))) * 0.5
+            mx.poe(y, s["t"])
         else:
             t = np.arange(int(SR * 1.2)) / SR; mx.poe(np.sin(2 * np.pi * (44 * t + 18 * (1 - np.exp(-t * 18)) / 18)) * np.exp(-t * 3.6) * 0.55 + chiado(0.03, 800)[0] * 0, s["t"])
     x = np.stack([mx.L, mx.R], 1)[: int(SR * dur)]
@@ -149,7 +212,7 @@ if __name__ == "__main__":
     if not os.path.exists(os.path.join(pasta, "..", "grao-claro.jpg")): grao(os.path.join(pasta, ".."))
     for C in caps:
         if C["id"] not in quais: continue
-        {"cap1": cap1, "cap2": cap2, "cap3": cap3}[C["id"]](C, os.path.join(pasta, C["id"] + "-musica.wav"))
+        {"cap1": cap1, "cap2": cap2, "cap3": cap3, "cap4": cap4, "cap5": cap5, "cap6": cap6, "cap7": cap7}[C["id"]](C, os.path.join(pasta, C["id"] + "-musica.wav"))
         efeitos(C, os.path.join(pasta, C["id"] + "-sfx.wav"))
         for k in ("musica", "sfx"):  # mp3 192k no repositório (o wav é só intermediário)
             a = os.path.join(pasta, f"{C['id']}-{k}.wav"); os.system(f'ffmpeg -v error -y -i "{a}" -c:a libmp3lame -b:a 192k "{a[:-4]}.mp3"'); os.remove(a)

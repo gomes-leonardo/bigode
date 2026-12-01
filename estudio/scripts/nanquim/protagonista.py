@@ -28,6 +28,7 @@ EXPR = {  # sobrancelha (alt, ang: + = ponta de dentro para baixo), olho, boca
     "foco":     dict(sb=(-17, 13), olho="ponto", boca="firme"),
     "forcado":  dict(sb=(-31, -3), olho="ponto", boca="forcado"),
 }
+EXTRA = {"fala": dict(sb=(-27, -3), olho="ponto", boca="O"), "carinho": dict(sb=(-27, -12), olho="ponto", boca="sorrisinho")}  # pedido 2
 
 def olho(ex, ey, tipo, seed, s=1.0):
     P = lambda x, y: (ex + x * s, ey + y * s)
@@ -208,7 +209,16 @@ def ecu():
         for e in es: exporta(f"ecu_fig{k}_{e}", cabeca_fig(k, e), (-135, -165, 135, 135), 4.0)
     m = json.load(open(MANIF)); m["pecas"] = pecas; json.dump(m, open(MANIF, "w"), ensure_ascii=False, indent=1); print(len(pecas), "sprites (com closes)")
 
+def extras():
+    """pedido 2: expressões novas (fala, carinho) + closes; só acrescenta ao manifesto existente"""
+    global pecas
+    pecas = json.load(open(MANIF))["pecas"]; EXPR.update(EXTRA)
+    for e in EXTRA: exporta(f"cab_{e}", cabeca(e), (-110, -185, 110, 105)); exporta(f"ecu_cab_{e}", cabeca(e), (-110, -185, 110, 105), 4.0)
+    for e in ("sorriso", "espanto"): exporta(f"ecu_cab_{e}", cabeca(e), (-110, -185, 110, 105), 4.0)
+    m = json.load(open(MANIF)); m["pecas"] = pecas; json.dump(m, open(MANIF, "w"), ensure_ascii=False, indent=1); print(len(pecas), "sprites (com extras)")
+
 if __name__ == "__main__":
     if "ecu" in sys.argv: ecu(); sys.exit()
+    if "extras" in sys.argv: extras(); sys.exit()
     sprites()
     if len(sys.argv) > 1: previa(sys.argv[1])

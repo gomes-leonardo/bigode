@@ -5,7 +5,7 @@ import { Img, staticFile } from "remotion";
 import M from "./qi/prt-sprites.json";
 import { NumeroMotivo } from "./Longo";
 
-export type Expr = "neutro" | "sorriso" | "riso" | "espanto" | "cansaco" | "tristeza" | "foco" | "forcado";
+export type Expr = "neutro" | "sorriso" | "riso" | "espanto" | "cansaco" | "tristeza" | "foco" | "forcado" | "fala" | "carinho";
 type Par = [number, number];
 type Mao = "caneta" | "papel";
 const pecas = M.pecas as Record<string, { w: number; h: number; ox: number; oy: number }>;
@@ -38,11 +38,11 @@ export type BonecoProps = {
   frenteE?: boolean; frenteD?: boolean;
   espelho?: boolean;
   /** mostra o número-motivo acima e à direita da cabeça (tamanho em px de tela) */
-  numero?: number | boolean; valor?: number | string;
+  numero?: number | boolean; valor?: number | string; corNumero?: string;
   /** 0..1: escurece até virar silhueta de tinta chapada */
   silhueta?: number; op?: number;
 };
-export const Boneco: React.FC<BonecoProps> = ({ x, y, esc = 1, expr = "neutro", cab = 0, roupa, bE = [6, 4], bD = [6, 4], pE, pD, sentado, busto, corpo = 0, cabRot = 0, cabDy = 0, maoE, maoD, frenteE, frenteD, espelho, numero, valor, silhueta = 0, op = 1 }) => {
+export const Boneco: React.FC<BonecoProps> = ({ x, y, esc = 1, expr = "neutro", cab = 0, roupa, bE = [6, 4], bD = [6, 4], pE, pD, sentado, busto, corpo = 0, cabRot = 0, cabDy = 0, maoE, maoD, frenteE, frenteD, espelho, numero, valor, corNumero, silhueta = 0, op = 1 }) => {
   const r = roupa ?? (cab === 0 ? "P" : (["S", "T", "O", "S", "T"] as const)[cab - 1]);
   const p2 = (cab === 2 || cab === 4) && r !== "P" ? "2" : "";
   const exprFig = expr === "riso" || expr === "espanto" || expr === "sorriso" ? expr : "neutro";
@@ -76,7 +76,7 @@ export const Boneco: React.FC<BonecoProps> = ({ x, y, esc = 1, expr = "neutro", 
         </div>
         {numero ? (
           <div style={{ position: "absolute", left: 70, top: PRT.cabeca[1] - 120, width: 0, height: 0, transform: `scale(${(espelho ? -1 : 1) / esc}, ${1 / esc})` }}>
-            <NumeroMotivo x={0} y={0} tam={tamNum} valor={valor} />
+            <NumeroMotivo x={0} y={0} tam={tamNum} valor={valor} cor={corNumero} />
           </div>
         ) : null}
       </div>

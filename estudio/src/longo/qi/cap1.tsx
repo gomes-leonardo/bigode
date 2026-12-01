@@ -13,7 +13,7 @@ export const loc = (p: CenaProps, T: number) => Math.round(T * 30) - Math.round(
 const pal = (p: CenaProps, w: string) => loc(p, tPalavra(p.l, w));
 export const PELE = "#E6CDA4";
 
-const Quarto: React.FC<{ c: Cam2; luz?: number }> = ({ c, luz = 1 }) => (
+export const Quarto: React.FC<{ c: Cam2; luz?: number }> = ({ c, luz = 1 }) => (
   <>
     <Camada c={c} z={0.6}><Svg><Janela x={170} y={170} w={300} h={360} luz={luz} /></Svg></Camada>
     <Camada c={c} z={0.85}><Svg><Chao y={830} /><LuzJanela pts={[[540, 832], [960, 832], [1180, 1090], [580, 1090]]} k={luz} /><Criado x={1600} y={640} /><Cama /></Svg></Camada>
@@ -335,17 +335,19 @@ const L17: CenaFC = ({ f, dur }) => {
     </>
   );
 };
-const L18: CenaFC = ({ f, dur }) => {
+/** a multidão do cap 1 (reusada no flashback do cap 6 com o número fixo) */
+export const Multidao: React.FC<{ f: number; dur: number; valor?: number | string }> = ({ f, dur, valor }) => {
   const c = cam(f, dur * 0.8, { x: 110, y: -150, s: 2 }, { x: 0, y: 0, s: 1.03 }, VAIVEM), r = rng("gente");
   const povo = Array.from({ length: 15 }, (_, k) => ({ x: 130 + (k % 8) * 240 + (k >= 8 ? 110 : 0) + r() * 50, tras: k < 8, cab: (1 + Math.floor(r() * 5)) as 1 | 2 | 3 | 4 | 5, fase: r() * 6, dir: r() < 0.5 ? -1 : 1 })).filter((g) => g.tras || Math.abs(g.x - 1060) > 150);
   const um = (g: (typeof povo)[number], k: number) => <Boneco key={k} x={g.x + g.dir * f * (g.tras ? 0.5 : 0.8)} y={(g.tras ? 880 : 1070) - Math.abs(Math.sin(f / 6 + g.fase)) * 7} esc={g.tras ? 0.62 : 0.8} cab={g.cab} espelho={g.dir < 0} pE={[Math.sin(f / 6 + g.fase) * 12, 0]} pD={[-Math.sin(f / 6 + g.fase) * 12, 0]} />;
   return (
     <><Fundo /><Rua c={c} y={700} seed="rua2" />
       <Camada c={c} z={0.9}>{povo.filter((g) => g.tras).map(um)}</Camada>
-      <Camada c={c}>{povo.filter((g) => !g.tras).map(um)}<Boneco x={1060} y={1070 - Math.abs(Math.sin(f / 6)) * 7} esc={0.8} pE={[Math.sin(f / 6) * 12, 0]} pD={[-Math.sin(f / 6) * 12, 0]} numero={96} /></Camada>
+      <Camada c={c}>{povo.filter((g) => !g.tras).map(um)}<Boneco x={1060} y={1070 - Math.abs(Math.sin(f / 6)) * 7} esc={0.8} pE={[Math.sin(f / 6) * 12, 0]} pD={[-Math.sin(f / 6) * 12, 0]} numero={96} valor={valor} /></Camada>
     </>
   );
 };
+const L18: CenaFC = ({ f, dur }) => <Multidao f={f} dur={dur} />;
 const L19: CenaFC = (p) => {
   const { f, dur } = p, fx = pal(p, "dois"), s = 1 + 0.16 * (f / dur);
   return (

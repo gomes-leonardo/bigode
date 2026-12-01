@@ -42,7 +42,7 @@ export const NumeroMotivo: React.FC<{ x: number; y: number; tam?: number; valor?
   );
 };
 /** carimbo "DIA N" (+ número opcional): entra batendo no quadro `em` */
-export const SeloDia: React.FC<{ n: number | string; x: number; y: number; f: number; em?: number; tam?: number; numero?: string; rot?: number; cor?: string; fundo?: string }> = ({ n, x, y, f, em = 0, tam = 96, numero, rot = -5, cor = N.tinta, fundo = N.papelL }) => {
+export const SeloDia: React.FC<{ n: number | string; x: number; y: number; f: number; em?: number; tam?: number; numero?: string; rot?: number; cor?: string; fundo?: string; corNumero?: string }> = ({ n, x, y, f, em = 0, tam = 96, numero, rot = -5, cor = N.tinta, fundo = N.papelL, corNumero = AMBAR }) => {
   const k = sobe(f, em, 6);
   if (f < em) return null;
   return (
@@ -50,7 +50,7 @@ export const SeloDia: React.FC<{ n: number | string; x: number; y: number; f: nu
       <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(-50%, -50%) rotate(${rot}deg) scale(${1.7 - 0.7 * k})`, opacity: 0.35 + 0.65 * k, whiteSpace: "nowrap", display: "flex", alignItems: "baseline", gap: tam * 0.26,
         fontFamily: FONTE_NANQUIM, fontWeight: 700, fontSize: tam, lineHeight: 1, color: cor, background: fundo, border: `${Math.max(5, tam * 0.07)}px solid ${cor}`, borderRadius: tam * 0.1, padding: `${tam * 0.14}px ${tam * 0.3}px ${tam * 0.2}px`, letterSpacing: tam * 0.03 }}>
         <span>DIA {n}</span>
-        {numero ? <><span style={{ opacity: 0.6 }}>·</span><span style={{ color: AMBAR, WebkitTextStroke: `${tam * 0.09}px ${cor}`, paintOrder: "stroke fill" }}>{numero}</span></> : null}
+        {numero ? <><span style={{ opacity: 0.6 }}>·</span><span style={{ color: corNumero, WebkitTextStroke: `${tam * 0.09}px ${cor}`, paintOrder: "stroke fill" }}>{numero}</span></> : null}
       </div>
     </div>
   );
@@ -59,6 +59,7 @@ export const SeloDia: React.FC<{ n: number | string; x: number; y: number; f: nu
 export const TextoTela: React.FC<{ texto: string; x: number; y: number; f: number; em?: number; tam?: number; cor?: string; fundo?: string; rot?: number }> = ({ texto, x, y, f, em = 0, tam = 84, cor = N.tinta, fundo = N.papelL, rot = 0 }) => {
   if (texto.trim().split(/\s+/).length > 6) throw new Error(`texto de tela com mais de 6 palavras: ${texto}`);
   if (f < em) return null;
+  if (measureText({ text: texto, fontFamily: FONTE_NANQUIM, fontWeight: "700", fontSize: tam, letterSpacing: "1px" }).width + tam > 1800) throw new Error(`texto de tela não cabe no quadro: ${texto}`);
   const k = sobe(f, em, 7);
   return (
     <div style={{ position: "absolute", left: x, top: y, width: 0, height: 0 }}>
@@ -72,6 +73,7 @@ export const TextoTela: React.FC<{ texto: string; x: number; y: number; f: numbe
 export const LegendaLonga: React.FC<{ cap: Capitulo; tam?: number; base?: number; larguraMax?: number }> = ({ cap, tam = 50, base = 1024, larguraMax = 1500 }) => {
   const f = useCurrentFrame(), t = f / FPS;
   const partes = React.useMemo(() => cap.linhas.flatMap((l, i) => {
+    if (l.mudo) return [];
     const prox = cap.linhas[i + 1]?.t0 ?? l.t1 + 0.3;
     return partesLegenda(l).map((p, k, a) => ({ ...p, id: l.id, t1: k === a.length - 1 ? Math.min(p.t1 + 0.15, prox - 0.04) : p.t1 }));
   }), [cap]);

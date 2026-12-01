@@ -16,3 +16,4 @@ export * from "./nanquim3d";
 export { Quesito, PecaSolta, QUESITO, maoDoQuesito, type QuesitoProps, type ExprQuesito, type VistaQuesito } from "./Quesito";
 export { tintaD, tintaCanvas, tintaLados, catmull as catmullTinta, type Pt, type OpTinta } from "./lib/tinta";
 export { Traco, SetaTinta } from "./Traco";
+export * from "./longo3d";

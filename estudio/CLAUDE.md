@@ -109,4 +109,6 @@ f. Antes do render final, gere 3 stills de prévia (frame 0, primeiro frame da r
    código o que falhar (texto fora da caixa, esfera sem luz/sombra, selo cobrindo legenda). Não conta como render.
    `python3 scripts/checar_kit.py <still> cx cy raio_px` confere lado iluminado × lado escuro da esfera.
 g. Continua valendo UM render final só (Regras de produção v2, itens 12–13).
+h. Todo vídeo novo usa Three.js (CenaEspaco/Planeta3D/@remotion/three) nos planos principais, frame 0 e revelação no
+   mínimo; 2D só para objetos de apoio e personagem.
 Render com 3D: `npx remotion still|render ... --gl=swangle` (o kit usa WebGL).

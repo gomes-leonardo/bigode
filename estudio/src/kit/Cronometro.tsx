@@ -24,6 +24,8 @@ export type CronometroProps = {
   tamanho?: number;
   /** contagem em trechos: [{t (s do vídeo), valor "m:ss"}] em ordem; substitui de/a (entre marcas é linear, como relógio) */
   marcas?: { t: number; valor: string }[];
+  /** posição livre (centro x, topo y) no lugar de `canto` — ex.: cronômetro grande ao lado de um objeto */
+  posicao?: { x: number; y: number };
 };
 
 const paraSeg = (s: string) => {
@@ -36,7 +38,7 @@ const formatar = (seg: number) => {
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 };
 
-export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de, a, canto = "sup-dir", cor = "#FFC83D", congelar, rebobinar, tamanho = 84, marcas }) => {
+export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de, a, canto = "sup-dir", cor = "#FFC83D", congelar, rebobinar, tamanho = 84, marcas, posicao }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -65,8 +67,8 @@ export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de
   const padX = 26, padY = 10;
   const w = larguraTexto - celula + doisPontos + padX * 2;
   const h = tamanho * 1.1 + padY * 2;
-  const y = SEGURO.y0 + 10;
-  const x = canto === "sup-dir" ? SEGURO.x1 - w : SEGURO.x0;
+  const y = posicao ? posicao.y : SEGURO.y0 + 10;
+  const x = posicao ? posicao.x - w / 2 : canto === "sup-dir" ? SEGURO.x1 - w : SEGURO.x0;
   checarCaixa("Cronometro", { x, y, w, h });
   // alinha à direita: menos dígitos de minuto → células vazias à esquerda
   const cheio = Math.max(formatar(s0).length, formatar(s1).length);

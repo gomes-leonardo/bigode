@@ -32,6 +32,7 @@ import { CapaDormir, FIM as FIM_DORMIR, VideoDormir } from "./video/dormir/Video
 import { CapaMandela, FIM as FIM_MANDELA, VideoMandela } from "./video/mandela/Video";
 import { ComposicoesKit } from "./kit/Referencias";
 import { CapaSol, FIM as FIM_SOL, VideoSol } from "./video/sol/Video";
+import { CapaBuraco, FIM as FIM_BURACO, VideoBuraco } from "./video/buraco/Video";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -88,5 +89,7 @@ export const RemotionRoot: React.FC = () => (
     <ComposicoesKit />
     <Composition id="SolExplodisse" component={VideoSol} durationInFrames={FIM_SOL} fps={30} width={1080} height={1920} />
     <Still id="SolCapa" component={CapaSol} width={1080} height={1920} />
+    <Composition id="BuracoJapao" component={VideoBuraco} durationInFrames={FIM_BURACO} fps={30} width={1080} height={1920} />
+    <Still id="BuracoCapa" component={CapaBuraco} width={1080} height={1920} />
   </>
 );

@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "texto": "Você cava um buraco até o outro lado e pula.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 1,
+  "texto": "Saindo de São Paulo, você não sai na China.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 2,
+  "texto": "Você sai no mar das Filipinas, perto de uma ilha japonesa.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 3,
+  "texto": "Você acelera sem parar, até passar de oito quilômetros por segundo.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 4,
+  "texto": "O cálculo antigo dizia quarenta e dois minutos.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 5,
+  "texto": "Ele chutava o planeta todo igual por dentro. Medindo de verdade, são trinta e oito.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 6,
+  "texto": "No meio, a gravidade vira do outro lado.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 7,
+  "texto": "Você freia e chega na boca do buraco parado.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 8,
+  "texto": "Se não se agarrar, você cai de volta.",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 250
+ },
+ {
+  "id": 9,
+  "texto": "Quanto tempo até alguém te pegar?",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "vol": "+0%",
+  "pausa_ms": 0
+ }
+]

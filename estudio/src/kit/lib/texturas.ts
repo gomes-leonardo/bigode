@@ -203,3 +203,106 @@ export const texturaHalo = (cor: string, w = 256): THREE.Texture => {
   ctx.fillRect(0, 0, w, w);
   return comoTextura(canvas);
 };
+
+// ---------- mapa da Terra (continentes aproximados à mão, lon/lat; sem download e sem licença de terceiros) ----------
+type Poly = [number, number][];
+export const CONTINENTES: Record<string, Poly> = {
+  americaSul: [[-80, 10], [-72, 12], [-62, 10], [-52, 5], [-50, 0], [-35, -6], [-39, -15], [-41, -22], [-48, -28], [-53, -34], [-58, -38], [-65, -42], [-68, -50], [-72, -54], [-75, -50], [-74, -40], [-72, -30], [-70, -18], [-76, -14], [-81, -5], [-80, 0], [-78, 6]],
+  americaNorte: [[-168, 66], [-156, 71], [-140, 70], [-125, 70], [-95, 72], [-80, 73], [-62, 62], [-56, 52], [-66, 45], [-70, 42], [-76, 35], [-81, 31], [-80, 25], [-84, 30], [-90, 29], [-97, 26], [-97, 20], [-92, 18], [-88, 15], [-83, 9], [-78, 8], [-80, 7], [-86, 12], [-92, 14], [-105, 20], [-112, 30], [-117, 32], [-124, 40], [-124, 48], [-133, 56], [-150, 60], [-160, 58], [-165, 62]],
+  groenlandia: [[-50, 60], [-42, 60], [-20, 70], [-18, 80], [-40, 83], [-60, 80], [-70, 76], [-55, 68]],
+  africa: [[-17, 15], [-17, 21], [-13, 28], [-6, 36], [10, 37], [20, 32], [32, 31], [35, 28], [43, 12], [51, 12], [44, -2], [40, -15], [35, -24], [27, -34], [20, -35], [17, -29], [12, -17], [13, -6], [9, 4], [-4, 5], [-12, 7]],
+  europa: [[-10, 36], [-9, 43], [-2, 44], [-5, 48], [0, 50], [5, 53], [8, 57], [10, 59], [5, 62], [15, 69], [25, 71], [40, 68], [45, 65], [60, 68], [60, 55], [50, 45], [40, 41], [28, 41], [26, 38], [20, 40], [15, 38], [12, 44], [6, 43], [3, 42], [0, 39], [-6, 37]],
+  reinoUnido: [[-6, 50], [1, 51], [2, 53], [-3, 58], [-6, 57], [-5, 53]],
+  asia: [[26, 40], [36, 36], [35, 32], [43, 13], [52, 16], [57, 23], [60, 25], [67, 25], [73, 20], [77, 8], [80, 15], [87, 22], [92, 22], [98, 16], [98, 8], [103, 1], [104, 10], [109, 12], [108, 20], [110, 21], [117, 23], [121, 30], [122, 37], [121, 40], [125, 40], [127, 38], [129, 35], [130, 42], [140, 48], [142, 54], [136, 55], [140, 60], [155, 60], [163, 62], [180, 66], [180, 70], [160, 71], [140, 73], [110, 77], [100, 78], [80, 73], [70, 73], [60, 69], [45, 65], [40, 68], [50, 45], [40, 41]],
+  japao: [[130, 31], [131, 34], [133, 35], [136, 35], [140, 36], [141, 38], [142, 41], [140, 41], [139, 38], [137, 37], [135, 34], [132, 33]],
+  hokkaido: [[140, 42], [143, 42], [145, 44], [142, 45], [140, 43]],
+  taiwan: [[120, 22], [121.5, 22], [122, 25], [121, 25.3], [120, 23.5]],
+  luzon: [[120, 14], [122, 14], [124, 13], [122, 18.5], [120.5, 18.5], [119.8, 16]],
+  mindanao: [[122, 10], [124, 10], [126, 7], [126, 9], [125, 11], [123, 12], [122, 11], [121, 7], [124, 6], [126, 6]],
+  okinawa: [[127.5, 26], [128.4, 26.9], [128.1, 27.1], [127.3, 26.3]],
+  borneo: [[109, 1], [111, -3], [116, -4], [118, 1], [117, 7], [115, 5]],
+  sumatra: [[95, 5], [98, 4], [106, -6], [104, -6], [100, -1]],
+  java: [[105, -6], [114, -8], [106, -7.5]],
+  novaGuine: [[131, -1], [141, -3], [150, -10], [141, -9], [137, -5]],
+  australia: [[114, -22], [122, -18], [130, -12], [137, -12], [142, -11], [146, -19], [153, -25], [150, -37], [141, -38], [135, -35], [129, -32], [116, -35], [114, -29]],
+  novaZelandia: [[172, -34], [178, -38], [174, -41], [167, -46], [170, -46], [174, -41]],
+  madagascar: [[44, -25], [49, -15], [50, -15], [47, -25]],
+};
+
+/** Terra com continentes de verdade (aproximados): equiretangular, u = (lon+180)/360, v = (90−lat)/180 */
+export const texturaTerraMapa = (seed = 5, w = 2048, h = 1024): Mapas => {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  const px = (lon: number, lat: number): [number, number] => [((lon + 180) / 360) * w, ((90 - lat) / 180) * h];
+  Object.values(CONTINENTES).forEach((p) => {
+    ctx.beginPath();
+    p.forEach(([lo, la], i) => (i ? ctx.lineTo(...px(lo, la)) : ctx.moveTo(...px(lo, la))));
+    ctx.closePath();
+    ctx.fill();
+  });
+  ctx.fillRect(0, px(0, -68)[1], w, h); // Antártida
+  const mascara = ctx.getImageData(0, 0, w, h).data;
+  const { fbm } = criarRuido(seed);
+  const oceano: RGB = hex("#0C3B78"), raso: RGB = hex("#1F6DB5"), verde: RGB = hex("#3D7A34"), seco: RGB = hex("#A48C5A"), gelo: RGB = hex("#EEF3F7");
+  const img = ctx.createImageData(w, h);
+  for (let j = 0; j < h; j++) {
+    const lat = 90 - (j / h) * 180;
+    const cl = Math.cos((lat * Math.PI) / 180), sl = Math.sin((lat * Math.PI) / 180);
+    for (let i = 0; i < w; i++) {
+      const k = (j * w + i) * 4;
+      const lon = (i / w) * 2 * Math.PI;
+      const x = cl * Math.cos(lon), z = cl * Math.sin(lon);
+      const n = fbm(x * 3 + 7, sl * 3, z * 3, 4);
+      let c: RGB;
+      if (mascara[k] > 127) {
+        const deserto = Math.abs(Math.abs(lat) - 24) < 9 ? 0.35 : 0;
+        c = Math.abs(lat) > 66 ? gelo : mix(verde, seco, smooth(0.42, 0.66, n + deserto));
+      } else {
+        c = Math.abs(lat) > 72 ? gelo : mix(oceano, raso, smooth(0.45, 0.75, n) * 0.5);
+      }
+      img.data[k] = c[0];
+      img.data[k + 1] = c[1];
+      img.data[k + 2] = c[2];
+      img.data[k + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const n2 = criarRuido(seed + 50);
+  const nuvens = pintar(w / 2, h / 2, (x, y, z) => [255, 255, 255, Math.round(smooth(0.6, 0.78, n2.fbm(x * 3, y * 6, z * 3, 5)) * 150)]);
+  return { mapa: comoTextura(canvas), nuvens: comoTextura(nuvens) };
+};
+
+/** rocha para paredes de túnel (repete nas duas direções) */
+export const texturaRocha = (seed = 17, w = 512, h = 512): THREE.Texture => {
+  const { fbm } = criarRuido(seed);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+  const img = ctx.createImageData(w, h);
+  const claro: RGB = hex("#8A7563"), escuro: RGB = hex("#3B3028");
+  for (let j = 0; j < h; j++) {
+    for (let i = 0; i < w; i++) {
+      // ruído sobre um toro → repete sem costura
+      const a = (i / w) * Math.PI * 2, b = (j / h) * Math.PI * 2;
+      const x = (2 + Math.cos(b)) * Math.cos(a), y = (2 + Math.cos(b)) * Math.sin(a), z = Math.sin(b);
+      const v = fbm(x * 1.6, y * 1.6, z * 1.6, 5);
+      const veio = Math.abs(Math.sin(z * 6 + v * 8)) < 0.08 ? 0.25 : 0;
+      const c = mix(escuro, claro, clamp01(smooth(0.3, 0.7, v) + veio));
+      const k = (j * w + i) * 4;
+      img.data[k] = c[0];
+      img.data[k + 1] = c[1];
+      img.data[k + 2] = c[2];
+      img.data[k + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = comoTextura(canvas);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+};

@@ -3,7 +3,7 @@
 import React from "react";
 import * as THREE from "three";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { texturaAnel, texturaGenerica, texturaHalo, texturaLua, texturaSaturno, texturaTerra, type Mapas } from "./lib/texturas";
+import { texturaAnel, texturaGenerica, texturaHalo, texturaLua, texturaSaturno, texturaTerra, texturaTerraMapa, type Mapas } from "./lib/texturas";
 
 export type TipoPlaneta = "sol" | "terra" | "lua" | "saturno" | "generico";
 export type Vec3 = [number, number, number];
@@ -30,7 +30,30 @@ export type Planeta3DProps = {
   volume?: number;
   /** Sol: 0 = normal, 1 = superfície e halo brancos (brasa) */
   branco?: number;
+  /** terra: continentes de verdade (aproximados) em vez de procedurais; necessário para `marcadores` fazerem sentido */
+  mapaReal?: boolean;
+  /** rotação absoluta em y (rad), no lugar de `girar`. Use rotacaoParaLongitude(lon) para virar um lugar para a câmera */
+  rotacao?: number;
+  /** pontos na superfície (lat/lon em graus), giram junto com o planeta */
+  marcadores?: Marcador[];
+  /** corte transversal: metade de trás da esfera + face do corte (z = 0, virada para a câmera) com as camadas */
+  corte?: boolean;
+  /** com `corte`: 0 = planeta de cor única por dentro, 1 = camadas (crosta, manto, núcleos) */
+  camadas?: number;
 };
+
+export type Marcador = { lat: number; lon: number; cor?: string; raio?: number; opacidade?: number; brilho?: number };
+
+/** rotação em y que põe a longitude `lon` virada para a câmera (+z) */
+export const rotacaoParaLongitude = (lon: number) => Math.PI / 2 - ((lon + 180) / 360) * Math.PI * 2;
+/** posição local (sem rotação) de lat/lon numa esfera de raio r — mesma convenção do SphereGeometry/textura */
+export const pontoNaEsfera = (lat: number, lon: number, r: number): Vec3 => {
+  const fi = ((lon + 180) / 360) * Math.PI * 2, te = ((90 - lat) * Math.PI) / 180;
+  return [-r * Math.cos(fi) * Math.sin(te), r * Math.cos(te), r * Math.sin(fi) * Math.sin(te)];
+};
+// camadas do corte: [raio relativo externo, cor] (de fora para dentro); cor única quando camadas = 0
+export const CAMADAS: [number, string][] = [[1, "#6E5B4C"], [0.975, "#B4532A"], [0.55, "#E08A2E"], [0.19, "#FFE08A"]];
+export const COR_UNICA = "#8C705C";
 
 const INCLINACAO: Record<TipoPlaneta, number> = { sol: 0.12, terra: 0.41, lua: 0.12, saturno: 0.47, generico: 0.2 };
 export const DIRECAO_LUZ_PADRAO: Vec3 = [-1, 0.55, 0.75];
@@ -81,16 +104,16 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-const useTexturas = (tipo: TipoPlaneta, cor: string, seed?: number): Mapas | null =>
+const useTexturas = (tipo: TipoPlaneta, cor: string, seed?: number, mapaReal = false): Mapas | null =>
   React.useMemo(() => {
     switch (tipo) {
-      case "terra": return texturaTerra(seed);
+      case "terra": return mapaReal ? texturaTerraMapa(seed) : texturaTerra(seed);
       case "lua": return texturaLua(seed);
       case "saturno": return texturaSaturno(seed);
       case "generico": return texturaGenerica(cor, seed);
       default: return null;
     }
-  }, [tipo, cor, seed]);
+  }, [tipo, cor, seed, mapaReal]);
 
 const Sol: React.FC<{ raio: number; cor: string; tempo: number; luz: Vec3; volume: number; segmentos: number; branco: number }> = ({ raio, cor, tempo, luz, volume, segmentos, branco }) => {
   const material = React.useMemo(
@@ -163,12 +186,17 @@ export const Planeta3D: React.FC<Planeta3DProps> = ({
   direcaoLuz = DIRECAO_LUZ_PADRAO,
   volume = 1,
   branco = 0,
+  mapaReal = false,
+  rotacao,
+  marcadores = [],
+  corte = false,
+  camadas = 1,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const tempo = frame / fps;
   const corBase = cor ?? (tipo === "sol" ? "#FDB813" : "#7C8CA6");
-  const mapas = useTexturas(tipo, corBase, seed);
+  const mapas = useTexturas(tipo, corBase, seed, mapaReal);
   const atmos = React.useMemo(
     () =>
       tipo === "terra"
@@ -181,9 +209,18 @@ export const Planeta3D: React.FC<Planeta3DProps> = ({
             blending: THREE.AdditiveBlending,
           })
         : null,
-    [tipo, direcaoLuz],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tipo, direcaoLuz.join(",")],
   );
-  const giro = (girar ?? (tipo === "sol" ? 0.05 : 0.12)) * tempo;
+  const giro = rotacao ?? (girar ?? (tipo === "sol" ? 0.05 : 0.12)) * tempo;
+  const meiaEsfera = React.useMemo(() => {
+    if (!corte) return null;
+    // metade de trás (z <= 0); o u da textura continua o do globo inteiro (0,5 → 1)
+    const g = new THREE.SphereGeometry(raio, 128, 96, Math.PI, Math.PI);
+    const uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setX(i, 0.5 + 0.5 * uv.getX(i));
+    return g;
+  }, [corte, raio]);
   const segmentos = 128;
   const intensidadeEmissiva = emissivo === true ? 0.6 : typeof emissivo === "number" ? emissivo : 0;
 
@@ -191,6 +228,36 @@ export const Planeta3D: React.FC<Planeta3DProps> = ({
     return (
       <group position={posicao}>
         <Sol raio={raio} cor={corBase} tempo={tempo} luz={direcaoLuz} volume={volume} segmentos={segmentos} branco={branco} />
+      </group>
+    );
+  }
+
+  const pontos = marcadores.map((m, i) => {
+    const r = m.raio ?? raio * 0.04;
+    return (
+      <mesh key={`m${i}`} position={pontoNaEsfera(m.lat, m.lon, raio * 1.004)}>
+        <sphereGeometry args={[r, 24, 24]} />
+        <meshStandardMaterial color={m.cor ?? "#FFFFFF"} emissive={m.cor ?? "#FFFFFF"} emissiveIntensity={m.brilho ?? 0.6} transparent opacity={m.opacidade ?? 1} depthWrite={false} />
+      </mesh>
+    );
+  });
+
+  if (corte && meiaEsfera) {
+    const mistura = (cor: string) => new THREE.Color(COR_UNICA).lerp(new THREE.Color(cor), Math.min(1, Math.max(0, camadas)));
+    return (
+      <group position={posicao}>
+        <mesh geometry={meiaEsfera} castShadow receiveShadow>
+          <meshStandardMaterial map={textura ?? mapas?.mapa} roughness={0.8} metalness={0} />
+        </mesh>
+        {CAMADAS.map(([rr, cor], i) => {
+          const interno = CAMADAS[i + 1]?.[0] ?? 0;
+          return (
+            <mesh key={i} position={[0, 0, 0.002 * (i + 1)]} receiveShadow>
+              <ringGeometry args={[raio * interno, raio * rr, 160, 1]} />
+              <meshStandardMaterial color={mistura(cor)} roughness={0.9} metalness={0} side={THREE.DoubleSide} emissive={i === CAMADAS.length - 1 ? mistura(cor) : "#000000"} emissiveIntensity={i === CAMADAS.length - 1 ? 0.35 * camadas : 0} />
+            </mesh>
+          );
+        })}
       </group>
     );
   }
@@ -221,6 +288,7 @@ export const Planeta3D: React.FC<Planeta3DProps> = ({
         </mesh>
       ) : null}
       {tipo === "saturno" ? <Anel raio={raio} /> : null}
+      {pontos.length ? <group rotation={[0, giro, 0]}>{pontos}</group> : null}
     </group>
   );
 };

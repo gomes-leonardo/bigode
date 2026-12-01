@@ -22,6 +22,11 @@ Todo texto é medido e lança erro se sair da área segura. Tempos SEMPRE de `li
 `Personagem2D` também tem `expressao` neutro/susto/riso/medo e `close` (cabeça+tronco ≥ 35% do quadro; erro se não der).
 `lib/densidade.ts`: `contarEventos(timeline, 10, voz.fim())` + `resumoDensidade()` → avisa (sem erro) janela < 8 eventos ou > 2 s parado.
 `SeloSegue` é discreto: marca de canto, sem botão vermelho, sem animação de clique, sem som próprio.
+`Planeta3D` terra: `mapaReal` (continentes de verdade), `rotacao` + `rotacaoParaLongitude(lon)`, `marcadores` [{lat, lon}],
+`corte` (metade de trás + face com camadas, virada para a câmera) e `camadas` 0 (cor única) → 1 (crosta, manto, núcleos).
+`Tunel3D` modo `corte` (túnel na face do globo cortado, `aceso` 0–1), `interno` (câmera dentro, `avanco` move a rocha)
+e `boca` (buraco com profundidade real; chão invisível com furo esconde o resto). `Cronometro posicao={{x, y}}`,
+`GanchoFrame0 de/fundoCaixa` (serve para textos de tela), `Personagem2D larguraClose` (close centrado em x 540).
 
 ## Exemplo
 

@@ -19,6 +19,8 @@ export type Personagem2DProps = {
   expressao?: Expressao;
   /** enquadra só cabeça e tronco (base do recorte em y) */
   close?: boolean;
+  /** close: largura do recorte em unidades (padrão 60; 52 cabe centrado em x 540 com altura 820) */
+  larguraClose?: number;
   /** espelha horizontalmente */
   espelhar?: boolean;
   /** checa se cabe na área segura (desligue para boneco que entra/sai de quadro) */
@@ -96,7 +98,7 @@ const Rosto: React.FC<{ expressao: Expressao; t: number }> = ({ expressao, t }) 
   }
 };
 
-export const Personagem2D: React.FC<Personagem2DProps> = ({ pose, cor = "#B5FF3B", x = 500, y, altura, espelhar = false, checar = true, expressao = "neutro", close = false }) => {
+export const Personagem2D: React.FC<Personagem2DProps> = ({ pose, cor = "#B5FF3B", x = 500, y, altura, espelhar = false, checar = true, expressao = "neutro", close = false, larguraClose = 60 }) => {
   const frame = useCurrentFrame();
   const { fps, height } = useVideoConfig();
   y = y ?? (close ? 1500 : 1400);
@@ -105,7 +107,7 @@ export const Personagem2D: React.FC<Personagem2DProps> = ({ pose, cor = "#B5FF3B
   // esqueleto em unidades de 100 = altura de pé (quadril em 0,0)
   const L = { tronco: 30, braco: 15, antebraco: 14, coxa: 19, canela: 19, cabeca: 8.5 };
   // close: recorte de 60×56 unidades (quadril na base); cabeça+tronco tem que ocupar ≥ 35% da altura do quadro
-  const CLOSE_W = 60, CLOSE_H = 56;
+  const CLOSE_W = larguraClose, CLOSE_H = 56;
   const cabecaTronco = L.tronco + 1.5 + L.cabeca * 2;
   if (close && (cabecaTronco * altura) / CLOSE_H < height * 0.35) {
     throw new Error(`[kit/Personagem2D] close: cabeça+tronco com ${Math.round((cabecaTronco * altura) / CLOSE_H)}px < 35% do quadro (${Math.ceil(height * 0.35)}px); aumente altura`);

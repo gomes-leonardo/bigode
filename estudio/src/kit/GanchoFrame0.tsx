@@ -15,10 +15,14 @@ export type GanchoFrame0Props = {
   y?: number;
   /** some a partir deste segundo (opcional) */
   ate?: number;
+  /** aparece a partir deste segundo (opcional; o gancho do frame 0 não usa). Serve para textos de tela do vídeo */
+  de?: number;
   tamanhoMax?: number;
   tamanhoMin?: number;
   /** cor das palavras sem destaque (padrão branco) */
   corBase?: string;
+  /** fundo da caixa (padrão PALETA.caixa); use mais opaco sobre fundo claro */
+  fundoCaixa?: string;
 };
 
 const PAD_X = 34, PAD_Y = 22, ENTRELINHA = 1.08, ESPACAMENTO = "-0.02em";
@@ -27,11 +31,11 @@ export const ehDestaque = (palavra: string) => {
   return letras.length >= 2 && letras === letras.toLocaleUpperCase("pt-BR") && letras !== letras.toLocaleLowerCase("pt-BR");
 };
 
-export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83D", y = 400, ate, tamanhoMax = 130, tamanhoMin = 90, corBase = PALETA.branco }) => {
+export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83D", y = 400, ate, de, tamanhoMax = 130, tamanhoMin = 90, corBase = PALETA.branco, fundoCaixa = PALETA.caixa }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  if (!pronto || (ate !== undefined && frame / fps >= ate)) return null;
+  if (!pronto || (ate !== undefined && frame / fps >= ate) || (de !== undefined && frame / fps < de)) return null;
   const palavras = texto.trim().split(/\s+/);
   const maxW = LARGURA_SEGURA - PAD_X * 2;
   // maior tamanho em que cabe em ≤ 2 linhas (fitText dá o teto de uma linha só)
@@ -61,7 +65,7 @@ export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83
         boxSizing: "border-box",
         padding: `${PAD_Y}px ${PAD_X}px`,
         borderRadius: 28,
-        background: PALETA.caixa,
+        background: fundoCaixa,
         fontFamily: FONTE_KIT,
         fontWeight: PESO_TITULO,
         fontSize: escolha.tam,

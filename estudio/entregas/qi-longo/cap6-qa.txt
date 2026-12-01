@@ -1,0 +1,5 @@
+QA qi-cap6.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_range=unknown r_frame_rate=30/1 duration=72.133333 nb_frames=2164 
+codec_name=aac sample_rate=48000 duration=72.149000 bit_rate=189375 
+freezedetect n=0.003 d=3: 0 ocorrência(s)
+59661142 bytes

@@ -131,11 +131,11 @@ const MesaBar: React.FC<{ c: Cam2; f: number; expr: Expr; prt: Expr; riso?: numb
     <Camada c={c} z={0.6}><Svg><Bloco pts={ret(-200, 560, 2400, 20)} cor={N.tintaL} seed="rodape" w={3} />{[180, 1560].map((x) => <Bloco key={x} pts={ret(x, 180, 200, 250)} cor={N.papelL} seed={`qd${x}`} hach={{ op: 0.22 }} />)}</Svg></Camada>
     <Camada c={c}>
       <Svg><LuzJanela pts={[[880, 196], [1040, 196], [1560, 780], [360, 780]]} k={0.75} /></Svg>
-      {AMIGOS.map((a, i) => <Boneco key={i} x={a.x} y={840 - riso * Math.abs(Math.sin(f / 4 + i * 1.3)) * 12} esc={1.1} busto cab={a.cab} expr={expr} cabRot={riso * Math.sin(f / 4 + i) * 6} bE={[10, -50]} bD={[10 + brinde * 110, -50 + brinde * 30]} frenteD={brinde > 0.3} />)}
-      <Boneco x={960} y={840 - (prt === "forcado" ? riso * Math.abs(Math.sin(f / 4.6)) * 7 : 0)} esc={1.1} busto expr={prt} bE={[10, -50]} bD={[10 + brinde * 100, -50 + brinde * 30]} frenteD={brinde > 0.3} numero={110} />
+      {AMIGOS.map((a, i) => <Boneco key={i} x={a.x} y={840 - riso * Math.abs(Math.sin(f / 4 + i * 1.3)) * 12} esc={1.1} busto cab={a.cab} expr={expr} cabRot={riso * Math.sin(f / 4 + i) * 6} bE={[10, -50]} bD={[10 + brinde * 5, -50 - brinde * 90]} frenteD={brinde > 0.3} />)}
+      <Boneco x={960} y={840 - (prt === "forcado" ? riso * Math.abs(Math.sin(f / 4.6)) * 7 : 0)} esc={1.1} busto expr={prt} bE={[10, -50]} bD={[10 + brinde * 5, -50 - brinde * 90]} frenteD={brinde > 0.3} numero={110} />
       <Svg>
         <Mesa x={240} y={770} w={1440} h={340} seed="bar" />
-        {[400, 680, 960, 1240, 1520].map((x, i) => <Copo key={i} x={x + 70} y={770 - brinde * 150} seed={`cp${i}`} nivel={0.4 + (i % 3) * 0.2} />)}
+        {[400, 680, 960, 1240, 1520].map((x, i) => <Copo key={i} x={x + 70 - brinde * 40} y={770 - brinde * 125} seed={`cp${i}`} nivel={0.4 + (i % 3) * 0.2} />)}
         <Bloco pts={[[-22, 0], [-22, -90], [-9, -112], [-9, -150], [9, -150], [9, -112], [22, -90], [22, 0]].map(([x, y]) => [x + 830, y + 770] as Pt)} cor={N.tintaL} seed="garrafa" />
         <Pena pts={[[960, -80], [960, 120]]} w={7} seed="fio" vivo={false} /><Bloco pts={[[900, 120], [1020, 120], [1060, 200], [860, 200]]} cor={N.tintaL} seed="lust" /><Bloco pts={elipse(960, 206, 34, 20)} cor={AMBAR_L} corTraco={AMBAR_S} seed="lamp" suave />
       </Svg>

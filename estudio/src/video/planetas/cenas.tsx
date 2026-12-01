@@ -16,7 +16,7 @@ const c01 = (x: number) => Math.min(1, Math.max(0, x));
 const rampa = (t: number, a: number, b: number, e: (x: number) => number = EASE_IN_OUT) => e(c01((t - a) / (b - a)));
 /** zoom-punch: sobe em 4 quadros e relaxa */
 const punch = (t: number, em: number, fica = 0.35) => (t < em ? 0 : t < em + 4 / FPS ? EASE_OUT_EXPO((t - em) / (4 / FPS)) : 1 - (1 - fica) * rampa(t, em + 4 / FPS, em + 0.6));
-const fovP = (fov: number, e: number) => (2 * Math.atan(Math.tan((fov * Math.PI) / 360) / (1 + 0.12 * e)) * 360) / Math.PI;
+const fovP = (fov: number, e: number) => (2 * Math.atan(Math.tan((fov * Math.PI) / 360) / (1 + 0.12 * e)) * 180) / Math.PI;
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const mixCor = (a: string, b: string, k: number) => { const h = (s: string, i: number) => parseInt(s.slice(1 + i * 2, 3 + i * 2), 16); return "#" + [0, 1, 2].map((i) => Math.round(mix(h(a, i), h(b, i), c01(k))).toString(16).padStart(2, "0")).join(""); };
 const U = 0.0042; // unidades de cena por px do rig (astronauta ≈ 3,3 de altura)
@@ -51,19 +51,19 @@ const TiraCapacete: React.FC<{ t: number; de: number; x: number; y: number; esc:
 
 // ---------- frame 0 / L1 / L17: os quatro astros em fila ----------
 const FILA: { tipo: TipoAstro; lua: TipoAstro; pos: Vec3; r: number }[] = [
-  { tipo: "lua", lua: "luaIo", pos: [-4.7, 4.4, -6], r: 1.2 }, { tipo: "marte", lua: "luaEuropa", pos: [-1.7, 5.4, -10], r: 1.65 },
-  { tipo: "venus", lua: "luaTita", pos: [2.3, 6.3, -15], r: 2.3 }, { tipo: "jupiter", lua: "luaCalisto", pos: [9.2, 8.6, -27], r: 6.2 },
+  { tipo: "lua", lua: "luaIo", pos: [-6.8, 4.2, -6], r: 1.25 }, { tipo: "marte", lua: "luaEuropa", pos: [-3.7, 5.7, -10], r: 1.7 },
+  { tipo: "venus", lua: "luaTita", pos: [4.9, 5.6, -15], r: 2.2 }, { tipo: "jupiter", lua: "luaCalisto", pos: [12.2, 9.4, -27], r: 6.0 },
 ];
-const camFila = (k: number, e: number): Cam => camOrbita({ centro: [0.6, 2.4, -9], dist: 25 - 1.8 * k, giro: -0.1 + 0.13 * k, elev: -0.03, fov: fovP(30, e) });
+const camFila = (k: number, e: number): Cam => camOrbita({ centro: [0.6, 2.4, -9], dist: 62 - 3 * k, giro: -0.1 + 0.13 * k, elev: -0.03, fov: fovP(30, e), deslocPx: [-40, -150] });
 const Fila: React.FC<{ luas?: boolean; aceso: (i: number) => number; giro: number }> = ({ luas, aceso, giro }) => (<>{FILA.map((a, i) => <AstroNanquim key={i} tipo={luas ? a.lua : a.tipo} raio={a.r} pos={a.pos} giro={giro * (1 + i * 0.2) + i} aceso={aceso(i)} />)}</>);
-const AX = 540, AY = 1130;
+const AX = 540, AY = 1150, AE = 1.3;
 export const P01: React.FC = () => {
   const t = useT(), e = punch(t, M.capacete, 0.6), solta = rampa(t, M.planeta, PLANOS.p02, EASE_OUT_EXPO), boia = Math.sin(t * 2.1) * 9;
   return (
     <Cena cam={camFila(t / PLANOS.p02, e)} sobre={
-      <div style={{ position: "absolute", inset: 0, transformOrigin: `${AX + 140}px ${AY - 120}px`, transform: `scale(${1 + 0.1 * e})` }}>
-        <Astronauta x={AX} y={AY + boia} escala={1} expr={t < M.capacete ? "neutro" : "determinacao"} {...SOLTO} bD={FECHO} bE={par([14, 10], [30, 160], solta)} corpo={-2 + Math.sin(t * 1.3) * 1.5} capacete={solta <= 0} />
-        {solta > 0 ? <CapaceteSolto x={AX + 10 * solta} y={AY + boia - 130 - 26 * solta} escala={1} rot={-9 * solta} /> : null}
+      <div style={{ position: "absolute", inset: 0, transformOrigin: `${AX + 180}px ${AY - 150}px`, transform: `scale(${1 + 0.1 * e})` }}>
+        <Astronauta x={AX} y={AY + boia} escala={AE} expr={t < M.capacete ? "neutro" : "determinacao"} {...SOLTO} bD={FECHO} bE={par([14, 10], [30, 160], solta)} corpo={-2 + Math.sin(t * 1.3) * 1.5} capacete={solta <= 0} />
+        {solta > 0 ? <CapaceteSolto x={AX + 10 * solta} y={AY + boia - 130 * AE - 30 * solta} escala={AE} rot={-9 * solta} /> : null}
       </div>}>
       <Fila giro={t * 0.25} aceso={(i) => 0.42 + 0.58 * rampa(t, M.capacete + i * 0.08, M.capacete + i * 0.08 + 0.14, EASE_OUT_EXPO)} />
     </Cena>
@@ -72,7 +72,7 @@ export const P01: React.FC = () => {
 export const P17: React.FC = () => {
   const t = useT(), k = rampa(t, PLANOS.p17, DURACAO / FPS, Easing.out(Easing.quad)), boia = Math.sin(t * 2.1) * 9;
   return (
-    <Cena cam={camFila(0.12 * (1 - k), 0)} sobre={<Astronauta x={AX} y={AY + boia * (1 - k)} escala={1} expr="confusao" {...SOLTO} bD={[-22, -30]} capacete={false} capaceteNaMao="D" corpo={-2 * (1 - k)} />}>
+    <Cena cam={camFila(0.12 * (1 - k), 0)} sobre={<Astronauta x={AX} y={AY + boia * (1 - k)} escala={AE} expr="confusao" {...SOLTO} bD={[-95, -10]} capacete={false} capaceteNaMao="D" corpo={-2 * (1 - k)} />}>
       <Fila luas giro={t * 0.25} aceso={(i) => 0.5 + 0.5 * rampa(t, M.luas + i * 0.03, M.luas + i * 0.03 + 0.12, EASE_OUT_EXPO)} />
     </Cena>
   );
@@ -83,7 +83,7 @@ const Estrelas: React.FC = () => (<Svg>{Array.from({ length: 46 }, (_, k) => <ci
 const A0: Vec3 = [0, CHAO_AO_TRONCO, 0];
 export const P02: React.FC = () => {
   const t = useT(), k = rampa(t, PLANOS.p02, PLANOS.p03, (x) => x), e = punch(t, M.explode);
-  const cam = camOrbita({ centro: [0, 1.75, 0], dist: 11.6 - 1.4 * k, giro: -0.34 + 0.4 * k, elev: 0.1, fov: fovP(30, e), deslocPx: [0, -60] }), p = projetar(cam, A0), esc = p.ppu * U * (1 + 0.035 * Math.sin(c01((t - M.explode) / 0.5) * Math.PI));
+  const cam = camOrbita({ centro: [0, 1.75, 0], dist: 12.8 - 1 * k, giro: -0.34 + 0.4 * k, elev: 0.1, fov: fovP(30, e), deslocPx: [0, -60] }), p = projetar(cam, A0), esc = p.ppu * U * (1 + 0.035 * Math.sin(c01((t - M.explode) / 0.5) * Math.PI));
   return (
     <Cena cam={cam} fundo={N.tintaS} luz={[-0.7, 0.6, 0.4]} atras={<Estrelas />} sobre={<>
       <TiraCapacete t={t} de={M.semAr} x={p.x} y={p.y} esc={esc} expr="determinacao" depois={t < M.explode ? "espanto" : "confusao"} />
@@ -95,13 +95,13 @@ export const P02: React.FC = () => {
 };
 export const P03: React.FC = () => {
   const t = useT(), k = rampa(t, PLANOS.p03, PLANOS.p04, (x) => x), z = rampa(t, M.zero, M.zero + 0.5, EASE_OUT_EXPO), n = contador(t);
-  const cam = camOrbita({ centro: [0, 1.75 + 0.5 * z, 0], dist: 10.2 - 0.8 * k, giro: 0.42 + 0.3 * k, elev: 0.12, deslocPx: [-150, -60] }), p = projetar(cam, [0, CHAO_AO_TRONCO + 0.55 * z, 0]), g = (a: [number, number], b: [number, number]) => par(a, b, z);
+  const cam = camOrbita({ centro: [0, 1.75 + 0.5 * z, 0], dist: 13 - 0.7 * k, giro: 0.42 + 0.3 * k, elev: 0.12, deslocPx: [-150, -40] }), p = projetar(cam, [0, CHAO_AO_TRONCO + 0.55 * z, 0]), g = (a: [number, number], b: [number, number]) => par(a, b, z);
   return (
     <Cena cam={cam} fundo={N.tintaS} luz={[-0.7, 0.6, 0.4]} atras={<Estrelas />} sobre={<>
       <Astronauta x={p.x} y={p.y} escala={p.ppu * U} expr={z > 0.2 ? "alivio" : n < 6 ? "medo" : "confusao"} bE={g([14, 10], MOLE.bE!)} bD={g([-22, -30], MOLE.bD!)} pE={g([6, 4], MOLE.pE!)} pD={g([-6, -4], MOLE.pD!)} corpo={15 * z + Math.sin(t * 2) * 2 * z} cab={10 * z} capacete={false} capaceteNaMao={z > 0.05 ? null : "D"} />
       {z > 0.05 ? <CapaceteSolto x={p.x + 190 + 60 * z} y={p.y + 250 - 330 * z} escala={p.ppu * U} rot={22 + 60 * z} /> : null}
       {t >= M.desmaia && t < M.zero + 0.16 ? (
-        <div style={{ position: "absolute", left: 70, top: 640, width: 300, height: 300, display: "flex", alignItems: "center", justifyContent: "center", background: N.papel, border: `10px solid ${N.tinta}`, borderRadius: 150, fontFamily: FONTE_NANQUIM, fontWeight: 700, fontSize: 190, color: n <= 5 ? N.ferrugem : N.tinta, transform: `scale(${1 + 0.05 * (1 - ((t * 15) / (M.zero - T(3))) % 1)}) rotate(-3deg)` }}>{n}</div>
+        <div style={{ position: "absolute", left: 50, top: 390, width: 250, height: 250, display: "flex", alignItems: "center", justifyContent: "center", background: N.papel, border: `10px solid ${N.tinta}`, borderRadius: 125, fontFamily: FONTE_NANQUIM, fontWeight: 700, fontSize: 160, color: n <= 5 ? N.ferrugem : N.tinta, transform: `scale(${1 + 0.05 * (1 - ((t * 15) / (M.zero - T(3))) % 1)}) rotate(-3deg)` }}>{n}</div>
       ) : null}
     </>}>
       <SoloNanquim tema="lua" />
@@ -117,7 +117,7 @@ export const P04: React.FC = () => {
     <AbsoluteFill style={{ background: "#E6CDA4" }}>
       <AbsoluteFill style={{ transformOrigin: "540px 1080px", transform: `scale(${s})` }}><Svg>
         {Array.from({ length: 40 }, (_, i) => <Traco key={i} pts={[[40 + ((i * 137) % 1000), 300 + ((i * 251) % 1400)], [52 + ((i * 137) % 1000), 330 + ((i * 251) % 1400)]]} w={3} seed={`pl${i}`} cor={N.tintaL} opacidade={0.3} />)}
-        <Traco pts={[[430, 560], [400, 700], [470, 760]]} w={12} seed="nariz" /><Traco pts={[[650, 560], [680, 700], [610, 760]]} w={12} seed="nariz2" />
+        <Traco pts={[[450, 700], [490, 750], [540, 762], [590, 750], [630, 700]]} w={11} seed="nariz" />
         <path d={poli(boca)} fill={N.tintaS} /><path d={`M${boca.map((p) => p.join(" ")).join("L")}Z`} fill="none" />
         <path d="M250 930 Q540 880 830 930 L800 985 Q540 950 280 985 Z" fill={N.papelL} stroke={N.tinta} strokeWidth={7} />{[400, 540, 680].map((x) => <line key={x} x1={x} y1={915} x2={x} y2={968} stroke={N.tinta} strokeWidth={5} />)}
         <path d={poli(lingua)} fill={N.ferrugemL} stroke={N.tinta} strokeWidth={8} strokeLinejoin="round" /><Traco pts={[[540, 1000], [544, 1100], [540, 1180 + 60 * abre]]} w={7} seed="lingua" cor={N.ferrugemS} />
@@ -148,7 +148,7 @@ export const P05: React.FC = () => {
           </Svg>
           <div style={{ position: "absolute", left: -90, top: -400, width: 1080, height: 1920 }}><Astronauta x={610 + 70 * cai} y={1010 + 120 * cai} escala={0.62} expr={cai > 0.1 ? "medo" : "neutro"} bE={par([14, 10], [70, 30], cai)} bD={par([-14, -10], [-120, -20], cai)} pE={par([6, 4], [30, -10], cai)} pD={par([-6, -4], [-40, 30], cai)} corpo={62 * cai} /></div>
         </div>
-        {t >= M.ano ? <div style={{ position: "absolute", left: 560, top: 1340, padding: "6px 26px 12px", fontFamily: FONTE_NANQUIM, fontWeight: 700, fontSize: 84, color: N.ferrugemS, border: `8px solid ${N.ferrugemS}`, borderRadius: 10, background: N.papelL, transform: `rotate(-7deg) scale(${1.6 - 0.6 * rampa(t, M.ano, M.ano + 0.16, EASE_OUT_EXPO)})` }}>NASA · 1966</div> : null}
+        {t >= M.ano ? <div style={{ position: "absolute", left: 120, top: 420, padding: "6px 26px 12px", fontFamily: FONTE_NANQUIM, fontWeight: 700, fontSize: 84, color: N.ferrugemS, border: `8px solid ${N.ferrugemS}`, borderRadius: 10, background: N.papelL, transform: `rotate(-7deg) scale(${1.6 - 0.6 * rampa(t, M.ano, M.ano + 0.16, EASE_OUT_EXPO)})` }}>NASA · 1966</div> : null}
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -159,8 +159,8 @@ const CEU_MARTE = "#E9C79A";
 const SolMarte: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => (<Svg><path d={poli(circ(x, y, r * 1.5, 28))} fill={N.papelL} opacity={0.5} /><path d={poli(circ(x, y, r, 28))} fill={N.papelL} stroke={N.ferrugemS} strokeWidth={6} /></Svg>);
 export const P06: React.FC = () => {
   const t = useT(), perto = t >= M.onde, k = perto ? rampa(t, M.onde, PLANOS.p07, (x) => x) : rampa(t, PLANOS.p06, M.onde, (x) => x), anda = Math.sin(t * 9) * rampa(t, M.caminhar - 0.1, M.caminhar + 0.1);
-  const cam = perto ? camOrbita({ centro: [0, 1.75, 0], dist: 11.4 - 1 * k, giro: 0.26 - 0.2 * k, elev: 0.09, deslocPx: [0, -60] }) : camOrbita({ centro: [0, 2.4, -6], dist: 34 - 4 * k, giro: -0.3 + 0.24 * k, elev: 0.16 });
-  const A: Vec3 = perto ? A0 : [0.9, CHAO_AO_TRONCO, 4.4 - 3 * k], p = projetar(cam, A), sol = projetar(cam, [-16, 9, -80]);
+  const cam = perto ? camOrbita({ centro: [0, 1.75, 0], dist: 12.6 - 0.8 * k, giro: 0.26 - 0.2 * k, elev: 0.09, deslocPx: [0, -60] }) : camOrbita({ centro: [0, 2.4, -6], dist: 34 - 4 * k, giro: -0.3 + 0.24 * k, elev: 0.16 });
+  const A: Vec3 = perto ? A0 : [0.9, CHAO_AO_TRONCO, 4.4 - 3 * k], p = projetar(cam, A), sol = projetar(cam, perto ? [-16, 9, -80] : [-5, 7.5, -80]);
   return (
     <Cena cam={cam} fundo={CEU_MARTE} luz={[-0.5, 0.45, -0.6]} atras={<SolMarte x={sol.x} y={sol.y} r={perto ? 90 : 60} />} sobre={
       <Astronauta x={p.x} y={p.y - Math.abs(anda) * 10 * p.ppu * U} escala={p.ppu * U} expr={perto ? "alegria" : "neutro"} bE={[14 + anda * 20, 10]} bD={[-14 + anda * 20, -10]} pE={[anda * 24 * (perto ? 1 : 0.6) + (perto ? 0 : Math.sin(t * 8) * 14), 4]} pD={[-anda * 24 - (perto ? 0 : Math.sin(t * 8) * 14), -4]} />}>
@@ -170,7 +170,7 @@ export const P06: React.FC = () => {
 };
 export const P07: React.FC = () => {
   const t = useT(), k = rampa(t, PLANOS.p07, PLANOS.p08, (x) => x), foge = rampa(t, M.cem + 0.2, M.fino + 0.3, EASE_OUT_EXPO);
-  const cam = camOrbita({ centro: [0, 1.75, 0], dist: 10.2 - 0.8 * k, giro: -0.1 - 0.26 * k, elev: 0.1, deslocPx: [0, -60] }), p = projetar(cam, A0), sol = projetar(cam, [-16, 9, -80]);
+  const cam = camOrbita({ centro: [0, 1.75, 0], dist: 12.4 - 0.8 * k, giro: -0.1 - 0.26 * k, elev: 0.1, deslocPx: [0, -60] }), p = projetar(cam, A0), sol = projetar(cam, [-16, 9, -80]);
   return (
     <Cena cam={cam} fundo={CEU_MARTE} luz={[-0.5, 0.45, -0.6]} atras={<SolMarte x={sol.x} y={sol.y} r={90} />} sobre={<>
       <TiraCapacete t={t} de={M.cem} x={p.x} y={p.y} esc={p.ppu * U} expr="alegria" depois={t < M.fino ? "espanto" : "medo"} />
@@ -196,7 +196,7 @@ export const P08: React.FC = () => {
 const CEU_VENUS = "#E3BE6A";
 export const P09: React.FC = () => {
   const t = useT(), k = rampa(t, PLANOS.p09, PLANOS.p10, (x) => x), div = rampa(t, M.dois, M.dois + 0.2, EASE_OUT_EXPO), aperta = rampa(t, M.tempo9 - 0.2, M.tempo9 + 0.15, EASE_OUT_EXPO);
-  const cam = camOrbita({ centro: [0, 0, 0], dist: 15 - 2 * k, giro: -0.2 + 0.3 * k, elev: 0.2, deslocPx: [0, -220] }), p = projetar(cam, [0, 0, 0]);
+  const cam = camOrbita({ centro: [0, 0, 0], dist: 21 - 2 * k, giro: -0.2 + 0.3 * k, elev: 0.2, deslocPx: [0, -200] }), p = projetar(cam, [0, 0, 0]);
   return (
     <Cena cam={cam} fundo={CEU_VENUS} luz={[0.2, 0.9, 0.4]} sobre={<>
       {div > 0 ? <>
@@ -216,7 +216,7 @@ export const P09: React.FC = () => {
 const V0: Vec3 = [0, 0, 0];
 export const P10: React.FC = () => {
   const t = useT(), k = rampa(t, PLANOS.p10, PLANOS.p11, (x) => x), e = punch(t, M.chumbo, 0.9), larga = rampa(t, PLANOS.p10, PLANOS.p10 + 0.15, Easing.in(Easing.quad));
-  const cam = camOrbita({ centro: [0, 0.3, 0], dist: 7.6 - 2.4 * rampa(t, M.chumbo, M.chumbo + 0.14, EASE_OUT_EXPO) - 0.5 * k, giro: -0.5 + 0.5 * k, elev: 0.34, fov: fovP(30, e) });
+  const cam = camOrbita({ centro: [0, 0.3, 0], dist: 15 - 5 * rampa(t, M.chumbo, M.chumbo + 0.14, EASE_OUT_EXPO) - 0.8 * k, giro: -0.5 + 0.5 * k, elev: 0.34, fov: fovP(30, e) });
   return (
     <Cena cam={cam} fundo={CEU_VENUS} luz={[0.3, 0.8, 0.5]} sobre={<Svg>{[0, 1, 2, 3].map((i) => { const y = 1240 - ((t * 200 + i * 130) % 420); return <Traco key={i} pts={[[300 + i * 160, y], [326 + i * 160, y - 44], [290 + i * 160, y - 90]]} w={8} seed={`cal10${i}`} cor={N.papelL} opacidade={0.55} />; })}</Svg>}>
       <SoloNanquim tema="venus" /><ChumboNanquim derrete={rampa(t, M.chao10 + 0.1, PLANOS.p11 - 0.05, Easing.inOut(Easing.quad))} pos={[V0[0], 1.6 * (1 - larga), V0[2]]} esc={1.25} />
@@ -225,18 +225,18 @@ export const P10: React.FC = () => {
 };
 export const P11: React.FC = () => {
   const t = useT(), k = rampa(t, PLANOS.p11, PLANOS.p12, (x) => x), a = rampa(t, M.esmaga, M.esmaga + 0.4, EASE_OUT_EXPO), a2 = rampa(t, M.novecentos, M.agua, EASE_IN_OUT), f = fundura(t);
-  const cam = camOrbita({ centro: [0, 1.75, 0], dist: 10.6 - 0.8 * k, giro: 0.3 - 0.3 * k, elev: 0.1, deslocPx: [90, -60] }), p = projetar(cam, A0), esc = p.ppu * U, sx = 1 - 0.3 * a - 0.12 * a2, sy = 1 - 0.14 * a - 0.14 * a2, treme = a > 0 ? Math.sin(t * 40) * 3 * (1 - a2 * 0.6) : 0;
-  const R = { x: 96, y0: 600, y1: 1120 };
+  const cam = camOrbita({ centro: [0, 1.75, 0], dist: 12.2 - 0.8 * k, giro: 0.3 - 0.3 * k, elev: 0.1, deslocPx: [110, -60] }), p = projetar(cam, A0), esc = p.ppu * U, sx = 1 - 0.3 * a - 0.12 * a2, sy = 1 - 0.14 * a - 0.14 * a2, treme = a > 0 ? Math.sin(t * 40) * 3 * (1 - a2 * 0.6) : 0;
+  const R = { x: 110, y0: 520, y1: 1130 };
   return (
     <Cena cam={cam} fundo={mixCor(CEU_VENUS, "#B98A3E", a)} luz={[0.3, 0.8, 0.5]} sobre={<>
       <div style={{ position: "absolute", inset: 0, transformOrigin: `${p.x}px ${p.y + 295 * esc}px`, transform: `translateX(${treme}px) scale(${sx}, ${sy})` }}><Astronauta x={p.x} y={p.y} escala={esc} expr={a > 0 ? "medo" : "determinacao"} bE={par([14, 10], [-8, -20], a)} bD={par([-14, -10], [8, 20], a)} pE={par([6, 4], [-4, 8], a)} pD={par([-6, -4], [4, -8], a)} cab={Math.sin(t * 30) * 2 * a} /></div>
       <Svg>
         {a > 0 ? [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const ang = (i / 8) * Math.PI * 2 + 0.2, r1 = 520 - 90 * a - 40 * a2 + Math.sin(t * 9 + i) * 10, x = p.x + Math.cos(ang) * r1, y = p.y - 120 + Math.sin(ang) * r1 * 1.25; return <g key={i} transform={`rotate(${(ang * 180) / Math.PI + 180} ${x} ${y})`}><Traco pts={[[x - 80, y], [x, y]]} w={14} seed={`es${i}`} cor={N.papelL} /><Traco pts={[[x - 30, y - 26], [x + 4, y], [x - 30, y + 26]]} w={14} seed={`esb${i}`} cor={N.papelL} /></g>; }) : null}
         {a > 0.3 ? [0, 1, 2, 3].map((i) => <Traco key={i} pts={[[p.x - 150 * sx + i * 90 * sx, p.y - 200 + i * 130], [p.x - 110 * sx + i * 90 * sx, p.y - 150 + i * 130], [p.x - 160 * sx + i * 90 * sx, p.y - 100 + i * 130]]} w={7} seed={`am${i}`} opacidade={0.8} />) : null}
-        <path d={`M${R.x - 36} ${R.y0 - 8} H${R.x + 36} V${R.y1 + 8} H${R.x - 36} Z`} fill={N.papel} stroke={N.tinta} strokeWidth={8} />
-        <rect x={R.x - 30} y={R.y0} width={60} height={(R.y1 - R.y0) * f} fill={N.petroleo} />
-        {[0, 300, 600, 900].map((m) => { const y = R.y0 + ((R.y1 - R.y0) * m) / 900; return <g key={m}><line x1={R.x + 36} y1={y} x2={R.x + 64} y2={y} stroke={N.tinta} strokeWidth={7} /><Letra x={R.x + 74} y={y + 16} tam={46} cor={f >= m / 900 - 0.01 ? N.ocre : N.papelL} borda={N.tinta} ancora="start">{m}</Letra></g>; })}
-        <Letra x={R.x + 20} y={R.y1 + 74} tam={48} cor={N.papelL} borda={N.tinta}>m de água</Letra>
+        <path d={`M${R.x - 44} ${R.y0 - 8} H${R.x + 44} V${R.y1 + 8} H${R.x - 44} Z`} fill={N.papel} stroke={N.tinta} strokeWidth={8} />
+        <rect x={R.x - 38} y={R.y0} width={76} height={(R.y1 - R.y0) * f} fill={N.petroleo} />
+        {[0, 300, 600, 900].map((m) => { const y = R.y0 + ((R.y1 - R.y0) * m) / 900; return <g key={m}><line x1={R.x + 44} y1={y} x2={R.x + 68} y2={y} stroke={N.tinta} strokeWidth={7} /><Letra x={R.x + 76} y={y + 20} tam={62} cor={f >= m / 900 - 0.01 ? N.ocre : N.papelL} borda={N.tinta} ancora="start">{m}</Letra></g>; })}
+        <Letra x={R.x + 60} y={R.y1 + 84} tam={56} cor={N.papelL} borda={N.tinta}>m de água</Letra>
         <Traco pts={[[R.x - 60, R.y0 + (R.y1 - R.y0) * f], [R.x - 40, R.y0 + (R.y1 - R.y0) * f]]} w={12} seed="marca11" cor={N.ocre} />
       </Svg>
     </>}>
@@ -257,7 +257,7 @@ export const P12: React.FC = () => {
   const cam = camOrbita({ centro: [0, 0.3, 0], dist, giro: -0.12 + 0.2 * k, elev: 0.02 + 0.06 * sai }), p = projetar(cam, [0, 0, 0]);
   return (
     <Cena cam={cam} fundo={N.tintaS} luz={[-0.6, 0.5, 0.6]} sobre={<Astronauta x={p.x} y={p.y + Math.sin(t * 2) * 6} escala={p.ppu * U} expr="espanto" {...SOLTO} corpo={-4 + 8 * k} />}>
-      <AstroNanquim tipo="jupiter" raio={360} pos={[90, -60, -460]} giro={0.6 + t * 0.02} inclinacao={0.08} contorno={0} />
+      <AstroNanquim tipo="jupiter" raio={230} pos={[50, -30, -340]} giro={0.6 + t * 0.02} inclinacao={0.08} contorno={0} />
     </Cena>
   );
 };
@@ -302,7 +302,7 @@ export const P15: React.FC = () => {
 };
 export const P16: React.FC = () => {
   const t = useT(), fim = fimDoPlano("p16"), k = rampa(t, PLANOS.p16, fim, (x) => x), chega = rampa(t, PLANOS.p16, M.boiando, EASE_OUT_EXPO), orb = rampa(t, M.boiando, fim, Easing.inOut(Easing.quad)), e = punch(t, M.sempre, 0.7), v = velocidade(t);
-  const c = camada(5), cam = camOrbita({ centro: [0, 0.2, 0], dist: 12 - 3.6 * chega, giro: 0.45 + 1.05 * orb, elev: 0.16 - 0.1 * orb, fov: fovP(30, e), deslocPx: [0, -90] }), p = projetar(cam, [0, 0, 0]);
+  const c = camada(5), cam = camOrbita({ centro: [0, 0.2, 0], dist: 15 - 3.4 * chega, giro: 0.45 + 1.05 * orb, elev: 0.16 - 0.1 * orb, fov: fovP(30, e), deslocPx: [0, -90] }), p = projetar(cam, [0, 0, 0]);
   return (
     <Cena cam={cam} fundo={c.fundo} luz={[-0.4, 0.8, 0.5]} sobre={<>
       <Svg style={{ opacity: 0.5 }}>{Array.from({ length: 46 }, (_, i) => <line key={i} x1={-200 + i * 42 + k * 30} y1={0} x2={-700 + i * 42 + k * 30} y2={1920} stroke={N.tintaS} strokeWidth={5} />)}</Svg>
@@ -315,7 +315,7 @@ export const P16: React.FC = () => {
 
 /** capa: ele tirando o capacete, os quatro planetas atrás */
 export const CenaCapa: React.FC = () => (
-  <Cena cam={camFila(0.6, 0.4)} sobre={<><Astronauta x={AX} y={AY} escala={1.06} expr="determinacao" {...SOLTO} bE={[30, 160]} bD={[-56, -150]} capacete={false} /><CapaceteSolto x={AX + 150} y={AY - 130 * 1.06 - 190} escala={1.06} rot={20} /></>}>
+  <Cena cam={camFila(0.6, 0.4)} sobre={<><Astronauta x={AX} y={AY} escala={AE} expr="determinacao" {...SOLTO} bE={[30, 160]} bD={[-56, -150]} capacete={false} /><CapaceteSolto x={AX + 190} y={AY - 130 * AE - 230} escala={AE} rot={20} /></>}>
     <Fila giro={0.4} aceso={() => 1} />
   </Cena>
 );

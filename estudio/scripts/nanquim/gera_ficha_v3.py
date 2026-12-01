@@ -89,6 +89,7 @@ def sprites():
     for lado, sd in (("E", "astrobe"), ("D", "astrobd")):
         exporta(f"bracoSup{lado}", A.braco_sup(sd), (-52, -20, 52, 108)); exporta(f"ante{lado}", A.braco_ante(sd), (-52, -16, 52, 172))
     exporta("coxaE", A.coxa("astrope"), (-64, -18, 64, 62)); exporta("coxaD", A.coxa("astropd"), (-64, -18, 64, 62))
+    exporta("pescoco", forma([(-30, -50), (30, -50), (36, 6), (-36, 6)], "papel", "astropesc", contorno=4, sombra=6, luz=0, tex=0), (-45, -60, 45, 15))
     exporta("capacete_fundo", A.capacete_fundo("astrocap"), (-165, -315, 165, 15)); exporta("capacete_vidro", A.capacete_vidro("astrocap") + A.antena("astroant"), (-165, -380, 165, 15))
     for nome, v in A.ACAO.items():  # poses de ação inteiras (para testes de cenário)
         exporta("pose_" + nome.split()[0], A.astronauta(**v), (-520, -390, 520, 650))
@@ -98,5 +99,6 @@ def sprites():
 
 import sys
 if "poses" in sys.argv: poses()
+elif "sprites" in sys.argv: sprites()
 else:
     ficha(); poses(); sprites()

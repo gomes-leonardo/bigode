@@ -1,0 +1,18 @@
+[OK]    duração do vídeo: 42.133333 s (faixa 42.0-42.2 s)
+[OK]    áudio x vídeo: 42.133000 s x 42.133333 s (diferença 0.0 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 13.1% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 13.7/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/crescer/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    quarto-L1: quadros 40 e 50 → diferença média 10.49/255 (quadro inteiro), 9.79/255 só no fundo 3D; PSNR 17.0 dB; 9% dos pixels do fundo mudaram
+[OK]    cidade-L5: quadros 400 e 410 → diferença média 5.73/255 (quadro inteiro), 4.50/255 só no fundo 3D; PSNR 21.1 dB; 7% dos pixels do fundo mudaram
+[OK]    everest-L6: quadros 480 e 490 → diferença média 25.64/255 (quadro inteiro), 26.51/255 só no fundo 3D; PSNR 12.5 dB; 23% dos pixels do fundo mudaram
+[OK]    osso-L8: quadros 570 e 580 → diferença média 4.29/255 (quadro inteiro), 2.31/255 só no fundo 3D; PSNR 20.6 dB; 3% dos pixels do fundo mudaram
+[OK]    osso-L10: quadros 735 e 745 → diferença média 4.01/255 (quadro inteiro), 2.38/255 só no fundo 3D; PSNR 21.2 dB; 4% dos pixels do fundo mudaram
+
+obs.: SEM VOZ (o mp3 não está no repositório; canal reservado, REMOTION_COM_VOZ=1 liga a narração). Render único, sem re-render. 1264 quadros (42,133 s). Densidade (eventos por janela de 10 s): 16 / 13 / 14 / 13 (+3 nos 2,1 s finais).

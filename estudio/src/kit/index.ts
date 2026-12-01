@@ -17,3 +17,4 @@ export { Quesito, PecaSolta, QUESITO, maoDoQuesito, type QuesitoProps, type Expr
 export { tintaD, tintaCanvas, tintaLados, catmull as catmullTinta, type Pt, type OpTinta } from "./lib/tinta";
 export { Traco, SetaTinta } from "./Traco";
 export * from "./longo3d";
+export * from "./mundos3d";

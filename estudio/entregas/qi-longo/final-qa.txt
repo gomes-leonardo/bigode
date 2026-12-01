@@ -1,0 +1,19 @@
+QA FINAL qi-longo-final-1920x1080.mp4 (concat demuxer -c copy dos 7 capítulos; SEM VOZ: os mp3 não estavam no clone)
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p r_frame_rate=30/1 duration=430.366667 nb_read_packets=12911 
+codec_name=aac sample_rate=48000 duration=430.422667 
+duration=430.422667 size=352841056 
+freezedetect n=0.003 d=3: 0 ocorrência(s)
+loudness do stem (música com ducking + SFX, sem voz):
+ I: -34.8 LUFS
+ Peak: -3.3 dBFS
+silêncios planejados (silencedetect -70 dB, d>=1):
+60.1687 | silence_duration: 1.67983
+61.4892 | silence_duration: 1.27175
+264.287 | silence_duration: 6.73483
+268.273 | silence_duration: 3.93573
+270.169 | silence_duration: 1.64835
+274.741 | silence_duration: 4.52387
+280.958 | silence_duration: 5.97273
+303.892 | silence_duration: 22.8831
+365.493 | silence_duration: 1.30067
+417.83 | silence_duration: 7.96887

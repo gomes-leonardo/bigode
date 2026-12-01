@@ -66,7 +66,7 @@ const Fila3D: React.FC<{ c3: Cam; tempo: number; marcador?: number | null; some?
 );
 /** câmera de lado e de cima olhando o ponto u da fila */
 const olha = (u: number, d = 1): Cam => ({ pos: [24 * d, 13 * d, zDaFila(u) + 30 * d], alvo: [0, 1.5, zDaFila(u) - 4], fov: 30 });
-const L05: CenaFC = ({ f, dur }) => <Fila3D tempo={f} c3={{ pos: [3.5, 8 + 2 * (f / dur), 16 - f * 0.9], alvo: [0, 1, -60 - f * 0.9], fov: 34 }} />;
+const L05: CenaFC = ({ f, dur }) => <Fila3D tempo={f} c3={{ pos: [9, 15 + 3 * (f / dur), 46 - f * 0.7], alvo: [0, 0, -130 - f * 0.7], fov: 38 }} />;
 const L06: CenaFC = (p) => {
   const { f, dur } = p, fn = pal(p, "não quer"), c = cam(f, dur, { s: 1.03 }, { s: 1.1 });
   return (

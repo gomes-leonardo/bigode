@@ -147,8 +147,8 @@ const L13: CenaFC = ({ f, dur }) => {
   const c = cam(f, dur, { s: 1.06, x: 30 }, { s: 1.14, x: -10, y: 10 });
   return (
     <><Fundo cor={N.papelS} />
-      <Camada c={c} z={0.6}><Svg>{escuro("c7g", 0.16)}<Luz cx={420} cy={420} r={260} seed="l7g" raios={10} /></Svg></Camada>
-      <Camada c={c}><Boneco x={420} y={1010} esc={0.62} busto expr="carinho" cabRot={8} />
+      <Camada c={c} z={0.6}><Svg>{escuro("c7g", 0.16)}<Luz cx={420} cy={540} r={250} seed="l7g" raios={10} /></Svg></Camada>
+      <Camada c={c}><Boneco x={420} y={770} esc={0.62} busto expr="carinho" cabRot={8} />
         <Svg><Bloco pts={[[80, 760], [1840, 760], [2100, 1200], [-180, 1200]]} cor={SEPIA} seed="mesa13" w={7} hach={{ area: [-180, 980, 2100, 1200], op: 0.3, passo: 22 }} />
           <Bloco pts={[[1010, 846], [1420, 830], [1500, 890], [1050, 912]]} cor={N.papelL} seed="folha13" w={5} /><Pena pts={[[1120, 872], [1250, 866], [1360, 868]]} w={5} seed="umalinha" progresso={sobe(f, 4, 14, (n) => n)} ponta={[0.1, 0.2]} /></Svg></Camada>
     </>

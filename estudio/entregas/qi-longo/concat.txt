@@ -1,0 +1,14 @@
+file 'qi-cap1.mp4'
+duration 64.966667
+file 'qi-cap2.mp4'
+duration 55.533333
+file 'qi-cap3.mp4'
+duration 56.400000
+file 'qi-cap4.mp4'
+duration 56.200000
+file 'qi-cap5.mp4'
+duration 59.866667
+file 'qi-cap6.mp4'
+duration 72.133333
+file 'qi-cap7.mp4'
+duration 65.266667

@@ -52,7 +52,7 @@ const L02: CenaFC = ({ f, dur }) => {
   const c = cam(f, dur, { s: 1.03, x: -40 }, { s: 1.1, x: 50 }), a = Math.sin(f / 5);
   return (
     <><Fundo /><Rua c={c} seed="rua5" />
-      <Camada c={c} z={0.9}><Svg><Passaro x={1280 + f * 0.25} y={300 - f * 0.08} e={1.3} asa={-18 + f * 0.12} /><Folha x={620 + f * 0.1} y={420 + f * 0.2} rot={24 + f * 0.15} e={1.3} /><Folha x={1560} y={560 + f * 0.16} rot={-30 + f * 0.1} />
+      <Camada c={c} z={0.9}><Svg><Passaro x={1560 + f * 0.25} y={190 - f * 0.08} e={1.2} asa={-18 + f * 0.12} /><Folha x={620 + f * 0.1} y={420 + f * 0.2} rot={24 + f * 0.15} e={1.3} /><Folha x={1560} y={560 + f * 0.16} rot={-30 + f * 0.1} />
         {[0, 1, 2].map((k) => <Pena key={k} pts={[[1700 + k * 30, 690], [1700 + k * 30, 640 - k * 16]]} w={5} seed={`got${k}`} op={0.6} vivo={false} />)}<Bloco pts={[[1690, 700], [1790, 700], [1776, 760], [1704, 760]]} cor={N.papelL} seed="copo5" /></Svg></Camada>
       <Camada c={c}><Boneco x={560 + f * 5.4} y={1010 - Math.abs(a) * 8} esc={0.92} expr="foco" pE={[a * 22, 0]} pD={[-a * 22, 0]} bE={[6 - a * 16, 6]} bD={[6 + a * 16, 6]} numero={120} /></Camada>
     </>

@@ -1,0 +1,10 @@
+[OK]    duração do vídeo: 32.500000 s (faixa 28-34 s)
+[OK]    áudio x vídeo: 32.600000 s x 32.500000 s (diferença 0.1 s, limite 0,1 s)
+[OK]    voz (silencedetect -40 dB, 0,3 s): 0 silêncio(s) fora das pausas aprovadas; 0 pausa(s) aprovada(s) [|]
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[OK]    loudness: I -14.0 LUFS (faixa -15 a -13), true peak -1.5 dBTP (limite -1)
+[OK]    frame 0 com o texto do gancho (f000.png): 4.2% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 12.7/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/sol-checagem/phone.jpg
+---
+RESULTADO: APROVADO

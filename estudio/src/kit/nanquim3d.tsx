@@ -384,15 +384,33 @@ export type TunelNanquimProps = {
   /** distância até a boca de saída (disco claro no fim); sem valor = sem boca */
   boca?: number;
   corBoca?: string;
+  /** túnel que atravessa camadas: cada trecho vai até `ate` (distância ao longo do túnel) com suas cores; o último
+   *  trecho segue até o fim. Sem valor = uma cor só (corParede/corAnel/corPedra). */
+  camadas?: { ate: number; parede: string; anel: string; pedra: string }[];
+  /** neblina escurecendo o fundo (padrão ligada); desligue para ver todas as camadas até o fim */
+  neblina?: boolean;
 };
-export const TunelNanquim: React.FC<TunelNanquimProps> = ({ raio = 2.6, avanco, comprimento = 96, corParede = N.tintaL, corAnel = N.papelS, corPedra = N.papel, corFundo = N.tintaS, boca, corBoca = N.papelL }) => {
+export const TunelNanquim: React.FC<TunelNanquimProps> = ({ raio = 2.6, avanco, comprimento = 96, corParede = N.tintaL, corAnel = N.papelS, corPedra = N.papel, corFundo = N.tintaS, boca, corBoca = N.papelL, camadas, neblina = true }) => {
   const scene = useThree((s) => s.scene);
   React.useLayoutEffect(() => {
-    scene.fog = new THREE.Fog(corFundo, raio * 4, comprimento * 0.6);
+    scene.fog = neblina ? new THREE.Fog(corFundo, raio * 4, comprimento * 0.6) : null;
     return () => {
       scene.fog = null;
     };
-  }, [scene, corFundo, raio, comprimento]);
+  }, [scene, corFundo, raio, comprimento, neblina]);
+  const trechos = React.useMemo(() => {
+    if (!camadas) return null;
+    let d0 = 0;
+    return camadas.map((c, i) => {
+      const d1 = i === camadas.length - 1 ? comprimento : Math.min(c.ate, comprimento), t = { ...c, d0, d1, geo: new THREE.CylinderGeometry(raio, raio, Math.max(0.01, d1 - d0), 40, 1, true) };
+      d0 = d1;
+      return t;
+    });
+  }, [camadas, comprimento, raio]);
+  const tonsEm = (d: number) => {
+    const t = trechos?.find((q) => d < q.d1) ?? trechos?.[trechos.length - 1];
+    return t ? { anel: t.anel, pedra: t.pedra } : { anel: corAnel, pedra: corPedra };
+  };
   const g = React.useMemo(() => ({
     parede: new THREE.CylinderGeometry(raio, raio, comprimento, 40, 1, true),
     anel: new THREE.TorusGeometry(raio * 0.97, raio * 0.075, 6, 28),
@@ -403,20 +421,24 @@ export const TunelNanquim: React.FC<TunelNanquimProps> = ({ raio = 2.6, avanco, 
   const passo = 4, n = Math.round(comprimento / passo), Z0 = 14;
   return (
     <group>
-      <Solido geo={g.parede} cor={corParede} lado={THREE.BackSide} pos={[0, 0, Z0 - comprimento / 2]} rot={[Math.PI / 2, 0, 0]} sombra={false} />
+      {trechos ? (
+        trechos.map((q, i) => <Solido key={i} geo={q.geo} cor={q.parede} lado={THREE.BackSide} pos={[0, 0, Z0 - (q.d0 + q.d1) / 2]} rot={[Math.PI / 2, 0, 0]} sombra={false} />)
+      ) : (
+        <Solido geo={g.parede} cor={corParede} lado={THREE.BackSide} pos={[0, 0, Z0 - comprimento / 2]} rot={[Math.PI / 2, 0, 0]} sombra={false} />
+      )}
       <mesh geometry={g.fundo} position={[0, 0, Z0 - comprimento + 0.5]}>
         <meshBasicMaterial color={corFundo} fog={false} />
       </mesh>
       {Array.from({ length: n }, (_, k) => {
         const d = k * passo + avanco, volta = Math.floor(d / comprimento), z = Z0 - (((d % comprimento) + comprimento) % comprimento);
-        const id = `${k}-${volta}`;
+        const id = `${k}-${volta}`, tons = tonsEm(Z0 - z);
         return (
           <group key={k} position={[0, 0, z]} rotation={[0, 0, random(`ar${id}`) * Math.PI]}>
-            <Solido geo={g.anel} cor={corAnel} contorno={raio * 0.02} sombra={false} />
+            <Solido geo={g.anel} cor={tons.anel} contorno={raio * 0.02} sombra={false} />
             {[0, 1, 2].map((j) => {
               const a = random(`pa${id}${j}`) * Math.PI * 2, s = raio * (0.1 + 0.14 * random(`ps${id}${j}`));
               return (
-                <Solido key={j} geo={g.pedra} cor={corPedra} contorno={0.09} radial pos={[Math.cos(a) * (raio - s * 0.5), Math.sin(a) * (raio - s * 0.5), passo * (0.25 + 0.5 * random(`pz${id}${j}`))]} rot={[a, a * 2, 0]} esc={s} sombra={false} />
+                <Solido key={j} geo={g.pedra} cor={tons.pedra} contorno={0.09} radial pos={[Math.cos(a) * (raio - s * 0.5), Math.sin(a) * (raio - s * 0.5), passo * (0.25 + 0.5 * random(`pz${id}${j}`))]} rot={[a, a * 2, 0]} esc={s} sombra={false} />
               );
             })}
           </group>

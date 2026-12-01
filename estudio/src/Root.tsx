@@ -31,6 +31,7 @@ import { CapaLua2, FIM as FIM_LUA2, VideoLua2 } from "./video/lua/Video";
 import { CapaDormir, FIM as FIM_DORMIR, VideoDormir } from "./video/dormir/Video";
 import { CapaMandela, FIM as FIM_MANDELA, VideoMandela } from "./video/mandela/Video";
 import { ComposicoesKit } from "./kit/Referencias";
+import { ReferenciasNanquim } from "./kit/ReferenciasNanquim";
 import { CapaSol, FIM as FIM_SOL, VideoSol } from "./video/sol/Video";
 import { CapaBuraco, FIM as FIM_BURACO, VideoBuraco } from "./video/buraco/Video";
 import { CapaBuraco2, FIM as FIM_BURACO2, VideoBuraco2 } from "./video/buraco2/Video";
@@ -88,6 +89,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Fase5CameraLimpo" component={TesteCamera} defaultProps={{ hud: false }} durationInFrames={DURACAO_TESTE_CAMERA} fps={FPS} width={W} height={H} />
     <Composition id="Fase2Manuseio" component={TesteManuseio} durationInFrames={DURACAO_TESTE_MANUSEIO} fps={FPS} width={W} height={H} />
     <ComposicoesKit />
+    <ReferenciasNanquim />
     <Composition id="SolExplodisse" component={VideoSol} durationInFrames={FIM_SOL} fps={30} width={1080} height={1920} />
     <Still id="SolCapa" component={CapaSol} width={1080} height={1920} />
     <Composition id="BuracoJapao" component={VideoBuraco} durationInFrames={FIM_BURACO} fps={30} width={1080} height={1920} />

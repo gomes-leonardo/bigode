@@ -58,3 +58,5 @@ Referências: `Referencias.tsx` (ids `kit-*`), stills em `estudio/kit-stills/`. 
 - `nanquim3d.tsx` (em `<CenaEspaco nanquim cam>`): `Solido` (toon 3 tons + contorno sépia por casca invertida),
   `GloboNanquim`, `TerraCorteNanquim`, `TunelNanquim`, `MarNanquim`, `IlhaNanquim`, `BocaNoMar`, `QuintalNanquim`;
   `camOrbita()` e `projetar(cam, ponto)` (ancora sprite 2D em ponto 3D). `lib/tinta.ts` + `Traco`/`SetaTinta`: traço de pena. Um `remotion still` por vez.
+  `TunelNanquim camadas/neblina`: túnel por camadas. Mascote v3 (astronauta): `scripts/nanquim/astronauta.py`,
+  peças em `public/astronauta/` + `astronauta-sprites.json` (o rig React dele ainda não existe).

@@ -97,7 +97,7 @@ def pontos(bbox, seed, dens=1.0, cor="tinta", op=0.4):
         s += f'<circle cx="{r.uniform(x0, x1):.1f}" cy="{r.uniform(y0, y1):.1f}" r="{r.uniform(0.8, 2.1):.1f}" fill="{PAL[cor][0]}" opacity="{op}"/>'
     return s
 
-def forma(pts, cor, seed, contorno=5.0, sombra=16.0, luz=9.0, tex=1.0, suave=True, tom=0, luzdir=LUZ):
+def forma(pts, cor, seed, contorno=5.0, sombra=16.0, luz=9.0, tex=1.0, suave=True, tom=0, luzdir=LUZ, cores=None, op=1.0):
     """chapado + crescente de sombra + crescente de luz (borda dura) + tracinhos na sombra + pontos + contorno a tinta"""
     P = catmull(pts, True, 5.0) if suave else list(pts)
     d = _d(P); i = uid()
@@ -106,11 +106,12 @@ def forma(pts, cor, seed, contorno=5.0, sombra=16.0, luz=9.0, tex=1.0, suave=Tru
     rect = f'x="{bb[0]:.0f}" y="{bb[1]:.0f}" width="{bb[2] - bb[0]:.0f}" height="{bb[3] - bb[1]:.0f}"'
     base, sb, lz = PAL[cor]
     if tom: base = PAL[cor][tom]
+    if cores: base, sb, lz = cores  # trio (base, sombra, luz) explícito, sempre com tons da paleta
     lx, ly = luzdir
     s = f'<defs><clipPath id="c{i}"><path d="{d}"/></clipPath>'
     if sombra:
         s += f'<mask id="m{i}" maskUnits="userSpaceOnUse" {rect}><rect {rect} fill="white"/><path d="{d}" transform="translate({lx * sombra:.1f} {ly * sombra:.1f})" fill="black"/></mask>'
-    s += f'</defs><g clip-path="url(#c{i})">'
+    s += f'</defs><g clip-path="url(#c{i})"' + (f' opacity="{op}"' if op < 1 else "") + ">"
     if luz:
         s += f'<rect {rect} fill="{lz}"/><path d="{d}" transform="translate({-lx * luz:.1f} {-ly * luz:.1f})" fill="{base}"/>'
     else:

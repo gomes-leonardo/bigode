@@ -51,8 +51,8 @@ const TiraCapacete: React.FC<{ t: number; de: number; x: number; y: number; esc:
 
 // ---------- frame 0 / L1 / L17: os quatro astros em fila ----------
 const FILA: { tipo: TipoAstro; lua: TipoAstro; pos: Vec3; r: number }[] = [
-  { tipo: "lua", lua: "luaIo", pos: [-6.8, 4.2, -6], r: 1.25 }, { tipo: "marte", lua: "luaEuropa", pos: [-3.7, 5.7, -10], r: 1.7 },
-  { tipo: "venus", lua: "luaTita", pos: [4.9, 5.6, -15], r: 2.2 }, { tipo: "jupiter", lua: "luaCalisto", pos: [12.2, 9.4, -27], r: 6.0 },
+  { tipo: "lua", lua: "luaCalisto", pos: [-6.8, 4.2, -6], r: 1.25 }, { tipo: "marte", lua: "luaIo", pos: [-3.7, 5.7, -10], r: 1.7 },
+  { tipo: "venus", lua: "luaEuropa", pos: [4.9, 5.6, -15], r: 2.2 }, { tipo: "jupiter", lua: "luaTita", pos: [12.2, 9.4, -27], r: 6.0 },
 ];
 const camFila = (k: number, e: number): Cam => camOrbita({ centro: [0.6, 2.4, -9], dist: 62 - 3 * k, giro: -0.1 + 0.13 * k, elev: -0.03, fov: fovP(30, e), deslocPx: [-40, -150] });
 const Fila: React.FC<{ luas?: boolean; aceso: (i: number) => number; giro: number }> = ({ luas, aceso, giro }) => (<>{FILA.map((a, i) => <AstroNanquim key={i} tipo={luas ? a.lua : a.tipo} raio={a.r} pos={a.pos} giro={giro * (1 + i * 0.2) + i} aceso={aceso(i)} />)}</>);
@@ -72,7 +72,10 @@ export const P01: React.FC = () => {
 export const P17: React.FC = () => {
   const t = useT(), k = rampa(t, PLANOS.p17, DURACAO / FPS, Easing.out(Easing.quad)), boia = Math.sin(t * 2.1) * 9;
   return (
-    <Cena cam={camFila(0.12 * (1 - k), 0)} sobre={<Astronauta x={AX} y={AY + boia * (1 - k)} escala={AE} expr="confusao" {...SOLTO} bD={[-95, -10]} capacete={false} capaceteNaMao="D" corpo={-2 * (1 - k)} />}>
+    <Cena cam={camFila(0.12 * (1 - k), 0)} sobre={<>
+      <CapaceteSolto x={AX + 281} y={AY + boia * (1 - k) - 310} escala={AE} rot={6} />
+      <Astronauta x={AX} y={AY + boia * (1 - k)} escala={AE} expr="confusao" {...SOLTO} bD={[-120, -55]} capacete={false} corpo={-2} />
+    </>}>
       <Fila luas giro={t * 0.25} aceso={(i) => 0.5 + 0.5 * rampa(t, M.luas + i * 0.03, M.luas + i * 0.03 + 0.12, EASE_OUT_EXPO)} />
     </Cena>
   );

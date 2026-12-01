@@ -26,6 +26,12 @@ export type CronometroProps = {
   marcas?: { t: number; valor: string }[];
   /** posição livre (centro x, topo y) no lugar de `canto` — ex.: cronômetro grande ao lado de um objeto */
   posicao?: { x: number; y: number };
+  /** família/peso da fonte (padrão: fonte do kit, 900), fundo da caixa, espessura do contorno reto (0 = sem) e raio */
+  fonte?: string;
+  peso?: number;
+  fundo?: string;
+  contornoPx?: number;
+  raio?: number;
 };
 
 const paraSeg = (s: string) => {
@@ -38,7 +44,7 @@ const formatar = (seg: number) => {
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 };
 
-export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de, a, canto = "sup-dir", cor = "#FFC83D", congelar, rebobinar, tamanho = 84, marcas, posicao }) => {
+export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de, a, canto = "sup-dir", cor = "#FFC83D", congelar, rebobinar, tamanho = 84, marcas, posicao, fonte = FONTE_KIT, peso = PESO_TITULO, fundo = PALETA.caixa, contornoPx = 4, raio = 22 }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -60,7 +66,7 @@ export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de
   const texto = formatar(decrescente ? Math.ceil(valor - 1e-6) : Math.floor(valor + 1e-6));
   const piscando = congelar !== undefined && t >= congelar && (!rebobinar || t < rebobinar.de) && Math.floor((t - congelar) * 4) % 2 === 1;
 
-  const estilo = { fontFamily: FONTE_KIT, fontWeight: PESO_TITULO, fontSize: tamanho } as const;
+  const estilo = { fontFamily: fonte, fontWeight: peso, fontSize: tamanho } as const;
   const celula = Math.max(...("0123456789".split("").map((d) => measureText({ text: d, ...estilo, validateFontIsLoaded: true }).width)));
   const doisPontos = measureText({ text: ":", ...estilo }).width;
   const larguraTexto = Math.max(...[formatar(s0), formatar(s1)].map((x) => x.length)) * celula; // largura fixa pelo maior
@@ -83,9 +89,9 @@ export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de
         height: h,
         boxSizing: "border-box",
         padding: `${padY}px ${padX}px`,
-        borderRadius: 22,
-        background: PALETA.caixa,
-        outline: `4px solid ${cor}`,
+        borderRadius: raio,
+        background: fundo,
+        outline: contornoPx ? `${contornoPx}px solid ${cor}` : undefined,
         display: "flex",
         alignItems: "center",
         justifyContent: "flex-end",

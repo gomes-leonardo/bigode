@@ -13,6 +13,16 @@ export const PALETA = {
   caixa: "rgba(5, 6, 11, 0.78)", // caixa escura atrás de texto
 } as const;
 
+/** paleta TRAVADA do estilo nanquim (base, S = sombra, L = luz). Traço sempre em `tinta`, nunca preto puro.
+ *  ferrugem é RESERVADA ao gorro do Seu Quesito; petróleo = mar e interior profundo; ocre = legendas e setas. */
+export const NANQUIM = {
+  papel: "#EDE2C8", papelS: "#D3C29D", papelL: "#F9F2E0",
+  tinta: "#2B1D14", tintaS: "#17100A", tintaL: "#5B4534",
+  ferrugem: "#B4472C", ferrugemS: "#7E2E1C", ferrugemL: "#D66D49",
+  petroleo: "#2F5F6B", petroleoS: "#1E414A", petroleoL: "#56909B",
+  ocre: "#D9A548", ocreS: "#A8762A", ocreL: "#EFCB7C",
+} as const;
+
 /** acento de exemplo (só nas referências do kit; cada vídeo define o seu) */
 export const ACENTO_EXEMPLO = "#FFC83D";
 

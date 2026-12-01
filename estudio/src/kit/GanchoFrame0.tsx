@@ -23,6 +23,13 @@ export type GanchoFrame0Props = {
   corBase?: string;
   /** fundo da caixa (padrão PALETA.caixa); use mais opaco sobre fundo claro */
   fundoCaixa?: string;
+  /** família/peso da fonte (padrão: fonte do kit, 900), cor do contorno das letras ("nenhum" = sem contorno) */
+  fonte?: string;
+  peso?: number;
+  corContorno?: string;
+  /** centro horizontal da caixa (padrão: centro da área segura) e raio dos cantos */
+  xCentro?: number;
+  raio?: number;
 };
 
 const PAD_X = 34, PAD_Y = 22, ENTRELINHA = 1.08, ESPACAMENTO = "-0.02em";
@@ -31,7 +38,7 @@ export const ehDestaque = (palavra: string) => {
   return letras.length >= 2 && letras === letras.toLocaleUpperCase("pt-BR") && letras !== letras.toLocaleLowerCase("pt-BR");
 };
 
-export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83D", y = 400, ate, de, tamanhoMax = 130, tamanhoMin = 90, corBase = PALETA.branco, fundoCaixa = PALETA.caixa }) => {
+export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83D", y = 400, ate, de, tamanhoMax = 130, tamanhoMin = 90, corBase = PALETA.branco, fundoCaixa = PALETA.caixa, fonte = FONTE_KIT, peso = PESO_TITULO, corContorno = PALETA.contorno, xCentro = CENTRO_X, raio = 28 }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -39,11 +46,11 @@ export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83
   const palavras = texto.trim().split(/\s+/);
   const maxW = LARGURA_SEGURA - PAD_X * 2;
   // maior tamanho em que cabe em ≤ 2 linhas (fitText dá o teto de uma linha só)
-  const teto = fitText({ text: texto, withinWidth: maxW, fontFamily: FONTE_KIT, fontWeight: PESO_TITULO, letterSpacing: ESPACAMENTO, validateFontIsLoaded: true }).fontSize;
+  const teto = fitText({ text: texto, withinWidth: maxW, fontFamily: fonte, fontWeight: peso, letterSpacing: ESPACAMENTO, validateFontIsLoaded: true }).fontSize;
   let escolha: { tam: number; linhas: string[][]; larguraMax: number } | null = null;
   // cabe numa linha só no tamanho máximo? começa por ele; senão desce de 2 em 2 px até caber em 2 linhas
   for (let tam = teto >= tamanhoMax ? tamanhoMax : Math.min(tamanhoMax, Math.max(tamanhoMin, Math.floor(teto * 2))); tam >= tamanhoMin; tam -= 2) {
-    const q = quebrar(palavras, maxW, { fontSize: tam, fontWeight: PESO_TITULO, letterSpacing: ESPACAMENTO });
+    const q = quebrar(palavras, maxW, { fontSize: tam, fontWeight: peso, letterSpacing: ESPACAMENTO, fontFamily: fonte });
     if (q.linhas.length <= 2 && q.larguraMax <= maxW) {
       escolha = { tam, ...q };
       break;
@@ -52,7 +59,7 @@ export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83
   if (!escolha) throw new Error(`[kit/GanchoFrame0] "${texto}" não cabe em 2 linhas a ${tamanhoMin}px na caixa segura (${maxW}px)`);
   const w = escolha.larguraMax + PAD_X * 2;
   const h = escolha.linhas.length * escolha.tam * ENTRELINHA + PAD_Y * 2;
-  const x = CENTRO_X - w / 2;
+  const x = xCentro - w / 2;
   checarCaixa("GanchoFrame0", { x, y, w, h });
   return (
     <div
@@ -64,16 +71,16 @@ export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83
         height: h,
         boxSizing: "border-box",
         padding: `${PAD_Y}px ${PAD_X}px`,
-        borderRadius: 28,
+        borderRadius: raio,
         background: fundoCaixa,
-        fontFamily: FONTE_KIT,
-        fontWeight: PESO_TITULO,
+        fontFamily: fonte,
+        fontWeight: peso,
         fontSize: escolha.tam,
         letterSpacing: ESPACAMENTO,
         lineHeight: ENTRELINHA,
         textAlign: "center",
         color: corBase,
-        WebkitTextStroke: `${Math.round(escolha.tam * 0.09)}px ${PALETA.contorno}`,
+        WebkitTextStroke: corContorno === "nenhum" ? undefined : `${Math.round(escolha.tam * 0.09)}px ${corContorno}`,
         paintOrder: "stroke fill",
         whiteSpace: "nowrap",
       }}

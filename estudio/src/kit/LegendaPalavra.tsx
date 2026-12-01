@@ -25,12 +25,20 @@ export type LegendaPalavraProps = {
   ritmo?: "erro" | "aviso";
   /** cor das palavras não faladas (padrão branco) */
   corBase?: string;
+  /** máximo de palavras por bloco (padrão 4; estilo nanquim usa 3 → blocos de 1–3) */
+  maxPalavras?: number;
+  /** família e peso da fonte (padrão: fonte do kit, 900) */
+  fonte?: string;
+  peso?: number;
+  /** cor do contorno (padrão preto; nanquim usa sépia) e sombra suave atrás (padrão ligada) */
+  corContorno?: string;
+  sombra?: boolean;
 };
 
 type Bloco = { tokens: TikTokPage["tokens"]; inicioMs: number; fimMs: number };
 
 /** voice.json → blocos de 2–4 palavras, sem cruzar linhas da narração */
-export const blocosDaVoz = (voz: Voz): Bloco[] => {
+export const blocosDaVoz = (voz: Voz, max = 4): Bloco[] => {
   const blocos: Bloco[] = [];
   voz.forEach((linha, li) => {
     const captions: Caption[] = linha.palavras.map((p, i) => ({
@@ -44,7 +52,7 @@ export const blocosDaVoz = (voz: Voz): Bloco[] => {
     // reparte páginas grandes em blocos de ≤ 4 (equilibrados) e junta palavra sozinha ao vizinho
     const grupos: TikTokPage["tokens"][] = [];
     for (const pg of pages) {
-      const n = pg.tokens.length, partes = Math.ceil(n / 4);
+      const n = pg.tokens.length, partes = Math.ceil(n / max);
       let k = 0;
       for (let i = 0; i < partes; i++) {
         const tam = Math.floor(n / partes) + (i < n % partes ? 1 : 0);
@@ -55,7 +63,7 @@ export const blocosDaVoz = (voz: Voz): Bloco[] => {
     for (let i = 0; i < grupos.length; i++) {
       if (grupos[i].length === 1 && grupos.length > 1) {
         const viz = i > 0 ? i - 1 : i + 1;
-        if (grupos[viz].length < 4) {
+        if (grupos[viz].length < max) {
           grupos[viz] = viz < i ? [...grupos[viz], ...grupos[i]] : [...grupos[i], ...grupos[viz]];
           grupos.splice(i, 1);
           i--;
@@ -71,7 +79,7 @@ export const blocosDaVoz = (voz: Voz): Bloco[] => {
   return blocos;
 };
 
-export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = "#FFC83D", evitar = [], tamanho = 80, tamanhoMin = 50, yCentro = 1250, validar = true, ritmo = "erro", corBase = PALETA.branco }) => {
+export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = "#FFC83D", evitar = [], tamanho = 80, tamanhoMin = 50, yCentro = 1250, validar = true, ritmo = "erro", corBase = PALETA.branco, maxPalavras = 4, fonte = FONTE_KIT, peso = PESO_TITULO, corContorno = PALETA.contorno, sombra = true }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -84,8 +92,8 @@ export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = 
           if (pps > 3.5) console.warn(`[kit/LegendaPalavra] AVISO linha ${l.id}: ${pps.toFixed(2)} palavras/s (limite 3,5)`);
         });
     }
-    return blocosDaVoz(palavras);
-  }, [palavras, validar, ritmo]);
+    return blocosDaVoz(palavras, maxPalavras);
+  }, [palavras, validar, ritmo, maxPalavras]);
   if (!pronto) return null;
   const ms = (frame / fps) * 1000;
   const bloco = blocos.find((b) => ms >= b.inicioMs && ms < b.fimMs);
@@ -95,8 +103,8 @@ export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = 
   const padX = 20;
   // destaque = fonte 1,1× na palavra falada: mede com 10% de folga
   let tam = tamanho;
-  while (tam > tamanhoMin && larguraTexto(texto, { fontSize: tam, fontWeight: PESO_TITULO }) * 1.1 + padX * 2 > LARGURA_SEGURA) tam -= 2;
-  const w = larguraTexto(texto, { fontSize: tam, fontWeight: PESO_TITULO }) * 1.1 + padX * 2;
+  while (tam > tamanhoMin && larguraTexto(texto, { fontSize: tam, fontWeight: peso, fontFamily: fonte }) * 1.1 + padX * 2 > LARGURA_SEGURA) tam -= 2;
+  const w = larguraTexto(texto, { fontSize: tam, fontWeight: peso, fontFamily: fonte }) * 1.1 + padX * 2;
   if (w > LARGURA_SEGURA) throw new Error(`[kit/LegendaPalavra] "${texto}" não cabe na largura segura nem a ${tamanhoMin}px`);
   const h = tam * 1.25;
   // y: faixa da legenda primeiro, depois o resto da área segura, sempre desviando de `evitar`
@@ -118,15 +126,15 @@ export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = 
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        fontFamily: FONTE_KIT,
-        fontWeight: PESO_TITULO,
+        fontFamily: fonte,
+        fontWeight: peso,
         fontSize: tam,
         lineHeight: 1,
         color: corBase,
         whiteSpace: "pre",
-        WebkitTextStroke: `${Math.round(tam * 0.12)}px ${PALETA.contorno}`,
+        WebkitTextStroke: `${Math.round(tam * 0.12)}px ${corContorno}`,
         paintOrder: "stroke fill",
-        textShadow: "0 6px 18px rgba(0,0,0,0.6)",
+        textShadow: sombra ? "0 6px 18px rgba(0,0,0,0.6)" : undefined,
       }}
     >
       <span style={{ whiteSpace: "pre" }}>

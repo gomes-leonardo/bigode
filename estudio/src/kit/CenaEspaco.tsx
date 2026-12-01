@@ -1,9 +1,11 @@
 // Fundo de espaço (estrelas fixas com seed, leve parallax) + ThreeCanvas com luz direcional, ambiente fraca e sombra.
 // REGRA: frame 0 e revelação de vídeo de espaço = <CenaEspaco> + <Planeta3D>, nunca círculo SVG chapado.
 import React from "react";
+import * as THREE from "three";
 import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { Camera3D, calcularCamera, type CameraProps } from "./Camera";
+import { CameraLivre3D, type Cam } from "./nanquim3d";
 import { DIRECAO_LUZ_PADRAO, type Vec3 } from "./Planeta3D";
 import { PALETA } from "./lib/estilo";
 
@@ -25,6 +27,25 @@ export type CenaEspacoProps = {
   /** px por segundo de deriva das estrelas (parallax) */
   parallax?: number;
   fundo?: string;
+  /** estilo nanquim: sem tone mapping (cores da paleta exatas) e luz dura para o material toon (ver nanquim3d.tsx) */
+  nanquim?: boolean;
+  /** câmera livre (pos/alvo/fov/rolagem), no lugar de `camera`; a mesma `Cam` serve para projetar() sprites 2D */
+  cam?: Cam;
+  /** ponto que a luz direcional (e a sombra) acompanha */
+  alvoLuz?: Vec3;
+};
+
+const LuzDura: React.FC<{ pos: Vec3; alvo: Vec3; intensidade: number }> = ({ pos, alvo, intensidade }) => {
+  const ref = React.useRef<THREE.DirectionalLight>(null);
+  React.useLayoutEffect(() => {
+    const l = ref.current;
+    if (!l) return;
+    l.target.position.set(...alvo);
+    l.target.updateMatrixWorld();
+  });
+  return (
+    <directionalLight ref={ref} position={pos} intensity={intensidade} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={90} shadow-bias={-0.0006} shadow-normalBias={0.02} />
+  );
 };
 
 const Estrelas: React.FC<{ n: number; seed: string; parallax: number; escala: number }> = ({ n, seed, parallax, escala }) => {
@@ -64,21 +85,27 @@ export const CenaEspaco: React.FC<CenaEspacoProps> = ({
   seed = "ceu",
   parallax = 6,
   fundo = PALETA.fundo,
+  nanquim = false,
+  cam,
+  alvoLuz = [0, 0, 0],
 }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const escalaCeu = camera ? 1 + (calcularCamera(frame, fps, camera).escala - 1) * 0.15 : 1;
   const [lx, ly, lz] = direcaoLuz;
   const norma = Math.hypot(lx, ly, lz) || 1;
-  const posLuz: Vec3 = [(lx / norma) * 30, (ly / norma) * 30, (lz / norma) * 30];
+  const posLuz: Vec3 = [alvoLuz[0] + (lx / norma) * 30, alvoLuz[1] + (ly / norma) * 30, alvoLuz[2] + (lz / norma) * 30];
   return (
     <AbsoluteFill style={{ backgroundColor: fundo, overflow: "hidden" }}>
       <Estrelas n={estrelas} seed={seed} parallax={parallax} escala={escalaCeu} />
       {fundo2D}
       {children ? (
-        <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0, camera?.distancia ?? 10], fov: 30 }} gl={{ alpha: true, antialias: true }}>
-          <ambientLight intensity={luzAmbiente} />
+        <ThreeCanvas width={width} height={height} shadows flat={nanquim} camera={{ position: [0, 0, camera?.distancia ?? 10], fov: 30, near: 0.1, far: 3000 }} gl={{ alpha: true, antialias: true }}>
+          <ambientLight intensity={nanquim ? Math.PI * 0.25 : luzAmbiente} />
+          {nanquim ? <LuzDura pos={posLuz} alvo={alvoLuz} intensidade={Math.PI * 0.85} /> : null}
+          {cam ? <CameraLivre3D cam={cam} /> : null}
           <directionalLight
+            visible={!nanquim}
             position={posLuz}
             intensity={intensidadeLuz}
             castShadow

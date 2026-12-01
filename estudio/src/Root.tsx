@@ -33,6 +33,7 @@ import { CapaMandela, FIM as FIM_MANDELA, VideoMandela } from "./video/mandela/V
 import { ComposicoesKit } from "./kit/Referencias";
 import { CapaSol, FIM as FIM_SOL, VideoSol } from "./video/sol/Video";
 import { CapaBuraco, FIM as FIM_BURACO, VideoBuraco } from "./video/buraco/Video";
+import { CapaBuraco2, FIM as FIM_BURACO2, VideoBuraco2 } from "./video/buraco2/Video";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -91,5 +92,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="SolCapa" component={CapaSol} width={1080} height={1920} />
     <Composition id="BuracoJapao" component={VideoBuraco} durationInFrames={FIM_BURACO} fps={30} width={1080} height={1920} />
     <Still id="BuracoCapa" component={CapaBuraco} width={1080} height={1920} />
+    <Composition id="BuracoV2" component={VideoBuraco2} durationInFrames={FIM_BURACO2} fps={30} width={1080} height={1920} />
+    <Still id="BuracoV2Capa" component={CapaBuraco2} width={1080} height={1920} />
   </>
 );

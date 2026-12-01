@@ -404,13 +404,18 @@ void main(){
   vNw = nw; gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 const FRAG_FLUXO = `${GLSL_RUIDO}
-uniform vec3 uC0; uniform vec3 uC1; uniform vec3 uC2; uniform vec3 uTinta; uniform vec2 uTh; uniform float uLw; uniform vec3 uLuz; uniform float uSombra;
+uniform vec3 uC0; uniform vec3 uC1; uniform vec3 uC2; uniform vec3 uTinta; uniform vec2 uTh; uniform float uLw; uniform vec3 uLuz; uniform float uSombra; uniform float uEmb; uniform float uGrao;
 varying vec3 vC; varying vec3 vNw;
 void main(){
   float f = campo(vC);
   vec3 c = f > uTh.y ? uC2 : (f > uTh.x ? uC1 : uC0);
   vec3 n = normalize(vNw); if (!gl_FrontFacing) n = -n;
   if (dot(n, normalize(uLuz)) < 0.0) c *= uSombra;
+  if (uEmb > 0.0) { // relevo de borda dura: cada dobra ganha um lado de luz e um de sombra (matéria grossa, não tinta chapada)
+    float d = campo(vC + normalize(uLuz) * 0.3) - f;
+    if (d < -uEmb) c *= 0.7; else if (d > uEmb) c = mix(c, uC2, 0.4);
+  }
+  if (uGrao > 0.0 && h31(floor(vC * uGrao)) > 0.94) c *= 0.78; // grão de rocha (pontos, não hachura)
   if (abs(f - uTh.x) < uLw || abs(f - uTh.y) < uLw) c = uTinta;
   gl_FragColor = vec4(c, 1.0);
   #include <colorspace_fragment>
@@ -428,6 +433,9 @@ export type FluxoCfg = {
   limiar?: [number, number];
   linha?: number;
   sombra?: number;
+  /** relevo de borda dura nas dobras (0 = desligado; ~0,03 = dobras grossas) e grão de rocha (células por unidade) */
+  relevoTom?: number;
+  grao?: number;
 };
 export const matFluxo = (cfg: FluxoCfg, lado: THREE.Side = THREE.FrontSide, local = false) =>
   new THREE.ShaderMaterial({
@@ -437,7 +445,7 @@ export const matFluxo = (cfg: FluxoCfg, lado: THREE.Side = THREE.FrontSide, loca
     uniforms: {
       uEsc: { value: new THREE.Vector3(...(cfg.esc ?? [1, 1, 1])) }, uDesl: { value: new THREE.Vector3() }, uDobra: { value: cfg.dobra ?? 0.8 }, uRelevo: { value: cfg.relevo ?? 0 }, uLocal: { value: local ? 1 : 0 },
       uC0: { value: new THREE.Color(cfg.cores[0]) }, uC1: { value: new THREE.Color(cfg.cores[1]) }, uC2: { value: new THREE.Color(cfg.cores[2]) }, uTinta: { value: new THREE.Color(N.tinta) },
-      uTh: { value: new THREE.Vector2(...(cfg.limiar ?? [0.42, 0.58])) }, uLw: { value: cfg.linha ?? 0.012 }, uLuz: { value: new THREE.Vector3(-1, 0.55, 0.75) }, uSombra: { value: cfg.sombra ?? 0.78 },
+      uTh: { value: new THREE.Vector2(...(cfg.limiar ?? [0.42, 0.58])) }, uLw: { value: cfg.linha ?? 0.012 }, uLuz: { value: new THREE.Vector3(-1, 0.55, 0.75) }, uSombra: { value: cfg.sombra ?? 0.78 }, uEmb: { value: cfg.relevoTom ?? 0 }, uGrao: { value: cfg.grao ?? 0 },
     },
   });
 /** malha com o material de fluxo; `desl` = deslocamento do campo (o que faz a matéria escorrer/andar) */

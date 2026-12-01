@@ -153,9 +153,9 @@ export const P17: React.FC = () => {
 };
 
 // ---------------- o túnel por dentro (p03, p05–p09, p12–p14) ----------------
-const PICHE: FluxoCfg = { cores: [N.tintaL, N.ferrugemS, N.ferrugem], esc: [0.55, 0.55, 0.16], dobra: 1.3, relevo: 0.14, limiar: [0.4, 0.6], linha: 0.016, sombra: 0.72 };
-const PICHE_MACRO: FluxoCfg = { ...PICHE, esc: [0.5, 0.5, 0.2], relevo: 0.55, linha: 0.014 };
-const FERRO: FluxoCfg = { cores: [N.ocre, N.ocreL, N.papelL], esc: [1.3, 1.3, 0.07], dobra: 0.5, limiar: [0.38, 0.6], linha: 0.01, sombra: 0.88 };
+const PICHE: FluxoCfg = { cores: [N.tintaL, N.ferrugemS, N.ferrugem], esc: [0.55, 0.55, 0.16], dobra: 1.3, relevo: 0.14, limiar: [0.42, 0.64], linha: 0.014, sombra: 0.72, relevoTom: 0.035, grao: 9 };
+const PICHE_MACRO: FluxoCfg = { ...PICHE, esc: [0.5, 0.5, 0.2], relevo: 0.55, linha: 0.012, relevoTom: 0.028, grao: 16 };
+const FERRO: FluxoCfg = { cores: [N.ocre, N.ocreL, N.papelL], esc: [1.3, 1.3, 0.07], dobra: 0.5, limiar: [0.36, 0.58], linha: 0.0035, sombra: 0.88 };
 const CROSTA = { parede: N.papelS, anel: N.tintaL, pedra: N.papel };
 const MANTO = { parede: N.ferrugemS, anel: N.tintaL, pedra: N.ferrugemS, fluxo: PICHE };
 const METAL = { parede: N.ocreL, anel: N.ocre, pedra: N.papelL, fluxo: FERRO, semPedra: true };

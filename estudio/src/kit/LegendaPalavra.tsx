@@ -73,7 +73,8 @@ export const blocosDaVoz = (voz: Voz, max = 4): Bloco[] => {
     const proxT0 = voz[li + 1]?.t0;
     grupos.forEach((g, gi) => {
       const fimLinha = gi === grupos.length - 1 ? (proxT0 !== undefined ? proxT0 * 1000 : linha.t1 * 1000 + 400) : grupos[gi + 1][0].fromMs;
-      blocos.push({ tokens: g.map((t, ti) => ({ ...t, text: ti === 0 ? t.text.trimStart() : t.text })), inicioMs: g[0].fromMs, fimMs: fimLinha });
+      // o espaço entre palavras é sempre refeito aqui (a biblioteca apara o 1º token de cada página, e juntar blocos colava as palavras)
+      blocos.push({ tokens: g.map((t, ti) => ({ ...t, text: (ti === 0 ? "" : " ") + t.text.trim() })), inicioMs: g[0].fromMs, fimMs: fimLinha });
     });
   });
   return blocos;

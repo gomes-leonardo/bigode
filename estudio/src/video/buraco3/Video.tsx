@@ -57,7 +57,7 @@ const Instrumentos: React.FC = () => {
   if (id === "p03") return <Regua p={(t - M.regua) / 2} />;
   if (id === "p05" || id === "p06" || id === "p07" || id === "p08") {
     const salto = id === "p08" ? 1 + 0.22 * rampa(t, M.graus, M.graus + 0.13, EASE_OUT_EXPO) * (1 - rampa(t, M.graus + 0.13, M.graus + 0.6, EASE_OUT_EXPO)) : 1;
-    return <Termometro nivel={(temperatura(t) - 600) / 4100} graus={temperatura(t)} quente={t >= M.esquenta ? 1 : 0} escala={(id === "p08" ? 1.18 : 1) * salto} />;
+    return <Termometro nivel={(temperatura(t) - 600) / 4100} graus={temperatura(t)} quente={t >= M.esquenta ? 1 : 0} escala={(id === "p08" ? 1.08 : 1) * salto} />;
   }
   if (id === "p12") return <Velocimetro cx={540} cy={770} r={225} p={kmh(t) / 28000} valor={kmh(t)} />;
   if (id === "p13" || id === "p14" || id === "p15") return <Velocimetro cx={150} cy={760} r={84} p={kmh(t) / 28000} valor={kmh(t)} unidade={false} />;

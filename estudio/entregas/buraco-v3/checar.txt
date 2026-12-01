@@ -1,0 +1,17 @@
+[OK]    duração do vídeo: 44.900000 s (faixa 44.8-45.0 s)
+[OK]    áudio x vídeo: 44.907000 s x 44.900000 s (diferença 0.007 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 24.4% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 2.5/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/buraco-v3/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    crosta-L3: quadros 188 e 198 → diferença média 63.87/255 (quadro inteiro), 66.99/255 só no fundo 3D; PSNR 10.0 dB; 79% dos pixels do fundo mudaram
+[OK]    piche-L6: quadros 428 e 438 → diferença média 15.77/255 (quadro inteiro), 13.81/255 só no fundo 3D; PSNR 19.7 dB; 53% dos pixels do fundo mudaram
+[OK]    nucleo-L10: quadros 767 e 777 → diferença média 89.16/255 (quadro inteiro), 83.55/255 só no fundo 3D; PSNR 6.6 dB; 63% dos pixels do fundo mudaram
+[OK]    pacifico-L15: quadros 1144 e 1154 → diferença média 7.60/255 (quadro inteiro), 4.64/255 só no fundo 3D; PSNR 20.8 dB; 14% dos pixels do fundo mudaram
+
+obs.: o render único saiu em crf 16 (124 MB); o arquivo entregue é a recompressão ffmpeg em crf 18 (83 MB, limite de 100 MB do GitHub), sem novo render. checar.sh e QA acima rodaram no arquivo do render.

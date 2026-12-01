@@ -44,10 +44,10 @@ export const Regua: React.FC<{ p: number }> = ({ p }) => {
 
 /** termômetro: nível 0..1, valor em graus; `escala` para o punch */
 export const Termometro: React.FC<{ nivel: number; graus: number; escala?: number; quente?: number }> = ({ nivel, graus, escala = 1, quente = 0 }) => {
-  const x = 122, y0 = 640, y1 = 1010, q = Math.min(1, Math.max(0, nivel)), cor = quente > 0.5 ? N.ferrugem : N.ocre;
+  const x = 122, y0 = 700, y1 = 1030, q = Math.min(1, Math.max(0, nivel)), cor = quente > 0.5 ? N.ferrugem : N.ocre;
   const tubo: Pt[] = [[x - 20, y1 - 10], [x - 20, y0 + 16], [x - 12, y0], [x + 12, y0], [x + 20, y0 + 16], [x + 20, y1 - 10]];
   return (
-    <Svg style={{ transformOrigin: `${x}px 860px`, scale: String(escala) }}>
+    <Svg style={{ transformOrigin: `66px 620px`, scale: String(escala) }}>
       <path d={`M ${x - 20} ${y1} L ${x - 20} ${y0 + 16} Q ${x} ${y0 - 14} ${x + 20} ${y0 + 16} L ${x + 20} ${y1} Z`} fill={N.papel} />
       <rect x={x - 12} y={y1 - (y1 - y0 - 12) * q} width={24} height={(y1 - y0 - 12) * q + 30} fill={cor} />
       <circle cx={x} cy={y1 + 40} r={50} fill={cor} />
@@ -55,7 +55,7 @@ export const Termometro: React.FC<{ nivel: number; graus: number; escala?: numbe
       <Traco pts={Array.from({ length: 24 }, (_, k) => [x + Math.cos((k / 24) * Math.PI * 2) * 50, y1 + 40 + Math.sin((k / 24) * Math.PI * 2) * 50] as Pt)} w={7} seed="bulbo" fechado />
       <circle cx={x} cy={y1 + 40} r={36} fill={cor} />
       {[0.2, 0.4, 0.6, 0.8].map((f, k) => <Traco key={k} pts={[[x + 22, y1 - (y1 - y0) * f], [x + 42, y1 - (y1 - y0) * f]]} w={5} seed={`tm${k}`} ponta={[0, 0.3]} />)}
-      <Txt x={x + 6} y={y0 - 34} tam={62} cor={N.ocre}>{numero(graus)}°</Txt>
+      <Txt x={66} y={y0 - 30} tam={58} cor={N.ocre} ancora="start">{numero(graus)}°</Txt>
     </Svg>
   );
 };

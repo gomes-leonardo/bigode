@@ -12,6 +12,8 @@ export type CenaEspacoProps = {
   children?: React.ReactNode;
   /** camada 2D por cima do 3D (cronômetro, gancho, legenda, personagem) */
   camada2D?: React.ReactNode;
+  /** camada 2D entre as estrelas e o 3D (ex.: braço de balança atrás das esferas) */
+  fundo2D?: React.ReactNode;
   /** direção de onde vem a luz (do Sol) */
   direcaoLuz?: Vec3;
   intensidadeLuz?: number;
@@ -53,6 +55,7 @@ const Estrelas: React.FC<{ n: number; seed: string; parallax: number; escala: nu
 export const CenaEspaco: React.FC<CenaEspacoProps> = ({
   children,
   camada2D,
+  fundo2D,
   direcaoLuz = DIRECAO_LUZ_PADRAO,
   intensidadeLuz = 3.2,
   luzAmbiente = 0.06,
@@ -71,6 +74,7 @@ export const CenaEspaco: React.FC<CenaEspacoProps> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: fundo, overflow: "hidden" }}>
       <Estrelas n={estrelas} seed={seed} parallax={parallax} escala={escalaCeu} />
+      {fundo2D}
       {children ? (
         <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0, camera?.distancia ?? 10], fov: 30 }} gl={{ alpha: true, antialias: true }}>
           <ambientLight intensity={luzAmbiente} />

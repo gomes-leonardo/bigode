@@ -17,6 +17,8 @@ export type GanchoFrame0Props = {
   ate?: number;
   tamanhoMax?: number;
   tamanhoMin?: number;
+  /** cor das palavras sem destaque (padrão branco) */
+  corBase?: string;
 };
 
 const PAD_X = 34, PAD_Y = 22, ENTRELINHA = 1.08, ESPACAMENTO = "-0.02em";
@@ -25,7 +27,7 @@ export const ehDestaque = (palavra: string) => {
   return letras.length >= 2 && letras === letras.toLocaleUpperCase("pt-BR") && letras !== letras.toLocaleLowerCase("pt-BR");
 };
 
-export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83D", y = 400, ate, tamanhoMax = 130, tamanhoMin = 90 }) => {
+export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83D", y = 400, ate, tamanhoMax = 130, tamanhoMin = 90, corBase = PALETA.branco }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -66,7 +68,7 @@ export const GanchoFrame0: React.FC<GanchoFrame0Props> = ({ texto, cor = "#FFC83
         letterSpacing: ESPACAMENTO,
         lineHeight: ENTRELINHA,
         textAlign: "center",
-        color: PALETA.branco,
+        color: corBase,
         WebkitTextStroke: `${Math.round(escolha.tam * 0.09)}px ${PALETA.contorno}`,
         paintOrder: "stroke fill",
         whiteSpace: "nowrap",

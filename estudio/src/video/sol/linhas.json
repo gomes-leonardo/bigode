@@ -1,0 +1,12 @@
+[
+ {"id": 0, "texto": "O Sol explode agora. Você tem oito minutos e vinte segundos de vida normal.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 1, "texto": "É o tempo que a luz dele leva pra chegar aqui.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 2, "texto": "Você não vê. Não sente. Não tem alarme.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 3, "texto": "Nesses oito minutos a sombra da sua mão continua no chão.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 4, "texto": "O céu continua azul.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 5, "texto": "Aí a luz cortada chega, e o planeta apaga.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 6, "texto": "Só tem um problema nessa história.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 7, "texto": "Pra explodir, uma estrela precisa de pelo menos oito vezes a massa do Sol.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 8, "texto": "O Sol tem a massa do Sol. Ele não pode explodir. Ele vai inflar, engolir a Terra e virar uma brasa.", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 250},
+ {"id": 9, "texto": "Qual dos dois você preferia?", "rate": "+8%", "pitch": "+0Hz", "vol": "+0%", "pausa_ms": 0}
+]

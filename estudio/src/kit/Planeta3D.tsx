@@ -28,6 +28,8 @@ export type Planeta3DProps = {
   direcaoLuz?: Vec3;
   /** Sol: 0 = disco uniforme, 1 = volume forte */
   volume?: number;
+  /** Sol: 0 = normal, 1 = superfície e halo brancos (brasa) */
+  branco?: number;
 };
 
 const INCLINACAO: Record<TipoPlaneta, number> = { sol: 0.12, terra: 0.41, lua: 0.12, saturno: 0.47, generico: 0.2 };
@@ -43,7 +45,7 @@ void main() {
 }`;
 
 const FRAG_SOL = /* glsl */ `
-uniform float uTempo; uniform vec3 uCorA; uniform vec3 uCorB; uniform vec3 uCorC; uniform vec3 uLuz; uniform float uVolume;
+uniform float uTempo; uniform vec3 uCorA; uniform vec3 uCorB; uniform vec3 uCorC; uniform vec3 uLuz; uniform float uVolume; uniform float uBranco;
 varying vec3 vPos; varying vec3 vNormalW; varying vec3 vNormalV;
 float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float noise(vec3 x) {
@@ -64,6 +66,7 @@ void main() {
   c *= 0.6 + 0.4 * pow(mu, 0.6);
   float lam = dot(normalize(vNormalW), normalize(uLuz));
   c *= mix(1.0, 0.22 + 0.95 * smoothstep(-0.5, 0.8, lam), uVolume);
+  c = mix(c, vec3(1.0, 0.97, 0.92) * (0.75 + 0.25 * v), uBranco);
   gl_FragColor = vec4(c, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -89,7 +92,7 @@ const useTexturas = (tipo: TipoPlaneta, cor: string, seed?: number): Mapas | nul
     }
   }, [tipo, cor, seed]);
 
-const Sol: React.FC<{ raio: number; cor: string; tempo: number; luz: Vec3; volume: number; segmentos: number }> = ({ raio, cor, tempo, luz, volume, segmentos }) => {
+const Sol: React.FC<{ raio: number; cor: string; tempo: number; luz: Vec3; volume: number; segmentos: number; branco: number }> = ({ raio, cor, tempo, luz, volume, segmentos, branco }) => {
   const material = React.useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -102,6 +105,7 @@ const Sol: React.FC<{ raio: number; cor: string; tempo: number; luz: Vec3; volum
           uCorC: { value: new THREE.Color("#FFF6D5") },
           uLuz: { value: new THREE.Vector3() },
           uVolume: { value: 1 },
+          uBranco: { value: 0 },
         },
       }),
     [cor],
@@ -109,7 +113,9 @@ const Sol: React.FC<{ raio: number; cor: string; tempo: number; luz: Vec3; volum
   material.uniforms.uTempo.value = tempo;
   material.uniforms.uLuz.value.set(...luz).normalize();
   material.uniforms.uVolume.value = volume;
+  material.uniforms.uBranco.value = branco;
   const halo = React.useMemo(() => texturaHalo(cor), [cor]);
+  const haloBranco = React.useMemo(() => texturaHalo("#FFFFFF"), []);
   const pulso = 1 + 0.025 * Math.sin(tempo * 2.1) + 0.015 * Math.sin(tempo * 5.3);
   return (
     <>
@@ -117,7 +123,7 @@ const Sol: React.FC<{ raio: number; cor: string; tempo: number; luz: Vec3; volum
         <sphereGeometry args={[raio, segmentos, segmentos]} />
       </mesh>
       <sprite scale={[raio * 4.4 * pulso, raio * 4.4 * pulso, 1]} renderOrder={-1}>
-        <spriteMaterial map={halo} blending={THREE.AdditiveBlending} depthWrite={false} transparent opacity={0.75} />
+        <spriteMaterial map={branco > 0.5 ? haloBranco : halo} blending={THREE.AdditiveBlending} depthWrite={false} transparent opacity={0.75} />
       </sprite>
       {/* ilumina outros corpos da cena a partir do Sol */}
       <pointLight intensity={2.2} decay={0} distance={0} color="#FFE7B8" />
@@ -156,6 +162,7 @@ export const Planeta3D: React.FC<Planeta3DProps> = ({
   seed,
   direcaoLuz = DIRECAO_LUZ_PADRAO,
   volume = 1,
+  branco = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -183,7 +190,7 @@ export const Planeta3D: React.FC<Planeta3DProps> = ({
   if (tipo === "sol") {
     return (
       <group position={posicao}>
-        <Sol raio={raio} cor={corBase} tempo={tempo} luz={direcaoLuz} volume={volume} segmentos={segmentos} />
+        <Sol raio={raio} cor={corBase} tempo={tempo} luz={direcaoLuz} volume={volume} segmentos={segmentos} branco={branco} />
       </group>
     );
   }

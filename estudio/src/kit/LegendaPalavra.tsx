@@ -21,6 +21,10 @@ export type LegendaPalavraProps = {
   yCentro?: number;
   /** valida ritmo ≤ 3,5 palavras/s e gaps ≤ 0,3 s do voice.json (lança erro) */
   validar?: boolean;
+  /** "aviso": linha acima de 3,5 palavras/s só avisa (texto aprovado que não pode mudar); gaps continuam dando erro */
+  ritmo?: "erro" | "aviso";
+  /** cor das palavras não faladas (padrão branco) */
+  corBase?: string;
 };
 
 type Bloco = { tokens: TikTokPage["tokens"]; inicioMs: number; fimMs: number };
@@ -67,14 +71,21 @@ export const blocosDaVoz = (voz: Voz): Bloco[] => {
   return blocos;
 };
 
-export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = "#FFC83D", evitar = [], tamanho = 80, tamanhoMin = 50, yCentro = 1250, validar = true }) => {
+export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = "#FFC83D", evitar = [], tamanho = 80, tamanhoMin = 50, yCentro = 1250, validar = true, ritmo = "erro", corBase = PALETA.branco }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const blocos = React.useMemo(() => {
-    if (validar) validarVoz(palavras);
+    if (validar) {
+      validarVoz(palavras, 0.3, ritmo === "aviso" ? Infinity : 3.5);
+      if (ritmo === "aviso")
+        palavras.forEach((l) => {
+          const pps = l.palavras.length / Math.max(l.t1 - l.t0, 0.001);
+          if (pps > 3.5) console.warn(`[kit/LegendaPalavra] AVISO linha ${l.id}: ${pps.toFixed(2)} palavras/s (limite 3,5)`);
+        });
+    }
     return blocosDaVoz(palavras);
-  }, [palavras, validar]);
+  }, [palavras, validar, ritmo]);
   if (!pronto) return null;
   const ms = (frame / fps) * 1000;
   const bloco = blocos.find((b) => ms >= b.inicioMs && ms < b.fimMs);
@@ -111,7 +122,7 @@ export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = 
         fontWeight: PESO_TITULO,
         fontSize: tam,
         lineHeight: 1,
-        color: PALETA.branco,
+        color: corBase,
         whiteSpace: "pre",
         WebkitTextStroke: `${Math.round(tam * 0.12)}px ${PALETA.contorno}`,
         paintOrder: "stroke fill",

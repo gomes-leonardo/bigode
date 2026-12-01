@@ -22,6 +22,8 @@ export type CronometroProps = {
   /** volta ao `inicio` entre estes segundos do vídeo, com easeOutExpo */
   rebobinar?: { de: number; a: number };
   tamanho?: number;
+  /** contagem em trechos: [{t (s do vídeo), valor "m:ss"}] em ordem; substitui de/a (entre marcas é linear, como relógio) */
+  marcas?: { t: number; valor: string }[];
 };
 
 const paraSeg = (s: string) => {
@@ -34,7 +36,7 @@ const formatar = (seg: number) => {
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 };
 
-export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de, a, canto = "sup-dir", cor = "#FFC83D", congelar, rebobinar, tamanho = 84 }) => {
+export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de, a, canto = "sup-dir", cor = "#FFC83D", congelar, rebobinar, tamanho = 84, marcas }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -42,7 +44,10 @@ export const Cronometro: React.FC<CronometroProps> = ({ inicio, fim = "0:00", de
   const t = frame / fps;
   const s0 = paraSeg(inicio), s1 = paraSeg(fim);
   const decrescente = s1 < s0;
-  const contar = (tt: number) => interpolate(tt, [de, a], [s0, s1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const contar = (tt: number) =>
+    marcas && marcas.length >= 2
+      ? interpolate(tt, marcas.map((m) => m.t), marcas.map((m) => paraSeg(m.valor)), { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+      : interpolate(tt, [de, a], [s0, s1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const tEf = congelar !== undefined ? Math.min(t, congelar) : t;
   let valor = contar(tEf);
   if (rebobinar && t >= rebobinar.de) {

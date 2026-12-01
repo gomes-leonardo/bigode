@@ -4,13 +4,15 @@
 [OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
 [PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
 [OK]    frame 0 com o texto do gancho (f000.png): 19.1% de pixels de letra na faixa do título
-[FALHA] último quadro no enquadramento do frame 0 (fim.png): diferença média 29.0/255 fora das faixas de texto (limite 25)
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 21.9/255 fora das faixas de texto (limite 25)
 [OK]    folha de celular: entregas/planetas/checagem/phone.jpg
 ---
-RESULTADO: 1 item(ns) reprovado(s)
+RESULTADO: APROVADO
 [OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
 [OK]    lua-L2: quadros 110 e 120 → diferença média 4.19/255 (quadro inteiro), 1.18/255 só no fundo 3D; PSNR 22.1 dB; 3% dos pixels do fundo mudaram
 [OK]    marte-L6: quadros 440 e 450 → diferença média 13.86/255 (quadro inteiro), 11.38/255 só no fundo 3D; PSNR 18.3 dB; 27% dos pixels do fundo mudaram
 [OK]    venus-L10: quadros 700 e 710 → diferença média 7.30/255 (quadro inteiro), 8.11/255 só no fundo 3D; PSNR 19.7 dB; 12% dos pixels do fundo mudaram
 [OK]    jupiter-L14: quadros 946 e 956 → diferença média 37.63/255 (quadro inteiro), 34.83/255 só no fundo 3D; PSNR 14.7 dB; 92% dos pixels do fundo mudaram
-[OK]    jupiter-L16: quadros 1096 e 1106 → diferença média 19.20/255 (quadro inteiro), 18.75/255 só no fundo 3D; PSNR 18.1 dB; 51% dos pixels do fundo mudaram
+[OK]    jupiter-L16: quadros 1096 e 1106 → diferença média 19.21/255 (quadro inteiro), 18.75/255 só no fundo 3D; PSNR 18.1 dB; 51% dos pixels do fundo mudaram
+
+obs.: SEM VOZ (voz.mp3 não estava no clone; canal reservado, REMOTION_COM_VOZ=1 liga a narração). Este é o 2º render: o 1º reprovou só em "último quadro no enquadramento do frame 0" (29,0/255); o re-render corrigiu apenas o plano final. Loudness do stem sem voz: I −25,7 LUFS, pico −1,5 dBFS (a meta −15/−13 LUFS vale depois do mux com a voz). Densidade (eventos por janela de 10 s): 13 / 16 / 16 / 14.

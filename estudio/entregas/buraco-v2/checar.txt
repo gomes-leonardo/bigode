@@ -1,0 +1,17 @@
+[OK]    duração do vídeo: 40.300000 s (faixa 40.2-40.4 s)
+[OK]    áudio x vídeo: 40.320000 s x 40.300000 s (diferença 0.02 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 11.1% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 14.7/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/buraco-v2/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+
+== QA DE MOVIMENTO ==
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    globo-L3: quadros 150 e 160 → diferença média 9.18/255 (quadro inteiro), 9.10/255 só no fundo 3D; PSNR 17.3 dB; 10% dos pixels do fundo mudaram
+[OK]    tunel-L8: quadros 550 e 560 → diferença média 60.47/255 (quadro inteiro), 67.19/255 só no fundo 3D; PSNR 9.7 dB; 69% dos pixels do fundo mudaram
+[OK]    terra-corte-L9: quadros 645 e 655 → diferença média 19.72/255 (quadro inteiro), 13.74/255 só no fundo 3D; PSNR 14.6 dB; 21% dos pixels do fundo mudaram
+[OK]    mar-L11: quadros 860 e 870 → diferença média 19.55/255 (quadro inteiro), 24.36/255 só no fundo 3D; PSNR 14.7 dB; 30% dos pixels do fundo mudaram

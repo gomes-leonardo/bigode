@@ -1,0 +1,61 @@
+SFX e sons usados no stem do Short galio (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 38.667 s · -18.0 LUFS integrado · pico real -2.7 dBTP · trilha some em 0:32.98, hit da revelação em 0:33.28
+
+ambience-wind-hum @ 0:00.00 — ambiência: ar de sala, baixo, o vídeo inteiro
+camera-click @ 0:00.00 — trilha: mecanismo da caixinha (colcheias a 126 bpm) até 20.15 s e de novo a partir de 36.62 s
+shimmer-touch @ 0:00.00 — trilha: brilho da caixinha (desenho de 8 tempos), mesmos trechos
+shimmer-whoosh @ 0:00.00 — brilho do frame 0: o reflexo prateado no queixo
+shimmer-touch @ 0:00.63 — a barra começa a ceder
+whoosh-air @ 0:01.84 — transição para p02 (começa 3 quadros antes do corte)
+camera-click @ 0:02.71 — clique: GÁLIO
+whoosh-fast @ 0:03.06 — transição para p03 (começa 3 quadros antes do corte)
+glass-hit @ 0:04.21 — unha batendo no metal 1
+glass-hit @ 0:04.93 — unha batendo no metal 2
+whoosh-transition @ 0:05.54 — transição para p04 (começa 3 quadros antes do corte)
+whoosh-air @ 0:06.01 — a mão fecha em volta
+whoosh-arrow @ 0:07.58 — transição para p05 (começa 3 quadros antes do corte)
+riser-short @ 0:07.68 — o termômetro sobe até 29,8
+camera-click @ 0:08.95 — 29,8 cravado
+shimmer-touch @ 0:09.79 — a superfície cede
+whoosh-swoosh @ 0:10.69 — transição para p06 (começa 3 quadros antes do corte)
+riser-short @ 0:11.46 — o segundo termômetro sobe
+camera-click @ 0:12.05 — 37 cravado
+whoosh-windy @ 0:12.55 — transição para p07 (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:13.20 — o metal líquido escorre
+whoosh-air @ 0:14.82 — transição para p08 (começa 3 quadros antes do corte)
+heartbeat-single @ 0:15.52 — sem dor: batida calma
+heartbeat-single @ 0:16.21 — batida calma 2
+whoosh-fast @ 0:16.99 — transição para p09 (começa 3 quadros antes do corte)
+heartbeat-single @ 0:18.05 — a poça cai na mesa
+footsteps-snow @ 0:18.83 — cristalizando (estalinhos)
+glass-hit @ 0:19.57 — duro de novo
+whoosh-transition @ 0:19.99 — transição para p10 (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:20.15 — trilha tensa: pad baixo em laço, até o fim
+heartbeat-single @ 0:20.15 — trilha tensa: pulso lento a 63 bpm, até o fim
+impact-movie @ 0:20.15 — VIRADA: a trilha fica tensa
+rumble-bass @ 0:20.15 — grave da tensão
+rumble-bass @ 0:20.15 — trilha tensa: grave em laço, até o fim
+glass-hit @ 0:22.16 — o metal sólido bate e não passa
+whoosh-arrow @ 0:23.38 — transição para p11 (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:24.18 — impacto surdo: a gota encosta no alumínio
+whoosh-tunnel @ 0:25.66 — transição para p12 (começa 3 quadros antes do corte)
+rumble-bass @ 0:26.35 — mergulho no metal
+camera-click @ 0:27.43 — grão 1 aparecendo
+camera-click @ 0:27.54 — grão 2 aparecendo
+camera-click @ 0:27.65 — grão 3 aparecendo
+camera-click @ 0:27.76 — grão 4 aparecendo
+camera-click @ 0:27.87 — grão 5 aparecendo
+whoosh-windy @ 0:28.85 — transição para p13 (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:29.57 — o gálio infiltra entre os grãos
+whoosh-air @ 0:31.24 — transição para p14 (começa 3 quadros antes do corte)
+glass-hit @ 0:31.47 — estalo seco 1
+camera-click @ 0:32.01 — estalo seco 2
+glass-break @ 0:32.23 — os grãos se soltam
+camera-click @ 0:32.72 — estalo seco 3
+whoosh-tunnel @ 0:33.11 — transição para p15 (começa 3 quadros antes do corte)
+impact-trailer @ 0:33.28 — REVELAÇÃO: o hit mais alto do vídeo
+footsteps-snow @ 0:33.36 — a lata começa a rasgar
+footsteps-stones @ 0:35.33 — o rasgo (papel molhado)
+whoosh-fast @ 0:35.33 — rasga de uma vez
+whoosh-transition @ 0:36.45 — transição para p16 (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:36.62 — o brilho do começo (loop)

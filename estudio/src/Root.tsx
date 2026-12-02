@@ -1,3 +1,4 @@
+import { CapaGalio, FIM as FIM_GALIO, VideoGalio } from "./video/galio/Video";
 import { CapaChuva, FIM as FIM_CHUVA, VideoChuva } from "./video/chuva/Video";
 import { CapaOxigenio, FIM as FIM_OXIGENIO, VideoOxigenio } from "./video/oxigenio/Video";
 import { CapaTerra, FIM as FIM_TERRA, VideoTerra } from "./video/terra/Video";
@@ -118,6 +119,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="OxigenioCapa" component={CapaOxigenio} width={1080} height={1920} />
     <Composition id="Chuva" component={VideoChuva} durationInFrames={FIM_CHUVA} fps={30} width={1080} height={1920} />
     <Still id="ChuvaCapa" component={CapaChuva} width={1080} height={1920} />
+    <Composition id="Galio" component={VideoGalio} durationInFrames={FIM_GALIO} fps={30} width={1080} height={1920} />
+    <Still id="GalioCapa" component={CapaGalio} width={1080} height={1920} />
     <Composition id="QiCompleto" component={QiCompleto} durationInFrames={FRAMES_COMPLETO} fps={30} width={1920} height={1080} />
   </>
 );

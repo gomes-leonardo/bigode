@@ -68,6 +68,6 @@ export const CapaPapel: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: N.papel }}>
     <CenaCapa />
     <Papel />
-    <GanchoFrame0 texto="DERRETE NA SUA MÃO" y={265} tamanhoMax={126} tamanhoMin={96} {...CAIXA} />
+    <GanchoFrame0 texto="DOBRE 103 VEZES" y={265} tamanhoMax={126} tamanhoMin={96} {...CAIXA} />
   </AbsoluteFill>
 );

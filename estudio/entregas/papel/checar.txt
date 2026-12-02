@@ -1,0 +1,25 @@
+[OK]    duração do vídeo: 44.400000 s (faixa 44.3-44.5 s)
+[OK]    áudio x vídeo: 44.416000 s x 44.400000 s (diferença 0.016 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 35.4% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 3.0/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/papel/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    vinco-L1: quadros 20 e 30 → diferença média 12.20/255 (quadro inteiro), 11.32/255 só no fundo 3D; PSNR 18.3 dB; 28% dos pixels do fundo mudaram
+[OK]    pilha-L3: quadros 167 e 177 → diferença média 23.22/255 (quadro inteiro), 23.42/255 só no fundo 3D; PSNR 16.1 dB; 43% dos pixels do fundo mudaram
+[OK]    caderno-L4: quadros 262 e 272 → diferença média 5.65/255 (quadro inteiro), 4.82/255 só no fundo 3D; PSNR 21.1 dB; 6% dos pixels do fundo mudaram
+[OK]    tijolo-L5: quadros 340 e 350 → diferença média 8.78/255 (quadro inteiro), 6.98/255 só no fundo 3D; PSNR 18.6 dB; 9% dos pixels do fundo mudaram
+[OK]    cidade-L6: quadros 411 e 421 → diferença média 16.61/255 (quadro inteiro), 14.09/255 só no fundo 3D; PSNR 17.3 dB; 30% dos pixels do fundo mudaram
+[OK]    folha-L7: quadros 480 e 490 → diferença média 4.78/255 (quadro inteiro), 2.87/255 só no fundo 3D; PSNR 22.4 dB; 7% dos pixels do fundo mudaram
+[OK]    nuvens-L8: quadros 619 e 629 → diferença média 21.40/255 (quadro inteiro), 19.38/255 só no fundo 3D; PSNR 15.7 dB; 34% dos pixels do fundo mudaram
+[OK]    terra-L9: quadros 698 e 708 → diferença média 32.07/255 (quadro inteiro), 28.50/255 só no fundo 3D; PSNR 12.5 dB; 76% dos pixels do fundo mudaram
+[OK]    lua-L10: quadros 789 e 799 → diferença média 23.18/255 (quadro inteiro), 21.19/255 só no fundo 3D; PSNR 14.5 dB; 30% dos pixels do fundo mudaram
+[OK]    sol-L11: quadros 845 e 855 → diferença média 58.15/255 (quadro inteiro), 54.14/255 só no fundo 3D; PSNR 7.8 dB; 37% dos pixels do fundo mudaram
+[OK]    galaxia-L12: quadros 931 e 941 → diferença média 9.19/255 (quadro inteiro), 6.53/255 só no fundo 3D; PSNR 17.1 dB; 8% dos pixels do fundo mudaram
+[OK]    teia-L14: quadros 1119 e 1129 → diferença média 7.33/255 (quadro inteiro), 5.40/255 só no fundo 3D; PSNR 19.0 dB; 8% dos pixels do fundo mudaram
+[OK]    setima-L15: quadros 1209 e 1219 → diferença média 31.00/255 (quadro inteiro), 27.97/255 só no fundo 3D; PSNR 13.1 dB; 44% dos pixels do fundo mudaram
+obs.: render ÚNICO, SEM a narração (voz.mp3 da Yasmin não está no clone): só trilha + ambiência + SFX gravados (estudio/sfx, nenhum footstep), 1332 quadros (44,400 s), sem CTA. Stem: -18,0 LUFS, pico real -3,3 dBTP, nenhum silêncio (silencedetect -50 dB / 0,25 s = 0); trilha e ambiência até o último quadro. Densidade de eventos por janela de 10 s: 28/18/22/18. A capa foi regerada depois do render (texto corrigido para DOBRE 103 VEZES); o vídeo não foi re-renderizado.

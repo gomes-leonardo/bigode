@@ -224,7 +224,21 @@ def verde():
     exporta("tronco_V", tronco("V"), (-115, -25, 115, 265)); exporta("bracoSup_V", braco_sup("V"), (-45, -28, 45, 112))
     m = json.load(open(MANIF)); m["pecas"] = pecas; json.dump(m, open(MANIF, "w"), ensure_ascii=False, indent=1); print(len(pecas), "sprites (com verde)")
 
+def oxigenio():
+    """Short "oxigenio": close do rosto da pessoa comum (figurante 5) de olhos arregalados + macro dos olhos dela"""
+    global pecas
+    pecas = json.load(open(MANIF))["pecas"]
+    exporta("ecu_fig5_espanto", cabeca_fig(5, "espanto"), (-135, -165, 135, 135), 4.0)
+    E = EXPR["espanto"]; cl = ROUPA["S"]
+    m = forma([(-520, -260), (520, -260), (520, 300), (-520, 300)], "papel", "mco5", contorno=0, sombra=0, luz=0, tex=0.5, suave=False, cores=PELE)
+    m += forma([(-520, -260), (520, -260), (520, -150), (300, -190), (60, -130), (-200, -176), (-520, -120)], "tinta", "mco5f", contorno=6, sombra=0, luz=10, tex=0.5, suave=False, cores=cl)
+    for l in (-1, 1): m += g(olho(0, 0, E["olho"], f"mco5{l}"), l * 250, 40, 0, 8.5) + sobrancelha(l * 250, 40, -l, E["sb"][0] * 6.4, E["sb"][1], f"mco5sb{l}", s=7.5, w=7)
+    m += tinta([(-10, 120), (-46, 280)], w=14, seed="mco5nz", ponta=(0.3, 0.2))
+    exporta("macro_olhos5_espanto", m, (-520, -260, 520, 300), 1.5)
+    mm = json.load(open(MANIF)); mm["pecas"] = pecas; json.dump(mm, open(MANIF, "w"), ensure_ascii=False, indent=1); print(len(pecas), "sprites (com oxigenio)")
+
 if __name__ == "__main__":
+    if "oxigenio" in sys.argv: oxigenio(); sys.exit()
     if "verde" in sys.argv: verde(); sys.exit()
     if "ecu" in sys.argv: ecu(); sys.exit()
     if "extras" in sys.argv: extras(); sys.exit()

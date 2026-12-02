@@ -1,0 +1,46 @@
+SFX e sons usados no stem do Short oxigenio (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 44.767 s · -18.0 LUFS integrado · pico real -1.4 dBTP · silêncio total 0:34.74–0:37.54
+
+ambience-space-drone @ 0:00.00 — trilha: grave contínuo em laço, o vídeo inteiro (sobe em cada 'Segundo')
+ambience-wind-hum @ 0:00.00 — ambiência: vento baixo, o vídeo inteiro
+impact-movie @ 0:00.00 — hit grave do frame 0
+rumble-bass @ 0:00.00 — trilha: camada grave em laço, o vídeo inteiro
+whoosh-air @ 0:01.93 — transição para p02 (começa 3 quadros antes do corte)
+shimmer-touch @ 0:03.27 — zumbido agudo: o ar fica fino
+whoosh-fast @ 0:04.49 — transição para p03 (começa 3 quadros antes do corte)
+camera-click @ 0:05.27 — estalo no ouvido
+camera-click @ 0:05.47 — segundo estalo
+whoosh-transition @ 0:07.15 — transição para p04 (começa 3 quadros antes do corte)
+whoosh-air @ 0:09.82 — a chama morre
+whoosh-arrow @ 0:10.38 — transição para p05 (começa 3 quadros antes do corte)
+camera-click @ 0:10.54 — clique 1: vela
+camera-click @ 0:11.05 — clique 2: fogão
+camera-click @ 0:11.62 — clique 3: motor
+whoosh-swoosh @ 0:12.64 — transição para p06 (começa 3 quadros antes do corte)
+rumble-bass @ 0:13.22 — grave sobe: as luzes de fogo apagam
+whoosh-windy @ 0:14.56 — transição para p07 (começa 3 quadros antes do corte)
+ambience-space-engine @ 0:14.66 — motor do avião, morrendo até 'motores'
+whoosh-air @ 0:16.80 — transição para p08 (começa 3 quadros antes do corte)
+rumble-bass @ 0:18.30 — grave sobe: o céu escurece
+whoosh-tunnel @ 0:19.78 — transição para p09 (começa 3 quadros antes do corte)
+ambience-city @ 0:19.88 — ambiência: cidade ao fundo até 25.02 s
+whoosh-transition @ 0:21.92 — transição para p10 (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:22.39 — nota longa: o ciano acende dentro das coisas
+whoosh-arrow @ 0:24.92 — transição para p11 (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:26.95 — transição para p12 (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:27.44 — assobio: o hidrogênio sobe
+whoosh-windy @ 0:28.07 — transição para p13 (começa 3 quadros antes do corte)
+rumble-rocket @ 0:29.46 — rugido: o mar vira vapor
+whoosh-air @ 0:30.18 — transição para p14 (começa 3 quadros antes do corte)
+ambience-city @ 0:30.28 — ambiência: cidade ao fundo até 34.74 s
+glass-hit @ 0:31.06 — estalo seco: o concreto solta
+glass-break @ 0:31.85 — o vidro vira pó
+whoosh-fast @ 0:32.89 — transição para p15 (começa 3 quadros antes do corte)
+explosion-distant @ 0:33.68 — estrondo: os prédios caem
+impact-epic @ 0:33.68 — impacto da queda
+whoosh-transition @ 0:37.54 — transição para p17 (começa 3 quadros antes do corte)
+shimmer-touch @ 0:38.84 — a vela reacende
+whoosh-tunnel @ 0:39.85 — transição para p18 (começa 3 quadros antes do corte)
+impact-trailer @ 0:40.01 — REVELAÇÃO: o hit mais alto do vídeo
+whoosh-swoosh @ 0:42.64 — transição para p19 (começa 3 quadros antes do corte)
+impact-movie @ 0:42.80 — grave do começo (loop)

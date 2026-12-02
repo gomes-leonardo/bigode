@@ -1,0 +1,21 @@
+[OK]    duração do vídeo: 38.666667 s (faixa 38.5-38.8 s)
+[OK]    áudio x vídeo: 38.677000 s x 38.666667 s (diferença 0.01 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 9.9% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 0.9/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/galio/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    mesa-L2: quadros 76 e 86 → diferença média 7.06/255 (quadro inteiro), 6.79/255 só no fundo 3D; PSNR 18.1 dB; 7% dos pixels do fundo mudaram
+[OK]    palma-L5: quadros 277 e 287 → diferença média 10.58/255 (quadro inteiro), 9.55/255 só no fundo 3D; PSNR 16.2 dB; 9% dos pixels do fundo mudaram
+[OK]    escorre-L7: quadros 441 e 451 → diferença média 43.19/255 (quadro inteiro), 43.11/255 só no fundo 3D; PSNR 11.7 dB; 57% dos pixels do fundo mudaram
+[OK]    rosto-L8: quadros 480 e 490 → diferença média 4.94/255 (quadro inteiro), 3.80/255 só no fundo 3D; PSNR 20.0 dB; 4% dos pixels do fundo mudaram
+[OK]    gota-L10: quadros 695 e 705 → diferença média 22.16/255 (quadro inteiro), 17.73/255 só no fundo 3D; PSNR 15.7 dB; 31% dos pixels do fundo mudaram
+[OK]    lata-L11: quadros 764 e 774 → diferença média 64.16/255 (quadro inteiro), 67.06/255 só no fundo 3D; PSNR 10.7 dB; 87% dos pixels do fundo mudaram
+[OK]    mosaico-L12: quadros 820 e 830 → diferença média 11.41/255 (quadro inteiro), 10.10/255 só no fundo 3D; PSNR 20.3 dB; 38% dos pixels do fundo mudaram
+[OK]    graos-L14: quadros 968 e 978 → diferença média 29.38/255 (quadro inteiro), 28.90/255 só no fundo 3D; PSNR 12.9 dB; 38% dos pixels do fundo mudaram
+[OK]    rasgo-L15: quadros 1046 e 1056 → diferença média 1.39/255 (quadro inteiro), 1.44/255 só no fundo 3D; PSNR 28.0 dB; 3% dos pixels do fundo mudaram
+obs.: render ÚNICO, SEM a narração (voz.mp3 da Yasmin não está no clone): só trilha + ambiência + SFX gravados (estudio/sfx), 1160 quadros (38,667 s), sem CTA. Densidade de eventos por janela de 10 s: 22/21/21/19. O par lata-L11 (764/774) atravessa o corte para a linha 12.

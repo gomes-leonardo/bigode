@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Stem de TRILHA + AMBIÊNCIA + SFX do Short "papel", montado SÓ com arquivos gravados de estudio/sfx (nenhum som
-sintetizado: aqui só há ganho, corte, laço, fade, filtro de abafar e limitador). Camadas: (1) ambiência baixa (ar de
-sala na mesa, vento na torre, drone no espaço); (2) um efeito por ação; (3) whoosh começando 3 quadros antes de cada
-corte. Trilha: grave contínuo e baixo, sem percussão (rumble-bass + ambience-space-drone em laço), presente desde o
-segundo 0, que sobe um degrau a cada marco de dobras e ganha a camada espacial na L9; antes da revelação cai à metade e
-abafa, some 0,3 s e a revelação entra com o hit mais alto (impact-trailer) em "Mas"; na L15 fica só o papel; na L16 a
-trilha e a ambiência ficam em silêncio e só o vinco do começo toca.
+sintetizado: aqui só há ganho, corte, laço, fade, filtro de abafar e limitador; nenhum footstep-*). Camadas: (1)
+ambiência baixa o vídeo inteiro (ar de sala na mesa, vento na torre, drone no espaço); (2) um efeito por ação; (3)
+whoosh começando 3 quadros antes de cada corte. Trilha: grave contínuo e baixo, sem percussão (rumble-bass +
+ambience-space-drone em laço), de 0 s até o ÚLTIMO quadro; sobe um degrau a cada marco de dobras e ganha a camada
+espacial na L9; pouco antes da revelação cai à METADE e abafa (não some) e volta inteira, de uma vez, com o hit mais
+alto (impact-trailer) em "Mas"; na L16 desce ao nível do começo, sem silêncio, para o loop emendar sem corte de som.
 Ducking sob cada fala (rampa de 5 quadros). Fim: ganho para ~−18 LUFS e limitador (pico real ≤ −1 dBTP).
 uso: python3 -I som_papel.py <timeline.json> <pasta_sfx> <saida.wav> <copia.wav> <lista.txt>"""
 import json, re, subprocess, sys
@@ -41,29 +41,28 @@ def faixa(a, b, r=0.4): return rampa(a, b, r)
 sala = laco(carrega("ambience-wind-hum"), N); sala /= rms(sala) * 6
 vento = laco(carrega("ambience-wind"), N); vento /= rms(vento) * 6
 drone = laco(carrega("ambience-space-drone"), N); drone /= rms(drone) * 6
-amb = sala * 0.2 * (faixa(0, P["p06"]) + faixa(L[15]["t0"], T16, 0.1))[:, None] + vento * 0.22 * faixa(P["p06"], T9 + 1.0)[:, None] + drone * 0.2 * faixa(T9, T15 - 0.3)[:, None]
+amb = sala * 0.2 * (faixa(-1, P["p06"]) + faixa(T15 - 0.3, DUR + 1, 0.3))[:, None] + vento * 0.22 * faixa(P["p06"], T9 + 1.0)[:, None] + drone * 0.2 * faixa(T9, T15, 0.3)[:, None]
 amb *= (duck * 0.5 + 0.5)[:, None]
-usados += [(0, "ambience-wind-hum", f"ambiência: ar de sala (mesa) até {P['p06']:.2f} s e de novo na revelação"), (P["p06"], "ambience-wind", f"ambiência: vento (torre e céu) até {T9 + 1.0:.2f} s"), (T9, "ambience-space-drone", f"ambiência: espaço até {T15 - 0.3:.2f} s")]
+usados += [(0, "ambience-wind-hum", f"ambiência: ar de sala (mesa) de 0 s até {P['p06']:.2f} s e de {T15 - 0.3:.2f} s até o último quadro, no mesmo nível"), (P["p06"], "ambience-wind", f"ambiência: vento (torre e céu) até {T9 + 1.0:.2f} s"), (T9, "ambience-space-drone", f"ambiência: espaço até {T15:.2f} s")]
 # ---------- (0) trilha: grave contínuo, sem percussão, sobe a cada degrau de dobras ----------
 grave = laco(carrega("rumble-bass"), N, 1.0); grave /= rms(grave) * 6
-niv = np.full(N, 0.42)
+BASE = 0.42
+niv = np.full(N, BASE)
 for d in I["degraus"]: niv += 0.085 * np.clip((t - d) / 0.5, 0, 1)
-niv *= 1 - 0.5 * np.clip((t - (T15 - 1.2)) / 0.2, 0, 1) * (t < T15)         # antes da revelação: cai à metade
-trilha = (grave * 1.0 + drone * 0.55 * (0.5 + 0.5 * np.clip((t - T9) / 0.8, 0, 1))[:, None]) * (niv * duck)[:, None]
-ab = (t >= T15 - 1.2) & (t < T15)                                           # abafada antes do payoff
+volta = np.clip((t - T16) / max(0.4, DUR - 0.3 - T16), 0, 1)                 # na linha 16 a trilha desce de volta ao nível do começo
+niv = niv + (BASE - niv) * volta
+niv *= 1 - 0.5 * np.clip((t - (T15 - 1.2)) / 0.2, 0, 1) * (t < T15)         # pouco antes da revelação: cai à METADE (não some)
+espaco = 0.5 + 0.5 * np.clip((t - T9) / 0.8, 0, 1) * (1 - volta)
+trilha = (grave * 1.0 + drone * 0.55 * espaco[:, None]) * (niv * duck)[:, None]
+ab = (t >= T15 - 1.2) & (t < T15)                                           # e fica abafada até o payoff
 sos = signal.butter(2, 420, btype="low", fs=SR, output="sos"); abaf = signal.sosfilt(sos, trilha, axis=0); trilha[ab] = abaf[ab]
-musica = (trilha * 0.9 + amb) * (1 - np.clip((t - (T15 - 0.3)) / 0.03, 0, 1) * (t < T15))[:, None]   # some 0,3 s antes da revelação
-musica[t >= T15] = (amb * 1.0)[t >= T15]                                    # revelação: só o som da cena (papel)
-musica *= (1 - np.clip((t - (T16 - 0.12)) / 0.1, 0, 1))[:, None]             # linha 16: trilha e ambiência em silêncio
-mix += musica
-usados += [(0, "rumble-bass", "trilha: grave contínuo em laço desde 0 s, sobe a cada degrau de dobras"), (0, "ambience-space-drone", f"trilha: camada de pad baixa desde 0 s; dobra de volume na virada ({T9:.2f} s)")]
+mix += trilha * 0.9 + amb                                                   # trilha e ambiência seguem até o último quadro (o loop não corta)
+usados += [(0, "rumble-bass", f"trilha: grave contínuo em laço de 0 s até o último quadro; sobe a cada degrau de dobras, cai à metade e abafa de {T15 - 1.2:.2f} s até {T15:.2f} s, volta inteira no payoff e desce ao nível do começo na linha 16"), (0, "ambience-space-drone", f"trilha: camada de pad de 0 s até o último quadro; dobra de volume na virada ({T9:.2f} s) e volta ao nível do começo na linha 16")]
 # ---------- (2) efeitos e (3) transições ----------
 cache = {}
 for s in tl["sfx"]:
     x = cache.setdefault(s["som"], carrega(s["som"]))
     poe(x, s["t"], s["vol"] * 0.5, s["nota"], s["som"], s.get("dur"))
-# 0,3 s antes da revelação: as caudas de SFX também calam
-mix *= (1 - rampa(T15 - 0.3, T15 - 0.005, 0.03))[:, None]
 # o hit da revelação é o pico mais alto do vídeo
 jan = (t >= T15) & (t < T15 + 0.6); fora = np.abs(mix[~jan]).max(); dentro = np.abs(mix[jan]).max()
 if fora > dentro * 0.62: mix[~jan] = np.tanh(mix[~jan] / (dentro * 0.62)) * dentro * 0.62   # joelho suave só nos picos fora da revelação (compressão, não síntese)
@@ -79,8 +78,10 @@ subprocess.run(["rm", "-f", tmp]); subprocess.run(["cp", sys.argv[3], sys.argv[4
 i1, tp = lufs(sys.argv[3])
 def ts(x): return f"{int(x // 60)}:{x % 60:05.2f}"
 with open(sys.argv[5], "w") as f:
-    f.write(f"SFX e sons usados no stem do Short papel (só arquivos gravados de estudio/sfx; nada sintetizado)\nstem: {DUR:.3f} s · {i1:.1f} LUFS integrado · pico real {tp:.1f} dBTP · trilha some em {ts(T15 - 0.3)}, hit da revelação em {ts(T15)}, trilha e ambiência em silêncio a partir de {ts(T16)}\n\n")
+    f.write(f"SFX e sons usados no stem do Short papel (só arquivos gravados de estudio/sfx; nada sintetizado)\nstem: {DUR:.3f} s · {i1:.1f} LUFS integrado · pico real {tp:.1f} dBTP · trilha à metade de {ts(T15 - 1.2)} a {ts(T15)}, hit da revelação em {ts(T15)}, trilha e ambiência até o último quadro\n\n")
     for em, nome, nota in sorted(usados): f.write(f"{nome} @ {ts(max(0, em))} — {nota}\n")
 y = wavfile.read(sys.argv[3])[1].astype(np.float64) / 32768
 def pk(a, b): return np.abs(y[int(a * SR):int(b * SR)]).max()
+def rm(a, b): return 20 * np.log10(np.sqrt((y[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
 print(f"stem {len(y) / SR:.3f} s · {i1:.1f} LUFS · pico real {tp:.1f} dBTP · pico na revelação {pk(T15, T15 + 0.6):.3f} × resto {max(pk(0, T15), pk(T15 + 0.6, DUR)):.3f} · {len(usados)} entradas")
+print(f"RMS: começo 0,3–1,3 s {rm(0.3, 1.3):.1f} dB · antes da queda {rm(T15 - 2.4, T15 - 1.3):.1f} dB · queda {rm(T15 - 0.9, T15 - 0.05):.1f} dB · fim (último 1 s) {rm(DUR - 1.0, DUR):.1f} dB · últimos 0,2 s {rm(DUR - 0.2, DUR):.1f} dB")

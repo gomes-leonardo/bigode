@@ -1,0 +1,78 @@
+SFX e sons usados no stem do Short chuva (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 43.167 s · -18.0 LUFS integrado · pico real -1.9 dBTP · instrumento some em 0:38.16, hit da revelação em 0:38.46
+
+ambience-rain @ 0:00.00 — base: chuva em laço o vídeo inteiro; afina na L4, quase some na L5, volta no máximo na L6; depois da revelação fica só ela
+impact-movie @ 0:00.00 — hit grave do frame 0: a chuva entra forte
+whoosh-windy @ 0:00.40 — a chuva aperta e fecha o quadro
+whoosh-air @ 0:02.20 — transição para p02 (começa 3 quadros antes do corte)
+rumble-bass @ 0:03.13 — a água toma a rua
+whoosh-swoosh @ 0:04.68 — o rio transborda
+whoosh-fast @ 0:05.54 — transição para p03 (começa 3 quadros antes do corte)
+riser-short @ 0:06.70 — a água sobe pelos prédios
+rumble-bass @ 0:08.21 — tudo debaixo d'água
+whoosh-transition @ 0:08.64 — transição para p04 (começa 3 quadros antes do corte)
+shimmer-touch @ 0:10.79 — a última gota
+whoosh-tunnel @ 0:11.23 — transição para p05 (começa 3 quadros antes do corte)
+camera-click @ 0:12.70 — risco 1 da medida de dez dias
+camera-click @ 0:12.76 — risco 2 da medida de dez dias
+camera-click @ 0:12.82 — risco 3 da medida de dez dias
+camera-click @ 0:12.88 — risco 4 da medida de dez dias
+camera-click @ 0:12.94 — risco 5 da medida de dez dias
+camera-click @ 0:13.00 — risco 6 da medida de dez dias
+camera-click @ 0:13.05 — risco 7 da medida de dez dias
+camera-click @ 0:13.11 — risco 8 da medida de dez dias
+camera-click @ 0:13.17 — risco 9 da medida de dez dias
+camera-click @ 0:13.23 — risco 10 da medida de dez dias
+whoosh-air @ 0:13.62 — o vapor acaba
+whoosh-swoosh @ 0:14.12 — transição para p06 (começa 3 quadros antes do corte)
+explosion-distant @ 0:14.58 — trovão: a chuva volta no máximo
+whoosh-windy @ 0:15.61 — transição para p07 (começa 3 quadros antes do corte)
+riser-short @ 0:17.04 — a seta sobe do mar
+shimmer-touch @ 0:17.56 — a seta chega na nuvem
+whoosh-air @ 0:18.11 — transição para p08 (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:18.49 — ciclo: sobe do mar
+shimmer-touch @ 0:19.61 — ciclo: vira nuvem
+ambience-space-drone @ 0:20.85 — instrumento: pad em laço, entra aqui, cheio em 21.79 s, pico em 35.99 s, some em 38.16 s
+heartbeat-single @ 0:20.85 — instrumento: pulso a 84 bpm, crescendo até a L14
+shimmer-touch @ 0:20.85 — instrumento: sino a cada 4 pulsos
+whoosh-fast @ 0:20.85 — ciclo: cai de novo
+whoosh-fast @ 0:21.62 — transição para p09 (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:22.33 — VIRADA: a marca acende e não sai do lugar
+whoosh-arrow @ 0:23.55 — indo
+whoosh-fast @ 0:24.17 — voltando
+whoosh-tunnel @ 0:24.89 — transição para p10 (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:25.70 — laço rápido 1: o ciclo em velocidade absurda
+whoosh-fast @ 0:26.06 — laço rápido 2: o ciclo em velocidade absurda
+whoosh-swoosh @ 0:26.42 — laço rápido 3: o ciclo em velocidade absurda
+whoosh-fast @ 0:26.78 — laço rápido 4: o ciclo em velocidade absurda
+whoosh-swoosh @ 0:27.14 — laço rápido 5: o ciclo em velocidade absurda
+whoosh-fast @ 0:27.50 — laço rápido 6: o ciclo em velocidade absurda
+whoosh-swoosh @ 0:27.86 — laço rápido 7: o ciclo em velocidade absurda
+whoosh-fast @ 0:28.22 — laço rápido 8: o ciclo em velocidade absurda
+whoosh-arrow @ 0:28.48 — transição para p11 (começa 3 quadros antes do corte)
+camera-click @ 0:28.65 — contador 1
+camera-click @ 0:28.77 — contador 2
+camera-click @ 0:28.89 — contador 3
+camera-click @ 0:29.02 — contador 4
+camera-click @ 0:29.14 — contador 5
+camera-click @ 0:29.26 — contador 6
+camera-click @ 0:29.38 — contador 7
+impact-movie @ 0:29.66 — 36.500 VEZES crava
+whoosh-swoosh @ 0:30.24 — transição para p12 (começa 3 quadros antes do corte)
+heartbeat-single @ 0:30.54 — gota 1 batendo na pedra
+glass-hit @ 0:30.80 — gota 2 batendo na pedra
+heartbeat-single @ 0:31.05 — gota 3 batendo na pedra
+glass-hit @ 0:31.55 — gota 4 batendo na pedra
+heartbeat-single @ 0:31.66 — gota 5 batendo na pedra
+glass-hit @ 0:31.93 — gota 6 batendo na pedra
+whoosh-windy @ 0:32.57 — transição para p13 (começa 3 quadros antes do corte)
+footsteps-stones @ 0:33.03 — a enxurrada arrasta cascalho
+rumble-rocket @ 0:33.68 — deslizamento
+impact-epic @ 0:35.40 — a pedra se solta
+riser-short @ 0:35.66 — subida até a revelação (corta 0,3 s antes)
+whoosh-tunnel @ 0:35.82 — transição para p14 (começa 3 quadros antes do corte)
+rumble-bass @ 0:35.99 — a montanha baixando (time-lapse)
+whoosh-fast @ 0:38.29 — transição para p15 (começa 3 quadros antes do corte)
+impact-trailer @ 0:38.46 — REVELAÇÃO: o hit mais alto do vídeo
+shimmer-touch @ 0:40.74 — o contorno de onde a montanha estava
+whoosh-transition @ 0:41.63 — transição para p16 (começa 3 quadros antes do corte)

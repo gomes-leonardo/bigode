@@ -1,0 +1,17 @@
+[OK]    duração do vídeo: 44.766667 s (faixa 44.6-44.9 s)
+[OK]    áudio x vídeo: 44.779000 s x 44.766667 s (diferença 0.012 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 15.5% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 19.8/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/oxigenio/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    globo-L6: quadros 388 e 398 → diferença média 5.18/255 (quadro inteiro), 3.55/255 só no fundo 3D; PSNR 20.6 dB; 5% dos pixels do fundo mudaram
+[OK]    turbina-L7: quadros 472 e 482 → diferença média 10.92/255 (quadro inteiro), 10.28/255 só no fundo 3D; PSNR 17.4 dB; 16% dos pixels do fundo mudaram
+[OK]    cidade-L9: quadros 627 e 637 → diferença média 3.89/255 (quadro inteiro), 3.28/255 só no fundo 3D; PSNR 23.1 dB; 6% dos pixels do fundo mudaram
+[OK]    molecula-L11: quadros 780 e 790 → diferença média 11.40/255 (quadro inteiro), 10.51/255 só no fundo 3D; PSNR 17.5 dB; 18% dos pixels do fundo mudaram
+[OK]    escombros-L18: quadros 1239 e 1249 → diferença média 16.40/255 (quadro inteiro), 17.69/255 só no fundo 3D; PSNR 17.4 dB; 31% dos pixels do fundo mudaram
+obs.: render ÚNICO, SEM a narração (voz.mp3 da Yasmin não está no clone): só trilha + ambiência + SFX gravados (estudio/sfx), 1343 quadros (44,767 s), sem CTA. Densidade de eventos por janela de 10 s: 19/21/21/20.

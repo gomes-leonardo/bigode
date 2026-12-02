@@ -18,3 +18,4 @@ export { tintaD, tintaCanvas, tintaLados, catmull as catmullTinta, type Pt, type
 export { Traco, SetaTinta } from "./Traco";
 export * from "./longo3d";
 export * from "./mundos3d";
+export * from "./papel3d";

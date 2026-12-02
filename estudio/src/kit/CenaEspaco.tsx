@@ -33,6 +33,9 @@ export type CenaEspacoProps = {
   cam?: Cam;
   /** ponto que a luz direcional (e a sombra) acompanha */
   alvoLuz?: Vec3;
+  /** modo nanquim: multiplicadores (× π) da luz ambiente e da direta; padrão 0,25 e 0,85 (o do material toon) */
+  ambNq?: number;
+  luzNq?: number;
 };
 
 const LuzDura: React.FC<{ pos: Vec3; alvo: Vec3; intensidade: number }> = ({ pos, alvo, intensidade }) => {
@@ -88,6 +91,8 @@ export const CenaEspaco: React.FC<CenaEspacoProps> = ({
   nanquim = false,
   cam,
   alvoLuz = [0, 0, 0],
+  ambNq = 0.25,
+  luzNq = 0.85,
 }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
@@ -101,8 +106,8 @@ export const CenaEspaco: React.FC<CenaEspacoProps> = ({
       {fundo2D}
       {children ? (
         <ThreeCanvas width={width} height={height} shadows flat={nanquim} camera={{ position: [0, 0, camera?.distancia ?? 10], fov: 30, near: 0.1, far: 3000 }} gl={{ alpha: true, antialias: true }}>
-          <ambientLight intensity={nanquim ? Math.PI * 0.25 : luzAmbiente} />
-          {nanquim ? <LuzDura pos={posLuz} alvo={alvoLuz} intensidade={Math.PI * 0.85} /> : null}
+          <ambientLight intensity={nanquim ? Math.PI * ambNq : luzAmbiente} />
+          {nanquim ? <LuzDura pos={posLuz} alvo={alvoLuz} intensidade={Math.PI * luzNq} /> : null}
           {cam ? <CameraLivre3D cam={cam} /> : null}
           <directionalLight
             visible={!nanquim}

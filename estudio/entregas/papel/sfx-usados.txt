@@ -1,0 +1,77 @@
+SFX e sons usados no stem do Short papel (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 44.400 s · -18.0 LUFS integrado · pico real -3.8 dBTP · trilha some em 0:38.62, hit da revelação em 0:38.92, trilha e ambiência em silêncio a partir de 0:41.81
+
+ambience-space-drone @ 0:00.00 — trilha: camada de pad baixa desde 0 s; dobra de volume na virada (22.32 s)
+ambience-wind-hum @ 0:00.00 — ambiência: ar de sala (mesa) até 12.00 s e de novo na revelação
+footstep-grass @ 0:00.00 — vinco de papel no frame 0
+rumble-bass @ 0:00.00 — trilha: grave contínuo em laço desde 0 s, sobe a cada degrau de dobras
+footsteps-snow @ 0:01.04 — as fibras do vinco esticando
+whoosh-swoosh @ 0:01.27 — sub-corte: a sombra do vinco
+footstep-grass-heavy @ 0:01.48 — a dobra fecha
+whoosh-air @ 0:01.85 — transição para p02 (começa 3 quadros antes do corte)
+footstep-grass @ 0:03.12 — papel assentando: duas camadas
+whoosh-fast @ 0:03.58 — sub-corte: quatro camadas
+footstep-grass-heavy @ 0:03.80 — papel assentando: quatro camadas
+whoosh-fast @ 0:04.40 — transição para p03 (começa 3 quadros antes do corte)
+footstep-grass @ 0:05.05 — vinco 1 (8 camadas)
+footstep-grass-heavy @ 0:05.69 — vinco 2 (16 camadas)
+footstep-grass @ 0:06.08 — vinco 3 (32 camadas)
+whoosh-transition @ 0:06.56 — transição para p04 (começa 3 quadros antes do corte)
+camera-click @ 0:06.72 — contagem de camadas 1
+camera-click @ 0:06.91 — contagem de camadas 2
+camera-click @ 0:07.09 — contagem de camadas 3
+camera-click @ 0:07.27 — contagem de camadas 4
+camera-click @ 0:07.45 — contagem de camadas 5
+camera-click @ 0:07.63 — contagem de camadas 6
+camera-click @ 0:07.81 — contagem de camadas 7
+whoosh-air @ 0:08.20 — sub-corte: a pilha ao lado do caderno
+footstep-grass-heavy @ 0:08.89 — papel grosso: a pilha ao lado do caderno
+whoosh-arrow @ 0:09.36 — transição para p05 (começa 3 quadros antes do corte)
+footstep-grass-heavy @ 0:09.53 — a pilha sobe (256)
+footstep-grass @ 0:09.80 — a pilha sobe (512)
+footstep-grass-heavy @ 0:10.74 — a pilha sobe (1.024)
+impact-heartbeat @ 0:11.37 — o tijolo pousa
+whoosh-tunnel @ 0:11.90 — transição para p06 (começa 3 quadros antes do corte)
+ambience-wind @ 0:12.00 — ambiência: vento (torre e céu) até 23.32 s
+ambience-wind @ 0:12.00 — vento no alto da torre
+impact-movie @ 0:13.46 — o prédio de trinta andares
+whoosh-windy @ 0:15.35 — transição para p07 (começa 3 quadros antes do corte)
+footstep-grass @ 0:15.90 — som de papel: a folha intacta
+whoosh-arrow @ 0:16.84 — sub-corte: tela dividida
+camera-click @ 0:17.29 — a conta correndo 1
+camera-click @ 0:17.43 — a conta correndo 2
+camera-click @ 0:17.57 — a conta correndo 3
+camera-click @ 0:17.70 — a conta correndo 4
+camera-click @ 0:17.84 — a conta correndo 5
+camera-click @ 0:17.98 — a conta correndo 6
+camera-click @ 0:18.12 — a conta correndo 7
+camera-click @ 0:18.25 — a conta correndo 8
+camera-click @ 0:18.39 — a conta correndo 9
+impact-movie @ 0:18.39 — 1.048.576 camadas
+whoosh-air @ 0:18.93 — transição para p08 (começa 3 quadros antes do corte)
+whoosh-windy @ 0:20.52 — a torre fura as nuvens
+ambience-space-engine @ 0:20.90 — turbina distante do avião
+whoosh-tunnel @ 0:22.16 — transição para p09 (começa 3 quadros antes do corte)
+rumble-rocket @ 0:22.26 — atravessando a atmosfera
+ambience-space-drone @ 0:22.32 — ambiência: espaço até 38.62 s
+shimmer-whoosh @ 0:22.78 — VIRADA: a trilha vira espacial
+whoosh-transition @ 0:25.49 — transição para p10 (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:25.75 — impacto surdo: encosta na Lua
+whoosh-arrow @ 0:26.91 — transição para p11 (começa 3 quadros antes do corte)
+rumble-bass @ 0:28.45 — grave: passa do Sol
+whoosh-tunnel @ 0:29.25 — transição para p12 (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:30.68 — coro (brilho longo): atravessa a galáxia
+shimmer-touch @ 0:31.98 — a ponta de cima da galáxia
+riser-short @ 0:32.10 — subida até a borda
+whoosh-tunnel @ 0:32.68 — transição para p13 (começa 3 quadros antes do corte)
+impact-epic @ 0:34.50 — auge: a borda de tudo
+whoosh-air @ 0:35.66 — transição para p14 (começa 3 quadros antes do corte)
+shimmer-touch @ 0:37.81 — uma ponta
+shimmer-touch @ 0:38.58 — a outra ponta
+whoosh-fast @ 0:38.75 — transição para p15 (começa 3 quadros antes do corte)
+impact-trailer @ 0:38.92 — REVELAÇÃO: o hit mais alto do vídeo
+footsteps-snow @ 0:39.21 — o papel grosso resistindo (fibras)
+footsteps-stones @ 0:40.56 — as fibras rasgando
+footstep-grass-heavy @ 0:41.03 — o papel volta sem fechar
+whoosh-transition @ 0:41.71 — transição para p16 (começa 3 quadros antes do corte)
+footstep-grass @ 0:41.88 — o vinco do começo (loop)

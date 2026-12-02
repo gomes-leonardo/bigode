@@ -1,21 +1,31 @@
 SFX e sons usados no stem do Short papel (só arquivos gravados de estudio/sfx; nada sintetizado)
-stem: 44.400 s · -18.0 LUFS integrado · pico real -3.8 dBTP · trilha some em 0:38.62, hit da revelação em 0:38.92, trilha e ambiência em silêncio a partir de 0:41.81
+stem: 44.400 s · -18.0 LUFS integrado · pico real -5.0 dBTP · trilha some em 0:38.62, hit da revelação em 0:38.92, trilha e ambiência em silêncio a partir de 0:41.81
 
 ambience-space-drone @ 0:00.00 — trilha: camada de pad baixa desde 0 s; dobra de volume na virada (22.32 s)
 ambience-wind-hum @ 0:00.00 — ambiência: ar de sala (mesa) até 12.00 s e de novo na revelação
-footstep-grass @ 0:00.00 — vinco de papel no frame 0
+camera-click @ 0:00.00 — vinco de papel no frame 0 (clique)
 rumble-bass @ 0:00.00 — trilha: grave contínuo em laço desde 0 s, sobe a cada degrau de dobras
-footsteps-snow @ 0:01.04 — as fibras do vinco esticando
+whoosh-fast @ 0:00.03 — vinco de papel no frame 0 (papel correndo)
+camera-click @ 0:01.04 — as fibras do vinco esticando 1
+camera-click @ 0:01.13 — as fibras do vinco esticando 2
+camera-click @ 0:01.22 — as fibras do vinco esticando 3
+camera-click @ 0:01.25 — as fibras do vinco esticando 4
 whoosh-swoosh @ 0:01.27 — sub-corte: a sombra do vinco
-footstep-grass-heavy @ 0:01.48 — a dobra fecha
+whoosh-fast @ 0:01.36 — a dobra fecha (papel correndo)
+camera-click @ 0:01.48 — a dobra fecha (clique do vinco)
 whoosh-air @ 0:01.85 — transição para p02 (começa 3 quadros antes do corte)
-footstep-grass @ 0:03.12 — papel assentando: duas camadas
+whoosh-fast @ 0:03.00 — papel assentando: duas camadas (papel correndo)
+camera-click @ 0:03.12 — papel assentando: duas camadas (clique do vinco)
 whoosh-fast @ 0:03.58 — sub-corte: quatro camadas
-footstep-grass-heavy @ 0:03.80 — papel assentando: quatro camadas
+whoosh-swoosh @ 0:03.66 — papel assentando: quatro camadas (papel grosso)
+camera-click @ 0:03.80 — papel assentando: quatro camadas (assenta)
 whoosh-fast @ 0:04.40 — transição para p03 (começa 3 quadros antes do corte)
-footstep-grass @ 0:05.05 — vinco 1 (8 camadas)
-footstep-grass-heavy @ 0:05.69 — vinco 2 (16 camadas)
-footstep-grass @ 0:06.08 — vinco 3 (32 camadas)
+whoosh-fast @ 0:04.93 — vinco 1 (8 camadas) (papel correndo)
+camera-click @ 0:05.05 — vinco 1 (8 camadas) (clique do vinco)
+whoosh-swoosh @ 0:05.55 — vinco 2 (16 camadas) (papel grosso)
+camera-click @ 0:05.69 — vinco 2 (16 camadas) (assenta)
+whoosh-fast @ 0:05.96 — vinco 3 (32 camadas) (papel correndo)
+camera-click @ 0:06.08 — vinco 3 (32 camadas) (clique do vinco)
 whoosh-transition @ 0:06.56 — transição para p04 (começa 3 quadros antes do corte)
 camera-click @ 0:06.72 — contagem de camadas 1
 camera-click @ 0:06.91 — contagem de camadas 2
@@ -25,18 +35,23 @@ camera-click @ 0:07.45 — contagem de camadas 5
 camera-click @ 0:07.63 — contagem de camadas 6
 camera-click @ 0:07.81 — contagem de camadas 7
 whoosh-air @ 0:08.20 — sub-corte: a pilha ao lado do caderno
-footstep-grass-heavy @ 0:08.89 — papel grosso: a pilha ao lado do caderno
+whoosh-swoosh @ 0:08.75 — a pilha ao lado do caderno (papel grosso)
+camera-click @ 0:08.89 — a pilha ao lado do caderno (assenta)
 whoosh-arrow @ 0:09.36 — transição para p05 (começa 3 quadros antes do corte)
-footstep-grass-heavy @ 0:09.53 — a pilha sobe (256)
-footstep-grass @ 0:09.80 — a pilha sobe (512)
-footstep-grass-heavy @ 0:10.74 — a pilha sobe (1.024)
+whoosh-swoosh @ 0:09.39 — a pilha sobe (256) (papel grosso)
+camera-click @ 0:09.53 — a pilha sobe (256) (assenta)
+whoosh-swoosh @ 0:09.66 — a pilha sobe (512) (papel grosso)
+camera-click @ 0:09.80 — a pilha sobe (512) (assenta)
+whoosh-swoosh @ 0:10.60 — a pilha sobe (1.024) (papel grosso)
+camera-click @ 0:10.74 — a pilha sobe (1.024) (assenta)
 impact-heartbeat @ 0:11.37 — o tijolo pousa
 whoosh-tunnel @ 0:11.90 — transição para p06 (começa 3 quadros antes do corte)
 ambience-wind @ 0:12.00 — ambiência: vento (torre e céu) até 23.32 s
 ambience-wind @ 0:12.00 — vento no alto da torre
 impact-movie @ 0:13.46 — o prédio de trinta andares
 whoosh-windy @ 0:15.35 — transição para p07 (começa 3 quadros antes do corte)
-footstep-grass @ 0:15.90 — som de papel: a folha intacta
+whoosh-fast @ 0:15.78 — som de papel: a folha intacta (papel correndo)
+camera-click @ 0:15.90 — som de papel: a folha intacta (clique do vinco)
 whoosh-arrow @ 0:16.84 — sub-corte: tela dividida
 camera-click @ 0:17.29 — a conta correndo 1
 camera-click @ 0:17.43 — a conta correndo 2
@@ -70,8 +85,22 @@ shimmer-touch @ 0:37.81 — uma ponta
 shimmer-touch @ 0:38.58 — a outra ponta
 whoosh-fast @ 0:38.75 — transição para p15 (começa 3 quadros antes do corte)
 impact-trailer @ 0:38.92 — REVELAÇÃO: o hit mais alto do vídeo
-footsteps-snow @ 0:39.21 — o papel grosso resistindo (fibras)
-footsteps-stones @ 0:40.56 — as fibras rasgando
-footstep-grass-heavy @ 0:41.03 — o papel volta sem fechar
+whoosh-swoosh @ 0:39.21 — o maço dobrando à força (papel grosso)
+camera-click @ 0:40.16 — o papel resistindo: fibra estalando 1
+camera-click @ 0:40.25 — o papel resistindo: fibra estalando 2
+camera-click @ 0:40.35 — o papel resistindo: fibra estalando 3
+camera-click @ 0:40.37 — o papel resistindo: fibra estalando 4
+camera-click @ 0:40.46 — o papel resistindo: fibra estalando 5
+whoosh-arrow @ 0:40.51 — as fibras rasgando (rasgo curto e seco)
+camera-click @ 0:40.56 — as fibras rasgando 1
+camera-click @ 0:40.65 — as fibras rasgando 2
+camera-click @ 0:40.75 — as fibras rasgando 3
+camera-click @ 0:40.77 — as fibras rasgando 4
+camera-click @ 0:40.86 — as fibras rasgando 5
+whoosh-swoosh @ 0:40.89 — o papel volta sem fechar (papel grosso)
+camera-click @ 0:40.96 — as fibras rasgando 6
+camera-click @ 0:40.98 — as fibras rasgando 7
+camera-click @ 0:41.03 — o papel volta sem fechar (assenta)
 whoosh-transition @ 0:41.71 — transição para p16 (começa 3 quadros antes do corte)
-footstep-grass @ 0:41.88 — o vinco do começo (loop)
+whoosh-fast @ 0:41.76 — o vinco do começo (loop) (papel correndo)
+camera-click @ 0:41.88 — o vinco do começo (loop) (clique do vinco)

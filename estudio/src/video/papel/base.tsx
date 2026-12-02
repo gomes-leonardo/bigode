@@ -140,12 +140,12 @@ const geoArco = (T: number, R0: number, phi: number, L: number, W: number) => {
   g.setIndex([...idx[0], ...idx[1]]); g.addGroup(0, idx[0].length, 0); g.addGroup(idx[0].length, idx[1].length, 1); g.computeVertexNormals();
   return g;
 };
-export const PilhaArco: React.FC<{ phi: number; T?: number; R0?: number; L?: number; W?: number; camadas?: number }> = ({ phi, T = 0.9, R0 = 0.22, L = 2.3, W = 2.4, camadas = 64 }) => {
+export const PilhaArco: React.FC<{ phi: number; T?: number; R0?: number; L?: number; W?: number; camadas?: number; contorno?: number; pos?: Vec3; relevo?: number }> = ({ phi, T = 0.9, R0 = 0.22, L = 2.3, W = 2.4, camadas = 64, contorno = 0.022, pos = [0, 0, 0], relevo = 0.3 }) => {
   const q = Math.round(phi * 400), geo = React.useMemo(() => geoArco(T, R0, q / 400, L, W), [T, R0, q, L, W]);
-  const mats = React.useMemo(() => [new THREE.MeshStandardMaterial({ map: texFibraCor(), bumpMap: texFibraRelevo(), bumpScale: 0.3, roughness: 0.95, side: THREE.DoubleSide }), new THREE.MeshStandardMaterial({ map: texCamadas(camadas), roughness: 1, side: THREE.DoubleSide })], [camadas]);
-  const casca = React.useMemo(() => matContorno(0.022, false, N.tinta), []);
+  const mats = React.useMemo(() => [new THREE.MeshStandardMaterial({ map: texFibraCor(), bumpMap: texFibraRelevo(), bumpScale: relevo, roughness: 0.95, side: THREE.DoubleSide }), new THREE.MeshStandardMaterial({ map: texCamadas(camadas), roughness: 1, side: THREE.DoubleSide })], [camadas, relevo]);
+  const casca = React.useMemo(() => matContorno(contorno, false, N.tinta), [contorno]);
   React.useEffect(() => () => geo.dispose(), [geo]);
-  return (<group><mesh geometry={geo} material={mats} castShadow receiveShadow /><mesh geometry={geo} material={casca} /></group>);
+  return (<group position={pos}><mesh geometry={geo} material={mats} castShadow receiveShadow /><mesh geometry={geo} material={casca} /></group>);
 };
 export const Mesa: React.FC<{ y?: number }> = ({ y = 0 }) => <MesaPapel y={y} cor={BEGE} />;
 export const Numero: React.FC<{ txt: string; y: number; tam: number; x?: number; esc?: number; cor?: string }> = ({ txt, y, tam, x = 500, esc = 1, cor = N.papelL }) => (
@@ -188,17 +188,14 @@ export const Caderno: React.FC<{ pos?: Vec3; rot?: number; larg?: number; alt?: 
     </group>
   );
 };
-/** tijolo de seis furos, de barro claro e áspero; origem = centro da base */
-export const Tijolo: React.FC<{ pos?: Vec3; rot?: number; larg?: number; alt?: number; prof?: number }> = ({ pos = [0, 0, 0], rot = 0, larg = 20, alt = 10.24, prof = 10 }) => {
-  const g = useGeos(), furo = React.useMemo(() => new THREE.MeshBasicMaterial({ color: "#8E7362" }), []);
-  return (
-    <group position={pos} rotation={[0, rot, 0]}>
-      <Caixa cor="#CFAD96" pos={[0, alt / 2, 0]} esc={[larg, alt, prof]} contorno={0.12} relevo={0.6} />
-      {[0, 1, 2].flatMap((i) => [0, 1].map((j) => <mesh key={`${i}${j}`} geometry={g.plano} material={furo} position={[-larg * 0.3 + i * larg * 0.3, alt * 0.28 + j * alt * 0.44, prof / 2 + 0.02]} scale={[larg * 0.17, alt * 0.26, 1]} />))}
-      {[0.2, 0.5, 0.8].map((u) => <mesh key={u} geometry={g.plano} material={furo} position={[0, alt + 0.02, -prof / 2 + prof * u]} rotation={[-Math.PI / 2, 0, 0]} scale={[larg * 0.96, 0.14, 1]} />)}
-    </group>
-  );
-};
+/** tijolo de barro maciço, cor de tijolo natural, áspero, com o rebaixo em cima; origem = centro da base */
+export const Tijolo: React.FC<{ pos?: Vec3; rot?: number; larg?: number; alt?: number; prof?: number }> = ({ pos = [0, 0, 0], rot = 0, larg = 6, alt = 10.24, prof = 20 }) => (
+  <group position={pos} rotation={[0, rot, 0]}>
+    <Caixa cor="#B4583C" pos={[0, alt / 2, 0]} esc={[larg, alt, prof]} contorno={0.14} relevo={0.9} />
+    <Caixa cor="#9C4A32" pos={[0, alt + 0.02, 0]} esc={[larg * 0.62, 0.06, prof * 0.8]} contorno={0.06} relevo={0.9} />
+    {[0.22, 0.5, 0.78].map((u, i) => <Caixa key={i} cor="#C46A4C" pos={[larg / 2 + 0.01, alt * u, (hash(i, 7) - 0.5) * prof * 0.5]} esc={[0.03, 0.12, prof * (0.3 + 0.3 * hash(i, 8))]} contorno={0} />)}
+  </group>
+);
 const _jan = new Map<string, THREE.Texture>();
 const texJanelas = (andares: number, colunas: number, parede: string) => { const key = `${andares}_${colunas}_${parede}`; if (!_jan.has(key)) { const c = document.createElement("canvas"); c.width = 256; c.height = 1024; const g = c.getContext("2d")!; g.fillStyle = parede; g.fillRect(0, 0, 256, 1024); const ah = 1024 / andares, cw = 256 / colunas; for (let a = 0; a < andares; a++) for (let b = 0; b < colunas; b++) { g.fillStyle = hash(a, b + colunas) < 0.2 ? "#F4E9C6" : "#9C8C74"; g.fillRect(b * cw + cw * 0.2, a * ah + ah * 0.22, cw * 0.6, ah * 0.5); } g.strokeStyle = N.tinta; g.globalAlpha = 0.5; g.lineWidth = 2; for (let a = 0; a <= andares; a++) { g.beginPath(); g.moveTo(0, a * ah); g.lineTo(256, a * ah); g.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; _jan.set(key, t); } return _jan.get(key)!; };
 /** prédio de `andares` andares (1 unidade = 10 m; cada andar = 0,35); origem = centro da base */
@@ -258,4 +255,84 @@ export const TeiaCosmica: React.FC<{ giro?: number; tam?: number }> = ({ giro = 
   }, []);
   const mat = React.useMemo(() => new THREE.PointsMaterial({ size: tam, vertexColors: true, map: texPonto(), alphaTest: 0.5, sizeAttenuation: true }), [tam]);
   return <points geometry={geo} material={mat} rotation={[0, giro, 0]} />;
+};
+
+/** ponto da face de FORA da curva de uma PilhaArco (ângulo `a` ao longo do arco, `x` na largura) */
+export const foraDoArco = (a: number, x: number, T: number, R0: number, dr = 0): Vec3 => [x, T + R0 - Math.cos(a) * (R0 + T + dr), -Math.sin(a) * (R0 + T + dr)];
+/** rasgo no vinco: fenda escura e serrilhada sobre a face de fora da curva, de x0 a x1, em volta do ângulo a0 */
+export const RasgoNoVinco: React.FC<{ a0: number; x0: number; x1: number; T: number; R0: number; abre?: number }> = ({ a0, x0, x1, T, R0, abre = 0.5 }) => {
+  const geo = React.useMemo(() => { const n = 18, p: number[] = [], idx: number[] = []; for (let i = 0; i <= n; i++) { const u = i / n, w = abre * Math.sin(u * Math.PI) * (i % 2 ? 1 : 0.55) + 0.004, x = mix(x0, x1, u); p.push(...foraDoArco(a0 - w, x, T, R0, 0.006), ...foraDoArco(a0 + w, x, T, R0, 0.006)); if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 3, i * 2, i * 2 + 3, i * 2 + 2); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setIndex(idx); return g; }, [a0, x0, x1, T, R0, abre]);
+  React.useEffect(() => () => geo.dispose(), [geo]);
+  return <mesh geometry={geo}><meshBasicMaterial color={N.tintaS} side={THREE.DoubleSide} /></mesh>;
+};
+/** maço de folhas dobrado à força (a sétima dobra): `n` cadernos de folhas, um dentro do outro, com folga entre eles
+ *  (o vinco incha) e as pontas desencontradas. Origem = centro da curva, no tampo da mesa. */
+export const MacoDobrado: React.FC<{ phi: number; n?: number; t?: number; folga?: number; R0?: number; L?: number; W?: number }> = ({ phi, n = 8, t = 0.085, folga = 0.028, R0 = 0.1, L = 1.5, W = 2.2 }) => {
+  const C = n * (t + folga) + R0; // altura do centro da curva (comum a todas as camadas)
+  return (<group>{Array.from({ length: n }, (_, i) => { const y = i * (t + folga), incha = 1 + 0.5 * Math.sin((phi / 2)) * (i / n); return <PilhaArco key={i} phi={phi * (1 - 0.012 * (n - 1 - i))} T={t} R0={(C - y - t) * incha - (incha - 1) * 0.02} L={L - 0.02 * hash(i, 61)} W={W * (1 - 0.02 * hash(i, 62))} camadas={8} contorno={0.014} pos={[(hash(i, 63) - 0.5) * 0.05, y - ((C - y - t) * (incha - 1)), 0]} />; })}</group>);
+};
+/** pilha de folhas empilhadas com VOLUME (a torre): blocos de folhas levemente desalinhados e girados, de tons um
+ *  pouco diferentes, com contorno. `passo` = altura de cada bloco; só desenha de `de` até `ate`. */
+export const PilhaTorre: React.FC<{ de: number; ate: number; larg: number; prof?: number; passo: number; seed?: number; solto?: number; contorno?: number; x?: number; z?: number }> = ({ de, ate, larg, prof = larg * 0.76, passo, seed = 1, solto = 1, contorno = 0.03, x = 0, z = 0 }) => {
+  const i0 = Math.ceil(de / passo), i1 = Math.floor(ate / passo) - 1, n = Math.max(0, Math.min(420, i1 - i0 + 1));
+  const geo = React.useMemo(() => new THREE.BoxGeometry(1, 1, 1), []), mat = React.useMemo(() => { const topo = new THREE.MeshStandardMaterial({ color: "#FFFFFF", map: texFibraCor(), roughness: 0.95 }), lado = new THREE.MeshStandardMaterial({ color: "#FFFFFF", map: texCamadas(7), roughness: 1 }); return [lado, lado, topo, topo, lado, lado]; }, []), tinta = React.useMemo(() => new THREE.MeshBasicMaterial({ color: N.tinta, side: THREE.BackSide }), []);
+  const ref = React.useRef<THREE.InstancedMesh>(null), casca = React.useRef<THREE.InstancedMesh>(null);
+  React.useLayoutEffect(() => {
+    const o = new THREE.Object3D(), c = new THREE.Color();
+    for (let k = 0; k < n; k++) {
+      const i = i0 + k, sai = hash(i, seed + 5) < 0.14 ? 2.6 : 1, jx = (hash(i, seed) - 0.5) * 0.09 * larg * solto * sai, jz = (hash(i, seed + 1) - 0.5) * 0.09 * prof * solto * sai, e = 1 + (hash(i, seed + 3) - 0.5) * 0.07 * solto, h = passo * (0.72 + 0.2 * hash(i, seed + 4));
+      o.position.set(x + jx, i * passo + passo / 2, z + jz); o.rotation.set(0, (hash(i, seed + 2) - 0.5) * 0.2 * solto * sai, 0); o.scale.set(larg * e, h, prof * e); o.updateMatrix(); ref.current?.setMatrixAt(k, o.matrix);
+      c.set(hash(i, seed + 6) < 0.5 ? "#FFFFFF" : hash(i, seed + 6) < 0.8 ? "#F1E9D6" : "#E6DCC4"); ref.current?.setColorAt(k, c);
+      o.scale.set(larg * e + contorno * 2, h + contorno * 2, prof * e + contorno * 2); o.updateMatrix(); casca.current?.setMatrixAt(k, o.matrix);
+    }
+    if (ref.current) { ref.current.instanceMatrix.needsUpdate = true; if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true; }
+    if (casca.current) casca.current.instanceMatrix.needsUpdate = true;
+  });
+  if (n <= 0) return null;
+  return (<group><instancedMesh key={`c${n}`} ref={casca} args={[geo, tinta, n]} frustumCulled={false} /><instancedMesh key={`m${n}`} ref={ref} args={[geo, mat, n]} frustumCulled={false} castShadow receiveShadow /></group>);
+};
+/** estrelas em três camadas de profundidade (pontos 3D longe da cena): a câmera andando gera paralaxe */
+export const Estrelas3D: React.FC<{ raio?: number; op?: number; centro?: Vec3 }> = ({ raio = 260, op = 1, centro = [0, 0, 0] }) => {
+  const camadas = React.useMemo(() => [0, 1, 2].map((c) => { const p: number[] = [], cor: number[] = [], n = [520, 300, 140][c]; for (let i = 0; i < n; i++) { const u = hash(i, 70 + c) * 2 - 1, a = hash(i, 80 + c) * Math.PI * 2, r = raio * [2.6, 1.5, 0.8][c] * (0.8 + 0.4 * hash(i, 90 + c)), q = Math.sqrt(1 - u * u); p.push(q * Math.cos(a) * r, u * r, q * Math.sin(a) * r); const k = TONS_ESPACO[i % 7 === 0 ? 4 : i % 3 === 0 ? 1 : 3]; cor.push(k.r, k.g, k.b); } return nuvemDePontos(p, cor); }), [raio]);
+  const mats = React.useMemo(() => [5, 8, 13].map((size) => new THREE.PointsMaterial({ size, vertexColors: true, map: texPonto(), alphaTest: 0.2, sizeAttenuation: false, transparent: true, fog: false })), []);
+  mats.forEach((m, i) => { m.opacity = op * [0.7, 0.85, 1][i]; });
+  return op <= 0.01 ? null : <group position={centro}>{camadas.map((g, i) => <points key={i} geometry={g} material={mats[i]} frustumCulled={false} />)}</group>;
+};
+const VERT_HALO = `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
+const FRAG_HALO = `uniform vec3 uC; uniform float uF; uniform float uM; varying vec3 vN; varying vec3 vV; void main(){ float d = abs(dot(normalize(vN), normalize(vV))); float a = pow(clamp(d / uM, 0.0, 1.0), uF) * 0.8; gl_FragColor = vec4(uC, a); }`;
+/** halo suave de atmosfera: casca maior que o planeta, clara junto ao limbo e sumindo para fora */
+export const HaloAtmosfera: React.FC<{ raio: number; cor?: string; espessura?: number; pos?: Vec3 }> = ({ raio, cor = "#7FB7C4", espessura = 0.16, pos = [0, 0, 0] }) => {
+  const g = React.useMemo(() => new THREE.SphereGeometry(raio * (1 + espessura), 72, 48), [raio, espessura]);
+  const m = React.useMemo(() => new THREE.ShaderMaterial({ vertexShader: VERT_HALO, fragmentShader: FRAG_HALO, uniforms: { uC: { value: new THREE.Color(cor) }, uF: { value: 1.7 }, uM: { value: Math.sqrt(1 - 1 / (1 + espessura) ** 2) } }, side: THREE.BackSide, transparent: true, depthWrite: false }), [cor, espessura]);
+  return <mesh geometry={g} material={m} position={pos} />;
+};
+const FRAG_SOL = `uniform vec3 uC; uniform vec3 uB; varying vec3 vN; varying vec3 vV; void main(){ float k = max(0.0, dot(normalize(vN), normalize(vV))); vec3 c = mix(uB, uC, pow(k, 0.55)); gl_FragColor = vec4(c, 1.0);
+#include <colorspace_fragment>
+}`;
+/** Sol liso (sem manchas): amarelo-claro no centro, um pouco mais fundo na borda, com contorno */
+export const SolLiso: React.FC<{ raio: number; pos?: Vec3 }> = ({ raio, pos = [0, 0, 0] }) => {
+  const g = React.useMemo(() => new THREE.SphereGeometry(raio, 72, 48), [raio]);
+  const m = React.useMemo(() => new THREE.ShaderMaterial({ vertexShader: VERT_HALO, fragmentShader: FRAG_SOL, uniforms: { uC: { value: new THREE.Color("#FFF4C8") }, uB: { value: new THREE.Color("#E9BE5C") } } }), []), casca = React.useMemo(() => matContorno(raio * 0.018, true, N.tinta), [raio]);
+  return (<group position={pos}><mesh geometry={g} material={m} /><mesh geometry={g} material={casca} /></group>);
+};
+/** poeira fina: nuvem de pontinhos que abre rente ao chão a partir da origem (`d` = segundos desde o impacto) */
+export const PoeiraFina: React.FC<{ d: number; n?: number; raio?: number; cor?: string }> = ({ d, n = 900, raio = 4, cor = "#D9CDB2" }) => {
+  const base = React.useMemo(() => Array.from({ length: n }, (_, i) => ({ a: hash(i, 101) * Math.PI * 2, r: 0.3 + hash(i, 102) ** 0.6, h: hash(i, 103) ** 2, v: 0.6 + 0.8 * hash(i, 104) })), [n]);
+  const geo = React.useMemo(() => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); return g; }, [n]);
+  const mat = React.useMemo(() => new THREE.PointsMaterial({ color: cor, size: 0.07, map: texPonto(), alphaTest: 0.3, transparent: true, sizeAttenuation: true }), [cor]);
+  if (d <= 0) return null;
+  const pos = geo.attributes.position as THREE.BufferAttribute, abre = 1 - Math.exp(-d * 2.6);
+  base.forEach((b, i) => { const r = 0.5 + raio * b.r * abre * b.v, y = 0.06 + b.h * 1.5 * Math.sin(Math.min(1, d * 1.1 * b.v) * Math.PI) + 0.1 * b.h; pos.setXYZ(i, Math.cos(b.a) * r, y, Math.sin(b.a) * r); });
+  pos.needsUpdate = true; mat.opacity = Math.max(0, 1 - d / 1.6);
+  return <points geometry={geo} material={mat} frustumCulled={false} />;
+};
+
+const VERT_NOITE = `varying vec3 vW; void main(){ vW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const FRAG_NOITE = `uniform vec3 uL; uniform vec3 uC; uniform float uA; varying vec3 vW; void main(){ float d = dot(normalize(vW), normalize(uL)); float a = smoothstep(0.22, -0.2, d) * uA; gl_FragColor = vec4(uC, a); }`;
+/** lado escuro de um planeta: casca fina que escurece a face oposta à luz, com o terminador suave */
+export const LadoEscuro: React.FC<{ raio: number; luz: Vec3; pos?: Vec3; forca?: number }> = ({ raio, luz, pos = [0, 0, 0], forca = 0.72 }) => {
+  const g = React.useMemo(() => new THREE.SphereGeometry(raio * 1.012, 72, 48), [raio]);
+  const m = React.useMemo(() => new THREE.ShaderMaterial({ vertexShader: VERT_NOITE, fragmentShader: FRAG_NOITE, uniforms: { uL: { value: new THREE.Vector3() }, uC: { value: new THREE.Color("#0E1418") }, uA: { value: forca } }, transparent: true, depthWrite: false }), [forca]);
+  m.uniforms.uL.value.set(...luz);
+  return <mesh geometry={g} material={m} position={pos} />;
 };

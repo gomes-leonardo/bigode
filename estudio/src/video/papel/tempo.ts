@@ -64,32 +64,39 @@ export const TEXTOS: { texto: string; de: number; ate: number }[] = [
   { texto: "51 DOBRAS", de: T(11), ate: PLANOS.p12 },
   { texto: "83 DOBRAS", de: T(12), ate: PLANOS.p13 },
   { texto: "103 DOBRAS", de: M.cento, ate: PLANOS.p14 },
-  { texto: "RECORDE: 12 DOBRAS", de: M.setima, ate: PLANOS.p16 },
+  { texto: "TRAVA NA 7ª DOBRA", de: M.trava, ate: PLANOS.p16 },
 ];
 /** trilha: grave contínuo que sobe a cada degrau de dobras; some 0,3 s antes da revelação; silêncio na linha 16 */
 export const TRILHA = { degraus: [T(4), T(5), T(6), T(8), T(9), T(11), T(12), T(13)], espaco: T(9), some: T(15) - 0.3, silencio: PLANOS.p16 };
 
 /** SFX: SÓ arquivos gravados de estudio/sfx (nunca sintetizados). `som` = nome do arquivo sem .wav. A biblioteca não
- *  tem som de papel: vinco/assentar = footstep-grass (farfalhar), papel grosso = footstep-grass-heavy, fibra rasgando
- *  = recortes de footsteps-snow / footsteps-stones. */
+ *  tem som de papel e os passos (footstep-*) NÃO são usados. Papel = um whoosh curto e seco + um clique:
+ *  vinco / papel assentando = whoosh-fast (0,22 s) + camera-click; papel grosso = whoosh-swoosh (0,3 s) + camera-click;
+ *  fibra esticando / rasgando = rajada de camera-click + whoosh-arrow curto. */
 export type Sfx = { t: number; som: string; vol: number; nota: string; dur?: number };
 const WHOOSH = ["whoosh-air", "whoosh-fast", "whoosh-transition", "whoosh-arrow", "whoosh-swoosh", "whoosh-windy"];
 const LARGO: IdPlano[] = ["p06", "p09", "p12", "p13"]; // zoom-out / corte largo: whoosh-tunnel
 const cliques = (de: number, ate: number, n: number, vol: number, nota: string): Sfx[] => Array.from({ length: n }, (_, i) => ({ t: de + ((ate - de) * i) / (n - 1), som: "camera-click", vol, nota: `${nota} ${i + 1}` }));
+/** vinco de papel: whoosh curto e seco que termina no clique do vinco */
+const vinco = (t: number, vol: number, nota: string): Sfx[] => [{ t: Math.max(0, t - 0.12), som: "whoosh-fast", vol: vol * 0.5, nota: `${nota} (papel correndo)`, dur: 0.22 }, { t, som: "camera-click", vol, nota: `${nota} (clique do vinco)` }];
+/** papel grosso assentando */
+const grosso = (t: number, vol: number, nota: string): Sfx[] => [{ t: Math.max(0, t - 0.14), som: "whoosh-swoosh", vol: vol * 0.55, nota: `${nota} (papel grosso)`, dur: 0.3 }, { t, som: "camera-click", vol: vol * 0.8, nota: `${nota} (assenta)` }];
+/** fibras estalando: rajada irregular de cliques secos */
+const fibras = (t: number, n: number, vol: number, nota: string): Sfx[] => Array.from({ length: n }, (_, i) => ({ t: t + i * 0.07 + (i % 3) * 0.022, som: "camera-click", vol: vol * (0.6 + 0.4 * ((i * 7) % 5) / 4), nota: `${nota} ${i + 1}` }));
 export const SFX: Sfx[] = [
-  { t: 0, som: "footstep-grass", vol: 0.7, nota: "vinco de papel no frame 0" },
+  { t: 0, som: "camera-click", vol: 0.6, nota: "vinco de papel no frame 0 (clique)" }, { t: 0.03, som: "whoosh-fast", vol: 0.3, nota: "vinco de papel no frame 0 (papel correndo)", dur: 0.22 },
   ...ORDEM.slice(1).map((id, i) => ({ t: PLANOS[id] - 0.1, som: LARGO.includes(id) ? "whoosh-tunnel" : WHOOSH[i % WHOOSH.length], vol: id === "p15" ? 0.1 : id === "p16" ? 0.14 : 0.2, nota: `transição para ${id} (começa 3 quadros antes do corte)` })),
   { t: SUB.sombra - 0.08, som: "whoosh-swoosh", vol: 0.14, nota: "sub-corte: a sombra do vinco" }, { t: SUB.quatro - 0.08, som: "whoosh-fast", vol: 0.14, nota: "sub-corte: quatro camadas" },
   { t: SUB.contagem - 0.08, som: "whoosh-air", vol: 0.14, nota: "sub-corte: a pilha ao lado do caderno" }, { t: SUB.tela2 - 0.08, som: "whoosh-arrow", vol: 0.16, nota: "sub-corte: tela dividida" },
-  { t: M.papel1, som: "footsteps-snow", vol: 0.3, nota: "as fibras do vinco esticando", dur: 0.5 }, { t: M.meio, som: "footstep-grass-heavy", vol: 0.5, nota: "a dobra fecha" },
-  { t: M.dobro, som: "footstep-grass", vol: 0.55, nota: "papel assentando: duas camadas" }, { t: SUB.quatro + 0.14, som: "footstep-grass-heavy", vol: 0.5, nota: "papel assentando: quatro camadas" },
-  { t: M.novo1, som: "footstep-grass", vol: 0.55, nota: "vinco 1 (8 camadas)" }, { t: M.e3, som: "footstep-grass-heavy", vol: 0.5, nota: "vinco 2 (16 camadas)" }, { t: M.novo2, som: "footstep-grass", vol: 0.62, nota: "vinco 3 (32 camadas)" },
-  ...cliques(T(4), M.ja, 7, 0.2, "contagem de camadas"),
-  { t: M.caderno, som: "footstep-grass-heavy", vol: 0.5, nota: "papel grosso: a pilha ao lado do caderno" },
-  { t: T(5), som: "footstep-grass-heavy", vol: 0.4, nota: "a pilha sobe (256)" }, { t: M.dobras5, som: "footstep-grass", vol: 0.42, nota: "a pilha sobe (512)" }, { t: M.altura5, som: "footstep-grass-heavy", vol: 0.46, nota: "a pilha sobe (1.024)" },
+  ...fibras(M.papel1, 4, 0.22, "as fibras do vinco esticando"), ...vinco(M.meio, 0.5, "a dobra fecha"),
+  ...vinco(M.dobro, 0.5, "papel assentando: duas camadas"), ...grosso(SUB.quatro + 0.14, 0.5, "papel assentando: quatro camadas"),
+  ...vinco(M.novo1, 0.5, "vinco 1 (8 camadas)"), ...grosso(M.e3, 0.5, "vinco 2 (16 camadas)"), ...vinco(M.novo2, 0.58, "vinco 3 (32 camadas)"),
+  ...cliques(T(4), M.ja, 7, 0.18, "contagem de camadas"),
+  ...grosso(M.caderno, 0.5, "a pilha ao lado do caderno"),
+  ...grosso(T(5), 0.4, "a pilha sobe (256)"), ...grosso(M.dobras5, 0.42, "a pilha sobe (512)"), ...grosso(M.altura5, 0.46, "a pilha sobe (1.024)"),
   { t: M.tijolo, som: "impact-heartbeat", vol: 0.6, nota: "o tijolo pousa", dur: 1.0 },
   { t: PLANOS.p06, som: "ambience-wind", vol: 0.34, nota: "vento no alto da torre", dur: 3.6 }, { t: M.predio, som: "impact-movie", vol: 0.36, nota: "o prédio de trinta andares" },
-  { t: M.nao7, som: "footstep-grass", vol: 0.5, nota: "som de papel: a folha intacta" },
+  ...vinco(M.nao7, 0.46, "som de papel: a folha intacta"),
   ...cliques(M.cresceu2, M.conta, 9, 0.2, "a conta correndo"), { t: M.conta, som: "impact-movie", vol: 0.4, nota: "1.048.576 camadas" },
   { t: M.ceu, som: "whoosh-windy", vol: 0.24, nota: "a torre fura as nuvens" }, { t: M.avioes - 0.3, som: "ambience-space-engine", vol: 0.36, nota: "turbina distante do avião", dur: 1.5 },
   { t: PLANOS.p09, som: "rumble-rocket", vol: 0.3, nota: "atravessando a atmosfera", dur: 2.4 }, { t: M.quarenta, som: "shimmer-whoosh", vol: 0.34, nota: "VIRADA: a trilha vira espacial" },
@@ -99,8 +106,10 @@ export const SFX: Sfx[] = [
   { t: M.borda - 2.4, som: "riser-short", vol: 0.3, nota: "subida até a borda", dur: 2.4 }, { t: M.borda, som: "impact-epic", vol: 0.5, nota: "auge: a borda de tudo" },
   { t: M.ponta1, som: "shimmer-touch", vol: 0.24, nota: "uma ponta" }, { t: M.ponta2, som: "shimmer-touch", vol: 0.24, nota: "a outra ponta" },
   { t: M.mas, som: "impact-trailer", vol: 1.0, nota: "REVELAÇÃO: o hit mais alto do vídeo" },
-  { t: M.vida, som: "footsteps-snow", vol: 0.5, nota: "o papel grosso resistindo (fibras)", dur: 1.3 }, { t: M.trava, som: "footsteps-stones", vol: 0.5, nota: "as fibras rasgando", dur: 0.6 }, { t: M.setima, som: "footstep-grass-heavy", vol: 0.56, nota: "o papel volta sem fechar" },
-  { t: T(16), som: "footstep-grass", vol: 0.7, nota: "o vinco do começo (loop)" },
+  { t: M.vida, som: "whoosh-swoosh", vol: 0.3, nota: "o maço dobrando à força (papel grosso)", dur: 0.35 }, ...fibras(M.papel15, 5, 0.3, "o papel resistindo: fibra estalando"),
+  { t: M.trava - 0.05, som: "whoosh-arrow", vol: 0.3, nota: "as fibras rasgando (rasgo curto e seco)", dur: 0.35 }, ...fibras(M.trava, 7, 0.44, "as fibras rasgando"),
+  ...grosso(M.setima, 0.5, "o papel volta sem fechar"),
+  ...vinco(T(16), 0.6, "o vinco do começo (loop)"),
 ];
 
 const E = (t: number, tipo: Evento["tipo"], nome: string): Evento => ({ t, tipo, nome });
@@ -120,6 +129,6 @@ export const EVENTOS: Evento[] = [
   E(M.oitenta, "estado", "a galáxia gira"), E(M.tres12, "estado", "a linha parada no centro"), E(M.atravessa, "estado", "a linha sobe"), E(M.galaxia, "estado", "passa o núcleo"), E(M.inteira, "zoom-punch", "de ponta a ponta"),
   E(M.cento, "estado", "zoom out final"), E(M.tres13, "estado", "a teia inteira"), E(M.chega, "estado", "a linha cresce"), E(M.borda, "zoom-punch", "toca a borda"), E(M.tudo13, "zoom-punch", "a esfera inteira"),
   E(M.tudo14, "estado", "a esfera gira"), E(M.enxergar, "zoom-punch", "push"), E(M.ponta1, "entra", "uma ponta"), E(M.ponta2, "entra", "a outra ponta"),
-  E(M.mas, "zoom-punch", "corte seco para a mesa"), E(M.vida, "estado", "a pilha dobra à força"), E(M.papel15, "estado", "treme"), E(M.trava, "zoom-punch", "as fibras rasgam"), E(M.setima, "estado", "volta sem fechar"), E(M.setima + 0.02, "entra", "RECORDE: 12 DOBRAS"),
+  E(M.mas, "zoom-punch", "corte seco para a mesa"), E(M.vida, "estado", "a pilha dobra à força"), E(M.papel15, "estado", "treme"), E(M.trava, "zoom-punch", "as fibras rasgam"), E(M.setima, "estado", "volta sem fechar"), E(M.trava + 0.02, "entra", "TRAVA NA 7ª DOBRA"),
   E(M.voce, "estado", "o vinco do frame 0"), E(M.consegue, "estado", "o rasgo no meio"), E(M.fazer, "estado", "o pedacinho solto"), E(M.folha16, "estado", "a câmera chega ao quadro do começo"),
 ];

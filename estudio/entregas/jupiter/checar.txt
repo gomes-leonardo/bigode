@@ -1,0 +1,29 @@
+[OK]    duração do vídeo: 48.200000 s (faixa 48.1-48.3 s)
+[OK]    áudio x vídeo: 48.213000 s x 48.200000 s (diferença 0.013 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 18.3% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 1.8/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/jupiter/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    terra-L1: quadros 20 e 30 → diferença média 8.94/255 (quadro inteiro), 7.28/255 só no fundo 3D; PSNR 18.8 dB; 12% dos pixels do fundo mudaram
+[OK]    horizonte-L2: quadros 82 e 92 → diferença média 7.98/255 (quadro inteiro), 6.68/255 só no fundo 3D; PSNR 18.1 dB; 7% dos pixels do fundo mudaram
+[OK]    dobro-L3: quadros 162 e 172 → diferença média 7.20/255 (quadro inteiro), 5.52/255 só no fundo 3D; PSNR 19.1 dB; 8% dos pixels do fundo mudaram
+[OK]    cinco-L4: quadros 250 e 260 → diferença média 12.08/255 (quadro inteiro), 10.07/255 só no fundo 3D; PSNR 16.7 dB; 13% dos pixels do fundo mudaram
+[OK]    dez-L5: quadros 328 e 338 → diferença média 4.34/255 (quadro inteiro), 2.74/255 só no fundo 3D; PSNR 21.3 dB; 4% dos pixels do fundo mudaram
+[OK]    jupiter-L6: quadros 413 e 423 → diferença média 2.37/255 (quadro inteiro), 1.91/255 só no fundo 3D; PSNR 24.1 dB; 3% dos pixels do fundo mudaram
+[OK]    terras-L7: quadros 502 e 512 → diferença média 21.03/255 (quadro inteiro), 19.18/255 só no fundo 3D; PSNR 13.9 dB; 21% dos pixels do fundo mudaram
+[OK]    corte-L8: quadros 582 e 592 → diferença média 3.35/255 (quadro inteiro), 2.08/255 só no fundo 3D; PSNR 23.0 dB; 4% dos pixels do fundo mudaram
+[OK]    setas-L9: quadros 675 e 685 → diferença média 13.34/255 (quadro inteiro), 11.32/255 só no fundo 3D; PSNR 16.5 dB; 17% dos pixels do fundo mudaram
+[OK]    joelhos-L10: quadros 776 e 786 → diferença média 7.64/255 (quadro inteiro), 6.73/255 só no fundo 3D; PSNR 19.1 dB; 9% dos pixels do fundo mudaram
+[OK]    balanca-L11: quadros 874 e 884 → diferença média 16.43/255 (quadro inteiro), 15.44/255 só no fundo 3D; PSNR 14.0 dB; 13% dos pixels do fundo mudaram
+[OK]    desaba-L12: quadros 959 e 969 → diferença média 8.03/255 (quadro inteiro), 7.13/255 só no fundo 3D; PSNR 19.5 dB; 8% dos pixels do fundo mudaram
+[OK]    cabine-L13: quadros 1052 e 1062 → diferença média 9.29/255 (quadro inteiro), 9.49/255 só no fundo 3D; PSNR 17.6 dB; 12% dos pixels do fundo mudaram
+[OK]    onze-L14: quadros 1148 e 1158 → diferença média 9.31/255 (quadro inteiro), 8.24/255 só no fundo 3D; PSNR 17.4 dB; 10% dos pixels do fundo mudaram
+[OK]    mar-L15: quadros 1233 e 1243 → diferença média 6.24/255 (quadro inteiro), 5.28/255 só no fundo 3D; PSNR 19.4 dB; 7% dos pixels do fundo mudaram
+[OK]    dividida-L16: quadros 1337 e 1347 → diferença média 2.79/255 (quadro inteiro), 2.86/255 só no fundo 3D; PSNR 26.2 dB; 5% dos pixels do fundo mudaram
+[OK]    loop-L17: quadros 1421 e 1431 → diferença média 7.79/255 (quadro inteiro), 5.73/255 só no fundo 3D; PSNR 18.8 dB; 8% dos pixels do fundo mudaram
+obs.: render ÚNICO, SEM a narração (voz.mp3 da Yasmin não está no clone): só trilha + ambiência + SFX gravados (estudio/sfx, nenhum footstep), 1446 quadros (48,200 s), sem CTA. Stem: -18,1 LUFS, pico real -3,5 dBTP, nenhum silêncio (silencedetect -50 dB / 0,25 s = 0); trilha e ambiência até o último quadro. Densidade de eventos por janela de 10 s: 19/17/18/20.

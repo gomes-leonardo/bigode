@@ -1,0 +1,20 @@
+[OK]    duração do vídeo: 43.166667 s (faixa 43.0-43.3 s)
+[OK]    áudio x vídeo: 43.179000 s x 43.166667 s (diferença 0.012 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 13.1% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 18.7/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/chuva/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    rua-L2: quadros 119 e 129 → diferença média 7.71/255 (quadro inteiro), 6.26/255 só no fundo 3D; PSNR 20.2 dB; 12% dos pixels do fundo mudaram
+[OK]    cidade-L3: quadros 215 e 225 → diferença média 12.49/255 (quadro inteiro), 11.92/255 só no fundo 3D; PSNR 17.8 dB; 18% dos pixels do fundo mudaram
+[OK]    ceu-L4: quadros 320 e 330 → diferença média 6.99/255 (quadro inteiro), 6.32/255 só no fundo 3D; PSNR 20.4 dB; 12% dos pixels do fundo mudaram
+[OK]    planeta-L5: quadros 383 e 393 → diferença média 11.81/255 (quadro inteiro), 11.35/255 só no fundo 3D; PSNR 16.5 dB; 12% dos pixels do fundo mudaram
+[OK]    ciclo-L9: quadros 701 e 711 → diferença média 10.32/255 (quadro inteiro), 9.28/255 só no fundo 3D; PSNR 18.9 dB; 18% dos pixels do fundo mudaram
+[OK]    gotas-L12: quadros 945 e 955 → diferença média 13.79/255 (quadro inteiro), 13.79/255 só no fundo 3D; PSNR 17.2 dB; 21% dos pixels do fundo mudaram
+[OK]    erosao-L14: quadros 1115 e 1125 → diferença média 18.61/255 (quadro inteiro), 18.56/255 só no fundo 3D; PSNR 16.2 dB; 37% dos pixels do fundo mudaram
+[OK]    revelacao-L15: quadros 1202 e 1212 → diferença média 8.55/255 (quadro inteiro), 8.56/255 só no fundo 3D; PSNR 20.4 dB; 17% dos pixels do fundo mudaram
+obs.: render ÚNICO, SEM a narração (voz.mp3 da Yasmin não está no clone): só chuva + instrumento + SFX gravados (estudio/sfx), 1295 quadros (43,167 s), sem CTA. Densidade de eventos por janela de 10 s: 20/22/21/24.

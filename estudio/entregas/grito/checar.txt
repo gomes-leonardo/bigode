@@ -1,0 +1,42 @@
+[OK]    duração do vídeo: 45.100000 s (faixa 45.0-45.2 s)
+[OK]    áudio x vídeo: 45.120000 s x 45.100000 s (diferença 0.02 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 20.2% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 4.1/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/grito/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    boca-L1: quadros 10 e 20 → diferença média 14.59/255 (quadro inteiro), 14.30/255 só no fundo 3D; PSNR 18.8 dB; 36% dos pixels do fundo mudaram
+[OK]    perfil-L1: quadros 45 e 55 → diferença média 13.93/255 (quadro inteiro), 13.15/255 só no fundo 3D; PSNR 20.0 dB; 44% dos pixels do fundo mudaram
+[OK]    cem-L1: quadros 75 e 85 → diferença média 16.14/255 (quadro inteiro), 13.98/255 só no fundo 3D; PSNR 19.5 dB; 48% dos pixels do fundo mudaram
+[OK]    rua-L2: quadros 115 e 125 → diferença média 17.16/255 (quadro inteiro), 16.34/255 só no fundo 3D; PSNR 17.4 dB; 34% dos pixels do fundo mudaram
+[OK]    cao-L2: quadros 150 e 160 → diferença média 18.00/255 (quadro inteiro), 17.59/255 só no fundo 3D; PSNR 17.0 dB; 35% dos pixels do fundo mudaram
+[OK]    pedestres-L3: quadros 200 e 210 → diferença média 14.61/255 (quadro inteiro), 14.04/255 só no fundo 3D; PSNR 18.7 dB; 31% dos pixels do fundo mudaram
+[OK]    tapa-L3: quadros 262 e 272 → diferença média 15.07/255 (quadro inteiro), 14.08/255 só no fundo 3D; PSNR 18.5 dB; 36% dos pixels do fundo mudaram
+[OK]    farol-L4: quadros 295 e 305 → diferença média 15.88/255 (quadro inteiro), 16.44/255 só no fundo 3D; PSNR 19.6 dB; 49% dos pixels do fundo mudaram
+[OK]    cara-L4: quadros 335 e 345 → diferença média 20.21/255 (quadro inteiro), 18.95/255 só no fundo 3D; PSNR 18.8 dB; 70% dos pixels do fundo mudaram
+[OK]    rua-L5: quadros 375 e 385 → diferença média 14.32/255 (quadro inteiro), 13.68/255 só no fundo 3D; PSNR 19.4 dB; 35% dos pixels do fundo mudaram
+[OK]    janela-L5: quadros 425 e 435 → diferença média 10.17/255 (quadro inteiro), 10.52/255 só no fundo 3D; PSNR 21.8 dB; 35% dos pixels do fundo mudaram
+[OK]    joelhos-L6: quadros 460 e 470 → diferença média 19.39/255 (quadro inteiro), 19.10/255 só no fundo 3D; PSNR 17.4 dB; 45% dos pixels do fundo mudaram
+[OK]    alto-L6: quadros 500 e 510 → diferença média 8.61/255 (quadro inteiro), 7.41/255 só no fundo 3D; PSNR 23.4 dB; 25% dos pixels do fundo mudaram
+[OK]    rua-L7: quadros 540 e 550 → diferença média 16.49/255 (quadro inteiro), 15.57/255 só no fundo 3D; PSNR 18.2 dB; 39% dos pixels do fundo mudaram
+[OK]    estoura-L7: quadros 575 e 585 → diferença média 34.98/255 (quadro inteiro), 33.74/255 só no fundo 3D; PSNR 13.4 dB; 59% dos pixels do fundo mudaram
+[OK]    ouvido-L8: quadros 640 e 650 → diferença média 7.51/255 (quadro inteiro), 7.65/255 só no fundo 3D; PSNR 23.1 dB; 26% dos pixels do fundo mudaram
+[OK]    parede-L9: quadros 700 e 710 → diferença média 10.67/255 (quadro inteiro), 10.61/255 só no fundo 3D; PSNR 22.5 dB; 35% dos pixels do fundo mudaram
+[OK]    lado-L9: quadros 745 e 755 → diferença média 18.85/255 (quadro inteiro), 18.42/255 só no fundo 3D; PSNR 18.1 dB; 45% dos pixels do fundo mudaram
+[OK]    frente-L9: quadros 785 e 795 → diferença média 15.39/255 (quadro inteiro), 16.35/255 só no fundo 3D; PSNR 18.8 dB; 38% dos pixels do fundo mudaram
+[OK]    carro-L10: quadros 815 e 825 → diferença média 13.76/255 (quadro inteiro), 13.99/255 só no fundo 3D; PSNR 21.1 dB; 46% dos pixels do fundo mudaram
+[OK]    racha-L10: quadros 855 e 865 → diferença média 19.08/255 (quadro inteiro), 18.03/255 só no fundo 3D; PSNR 16.2 dB; 34% dos pixels do fundo mudaram
+[OK]    silhueta-L11: quadros 920 e 930 → diferença média 21.31/255 (quadro inteiro), 22.12/255 só no fundo 3D; PSNR 16.3 dB; 51% dos pixels do fundo mudaram
+[OK]    boca-L12: quadros 985 e 995 → diferença média 16.02/255 (quadro inteiro), 15.68/255 só no fundo 3D; PSNR 17.6 dB; 31% dos pixels do fundo mudaram
+[OK]    faixa-L13: quadros 1045 e 1055 → diferença média 15.18/255 (quadro inteiro), 13.93/255 só no fundo 3D; PSNR 17.2 dB; 25% dos pixels do fundo mudaram
+[OK]    perto-L13: quadros 1085 e 1095 → diferença média 23.34/255 (quadro inteiro), 21.52/255 só no fundo 3D; PSNR 15.2 dB; 34% dos pixels do fundo mudaram
+[OK]    aperta-L14: quadros 1145 e 1155 → diferença média 19.55/255 (quadro inteiro), 17.17/255 só no fundo 3D; PSNR 15.1 dB; 25% dos pixels do fundo mudaram
+[OK]    solta-L14: quadros 1190 e 1200 → diferença média 24.39/255 (quadro inteiro), 22.40/255 só no fundo 3D; PSNR 14.1 dB; 31% dos pixels do fundo mudaram
+[OK]    parte-L15: quadros 1225 e 1235 → diferença média 19.45/255 (quadro inteiro), 19.45/255 só no fundo 3D; PSNR 16.6 dB; 38% dos pixels do fundo mudaram
+[OK]    lado-L15: quadros 1265 e 1275 → diferença média 16.42/255 (quadro inteiro), 15.81/255 só no fundo 3D; PSNR 19.5 dB; 48% dos pixels do fundo mudaram
+[OK]    loop-L16: quadros 1310 e 1320 → diferença média 21.08/255 (quadro inteiro), 19.50/255 só no fundo 3D; PSNR 18.1 dB; 64% dos pixels do fundo mudaram
+obs.: render único, SEM a voz (a narração da Yasmin não está no clone; canal reservado: public/grito/voz.mp3 + REMOTION_COM_VOZ=1). O render saiu com 104,6 MB (CRF 18), acima do limite de 100 MB por arquivo do GitHub; o vídeo foi recodificado UMA vez com ffmpeg (libx264 CRF 20, preset slow, áudio copiado sem mexer; PSNR médio 43,9 dB contra o original) para 77,7 MB. As checagens acima são do arquivo entregue. Stem medido no mp4: −18,1 LUFS integrado, pico −3,3 dBFS, 0 trechos de silêncio (−50 dB, 0,3 s). 1353 quadros, 1080x1920, 30 fps.

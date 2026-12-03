@@ -1,0 +1,30 @@
+[OK]    duração do vídeo: 42.066667 s (faixa 41.9-42.2 s)
+[OK]    áudio x vídeo: 42.069000 s x 42.066667 s (diferença 0.002 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 16.8% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 21.5/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/dedos/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    dedos-L1: quadros 8 e 18 → diferença média 6.34/255 (quadro inteiro), 4.00/255 só no fundo 3D; PSNR 19.5 dB; 8% dos pixels do fundo mudaram
+[OK]    mergulho-L2: quadros 60 e 70 → diferença média 26.05/255 (quadro inteiro), 25.12/255 só no fundo 3D; PSNR 14.0 dB; 47% dos pixels do fundo mudaram
+[OK]    pele-L3: quadros 110 e 120 → diferença média 34.12/255 (quadro inteiro), 32.32/255 só no fundo 3D; PSNR 12.9 dB; 61% dos pixels do fundo mudaram
+[OK]    celulas-L4: quadros 200 e 210 → diferença média 39.26/255 (quadro inteiro), 39.96/255 só no fundo 3D; PSNR 11.6 dB; 53% dos pixels do fundo mudaram
+[OK]    moleculas-L5: quadros 300 e 310 → diferença média 56.35/255 (quadro inteiro), 55.76/255 só no fundo 3D; PSNR 10.3 dB; 73% dos pixels do fundo mudaram
+[OK]    atomo-L6: quadros 390 e 400 → diferença média 20.72/255 (quadro inteiro), 21.88/255 só no fundo 3D; PSNR 16.5 dB; 39% dos pixels do fundo mudaram
+[OK]    bolinha-L7: quadros 455 e 465 → diferença média 5.83/255 (quadro inteiro), 4.28/255 só no fundo 3D; PSNR 22.5 dB; 15% dos pixels do fundo mudaram
+[OK]    nuvem-L8: quadros 520 e 530 → diferença média 1.10/255 (quadro inteiro), 1.09/255 só no fundo 3D; PSNR 40.4 dB; 1% dos pixels do fundo mudaram
+[OK]    borda-L9: quadros 605 e 615 → diferença média 3.21/255 (quadro inteiro), 3.11/255 só no fundo 3D; PSNR 28.0 dB; 3% dos pixels do fundo mudaram
+[OK]    duas-L10: quadros 690 e 700 → diferença média 6.15/255 (quadro inteiro), 5.13/255 só no fundo 3D; PSNR 24.4 dB; 21% dos pixels do fundo mudaram
+[OK]    fresta-L11: quadros 750 e 760 → diferença média 5.36/255 (quadro inteiro), 4.44/255 só no fundo 3D; PSNR 25.2 dB; 16% dos pixels do fundo mudaram
+[OK]    mistura-L12: quadros 830 e 840 → diferença média 1.78/255 (quadro inteiro), 1.83/255 só no fundo 3D; PSNR 40.1 dB; 0% dos pixels do fundo mudaram
+[OK]    eletrons-L13: quadros 920 e 930 → diferença média 5.43/255 (quadro inteiro), 4.19/255 só no fundo 3D; PSNR 25.5 dB; 12% dos pixels do fundo mudaram
+[OK]    empurram-L14: quadros 1040 e 1050 → diferença média 16.92/255 (quadro inteiro), 14.87/255 só no fundo 3D; PSNR 19.3 dB; 50% dos pixels do fundo mudaram
+[OK]    sobe-L15: quadros 1085 e 1095 → diferença média 45.16/255 (quadro inteiro), 44.69/255 só no fundo 3D; PSNR 12.1 dB; 75% dos pixels do fundo mudaram
+[OK]    mesa-L16: quadros 1146 e 1156 → diferença média 11.36/255 (quadro inteiro), 9.79/255 só no fundo 3D; PSNR 18.5 dB; 22% dos pixels do fundo mudaram
+[OK]    copo-L16: quadros 1176 e 1186 → diferença média 11.67/255 (quadro inteiro), 9.93/255 só no fundo 3D; PSNR 17.0 dB; 19% dos pixels do fundo mudaram
+[OK]    loop-L17: quadros 1240 e 1250 → diferença média 4.24/255 (quadro inteiro), 2.60/255 só no fundo 3D; PSNR 23.6 dB; 10% dos pixels do fundo mudaram
+obs.: render único, SEM a voz (a narração da Yasmin não está no clone; canal reservado: public/dedos/voz.mp3 + REMOTION_COM_VOZ=1). Stem medido no mp4: −18,0 LUFS integrado, pico −1,9 dBFS, 0 trechos de silêncio (−50 dB, 0,3 s). 1262 quadros, 1080x1920, 30 fps.

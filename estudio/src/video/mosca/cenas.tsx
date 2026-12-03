@@ -21,7 +21,9 @@ const Desfoque: React.FC<{ y0?: number; y1: number; forca?: number; fade?: numbe
 
 type MundoP = Omit<CenaP, "pov" | "ef" | "children"> & { pov: Pov; h?: number; pose?: Pose; hud?: boolean; b?: number; lh?: number; pulsos?: [number, number]; patas?: boolean; coz?: CozinhaP | null; pao?: React.ReactNode; ef?: EfeitoP; corpo?: React.ReactNode; children?: React.ReactNode };
 /** a cozinha vista pela mosca: câmera POV + patas (HUD por padrão; `hud={false}` = patas dentro da cena, na macro) */
-const Mundo: React.FC<MundoP> = ({ pov, h = 2, pose, hud = true, b = 0.2, lh = 1, pulsos, patas = true, coz = {}, pao, ef = {}, corpo, children, ...cena }) => {
+const Mundo: React.FC<MundoP & { vivo?: number }> = ({ pov: pov0, vivo = 0, h = 2, pose, hud = true, b = 0.2, lh = 1, pulsos, patas = true, coz = {}, pao, ef = {}, corpo, children, ...cena }) => {
+  // `vivo`: a cabeça da mosca nunca fica travada — um balanço mínimo de olhar (só rotação; a posição não muda)
+  const tv = useT(), pov: Pov = vivo ? { ...pov0, yaw: (pov0.yaw ?? 0) + vivo * 0.012 * Math.sin(tv * 2.3), pitch: (pov0.pitch ?? INCL) + vivo * 0.008 * Math.sin(tv * 3.1 + 1) } : pov0;
   const ref = React.useRef<THREE.Group>(null), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, pov.yaw ?? 0, -(pov.rol ?? 0), "YXZ"));
   return (
     <CenaM pov={pov} ef={{ ...ef, hud: hud && patas ? ref : undefined }} {...cena}>
@@ -87,7 +89,7 @@ export const P07: React.FC = () => {
   const t = useT(), f = rampa(t, PL(7), P(7, 5)), q = Math.max(0, t - P(7, 5)), r = 0.5 + 0.75 * f;
   const p: Vec3 = q > 0 ? [BICA[0], BICA[1] - 1.75 - 4.6 * q - 2.6 * q * q, BICA[2]] : naBica(r, 0.15 + 0.5 * f);
   return (
-    <Mundo pov={pov7(108.5 - 2.2 * rampa(t, P(7, 5), PL(8)), 36)} pose={poseAnda(0, 0)} area={45} alvo={[-34, 92, -168]} amb={0.8}>
+    <Mundo vivo={1} pov={pov7(108.5 - 2.2 * rampa(t, P(7, 5), PL(8)), 36)} pose={poseAnda(0, 0)} area={45} alvo={[-34, 92, -168]} amb={0.8}>
       <Gota p={p} r={r} estica={q > 0 ? 0.3 * Math.exp(-q * 3) + 0.07 * Math.sin(q * 16) * Math.exp(-q * 2) : 0.15 + 0.5 * f} />
       {q > 0.12 ? <Gota p={naBica(0.42 * c01((q - 0.12) / 0.9), 0.1)} r={0.42 * c01((q - 0.12) / 0.9) + 0.02} estica={0.1} /> : null}
     </Mundo>
@@ -154,7 +156,7 @@ const peT: Pose = { e: { ponta: [-1.05, -2, -3.4], torn: [-1.2, -1.88, -1.85], j
 const pe = (x: number, z = -3.2): Pose => ({ e: { ponta: [-x, -2, z], torn: [-x - 0.14, -1.88, z + 1.55], joelho: [-1.75, -0.45, z + 2.6] }, d: { ponta: [x, -2, z], torn: [x + 0.14, -1.88, z + 1.55], joelho: [1.75, -0.45, z + 2.6] } });
 type MacroP = { pov: Pov; pose: Pose; cratera?: [number, number]; sol?: Vec3; pulsos?: [number, number]; desfoque?: number; children?: React.ReactNode; noPao?: React.ReactNode; corpo?: React.ReactNode };
 const Macro: React.FC<MacroP> = ({ pov, pose, cratera = [0, 0], sol = SOLM, pulsos, desfoque = 760, children, noPao, corpo }) => (
-  <Mundo pov={pov} h={0.75} hud={false} pose={pose} pulsos={pulsos} sol={sol} area={8} dist={34} alvo={[-40, PAO_Y, 30.4]} amb={0.6} dir={1.05} pao={<PratoPao cratera={cratera} em={EM}>{noPao}</PratoPao>} corpo={corpo} sobre={<Desfoque y1={desfoque} forca={7} />}>
+  <Mundo vivo={0.5} pov={pov} h={0.75} hud={false} pose={pose} pulsos={pulsos} sol={sol} area={8} dist={34} alvo={[-40, PAO_Y, 30.4]} amb={0.6} dir={1.05} pao={<PratoPao cratera={cratera} em={EM}>{noPao}</PratoPao>} corpo={corpo} sobre={<Desfoque y1={desfoque} forca={7} />}>
     {children}
   </Mundo>
 );
@@ -214,10 +216,10 @@ const LuzBaixo: React.FC = () => <directionalLight position={[30, -60, 40]} inte
 /** a sola na mão de alguém, vista de baixo: centro (x, z) e altura h acima do pão; NUNCA encosta na mosca */
 const Sola: React.FC<{ x: number; z: number; h: number; t: number }> = ({ x, z, h, t }) => <Chinelo mao p={[x, PAO_Y + 0.3 + h, z]} r={[0.07 + 0.02 * Math.sin(t * 1.7), 0.1, -0.1 + 0.02 * Math.sin(t * 1.3)]} />;
 export const P16: React.FC = () => {
-  const t = useT(), k = rampa(t, P(16, 2) - 0.12, P(16, 6));
+  const t = useT(), k = rampa(t, PL(16) - 0.25, P(16, 6), (x) => x);
   return (
-    <Mundo pov={{ p: PAO_C, yaw: 0, pitch: 1.25 }} h={0.75} pose={pe(0.78, -3.4)} ef={{ luz: 1 - 0.1 * rampa(t, P(16, 3), P(16, 6)) }} area={60} dist={160} alvo={[-45, PAO_Y, 32]}>
-      <LuzBaixo /><Sola x={mix(-58, -47, k)} z={mix(80, 31, k)} h={mix(64, 30, k)} t={t} />
+    <Mundo pov={{ p: PAO_C, yaw: 0, pitch: 1.25 }} h={0.75} pose={pe(0.78, -3.4)} ef={{ luz: 1 - 0.12 * rampa(t, PL(16), P(16, 6)) }} area={60} dist={160} alvo={[-45, PAO_Y, 32]}>
+      <LuzBaixo /><Sola x={mix(-58, -47, k)} z={mix(72, 31, k)} h={mix(60, 30, k)} t={t} />
     </Mundo>
   );
 };
@@ -265,7 +267,7 @@ export const P22: React.FC = () => {
 export const P23: React.FC = () => {
   const t = useT(), on = rampa(t, P(23, 2), P(23, 2) + 0.14), k = (t - PL(23)) / (PL(24) - PL(23));
   return (
-    <Mundo pov={{ p: [-300 + 5 * k, 2, 40], yaw: -1.047, pitch: 0.24 }} coz={null} amb={0.44 - 0.12 * on} dir={0.12} ef={{ luz: 0.95 }} b={0.3} area={120} alvo={[-200, 0, -60]}>
+    <Mundo vivo={0.6} pov={{ p: [-300 + 14 * k, 2, 40], yaw: -1.047, pitch: 0.24 }} coz={null} amb={0.44 - 0.12 * on} dir={0.12} ef={{ luz: 0.95 }} b={0.3} area={120} alvo={[-200, 0, -60]}>
       <Fileira aceso={0} forca={on} base={0.42 * (1 - on) + 0.07} />
     </Mundo>
   );

@@ -65,8 +65,8 @@ const passos = (t0: number, t1: number, nota: string, vol = 0.07): Sfx[] => {
 };
 export const SFX: Sfx[] = [
   { t: 0, som: "whoosh-air", vol: 0.26, nota: "frame 0: o chão deslizando, a sombra do chinelo entrando" },
-  { t: P(1, 1), som: "footstep-grass-heavy", vol: 0.3, nota: "o chinelo pisa ao lado (passo gigante)" },
-  { t: P(1, 4), som: "impact-heartbeat", vol: 0.3, nota: "mosca: a sombra passa por cima", dur: 0.8 },
+  { t: P(1, 2), som: "footstep-grass-heavy", vol: 0.3, nota: "como: o chinelo pisa ao lado (passo gigante)" },
+  { t: P(1, 4), som: "impact-heartbeat", vol: 0.3, nota: "mosca: a câmera passa rente ao pé plantado", dur: 0.8 },
   corte(PL(2), 1, "o chão vira campo"), ...passos(PL(2) + 0.1, PL(3), "andando no ladrilho"),
   { t: P(2, 3), som: "whoosh-arrow", vol: 0.14, nota: "o pé da mesa passa como poste" }, { t: P(2, 6), som: "rumble-bass", vol: 0.16, nota: "campo: o chão se abre", dur: 1.2 },
   corte(PL(3), 2, "a vista começa a quebrar"), { t: P(3, 3), som: "shimmer-touch", vol: 0.2, nota: "estranha: as bordas viram facetas" }, { t: P(3, 6), som: "glass-hit", vol: 0.12, nota: "vista: mais facetas", dur: 0.3 },

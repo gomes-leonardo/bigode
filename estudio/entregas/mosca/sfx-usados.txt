@@ -1,0 +1,175 @@
+SFX e sons usados no stem do Short mosca (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 57.400 s · -18.0 LUFS integrado · pico real -4.0 dBTP · só o zumbido (à metade, abafado) de 0:49.24 a 0:51.40, hit da revelação em 0:51.40, zumbido e ambiência até o último quadro no nível do começo, sem silêncio
+
+ambience-space-drone @ 0:00.00 — trilha: agudos do pad na camada curiosa (0 s a 37.84 s)
+ambience-space-engine @ 0:00.00 — trilha: ZUMBIDO de asa — laço curto (1,5 s) da gravação, tocado 1,32× mais rápido (~200 Hz), com ganho rítmico; de 0 s até o último quadro, mesmo nível; cai à metade e fica abafado de 49.24 s a 51.40 s (L21)
+ambience-wind @ 0:00.00 — trilha: camada curiosa da manhã (gravação de vento afinada, no lugar das cordas), de 0 s a 37.84 s; volta em 51.40 s e fica no nível do começo na L24
+ambience-wind-hum @ 0:00.00 — ambiência: o ronco da casa, bem por baixo, de 0 s até o último quadro, no mesmo nível
+whoosh-air @ 0:00.00 — frame 0: o chão deslizando, a sombra do chinelo entrando
+footstep-grass-heavy @ 0:00.58 — como: o chinelo pisa ao lado (passo gigante)
+impact-heartbeat @ 0:01.18 — mosca: a câmera passa rente ao pé plantado
+whoosh-fast @ 0:01.56 — transição: o chão vira campo (começa 3 quadros antes do corte)
+footstep-grass @ 0:01.76 — andando no ladrilho (patinha 1)
+footstep-grass-heavy @ 0:01.93 — andando no ladrilho (patinha 2)
+footstep-grass @ 0:02.16 — andando no ladrilho (patinha 3)
+whoosh-arrow @ 0:02.30 — o pé da mesa passa como poste
+footstep-grass-heavy @ 0:02.30 — andando no ladrilho (patinha 4)
+footstep-grass @ 0:02.56 — andando no ladrilho (patinha 5)
+footstep-grass-heavy @ 0:02.75 — andando no ladrilho (patinha 6)
+footstep-grass @ 0:02.92 — andando no ladrilho (patinha 7)
+footstep-grass-heavy @ 0:03.15 — andando no ladrilho (patinha 8)
+footstep-grass @ 0:03.29 — andando no ladrilho (patinha 9)
+rumble-bass @ 0:03.36 — campo: o chão se abre
+footstep-grass-heavy @ 0:03.55 — andando no ladrilho (patinha 10)
+whoosh-transition @ 0:03.70 — transição: a vista começa a quebrar (começa 3 quadros antes do corte)
+footstep-grass @ 0:03.74 — andando no ladrilho (patinha 11)
+shimmer-touch @ 0:04.60 — estranha: as bordas viram facetas
+glass-hit @ 0:05.49 — vista: mais facetas
+whoosh-arrow @ 0:06.08 — transição: o mosaico toma a tela (começa 3 quadros antes do corte)
+glass-hit @ 0:06.25 — facetas grandes
+whoosh-swoosh @ 0:06.50 — transição: sub-corte: facetas menores (começa 3 quadros antes do corte)
+camera-click @ 0:06.66 — imagem: troca de pedaço
+whoosh-windy @ 0:07.37 — transição: sub-corte: outro lado da cozinha (começa 3 quadros antes do corte)
+camera-click @ 0:07.53 — são: troca de pedaço
+shimmer-whoosh @ 0:07.75 — milhares: as facetas se multiplicam
+whoosh-air @ 0:08.35 — transição: sub-corte: milhares de pedacinhos (começa 3 quadros antes do corte)
+glass-break @ 0:08.52 — pedacinhos: o mosaico fecha
+whoosh-fast @ 0:09.45 — transição: o rótulo da embalagem (começa 3 quadros antes do corte)
+whoosh-transition @ 0:09.62 — transição: mais perto (começa 3 quadros antes do corte)
+footstep-grass @ 0:09.72 — chega mais perto (patinha 1)
+footstep-grass-heavy @ 0:09.89 — chega mais perto (patinha 2)
+footstep-grass @ 0:10.12 — chega mais perto (patinha 3)
+footstep-grass @ 0:10.61 — mais perto ainda (patinha 1)
+footstep-grass-heavy @ 0:10.78 — mais perto ainda (patinha 2)
+whoosh-arrow @ 0:11.20 — transição: colado no rótulo (começa 3 quadros antes do corte)
+heartbeat-single @ 0:11.37 — nenhum: o rótulo não resolve
+whoosh-tunnel @ 0:11.89 — transição: a vista abre (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:12.66 — transição: abre mais (começa 3 quadros antes do corte)
+whoosh-windy @ 0:13.28 — transição: em volta (começa 3 quadros antes do corte)
+whoosh-tunnel @ 0:14.06 — transição: quase 360° (começa 3 quadros antes do corte)
+impact-movie @ 0:14.23 — de uma vez: geladeira, porta, teto e o próprio corpo
+whoosh-transition @ 0:14.95 — transição: a gota da pia (começa 3 quadros antes do corte)
+riser-short @ 0:15.27 — a gota se forma na torneira
+heartbeat-single @ 0:16.07 — câmera lenta: a gota solta
+shimmer-touch @ 0:16.69 — a gota cai devagar
+whoosh-arrow @ 0:17.02 — transição: tela dividida (começa 3 quadros antes do corte)
+camera-click @ 0:17.19 — split: a mesma gota dos dois lados
+glass-hit @ 0:17.64 — pingo (lado da pessoa) 1
+impact-movie @ 0:18.12 — quatro vezes: 60 · 250 entra
+glass-hit @ 0:18.34 — pingo (lado da pessoa) 2
+glass-hit @ 0:18.82 — pingo (lado da pessoa) 3
+whoosh-swoosh @ 0:19.05 — transição: sub-corte: a gota fatiada de perto (começa 3 quadros antes do corte)
+camera-click @ 0:19.22 — rápido: fatia 1 da gota
+camera-click @ 0:19.33 — rápido: fatia 2 da gota
+camera-click @ 0:19.44 — rápido: fatia 3 da gota
+camera-click @ 0:19.55 — rápido: fatia 4 da gota
+camera-click @ 0:19.66 — rápido: fatia 5 da gota
+camera-click @ 0:19.77 — rápido: fatia 6 da gota
+glass-hit @ 0:20.02 — pessoa: o pingo bate
+whoosh-windy @ 0:20.58 — transição: voo para a janela (começa 3 quadros antes do corte)
+whoosh-windy @ 0:20.84 — manhã: decola
+shimmer-whoosh @ 0:22.15 — luz: a poeira atravessa o feixe
+shimmer-touch @ 0:22.49 — janela: o sol toma o quadro
+whoosh-air @ 0:23.19 — transição: as trilhas de cheiro (começa 3 quadros antes do corte)
+whoosh-fast @ 0:24.05 — transição: três trilhas (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:24.53 — cheiro: as trilhas convergem
+whoosh-transition @ 0:24.72 — transição: a mais densa (começa 3 quadros antes do corte)
+rumble-bass @ 0:25.27 — forte: a trilha engrossa
+whoosh-arrow @ 0:25.80 — transição: direto para a mesa (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:26.39 — transição: o pouso (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:26.98 — pousa: desce
+footstep-grass-heavy @ 0:27.87 — comida: as patas tocam o pão
+footsteps-snow @ 0:27.99 — o miolo cede
+whoosh-windy @ 0:28.45 — transição: as patas de perto (começa 3 quadros antes do corte)
+footstep-grass-heavy @ 0:28.70 — pata encosta 1
+shimmer-touch @ 0:28.75 — o sinal de gosto acende 1
+footstep-grass @ 0:29.15 — pata encosta 2
+shimmer-touch @ 0:29.20 — o sinal de gosto acende 2
+footstep-grass-heavy @ 0:29.59 — pata encosta 3
+shimmer-touch @ 0:29.64 — o sinal de gosto acende 3
+footstep-grass @ 0:30.36 — pata encosta 4
+shimmer-touch @ 0:30.41 — o sinal de gosto acende 4
+whoosh-air @ 0:30.78 — transição: a tromba desce (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:31.24 — a tromba desce
+footsteps-snow @ 0:31.53 — a esponja aperta e não corta 1
+footsteps-snow @ 0:31.77 — a esponja aperta e não corta 2
+footsteps-snow @ 0:31.99 — a esponja aperta e não corta 3
+footsteps-snow @ 0:32.37 — a esponja aperta e não corta 4
+whoosh-fast @ 0:32.92 — transição: a saliva (começa 3 quadros antes do corte)
+camera-click @ 0:33.73 — cospe: a gota sai
+glass-hit @ 0:34.20 — em cima: a gota bate
+ambience-rain @ 0:34.70 — derreter: o miolo afunda e vira poça (chiado)
+riser-short @ 0:34.70 — derreter: time-lapse
+whoosh-transition @ 0:35.36 — transição: chupa de volta (começa 3 quadros antes do corte)
+whoosh-tunnel @ 0:35.73 — chupa: a poça sobe pela tromba
+heartbeat-fast @ 0:36.25 — de volta: goles
+camera-click @ 0:37.28 — canudo: a poça acaba
+ambience-space-drone @ 0:37.84 — trilha: VIRA TENSA na L16 — pad inteiro em laço; esvazia de 46.51 s a 49.24 s; volta cheio em 51.40 s; sai na L24
+ambience-wind @ 0:37.84 — trilha tensa: a mesma gravação de vento, só os graves
+impact-epic @ 0:37.84 — VIRADA: o teto escurece
+rumble-bass @ 0:37.84 — trilha tensa: grave em laço
+heartbeat-single @ 0:37.94 — trilha tensa: pulso abafado a cada 0,9 s
+rumble-bass @ 0:38.49 — escurece: a sombra avança
+heartbeat-single @ 0:39.25 — de um lado só
+whoosh-arrow @ 0:40.02 — transição: a sola por baixo (começa 3 quadros antes do corte)
+rumble-rocket @ 0:40.36 — a sola desce (grave, câmera lenta)
+whoosh-swoosh @ 0:40.59 — transição: gigante (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:40.76 — gigante: a sola enche o quadro
+whoosh-windy @ 0:41.36 — transição: de lado (começa 3 quadros antes do corte)
+heartbeat-fast @ 0:41.52 — descendo
+whoosh-air @ 0:41.85 — transição: os sulcos (começa 3 quadros antes do corte)
+whoosh-fast @ 0:42.68 — transição: sai andando (começa 3 quadros antes do corte)
+footstep-grass @ 0:42.84 — sai andando sem pressa (patinha 1)
+footstep-grass-heavy @ 0:43.01 — sai andando sem pressa (patinha 2)
+footstep-grass @ 0:43.24 — sai andando sem pressa (patinha 3)
+footstep-grass-heavy @ 0:43.38 — sai andando sem pressa (patinha 4)
+footstep-grass @ 0:43.64 — sai andando sem pressa (patinha 5)
+footstep-grass-heavy @ 0:43.83 — sai andando sem pressa (patinha 6)
+footstep-grass @ 0:44.00 — sai andando sem pressa (patinha 7)
+explosion-short @ 0:44.07 — a sola bate atrás (abafada)
+footsteps-stones @ 0:44.13 — migalhas pulam
+footstep-grass-heavy @ 0:44.23 — sai andando sem pressa (patinha 8)
+whoosh-tunnel @ 0:44.59 — transição: o teto (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:44.97 — tarde: a câmera gira 180°
+footstep-grass @ 0:45.62 — andando no teto (patinha 1)
+footstep-grass-heavy @ 0:45.80 — andando no teto (patinha 2)
+footstep-grass @ 0:46.02 — andando no teto (patinha 3)
+footstep-grass-heavy @ 0:46.16 — andando no teto (patinha 4)
+whoosh-transition @ 0:46.41 — transição: a noite (começa 3 quadros antes do corte)
+footstep-grass @ 0:46.42 — andando no teto (patinha 5)
+riser-synth @ 0:47.32 — a luz some
+heartbeat-single @ 0:48.78 — para
+heartbeat-single @ 0:49.56 — sobreviveu: as patas se esfregam no escuro
+heartbeat-single @ 0:50.62 — inteiro
+impact-trailer @ 0:51.40 — REVELAÇÃO: o primeiro amanhecer (o hit mais alto)
+camera-click @ 0:51.53 — amanhecer 2 de 20
+camera-click @ 0:51.66 — amanhecer 3 de 20
+camera-click @ 0:51.79 — amanhecer 4 de 20
+camera-click @ 0:51.93 — amanhecer 5 de 20
+camera-click @ 0:52.06 — amanhecer 6 de 20
+camera-click @ 0:52.19 — amanhecer 7 de 20
+camera-click @ 0:52.32 — amanhecer 8 de 20
+camera-click @ 0:52.45 — amanhecer 9 de 20
+shimmer-whoosh @ 0:52.49 — horas: os dias correm
+camera-click @ 0:52.58 — amanhecer 10 de 20
+camera-click @ 0:52.71 — amanhecer 11 de 20
+camera-click @ 0:52.84 — amanhecer 12 de 20
+camera-click @ 0:52.97 — amanhecer 13 de 20
+camera-click @ 0:53.10 — amanhecer 14 de 20
+camera-click @ 0:53.24 — amanhecer 15 de 20
+camera-click @ 0:53.37 — amanhecer 16 de 20
+camera-click @ 0:53.50 — amanhecer 17 de 20
+camera-click @ 0:53.63 — amanhecer 18 de 20
+camera-click @ 0:53.76 — amanhecer 19 de 20
+camera-click @ 0:53.89 — amanhecer 20 de 20
+whoosh-tunnel @ 0:54.10 — transição: a fileira de vinte dias (começa 3 quadros antes do corte)
+impact-movie @ 0:54.42 — um vigésimo: um dia acende
+shimmer-touch @ 0:54.47 — a janela acesa
+whoosh-windy @ 0:55.59 — transição: manhã de novo (começa 3 quadros antes do corte)
+whoosh-air @ 0:55.75 — o chão deslizando de novo (loop)
+footstep-grass @ 0:55.85 — andando (loop) (patinha 1)
+footstep-grass-heavy @ 0:56.02 — andando (loop) (patinha 2)
+footstep-grass @ 0:56.25 — andando (loop) (patinha 3)
+footstep-grass-heavy @ 0:56.39 — andando (loop) (patinha 4)
+footstep-grass @ 0:56.65 — andando (loop) (patinha 5)
+footstep-grass-heavy @ 0:56.84 — andando (loop) (patinha 6)

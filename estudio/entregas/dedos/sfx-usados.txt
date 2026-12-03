@@ -1,0 +1,65 @@
+SFX e sons usados no stem do Short dedos (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 42.067 s · -18.0 LUFS integrado · pico real -1.9 dBTP · trilha quase inaudível de 0:26.49 a 0:29.69 e à metade até 0:38.20, hit da revelação em 0:38.20, trilha e ambiência até o último quadro
+
+ambience-space-drone @ 0:00.00 — trilha: pad calmo em laço de 0 s até o último quadro; quase some em 23.92–26.49 s, quase inaudível na linha 12, abafada e à metade até 38.20 s, volta cheia no payoff e fica no nível do começo na última linha
+ambience-wind-hum @ 0:00.00 — ambiência: tom de sala baixo, de 0 s até o último quadro, no mesmo nível
+shimmer-touch @ 0:00.00 — frame 0: as duas pontas quase se tocam
+heartbeat-single @ 0:00.02 — pulso do começo
+heartbeat-single @ 0:00.02 — trilha: pulso lento, uma batida abafada a cada 1,6 s, de 0 s até o último quadro
+whoosh-swoosh @ 0:00.81 — sub-corte: a fresta de outro ângulo
+whoosh-air @ 0:01.58 — transição para p02 (começa 3 quadros antes do corte)
+riser-short @ 0:02.31 — o zoom começa
+whoosh-fast @ 0:02.64 — transição para p03 (começa 3 quadros antes do corte)
+rumble-bass @ 0:02.80 — trilha: camada 1 (grave), entra com o zoom na pele
+whoosh-fast @ 0:03.37 — sub-corte de escala 1 (pele)
+whoosh-air @ 0:04.17 — sub-corte de escala 2 (pele)
+whoosh-transition @ 0:04.95 — transição para p04 (começa 3 quadros antes do corte)
+ambience-space-engine @ 0:05.12 — trilha: camada 2 (motor abafado), entra nas células
+glass-hit @ 0:06.36 — as células aparecem
+camera-click @ 0:07.18 — célula empilhando 1
+camera-click @ 0:07.34 — célula empilhando 2
+camera-click @ 0:07.50 — célula empilhando 3
+camera-click @ 0:07.66 — célula empilhando 4
+whoosh-arrow @ 0:08.78 — transição para p05 (começa 3 quadros antes do corte)
+ambience-wind @ 0:08.95 — trilha: camada 3 (ar, só agudos), entra nas moléculas
+shimmer-whoosh @ 0:10.20 — as cadeias se montam
+whoosh-swoosh @ 0:11.86 — transição para p06 (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:12.03 — trilha: camada 4 (brilho do pad), entra no átomo
+shimmer-touch @ 0:13.55 — um átomo só: o azul entra
+whoosh-windy @ 0:14.34 — transição para p07 (começa 3 quadros antes do corte)
+glass-hit @ 0:14.91 — a bolinha dura racha
+glass-break @ 0:15.39 — a bolinha se desfaz
+whoosh-air @ 0:16.35 — transição para p08 (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:16.52 — trilha: camada 5 (pad dobrado), entra na nuvem
+shimmer-whoosh @ 0:16.77 — a nuvem de elétrons
+whoosh-fast @ 0:18.69 — transição para p09 (começa 3 quadros antes do corte)
+camera-click @ 0:19.22 — a casca não fecha
+whoosh-air @ 0:20.11 — a linha de borda escorrega e some
+shimmer-touch @ 0:21.11 — a nuvem continua além da linha
+whoosh-tunnel @ 0:21.88 — transição para p10 (começa 3 quadros antes do corte)
+heartbeat-single @ 0:22.05 — trilha: camada 6 (pulso dobrado), entra nas duas nuvens
+whoosh-windy @ 0:22.79 — as duas nuvens se aproximam
+whoosh-arrow @ 0:23.75 — transição para p11 (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:26.32 — transição para p12 (começa 3 quadros antes do corte)
+shimmer-touch @ 0:27.00 — as nuvens se misturam (quase silêncio)
+heartbeat-single @ 0:28.83 — isso é encostar
+whoosh-windy @ 0:29.52 — transição para p13 (começa 3 quadros antes do corte)
+glass-hit @ 0:30.83 — o ponto pisca e expulsa os dois elétrons
+glass-hit @ 0:31.82 — tentam de novo: expulsos
+whoosh-air @ 0:32.41 — transição para p14 (começa 3 quadros antes do corte)
+rumble-bass @ 0:34.07 — a região comum acende
+impact-heartbeat @ 0:34.95 — as nuvens são empurradas
+whoosh-fast @ 0:35.71 — transição para p15 (começa 3 quadros antes do corte)
+whoosh-fast @ 0:35.97 — o empurrão sobe: molécula
+whoosh-arrow @ 0:36.55 — o empurrão sobe: célula
+whoosh-swoosh @ 0:37.04 — o empurrão sobe: pele
+whoosh-transition @ 0:37.49 — o empurrão sobe: dedo
+whoosh-tunnel @ 0:38.04 — transição para p16 (começa 3 quadros antes do corte)
+impact-trailer @ 0:38.20 — REVELAÇÃO: a mão bate na mesa (o hit mais alto)
+whoosh-air @ 0:38.55 — corte: a mão no chão
+impact-heartbeat @ 0:38.67 — a mão apoia no chão
+whoosh-fast @ 0:39.02 — corte: a mão no copo
+glass-hit @ 0:39.14 — a mão segura o copo
+whoosh-arrow @ 0:40.08 — transição para p17 (começa 3 quadros antes do corte)
+heartbeat-single @ 0:40.25 — pulso do começo (loop)
+shimmer-touch @ 0:40.25 — as duas pontas encostadas (loop)

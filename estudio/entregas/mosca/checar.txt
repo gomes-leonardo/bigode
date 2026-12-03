@@ -1,0 +1,44 @@
+[OK]    duração do vídeo: 57.400000 s (faixa 57.3-57.5 s)
+[OK]    áudio x vídeo: 57.408000 s x 57.400000 s (diferença 0.008 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 19.4% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 2.4/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/mosca/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    chao-L1: quadros 20 e 30 → diferença média 15.60/255 (quadro inteiro), 14.05/255 só no fundo 3D; PSNR 17.4 dB; 29% dos pixels do fundo mudaram
+[OK]    piso-L2: quadros 70 e 80 → diferença média 11.05/255 (quadro inteiro), 11.59/255 só no fundo 3D; PSNR 20.5 dB; 29% dos pixels do fundo mudaram
+[OK]    bordas-L3: quadros 140 e 150 → diferença média 18.41/255 (quadro inteiro), 18.96/255 só no fundo 3D; PSNR 18.4 dB; 54% dos pixels do fundo mudaram
+[OK]    hex-L4: quadros 205 e 215 → diferença média 19.45/255 (quadro inteiro), 20.07/255 só no fundo 3D; PSNR 18.0 dB; 45% dos pixels do fundo mudaram
+[OK]    hex4-L4: quadros 262 e 272 → diferença média 33.15/255 (quadro inteiro), 32.51/255 só no fundo 3D; PSNR 14.9 dB; 72% dos pixels do fundo mudaram
+[OK]    rotulo-L5: quadros 300 e 310 → diferença média 16.60/255 (quadro inteiro), 16.67/255 só no fundo 3D; PSNR 19.3 dB; 42% dos pixels do fundo mudaram
+[OK]    foco4-L5: quadros 345 e 355 → diferença média 28.51/255 (quadro inteiro), 29.11/255 só no fundo 3D; PSNR 16.1 dB; 67% dos pixels do fundo mudaram
+[OK]    olho-L6: quadros 365 e 375 → diferença média 5.38/255 (quadro inteiro), 4.10/255 só no fundo 3D; PSNR 24.0 dB; 12% dos pixels do fundo mudaram
+[OK]    olho4-L6: quadros 432 e 442 → diferença média 6.97/255 (quadro inteiro), 5.60/255 só no fundo 3D; PSNR 21.5 dB; 13% dos pixels do fundo mudaram
+[OK]    gota-L7: quadros 470 e 480 → diferença média 10.60/255 (quadro inteiro), 10.17/255 só no fundo 3D; PSNR 16.3 dB; 9% dos pixels do fundo mudaram
+[OK]    split-L8: quadros 520 e 530 → diferença média 2.89/255 (quadro inteiro), 1.90/255 só no fundo 3D; PSNR 23.7 dB; 3% dos pixels do fundo mudaram
+[OK]    num-L8: quadros 550 e 560 → diferença média 4.88/255 (quadro inteiro), 3.86/255 só no fundo 3D; PSNR 21.4 dB; 7% dos pixels do fundo mudaram
+[OK]    perto-L8: quadros 590 e 600 → diferença média 7.49/255 (quadro inteiro), 6.40/255 só no fundo 3D; PSNR 19.9 dB; 10% dos pixels do fundo mudaram
+[OK]    voo-L9: quadros 650 e 660 → diferença média 15.63/255 (quadro inteiro), 14.80/255 só no fundo 3D; PSNR 19.4 dB; 42% dos pixels do fundo mudaram
+[OK]    cheiro-L10: quadros 705 e 715 → diferença média 12.14/255 (quadro inteiro), 11.90/255 só no fundo 3D; PSNR 19.4 dB; 23% dos pixels do fundo mudaram
+[OK]    cheiro3-L10: quadros 755 e 765 → diferença média 12.07/255 (quadro inteiro), 11.09/255 só no fundo 3D; PSNR 20.2 dB; 32% dos pixels do fundo mudaram
+[OK]    pouso-L11: quadros 820 e 830 → diferença média 18.09/255 (quadro inteiro), 16.74/255 só no fundo 3D; PSNR 18.0 dB; 47% dos pixels do fundo mudaram
+[OK]    patas-L12: quadros 880 e 890 → diferença média 6.06/255 (quadro inteiro), 4.92/255 só no fundo 3D; PSNR 21.9 dB; 9% dos pixels do fundo mudaram
+[OK]    tromba-L13: quadros 950 e 960 → diferença média 5.46/255 (quadro inteiro), 4.23/255 só no fundo 3D; PSNR 23.3 dB; 11% dos pixels do fundo mudaram
+[OK]    saliva-L14: quadros 1020 e 1030 → diferença média 7.96/255 (quadro inteiro), 6.19/255 só no fundo 3D; PSNR 21.5 dB; 15% dos pixels do fundo mudaram
+[OK]    chupa-L15: quadros 1090 e 1100 → diferença média 5.48/255 (quadro inteiro), 5.20/255 só no fundo 3D; PSNR 24.8 dB; 13% dos pixels do fundo mudaram
+[OK]    virada-L16: quadros 1160 e 1170 → diferença média 11.97/255 (quadro inteiro), 13.05/255 só no fundo 3D; PSNR 17.9 dB; 14% dos pixels do fundo mudaram
+[OK]    sola-L17: quadros 1207 e 1217 → diferença média 10.82/255 (quadro inteiro), 9.95/255 só no fundo 3D; PSNR 19.1 dB; 21% dos pixels do fundo mudaram
+[OK]    sola3-L17: quadros 1246 e 1256 → diferença média 12.53/255 (quadro inteiro), 13.84/255 só no fundo 3D; PSNR 18.1 dB; 29% dos pixels do fundo mudaram
+[OK]    sola4-L17: quadros 1265 e 1275 → diferença média 16.54/255 (quadro inteiro), 17.11/255 só no fundo 3D; PSNR 17.0 dB; 39% dos pixels do fundo mudaram
+[OK]    sai-L18: quadros 1300 e 1310 → diferença média 24.79/255 (quadro inteiro), 21.19/255 só no fundo 3D; PSNR 15.5 dB; 45% dos pixels do fundo mudaram
+[OK]    teto-L19: quadros 1360 e 1370 → diferença média 9.16/255 (quadro inteiro), 7.95/255 só no fundo 3D; PSNR 21.1 dB; 20% dos pixels do fundo mudaram
+[OK]    noite-L20: quadros 1430 e 1440 → diferença média 25.08/255 (quadro inteiro), 25.35/255 só no fundo 3D; PSNR 18.0 dB; 96% dos pixels do fundo mudaram
+[OK]    escuro-L21: quadros 1500 e 1510 → diferença média 9.54/255 (quadro inteiro), 8.48/255 só no fundo 3D; PSNR 18.2 dB; 11% dos pixels do fundo mudaram
+[OK]    dias-L22: quadros 1570 e 1580 → diferença média 16.64/255 (quadro inteiro), 15.66/255 só no fundo 3D; PSNR 20.0 dB; 60% dos pixels do fundo mudaram
+[OK]    fileira-L23: quadros 1640 e 1650 → diferença média 1.57/255 (quadro inteiro), 1.56/255 só no fundo 3D; PSNR 32.2 dB; 3% dos pixels do fundo mudaram
+[OK]    loop-L24: quadros 1690 e 1700 → diferença média 22.01/255 (quadro inteiro), 20.08/255 só no fundo 3D; PSNR 14.6 dB; 36% dos pixels do fundo mudaram
+obs.: phone.jpg refeito em 10x6 (1 quadro/s, os 58 s inteiros); stem do mp4 medido: -18,1 LUFS integrado, pico real -4,2 dBTP, 0 silêncios >= 0,3 s (-45 dB); 1722 quadros, 30 fps, 1080x1920, h264 CRF 18 (93,7 MB), sem voz.

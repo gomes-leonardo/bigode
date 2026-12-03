@@ -1,0 +1,117 @@
+SFX e sons usados no stem do Short grito (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 45.100 s · -18.0 LUFS integrado · pico real -3.3 dBTP · trilha à metade e abafada de 0:39.54 a 0:40.74, hit da revelação em 0:40.74, trilha e ambiência até o último quadro, sem silêncio
+
+ambience-city @ 0:00.00 — ambiência: a rua, baixa, de 0 s até o último quadro, no mesmo nível
+ambience-space-drone @ 0:00.00 — trilha: pad em laço de 0 s até o último quadro; cai à metade e fica abafada de 39.54 s a 40.74 s, volta cheia no payoff e fica no nível do começo na última linha
+rumble-bass @ 0:00.00 — trilha: grave em laço, de 0 s até o último quadro
+whoosh-air @ 0:00.00 — frame 0: a onda saindo da boca
+heartbeat-single @ 0:00.02 — trilha: pulso, uma batida abafada a cada 1,3 s, de 0 s até o último quadro
+impact-heartbeat @ 0:00.02 — pulso do grito (começo)
+whoosh-fast @ 0:00.30 — grita: a onda bate na câmera
+whoosh-swoosh @ 0:01.02 — sub-corte: a boca de perfil
+whoosh-transition @ 0:02.20 — sub-corte: de frente, cem vezes maior
+riser-short @ 0:02.34 — cem vezes: a onda cresce
+impact-movie @ 0:03.01 — maior: a onda grossa passa pela câmera
+whoosh-tunnel @ 0:03.48 — transição para p02 (começa 3 quadros antes do corte)
+rumble-bass @ 0:03.65 — trilha: degrau do grito 1 (grave mais alto)
+footstep-grass @ 0:03.75 — pedestre atravessando 1
+whoosh-windy @ 0:04.02 — grito 1: a onda sai pela rua
+footstep-grass-heavy @ 0:04.17 — pedestre atravessando 2
+footstep-grass @ 0:04.52 — pedestre atravessando 3
+whoosh-air @ 0:04.55 — sub-corte: o cachorro
+camera-click @ 0:05.01 — o cachorro vira a cabeça
+whoosh-fast @ 0:06.19 — transição para p03 (começa 3 quadros antes do corte)
+ambience-space-engine @ 0:06.36 — trilha: degrau do grito 2 (motor abafado)
+impact-heartbeat @ 0:06.75 — grito 2: a onda sai mais forte
+whoosh-arrow @ 0:06.75 — grito 2: a frente da onda
+footstep-grass-heavy @ 0:07.53 — o primeiro pedestre recua
+footstep-grass @ 0:08.13 — o segundo pedestre recua
+whoosh-fast @ 0:08.39 — sub-corte: quem tapa o ouvido
+heartbeat-single @ 0:08.54 — as mãos tapam o ouvido
+whoosh-transition @ 0:09.44 — transição para p04 (começa 3 quadros antes do corte)
+riser-synth @ 0:09.82 — alarme do carro 1 (fatia de 0,13 s do arquivo riser-synth, trecho agudo)
+riser-synth @ 0:10.05 — alarme do carro 2 (fatia de 0,13 s do arquivo riser-synth, trecho médio)
+riser-synth @ 0:10.29 — alarme do carro 3 (fatia de 0,13 s do arquivo riser-synth, trecho agudo)
+riser-synth @ 0:10.52 — alarme do carro 4 (fatia de 0,13 s do arquivo riser-synth, trecho médio)
+riser-synth @ 0:10.76 — alarme do carro 5 (fatia de 0,13 s do arquivo riser-synth, trecho agudo)
+whoosh-arrow @ 0:10.77 — sub-corte: colado na cara
+riser-synth @ 0:10.99 — alarme do carro 6 (fatia de 0,13 s do arquivo riser-synth, trecho médio)
+riser-synth @ 0:11.23 — alarme do carro 7 (fatia de 0,13 s do arquivo riser-synth, trecho agudo)
+riser-synth @ 0:11.46 — alarme do carro 8 (fatia de 0,13 s do arquivo riser-synth, trecho médio)
+impact-heartbeat @ 0:11.65 — na cara: o close fecha na boca
+whoosh-arrow @ 0:11.95 — transição para p05 (começa 3 quadros antes do corte)
+ambience-wind @ 0:12.12 — trilha: degrau do grito 3 (ar, só agudos)
+impact-movie @ 0:12.60 — grito 3: a onda sai
+whoosh-windy @ 0:12.60 — grito 3: a frente da onda
+glass-hit @ 0:13.36 — o vidro começa a tremer
+glass-hit @ 0:13.63 — vidro tremendo 2
+whoosh-windy @ 0:13.74 — sub-corte: as janelas de perto
+glass-hit @ 0:14.00 — vidro tremendo 3
+glass-hit @ 0:14.52 — treme: o vidro bate no caixilho
+glass-hit @ 0:14.69 — treme 2
+glass-hit @ 0:14.81 — treme 3
+whoosh-swoosh @ 0:14.96 — transição para p06 (começa 3 quadros antes do corte)
+footstep-grass-heavy @ 0:15.65 — o primeiro cai de joelhos
+heartbeat-fast @ 0:15.65 — aqui já dói
+footstep-grass @ 0:15.88 — o segundo cai de joelhos
+footstep-grass-heavy @ 0:16.17 — o terceiro cai de joelhos
+whoosh-transition @ 0:16.18 — sub-corte: de cima, todos inteiros
+heartbeat-single @ 0:17.20 — ninguém caiu ainda
+whoosh-windy @ 0:17.61 — transição para p07 (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:17.77 — trilha: degrau do grito 4 (brilho do pad)
+impact-movie @ 0:18.24 — grito 4: a onda sai
+whoosh-arrow @ 0:18.24 — grito 4: a frente da onda
+whoosh-swoosh @ 0:18.79 — sub-corte: as janelas de perto
+glass-hit @ 0:19.04 — o vidro treme antes de estourar
+explosion-short @ 0:19.34 — o estouro das janelas
+glass-break @ 0:19.34 — o vidro estoura
+glass-hit @ 0:19.64 — cacos no chão 1
+glass-hit @ 0:19.80 — cacos no chão 2
+whoosh-air @ 0:19.95 — transição para p08 (começa 3 quadros antes do corte)
+heartbeat-single @ 0:20.35 — a membrana do tímpano estufa
+whoosh-arrow @ 0:21.21 — a onda entra pelo canal do ouvido
+camera-click @ 0:21.77 — o estalo do rompimento
+impact-heartbeat @ 0:21.77 — a membrana rompe
+shimmer-touch @ 0:22.25 — o zumbido depois do estouro
+whoosh-tunnel @ 0:22.63 — transição para p09 (começa 3 quadros antes do corte)
+rumble-rocket @ 0:22.79 — trilha: degrau do grito 5 (foguete abafado, em laço)
+impact-epic @ 0:23.18 — grito 5: o som vira parede
+rumble-rocket @ 0:23.18 — a parede de som avança
+whoosh-air @ 0:24.28 — sub-corte: a parede de som de lado
+whoosh-windy @ 0:25.09 — a parede arrasta o que está na rua
+whoosh-arrow @ 0:25.81 — sub-corte: a parede vindo de frente
+impact-movie @ 0:25.95 — empurrão: a parede bate
+whoosh-transition @ 0:26.68 — transição para p10 (começa 3 quadros antes do corte)
+explosion-distant @ 0:27.14 — o carro sai do chão
+whoosh-swoosh @ 0:27.14 — o carro sobe
+explosion-short @ 0:27.86 — o carro bate de volta
+whoosh-windy @ 0:28.06 — sub-corte: a parede do prédio
+explosion-short @ 0:28.66 — a parede racha
+footsteps-stones @ 0:28.78 — reboco caindo
+whoosh-arrow @ 0:29.25 — transição para p11 (começa 3 quadros antes do corte)
+heartbeat-fast @ 0:29.61 — o coração de quem está na rua
+whoosh-air @ 0:29.61 — a onda atravessa a silhueta
+footstep-grass-heavy @ 0:31.39 — a silhueta cai de lado
+heartbeat-single @ 0:31.41 — o último pulso
+whoosh-tunnel @ 0:31.95 — transição para p12 (começa 3 quadros antes do corte)
+heartbeat-single @ 0:32.12 — trilha: degrau do grito 6 (pulso dobrado + pad dobrado)
+footsteps-stones @ 0:32.20 — entulho assentando na rua destruída
+riser-synth @ 0:33.05 — abre a boca: o ar entra
+impact-heartbeat @ 0:33.88 — pro sexto
+whoosh-windy @ 0:34.26 — transição para p13 (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:35.28 — o ar: faixas apertadas correndo
+whoosh-fast @ 0:35.66 — sub-corte: uma faixa apertada de perto
+heartbeat-single @ 0:35.81 — apertado
+whoosh-air @ 0:36.76 — solto
+whoosh-air @ 0:37.34 — transição para p14 (começa 3 quadros antes do corte)
+rumble-bass @ 0:38.48 — apertar não tem limite
+whoosh-swoosh @ 0:39.17 — sub-corte: a metade que solta
+whoosh-air @ 0:40.24 — soltar vira vácuo: o ar some
+whoosh-tunnel @ 0:40.57 — transição para p15 (começa 3 quadros antes do corte)
+impact-trailer @ 0:40.74 — REVELAÇÃO: o sexto grito (o hit mais alto)
+explosion-short @ 0:40.77 — a onda se parte: parede de pressão
+whoosh-transition @ 0:41.93 — sub-corte: a parede e o buraco, rente ao chão
+explosion-distant @ 0:42.29 — o ar acaba: sobra o buraco de vácuo
+whoosh-transition @ 0:42.85 — transição para p16 (começa 3 quadros antes do corte)
+whoosh-air @ 0:43.02 — a onda saindo da boca (loop)
+impact-heartbeat @ 0:43.04 — pulso do grito (loop)

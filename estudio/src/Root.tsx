@@ -1,5 +1,6 @@
 import { CapaJupiter, FIM as FIM_JUPITER, VideoJupiter } from "./video/jupiter/Video";
 import { CapaDedos1, CapaDedos2, CapaDedos3, FIM as FIM_DEDOS, VideoDedos } from "./video/dedos/Video";
+import { CapaGrito, FIM as FIM_GRITO, VideoGrito } from "./video/grito/Video";
 import { CapaPapel, FIM as FIM_PAPEL, VideoPapel } from "./video/papel/Video";
 import { CapaGalio, FIM as FIM_GALIO, VideoGalio } from "./video/galio/Video";
 import { CapaChuva, FIM as FIM_CHUVA, VideoChuva } from "./video/chuva/Video";
@@ -132,6 +133,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="DedosCapa1" component={CapaDedos1} width={1080} height={1920} />
     <Still id="DedosCapa2" component={CapaDedos2} width={1080} height={1920} />
     <Still id="DedosCapa3" component={CapaDedos3} width={1080} height={1920} />
+    <Composition id="Grito" component={VideoGrito} durationInFrames={FIM_GRITO} fps={30} width={1080} height={1920} />
+    <Still id="GritoCapa" component={CapaGrito} width={1080} height={1920} />
     <Composition id="QiCompleto" component={QiCompleto} durationInFrames={FRAMES_COMPLETO} fps={30} width={1920} height={1080} />
   </>
 );

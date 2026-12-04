@@ -16,8 +16,8 @@ const pinta = (k: string, w: number, h: number, cor: boolean, f: (g: CanvasRende
 // ---------- a ponta do dedo ----------
 const LEN = 5.2, CD = 1.0, TW = 2048, TH = 1536;
 const sm = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-const perfil = (s: number) => (s < CD ? Math.pow(1 - Math.pow(1 - s / CD, 2.4), 1 / 2.4) : 1) * (1 - 0.06 * Math.exp(-(((s - 2.75) / 0.3) ** 2)) + 0.04 * Math.exp(-(((s - 3.6) / 0.6) ** 2)));
-const escY = (y: number, s: number) => (y > 0 ? 0.74 : 0.9 * (1 + 0.07 * Math.exp(-(((s - 1.05) / 0.75) ** 2))));
+export const perfil = (s: number) => (s < CD ? Math.pow(1 - Math.pow(1 - s / CD, 2.4), 1 / 2.4) : 1) * (1 - 0.06 * Math.exp(-(((s - 2.75) / 0.3) ** 2)) + 0.04 * Math.exp(-(((s - 3.6) / 0.6) ** 2)));
+export const escY = (y: number, s: number) => (y > 0 ? 0.74 : 0.9 * (1 + 0.07 * Math.exp(-(((s - 1.05) / 0.75) ** 2))));
 /** a digital: cristas em volta de um centro na polpa do dedo (em 3D, para não repuxar na ponta); some no lado da unha e depois da dobra */
 const digital = (u: number, s: number): [number, number, number] => {
   const fi = u * 6.2832, r = perfil(s), y0 = -r * Math.sin(fi), y = y0 * escY(y0, s), z = -r * Math.cos(fi), dx = (1.0 - s) / 1.4, dy = y + 0.92;
@@ -26,7 +26,7 @@ const digital = (u: number, s: number): [number, number, number] => {
   return [sm(0.22, 0.78, 0.5 + 0.5 * Math.cos((rho / 0.058) * 6.2832)), m, y];
 };
 let _texDedo: { cor: THREE.CanvasTexture; relevo: THREE.CanvasTexture } | null = null;
-const texDedo = () => (_texDedo ??= (() => {
+export const texDedo = () => (_texDedo ??= (() => {
   const mk = () => { const c = document.createElement("canvas"); c.width = TW; c.height = TH; return c; };
   const c1 = mk(), c2 = mk(), g1 = c1.getContext("2d")!, g2 = c2.getContext("2d")!, d1 = g1.createImageData(TW, TH), d2 = g2.createImageData(TW, TH);
   const A = [0xe8, 0xd0, 0xa8], V = [0xb0, 0x8a, 0x58], Lz = [0xf6, 0xe7, 0xca];
@@ -46,7 +46,7 @@ const texDedo = () => (_texDedo ??= (() => {
 })());
 const _g: Record<string, THREE.BufferGeometry> = {};
 /** dedo ao longo de −x com o ápice na origem; unha em +y (u = 0,75), polpa em −y (u = 0,25), emenda atrás (−z) */
-const geoDedo = () => (_g.dedo ??= (() => {
+export const geoDedo = () => (_g.dedo ??= (() => {
   const pts: THREE.Vector2[] = [];
   for (let i = 0; i <= 34; i++) { const s = CD * Math.pow(i / 34, 1.6); pts.push(new THREE.Vector2(perfil(s), s)); }
   for (let i = 1; i <= 30; i++) { const s = CD + (i / 30) * (LEN - CD); pts.push(new THREE.Vector2(perfil(s), s)); }

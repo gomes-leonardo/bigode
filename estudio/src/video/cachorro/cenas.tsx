@@ -146,7 +146,7 @@ export const P04: React.FC = () => {
   const pov = [olha([N4[0] - 33 + 3 * k, N4[1] + 3.5, N4[2] - 5 - 2 * k], [N4[0], N4[1] + 2.5, N4[2] + 1], 36), olha([N4[0] - 17 + 2 * k, N4[1] + 4.5, N4[2] - 25 + 2 * k], [N4[0], N4[1] + 1.5, N4[2] + 1], 34), olha([N4[0] + 7 - 2 * k, N4[1] + 13, N4[2] - 21 + 2 * k], [N4[0], N4[1] + 2, N4[2] + 2], 34)][i];
   return (
     <Casa pov={pov} vivo={0.35} cao={CHEIRA4(f)} q={{}} area={120} alvo={N4}>
-      {FIOS4.map((pts, j) => <Trilha key={j} id={`ar4_${j}`} pts={pts} r={0.14} fios={3} onda={0.6} larg={0.5} perto={2.5} a={0.3 + 0.4 * f} ate={0.55 + 0.45 * f} t={t} cor="#8A7658" />)}
+      {FIOS4.map((pts, j) => <Trilha key={j} id={`ar4_${j}`} pts={pts} r={0.14} fios={3} onda={0.6} larg={i === 2 ? 0.12 : 0.5} perto={2.5} a={(i === 2 ? 0.55 : 1) * (0.3 + 0.4 * f)} ate={0.55 + 0.45 * f} t={t} cor="#9A8765" />)}
     </Casa>
   );
 };
@@ -314,7 +314,7 @@ const FUM12: Vec3[][] = [0, 1, 2].map((i) => [GAZE, [GAZE[0], GAZE[1] + 2.5 + i,
 export const P12: React.FC = () => {
   const t = useT(), b = t >= SUB.area12, kg = rampa(t, M.gaze - 0.06, M.gaze + 0.14, EASE_OUT_EXPO), fio = rampa(t, M.fio12, M.acende, (x) => x), acesa = rampa(t, M.acende, M.acende + 0.16);
   const bat = [M.acende, M.pulsa, P(12, 10), P(12, 10) + 0.5].reduce((a, x) => a + pulso(t, x, 0.32), 0), k = rampa(t, PL(12), PL(13), (x) => x), alvoB = R12([0, 1.7, 0.4]);
-  const pov = b ? olha([-58 + 6 * k, alvoB[1] + 4, alvoB[2] - 8 + 4 * k], alvoB, 22 - 1.5 * pulso(t, M.acende, 0.4)) : olha([-110 + 6 * k, -4, -9 + 4 * k], [0, -6, -7.5], 36);
+  const pov = b ? olha([-58 + 6 * k, alvoB[1] + 4, alvoB[2] - 8 + 4 * k], alvoB, 22 - 1.5 * pulso(t, M.acende, 0.4)) : olha([-110 + 16 * k, -4 + 1.2 * Math.sin(t * 2.6), -10 + 8 * k], [0, -6, -7.5], 37 - 4 * rampa(t, PL(12), SUB.area12, (x) => x));
   return (
     <CenaM pov={pov} sol={[-0.55, 0.7, -0.45]} alvo={[0, 0, -6]} area={46} dist={200} amb={0.6} dir={0.95} fundo="#EFE6CF">
       <directionalLight position={[-300, 40, -80]} intensity={Math.PI * 0.2} />
@@ -420,24 +420,24 @@ export const P18: React.FC = () => {
 };
 
 // ================= capas =================
-const WISPS: Vec3[][] = [[50, -150, 0], [44, -100, 1], [58, -60, 2]].map(([x, z, i]) => [[x, 45.5, z], [x - 4 + 3 * i, 62, z + 5], [x + 5, 80, z + 2 - 4 * i], [x + 1 + 3 * i, 98, z + 8], [x + 6, 116, z + 4]]);
-/** capa 1: ele no ar sobre a cama desfeita, a caminha vazia desfocada em primeiro plano, rastro coral no lençol */
+const WISPS: Vec3[][] = [[18, -60, 0], [50, -130, 1], [80, -92, 2]].map(([x, z, i]) => [[x, 45.5, z], [x - 4 + 3 * i, 66, z + 5], [x + 5, 88, z + 2 - 4 * i], [x + 1 + 3 * i, 110, z + 8], [x + 6, 132, z + 4]]);
+/** capa 1: ele no ar sobre a cama desfeita, a caminha vazia desfocada em primeiro plano, rastro coral subindo do lençol */
 export const CenaCapa1: React.FC = () => (
-  <Casa pov={olha([-52, 30, 232], [36, 66, -30], 60)} vivo={0} cao={noAr([34, 52, -22], -0.95, 0.38, { voa: 1, boca: 0.9 })} q={{ mancha: 0.85 }} sobre={<Desfoque y0={1260} forca={5} fade={0.2} />}>
-    {WISPS.map((pts, i) => <Trilha key={i} id={`capa1_${i}`} pts={pts} r={0.6} fios={6} onda={3.4} larg={2.2} perto={20} a={0.3} ate={1} t={1.3 + i} cor={CORAL} />)}
+  <Casa pov={olha([-20, 28, 205], [42, 62, 0], 62)} vivo={0} cao={noAr([45, 52, 20], -Math.PI / 2 - 0.32, 0.4, { voa: 1, boca: 0.9, cy: -0.35 })} q={{ mancha: 0.85 }} sobre={<Desfoque y0={1330} forca={5} fade={0.2} />}>
+    {WISPS.map((pts, i) => <Trilha key={i} id={`capa1_${i}`} pts={pts} r={0.7} fios={6} onda={3.6} larg={2.6} perto={20} a={0.34} ate={1} t={1.3 + i} cor={CORAL} />)}
   </Casa>
 );
-/** capa 2: ele deitado na SUA cama olhando para a câmera por cima do travesseiro; ao fundo, a caminha dele impecável e vazia */
+/** capa 2: ele deitado na SUA cama olhando para a câmera (que está na cabeceira, acima do travesseiro); ao fundo, a caminha dele impecável e vazia */
 export const CenaCapa2: React.FC = () => (
-  <Casa pov={olha([50, 128, -214], [44, 34, -40], 54)} vivo={0} cao={esfinge(NA_CAMA(54, -128, -1), 0.02, { pesc: 0.85, cp: 0.42, orelha: 0.35, olho: 1, cenho: 0.15, abana: 0.6 })} q={{}} sobre={<Desfoque y0={0} y1={860} forca={3} fade={0.35} cima />} />
+  <Casa pov={olha([52, 114, -212], [53, 69.5, -112], 50)} vivo={0} cao={esfinge(NA_CAMA(54, -100, -1), 0.02, { pesc: 0.85, cp: 0.42, orelha: 0.35, olho: 1, cenho: 0.15, abana: 0.6 })} q={{}} sobre={<Desfoque y0={0} y1={820} forca={2} fade={0.35} cima />} />
 );
 /** capa 3: o focinho em macro no lençol, fios coral entrando nas narinas, a cama inteira em mapa de manchas coral */
 const CAPA3 = comNarizEm(cheira([50, 44, -72], 0.5, { nariz: 1 }), [46, lencolY(46, -96) + 1.2, -96]), NC3 = narizDe(CAPA3);
 const FIOS_C3: Vec3[][] = [-1, 1, -2, 2].map((i) => [[NC3[0] + i * 7 - 6, NC3[1] - 1, NC3[2] - 20 - Math.abs(i) * 5], [NC3[0] + i * 4.5 - 4, NC3[1] + 2.5, NC3[2] - 11], [NC3[0] + i * 1.6 - 1.4, NC3[1] + 0.9, NC3[2] - 3.4], [NC3[0] + Math.sign(i) * 0.7 - 0.3, NC3[1] - 0.4, NC3[2] - 0.5]]);
 export const CenaCapa3: React.FC = () => (
-  <Casa pov={olha([NC3[0] - 36, NC3[1] + 9, NC3[2] - 26], [NC3[0] + 10, NC3[1] + 6, NC3[2] + 6], 50)} vivo={0} cao={CAPA3} q={{ mancha: 0.85 }} area={200} alvo={[60, 45, -110]}>
-    <MapaCheiro k={1} t={0.4} tam={1.3} />
-    {FIOS_C3.map((pts, i) => <Trilha key={i} id={`capa3_${i}`} pts={pts} r={0.3} fios={4} onda={1.1} larg={0.8} perto={4} a={0.95} ate={1} t={0.7 + i} cor={CORAL} />)}
+  <Casa pov={olha([NC3[0] - 36, NC3[1] + 9, NC3[2] - 26], [NC3[0] + 10, NC3[1] + 9, NC3[2] + 6], 50)} vivo={0} cao={CAPA3} q={{ mancha: 0.35 }} area={200} alvo={[60, 45, -110]}>
+    <MapaCheiro k={1} t={0.4} tam={0.5} />
+    {FIOS_C3.map((pts, i) => <FioCoral key={i} id={`capa3_${i}`} pts={pts} ate={1} r={0.09} brilho={0.22} halo={2.6} />)}
   </Casa>
 );
 void [hash, corre, senta, Amostra, CAMA];

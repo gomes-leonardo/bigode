@@ -87,7 +87,7 @@ const travesseiro = (k: string, dente: number) => G(`trav${k}`, () => {
   g.computeVertexNormals(); return g;
 });
 const mCoral = (a: number) => mat(`mancha${Math.round(a * 50)}`, () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uC: { value: new THREE.Color(CORAL) }, uA: { value: Math.round(a * 50) / 50 } },
-  vertexShader: `attribute float m; varying float vM; varying vec3 vP; void main(){ vM = m; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position.x, position.y + 0.25, position.z, 1.0); }`,
+  vertexShader: `attribute float m; varying float vM; varying vec3 vP; void main(){ vM = m; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position.x, position.y + 0.55, position.z, 1.0); }`,
   fragmentShader: `uniform vec3 uC; uniform float uA; varying float vM; varying vec3 vP; void main(){ float n = 0.9 + 0.1 * sin(vP.x * 0.085 + 1.0) * sin(vP.z * 0.07 + 0.4); float m = smoothstep(0.0, 1.0, vM); gl_FragColor = vec4(uC, clamp((0.35 * vM + 0.65 * m) * uA * n, 0.0, 0.86)); }` }));
 
 export type CamaP = { /** 1 = desfeita (com o formato do seu corpo), 0 = arrumada */ desfeita?: number; /** mancha coral do seu cheiro no lençol (0..1) */ mancha?: number; /** o travesseiro quica (cm) */ quica?: number; /** afundamento extra embaixo do cachorro: [x, z, cm] */ peso?: [number, number, number] };

@@ -1,0 +1,177 @@
+SFX e sons usados no stem do Short banho (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 59.333 s · -18.0 LUFS integrado · pico real -1.9 dBTP · trilha à metade em 0:44.35 (L16), quase só ambiência de 0:47.98 a 0:51.72 (L17), hit da revelação em 0:51.72, trilha e ambiência até o último quadro no nível do começo, sem silêncio
+
+ambience-space-drone @ 0:00.00 — trilha: pad grave suave (gravação abafada, em laço), de 0 s até o último quadro; cai à metade em 44.35 s (L16), quase some de 47.98 s a 51.72 s (L17), volta cheio em 51.72 s
+ambience-wind-hum @ 0:00.00 — ambiência: a respiração do quarto, bem por baixo, de 0 s até o último quadro, no mesmo nível
+camera-click @ 0:00.00 — trilha: pulso de relógio (tic-tac bem baixo, um a cada 0.99 s; a biblioteca não tem tic-tac gravado: é a gravação camera-click em duas alturas)
+rumble-bass @ 0:00.00 — frame 0: o lençol afunda (alguém deita)
+shimmer-whoosh @ 0:00.02 — frame 0: a chuva de partículas começa
+whoosh-air @ 0:00.78 — transição: partículas pousando em câmera lenta (começa 3 quadros antes do corte)
+footsteps-snow @ 0:01.21 — partícula pousa na trama 1
+footstep-grass @ 0:01.53 — partícula pousa na trama 2
+whoosh-tunnel @ 0:01.74 — transição: a cama inteira vista de cima (começa 3 quadros antes do corte)
+footsteps-snow @ 0:01.90 — partícula pousa na trama 3
+footstep-grass-heavy @ 0:01.94 — a cama afunda (plano aberto)
+whoosh-transition @ 0:02.40 — transição: as partículas grudam na trama (começa 3 quadros antes do corte)
+footsteps-snow @ 0:02.88 — grudam: montinho 1
+whoosh-arrow @ 0:03.20 — transição: dolly-in: escala 2 (começa 3 quadros antes do corte)
+footsteps-snow @ 0:03.62 — grudam: montinho 2
+whoosh-swoosh @ 0:04.06 — transição: dolly-in: escala 3 (começa 3 quadros antes do corte)
+footsteps-snow @ 0:04.22 — grudam: montinho 3
+whoosh-windy @ 0:04.78 — transição: close na poeira (começa 3 quadros antes do corte)
+shimmer-touch @ 0:04.95 — etiqueta POEIRA
+whoosh-air @ 0:05.21 — transição: close na fuligem (começa 3 quadros antes do corte)
+shimmer-touch @ 0:05.38 — etiqueta FULIGEM
+whoosh-fast @ 0:05.94 — transição: close no pólen (começa 3 quadros antes do corte)
+shimmer-touch @ 0:06.11 — etiqueta PÓLEN
+whoosh-transition @ 0:06.44 — transição: close no suor seco (começa 3 quadros antes do corte)
+shimmer-touch @ 0:06.61 — etiqueta SUOR SECO
+whoosh-arrow @ 0:07.42 — transição: corte lateral: lençol e travesseiro (começa 3 quadros antes do corte)
+whoosh-windy @ 0:08.09 — escorre: a gordura desce pelo fio
+whoosh-swoosh @ 0:08.55 — transição: a mancha se espalha (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:08.71 — lençol: a mancha se espalha
+whoosh-windy @ 0:09.17 — transição: o travesseiro (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:09.34 — travesseiro: zoom-punch
+whoosh-air @ 0:10.10 — transição: o despertador (começa 3 quadros antes do corte)
+heartbeat-single @ 0:10.20 — trilha, camada 1 (L05, 01:00): base rítmica bem abafada a cada 1.98 s
+shimmer-touch @ 0:10.20 — trilha, camada 1 (L05): notas ralas (a gravação tocada mais devagar em 4 alturas, no lugar das cordas leves, que a biblioteca não tem)
+camera-click @ 0:10.49 — primeira: os dígitos rolam 1
+camera-click @ 0:10.59 — primeira: os dígitos rolam 2
+camera-click @ 0:10.69 — primeira: os dígitos rolam 3
+camera-click @ 0:10.79 — primeira: os dígitos rolam 4
+camera-click @ 0:10.88 — o relógio salta para 01:00
+impact-movie @ 0:10.90 — hora: 01:00 (hit grave)
+whoosh-fast @ 0:11.34 — transição: a trama no escuro (começa 3 quadros antes do corte)
+camera-click @ 0:11.71 — apaga: a luminária desliga
+rumble-bass @ 0:11.74 — apaga: o quarto escurece (grave curto)
+whoosh-transition @ 0:12.37 — transição: a ilha de pele (começa 3 quadros antes do corte)
+camera-click @ 0:12.47 — o relógio salta para 02:00
+whoosh-arrow @ 0:13.52 — transição: uma escama se solta (começa 3 quadros antes do corte)
+shimmer-touch @ 0:13.69 — solta: a escama descola
+shimmer-touch @ 0:14.22 — floco de pele caindo 1
+shimmer-touch @ 0:14.53 — floco de pele caindo 2
+whoosh-swoosh @ 0:14.71 — transição: os flocos pousam (começa 3 quadros antes do corte)
+shimmer-touch @ 0:14.97 — floco de pele caindo 3
+shimmer-touch @ 0:15.24 — floco de pele caindo 4
+shimmer-touch @ 0:15.76 — floco de pele caindo 5
+whoosh-windy @ 0:15.94 — transição: duas camas lado a lado (começa 3 quadros antes do corte)
+camera-click @ 0:16.14 — normal: as duas etiquetas (BANHO / SEM BANHO)
+whoosh-air @ 0:16.73 — transição: os flocos caem nas duas (começa 3 quadros antes do corte)
+shimmer-touch @ 0:16.90 — flocos nas duas camas 1
+shimmer-touch @ 0:17.21 — flocos nas duas camas 2
+shimmer-touch @ 0:17.65 — flocos nas duas camas 3
+whoosh-fast @ 0:17.91 — transição: as duas camas de novo (começa 3 quadros antes do corte)
+camera-click @ 0:18.26 — banho: a etiqueta BANHO pulsa
+camera-click @ 0:18.89 — não: a etiqueta SEM BANHO pulsa
+whoosh-transition @ 0:19.29 — transição: o lado sem banho (começa 3 quadros antes do corte)
+heartbeat-single @ 0:19.79 — sem: o lado sem banho
+whoosh-arrow @ 0:20.33 — transição: as gotas pousam nos flocos (começa 3 quadros antes do corte)
+glass-hit @ 0:21.10 — suor: gota 1 gruda no floco
+glass-hit @ 0:21.27 — suor: gota 2 gruda no floco
+glass-hit @ 0:21.44 — suor: gota 3 gruda no floco
+whoosh-swoosh @ 0:21.69 — transição: seco × brilhante (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:21.86 — gordura: os flocos viram pratos brilhantes
+whoosh-windy @ 0:22.58 — transição: as bactérias chegam (começa 3 quadros antes do corte)
+camera-click @ 0:22.68 — o relógio salta para 04:00
+shimmer-touch @ 0:22.68 — trilha, camada 2 (L09, 04:00): notas em todos os tempos (0.99 s) + uma oitava acima
+shimmer-touch @ 0:22.93 — bactérias: chegam em fila 1
+shimmer-touch @ 0:23.06 — bactérias: chegam em fila 2
+shimmer-touch @ 0:23.19 — bactérias: chegam em fila 3
+shimmer-touch @ 0:23.32 — bactérias: chegam em fila 4
+shimmer-touch @ 0:23.45 — bactérias: chegam em fila 5
+shimmer-touch @ 0:23.58 — bactérias: chegam em fila 6
+whoosh-air @ 0:23.59 — transição: elas andam pelo fio (começa 3 quadros antes do corte)
+shimmer-touch @ 0:23.76 — moram: mais bactérias 1
+shimmer-touch @ 0:23.95 — moram: mais bactérias 2
+shimmer-touch @ 0:24.14 — moram: mais bactérias 3
+shimmer-touch @ 0:24.33 — moram: mais bactérias 4
+shimmer-touch @ 0:24.52 — moram: mais bactérias 5
+whoosh-fast @ 0:24.91 — transição: zoom no grupo (começa 3 quadros antes do corte)
+impact-epic @ 0:25.33 — banquete: em volta da mesa
+whoosh-transition @ 0:26.13 — transição: close na gota (começa 3 quadros antes do corte)
+camera-click @ 0:27.23 — não: a gota sozinha, SEM CHEIRO
+whoosh-arrow @ 0:27.99 — transição: a bactéria encosta na gota (começa 3 quadros antes do corte)
+glass-hit @ 0:28.15 — O: a bactéria encosta
+whoosh-air @ 0:28.29 — cheiro: sai a nuvem parda
+whoosh-swoosh @ 0:28.66 — transição: o cheiro sobe (começa 3 quadros antes do corte)
+whoosh-air @ 0:29.14 — comendo: mais nuvens de cheiro
+whoosh-tunnel @ 0:29.87 — transição: a câmera desce pela trama (começa 3 quadros antes do corte)
+rumble-bass @ 0:30.07 — tem: descendo para o colchão
+whoosh-air @ 0:30.70 — transição: debaixo do lençol (começa 3 quadros antes do corte)
+riser-short @ 0:30.87 — chegando: as silhuetas sobem (suspense)
+footsteps-stones @ 0:30.97 — passinhos subindo 1
+footsteps-stones @ 0:31.14 — passinhos subindo 2
+footsteps-stones @ 0:31.40 — passinhos subindo 3
+footsteps-stones @ 0:31.53 — passinhos subindo 4
+footsteps-stones @ 0:31.75 — passinhos subindo 5
+footsteps-stones @ 0:31.92 — passinhos subindo 6
+whoosh-fast @ 0:32.05 — transição: o ácaro (começa 3 quadros antes do corte)
+impact-movie @ 0:32.22 — Ácaros: ele entra em close
+whoosh-transition @ 0:32.89 — transição: as oito patas (começa 3 quadros antes do corte)
+camera-click @ 0:33.06 — contador de patas: 1
+camera-click @ 0:33.23 — contador de patas: 2
+camera-click @ 0:33.40 — contador de patas: 3
+camera-click @ 0:33.58 — contador de patas: 4
+camera-click @ 0:33.75 — contador de patas: 5
+camera-click @ 0:33.92 — contador de patas: 6
+camera-click @ 0:34.09 — contador de patas: 7
+camera-click @ 0:34.26 — contador de patas: 8
+whoosh-arrow @ 0:34.49 — transição: ele mastiga o floco (começa 3 quadros antes do corte)
+footsteps-stones @ 0:34.65 — mastigando (bem baixo e picado) 1
+footsteps-stones @ 0:34.80 — mastigando (bem baixo e picado) 2
+footsteps-stones @ 0:35.03 — mastigando (bem baixo e picado) 3
+footsteps-stones @ 0:35.15 — mastigando (bem baixo e picado) 4
+footsteps-stones @ 0:35.35 — mastigando (bem baixo e picado) 5
+footsteps-stones @ 0:35.52 — mastigando (bem baixo e picado) 6
+footsteps-stones @ 0:35.67 — mastigando (bem baixo e picado) 7
+whoosh-swoosh @ 0:35.86 — transição: ele de frente (começa 3 quadros antes do corte)
+camera-click @ 0:36.51 — picam: NÃO PICA
+whoosh-windy @ 0:36.82 — transição: por trás do ácaro (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:37.87 — cocô: zoom-punch na bolinha
+glass-hit @ 0:37.89 — cocô: a bolinha sai
+whoosh-air @ 0:38.15 — transição: as bolinhas viram poeira (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:38.31 — deles: a poeira cinza paira
+whoosh-fast @ 0:38.91 — transição: virada: o lençol se move (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:39.01 — trilha, camada 3 (L14, 06:00): brilho do pad
+ambience-wind @ 0:39.01 — trilha, camada 3 (L14): ar (gravação de vento afinada)
+camera-click @ 0:39.01 — o relógio salta para 06:00
+impact-epic @ 0:39.01 — VIRADA
+whoosh-swoosh @ 0:39.58 — vira: a onda passa pelo lençol
+rumble-bass @ 0:39.70 — vira: o tecido sacode
+whoosh-transition @ 0:40.10 — transição: a nuvem de poeira (começa 3 quadros antes do corte)
+riser-short @ 0:40.89 — sobe: a nuvem sobe com a câmera
+whoosh-tunnel @ 0:41.51 — transição: a narina (começa 3 quadros antes do corte)
+whoosh-air @ 0:41.95 — alergia: a poeira é puxada para dentro
+whoosh-swoosh @ 0:42.32 — transição: dentro do túnel (começa 3 quadros antes do corte)
+rumble-bass @ 0:43.19 — nariz: a parede incha
+whoosh-windy @ 0:43.31 — transição: o túnel quase fecha (começa 3 quadros antes do corte)
+heartbeat-single @ 0:43.48 — entupido: fechou
+whoosh-tunnel @ 0:44.25 — transição: zoom-out do túnel (começa 3 quadros antes do corte)
+whoosh-fast @ 0:45.24 — transição: o quarto (começa 3 quadros antes do corte)
+camera-click @ 0:45.34 — o relógio salta para 07:59
+glass-hit @ 0:46.44 — não: o selo de check cai
+whoosh-transition @ 0:47.09 — transição: de perto (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:47.88 — transição: os dois lençóis (começa 3 quadros antes do corte)
+camera-click @ 0:49.13 — quantidade: POUCA
+whoosh-swoosh @ 0:49.85 — transição: o lado sem banho de perto (começa 3 quadros antes do corte)
+camera-click @ 0:50.01 — comida: MUITA
+whoosh-windy @ 0:51.02 — transição: os dois lados (começa 3 quadros antes do corte)
+impact-trailer @ 0:51.72 — REVELAÇÃO: o lençol é a mesa posta (o hit mais alto)
+shimmer-whoosh @ 0:51.80 — a mesa posta aparece
+whoosh-air @ 0:53.04 — transição: os convidados (começa 3 quadros antes do corte)
+glass-hit @ 0:53.21 — servindo: os pratos
+whoosh-fast @ 0:53.63 — transição: a mesa vista de cima (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:53.79 — jantar: a mesa inteira
+whoosh-transition @ 0:54.98 — transição: amanheceu: o despertador (começa 3 quadros antes do corte)
+camera-click @ 0:55.08 — o relógio salta para 08:00
+heartbeat-fast @ 0:55.14 — Amanheceu: o despertador vibra (alarme)
+impact-movie @ 0:55.14 — 08:00 em zoom-punch
+whoosh-arrow @ 0:55.90 — transição: a luz da janela invade a trama (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:56.06 — Oito: a luz da janela
+whoosh-swoosh @ 0:56.75 — transição: o que sobrou do banquete (começa 3 quadros antes do corte)
+heartbeat-single @ 0:56.92 — banquete: as sobras
+whoosh-windy @ 0:57.69 — transição: noite de novo: o mesmo macro do frame 0 (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:57.79 — trilha: na L20 volta ao estado do começo (pad + tic-tac no nível do frame 0) até o último quadro
+camera-click @ 0:57.79 — o relógio salta para 00:00
+shimmer-whoosh @ 0:58.22 — noite: a chuva de partículas recomeça (loop)
+rumble-bass @ 0:59.03 — o lençol começa a afundar de novo (emenda no frame 0)

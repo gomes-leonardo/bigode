@@ -125,7 +125,7 @@ export const TEXTOS: { texto: string; de: number; ate: number }[] = [
 ];
 
 // ---------- trilha (scripts/som_pulmoes.py lê estes tempos) ----------
-export const TRILHA = { camadas: [PL(4), PL(7), PL(10), PL(12), PL(14)], cai: PL(16), quase: PL(17), revela: M.se, loop: PL(20), co2: Array.from({ length: 116 }, (_, i) => [i * 0.5, co2Em(i * 0.5)]) };
+export const TRILHA = { camadas: [PL(4), PL(7), PL(10), PL(12), PL(14)], cai: PL(16), quase: PL(17), revela: M.se, abre: M.abre, loop: PL(20), co2: Array.from({ length: 116 }, (_, i) => [i * 0.5, co2Em(i * 0.5)]) };
 
 // ---------- SFX: só arquivos gravados de estudio/sfx ----------
 export type Sfx = { t: number; som: string; vol: number; nota: string; dur?: number; ini?: number };

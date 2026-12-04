@@ -1,0 +1,132 @@
+SFX e sons usados no stem do Short pulmoes (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 57.400 s · -18.0 LUFS integrado · pico real -1.9 dBTP · trilha à metade em 0:46.15 (L16), quase só ambiência de 0:48.06 a 0:49.77 (L17), hit da revelação em 0:49.77 (L18), trilha e ambiência até o último quadro no nível do começo, sem silêncio
+
+ambience-space-drone @ 0:00.00 — trilha: pad grave suave (gravação filtrada, em laço), de 0 s até o último quadro; cai à metade em 46.15 s (L16), quase some de 48.06 s a 49.77 s (L17), volta cheio em 49.77 s (L18)
+ambience-wind-hum @ 0:00.00 — ambiência: ar parado de macro-câmera, bem por baixo, de 0 s até o último quadro, no mesmo nível
+heartbeat-single @ 0:00.00 — trilha: pulso de coração abafado, base rítmica; 80 batidas, intervalo de 1,00 s no começo até 0.42 s com o CO2 no máximo (acelera junto com o medidor)
+whoosh-air @ 0:00.00 — frame 0: os pulmões inflam
+whoosh-fast @ 0:00.83 — transição: dolly-in nos brônquios cheios de ar (começa 3 quadros antes do corte)
+camera-click @ 0:01.00 — trilha: tic-tac baixo (gravação abafada), um por segundo do cronômetro, de 1 s até 54 s
+rumble-bass @ 0:01.25 — segura: o ar fica preso
+whoosh-transition @ 0:01.83 — transição: os medidores acendem (começa 3 quadros antes do corte)
+camera-click @ 0:02.16 — relógio: o medidor de O2 acende
+camera-click @ 0:02.63 — já: o medidor de CO2 acende
+impact-heartbeat @ 0:02.88 — começou: o cronômetro pulsa
+whoosh-arrow @ 0:03.49 — transição: o torso por fora, a água sobe (começa 3 quadros antes do corte)
+whoosh-windy @ 0:03.65 — Solta: as ondas sobem em volta do torso
+whoosh-swoosh @ 0:05.03 — transição: a água de longe (começa 3 quadros antes do corte)
+impact-movie @ 0:05.33 — nunca: o símbolo de proibido cai na água
+whoosh-air @ 0:06.30 — isso: o símbolo some
+whoosh-windy @ 0:06.51 — transição: volta para o pulmão (começa 3 quadros antes do corte)
+whoosh-tunnel @ 0:07.83 — transição: por dentro de um brônquio (começa 3 quadros antes do corte)
+whoosh-fast @ 0:08.90 — transição: os alvéolos (cachos de bolinhas) (começa 3 quadros antes do corte)
+shimmer-touch @ 0:09.07 — cheios: os alvéolos cheios de partículas azuis
+shimmer-touch @ 0:09.74 — ar: as partículas brilham
+whoosh-transition @ 0:10.06 — transição: um alvéolo de perto (começa 3 quadros antes do corte)
+shimmer-touch @ 0:10.16 — trilha, camada 1 (L04): notas ralas (a gravação tocada mais devagar em 4 alturas, no lugar das cordas leves, que a biblioteca não tem)
+shimmer-touch @ 0:11.13 — oxigênio: partícula encosta na parede
+whoosh-arrow @ 0:11.77 — transição: a parede fina (começa 3 quadros antes do corte)
+shimmer-touch @ 0:11.93 — passa: partícula atravessa a parede (1)
+shimmer-touch @ 0:12.16 — partícula atravessa (2)
+shimmer-touch @ 0:12.36 — partícula atravessa (3)
+whoosh-swoosh @ 0:12.47 — transição: o capilar (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:12.64 — sangue: o capilar brilha azulado
+whoosh-windy @ 0:13.18 — transição: o coração (começa 3 quadros antes do corte)
+heartbeat-single @ 0:13.32 — coração: batida 1
+heartbeat-single @ 0:13.70 — coração: batida 2
+heartbeat-single @ 0:14.12 — coração: batida 3
+whoosh-air @ 0:14.29 — transição: destino: a mão (começa 3 quadros antes do corte)
+shimmer-touch @ 0:14.46 — o oxigênio chega à mão
+whoosh-fast @ 0:15.09 — transição: destino: o cérebro (começa 3 quadros antes do corte)
+shimmer-touch @ 0:15.26 — o oxigênio chega ao cérebro
+whoosh-transition @ 0:15.56 — transição: destino: a perna (começa 3 quadros antes do corte)
+shimmer-touch @ 0:15.72 — o oxigênio chega à perna
+whoosh-arrow @ 0:16.35 — transição: uma célula (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:17.29 — transição: a célula engole o oxigênio (começa 3 quadros antes do corte)
+shimmer-touch @ 0:17.46 — usa: a célula engole uma partícula azul (tick)
+shimmer-touch @ 0:17.91 — oxigênio: engole outra (tick)
+whoosh-windy @ 0:18.50 — transição: a fumaça coral (começa 3 quadros antes do corte)
+whoosh-air @ 0:18.89 — solta: a fumaça coral sai
+whoosh-air @ 0:19.24 — transição: o resíduo de perto (começa 3 quadros antes do corte)
+whoosh-windy @ 0:19.41 — resíduo: mais fumaça coral
+whoosh-fast @ 0:20.09 — transição: as partículas coral (começa 3 quadros antes do corte)
+shimmer-touch @ 0:20.19 — trilha, camada 2 (L07): notas em todos os tempos (1 s)
+whoosh-transition @ 0:21.20 — transição: a veia (começa 3 quadros antes do corte)
+camera-click @ 0:21.37 — gás: a etiqueta CO2 entra
+riser-short @ 0:21.57 — carbônico: o medidor de CO2 sobe um pouco
+whoosh-arrow @ 0:22.31 — transição: respiração normal (começa 3 quadros antes do corte)
+whoosh-air @ 0:22.41 — respiração normal 1: inspira (azul)
+whoosh-windy @ 0:22.91 — respiração normal 1: expira (coral)
+whoosh-swoosh @ 0:23.03 — transição: o coral saindo pela traqueia (começa 3 quadros antes do corte)
+whoosh-air @ 0:23.41 — respiração normal 2: inspira (azul)
+whoosh-windy @ 0:23.91 — respiração normal 2: expira (coral)
+whoosh-windy @ 0:24.11 — transição: o caminho de lado (começa 3 quadros antes do corte)
+whoosh-air @ 0:24.41 — respiração normal 3: inspira (azul)
+whoosh-windy @ 0:24.91 — respiração normal 3: expira (coral)
+whoosh-air @ 0:25.50 — transição: a traqueia (começa 3 quadros antes do corte)
+whoosh-fast @ 0:26.16 — transição: a comporta de perto (começa 3 quadros antes do corte)
+impact-movie @ 0:27.05 — fechada: a comporta (glote) fecha
+shimmer-touch @ 0:27.35 — o coral bate na comporta e volta
+whoosh-transition @ 0:27.79 — transição: o coral se acumula (começa 3 quadros antes do corte)
+shimmer-touch @ 0:27.89 — trilha, camada 3 (L10): notas uma oitava acima
+riser-short @ 0:27.97 — o medidor de CO2 sobe sem parar
+camera-click @ 0:28.00 — segundo a segundo: o cronômetro vira 28 s
+whoosh-arrow @ 0:28.74 — transição: os pulmões enchendo de coral (começa 3 quadros antes do corte)
+camera-click @ 0:29.00 — segundo a segundo: o cronômetro vira 29 s
+whoosh-swoosh @ 0:29.72 — transição: o medidor ao lado do cronômetro (começa 3 quadros antes do corte)
+camera-click @ 0:30.00 — segundo a segundo: o cronômetro vira 30 s
+camera-click @ 0:31.00 — segundo a segundo: o cronômetro vira 31 s
+whoosh-tunnel @ 0:31.00 — transição: o cérebro (começa 3 quadros antes do corte)
+whoosh-air @ 0:32.00 — transição: o tronco cerebral (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:32.41 — sensor: o anel acende
+whoosh-fast @ 0:33.52 — transição: o alarme (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:33.62 — trilha, camada 4 (L12): brilho do pad
+ambience-wind @ 0:33.62 — trilha, camada 4 (L12): ar (gravação de vento afinada)
+heartbeat-fast @ 0:33.70 — alarme: pulso 1 (cada vez mais junto)
+whoosh-transition @ 0:34.15 — transição: o coral passando pelo sensor (começa 3 quadros antes do corte)
+heartbeat-fast @ 0:34.32 — alarme: pulso 2 (cada vez mais junto)
+heartbeat-fast @ 0:34.84 — alarme: pulso 3 (cada vez mais junto)
+heartbeat-fast @ 0:35.28 — alarme: pulso 4 (cada vez mais junto)
+whoosh-arrow @ 0:35.46 — transição: o anel de frente (começa 3 quadros antes do corte)
+heartbeat-fast @ 0:35.65 — alarme: pulso 5 (cada vez mais junto)
+whoosh-swoosh @ 0:35.90 — transição: as ondas do alarme (começa 3 quadros antes do corte)
+heartbeat-fast @ 0:35.96 — alarme: pulso 6 (cada vez mais junto)
+heartbeat-fast @ 0:36.22 — alarme: pulso 7 (cada vez mais junto)
+heartbeat-fast @ 0:36.43 — alarme: pulso 8 (cada vez mais junto)
+heartbeat-fast @ 0:36.62 — alarme: pulso 9 (cada vez mais junto)
+heartbeat-fast @ 0:36.79 — alarme: pulso 10 (cada vez mais junto)
+heartbeat-fast @ 0:36.96 — alarme: pulso 11 (cada vez mais junto)
+heartbeat-fast @ 0:37.13 — alarme: pulso 12 (cada vez mais junto)
+whoosh-swoosh @ 0:37.18 — transição: virada: o torso (começa 3 quadros antes do corte)
+impact-epic @ 0:37.28 — VIRADA
+rumble-bass @ 0:37.93 — vontade: o CO2 cruza a linha, o torso contrai
+whoosh-air @ 0:38.47 — transição: o peito de perto (começa 3 quadros antes do corte)
+whoosh-fast @ 0:39.43 — transição: o diafragma (começa 3 quadros antes do corte)
+ambience-space-engine @ 0:39.53 — trilha, camada 5 (L14–L15): grave contínuo (gravação abafada)
+shimmer-touch @ 0:39.53 — trilha, camada 5 (L14–L15): nota grave desafinada a cada 4 s (a gravação bem mais devagar)
+whoosh-transition @ 0:40.63 — transição: solavanco 1 (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:40.80 — solavanco 1 do diafragma
+whoosh-arrow @ 0:41.31 — transição: solavanco 2 (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:41.48 — solavanco 2 do diafragma
+whoosh-swoosh @ 0:41.67 — transição: solavanco 3 (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:41.83 — solavanco 3 do diafragma
+whoosh-windy @ 0:42.79 — transição: a comporta por baixo (começa 3 quadros antes do corte)
+rumble-bass @ 0:42.94 — a comporta vibra, o ar quer sair
+whoosh-air @ 0:43.51 — transição: o corpo de lado (começa 3 quadros antes do corte)
+whoosh-fast @ 0:44.51 — transição: a comporta tremendo (começa 3 quadros antes do corte)
+impact-epic @ 0:45.32 — licença: hit grave
+camera-click @ 0:46.52 — olha: o medidor de O2 enche a tela
+glass-hit @ 0:48.95 — sobra: zoom no O2, a reserva destacada
+impact-trailer @ 0:49.77 — REVELAÇÃO: o CO2 transborda (o hit mais alto)
+whoosh-transition @ 0:49.98 — transição: a comporta sacode (começa 3 quadros antes do corte)
+rumble-bass @ 0:50.15 — soltou: a comporta sacode
+whoosh-arrow @ 0:51.32 — transição: a placa FALTA DE AR (começa 3 quadros antes do corte)
+impact-movie @ 0:52.28 — não: o X cai sobre FALTA DE AR
+whoosh-swoosh @ 0:52.61 — transição: os dois medidores lado a lado (começa 3 quadros antes do corte)
+glass-hit @ 0:53.40 — oxigênio: o O2 ainda alto
+whoosh-windy @ 0:54.22 — transição: o coral inunda o torso (começa 3 quadros antes do corte)
+riser-short @ 0:54.68 — gás: o coral toma o torso
+whoosh-air @ 0:54.77 — transição: a comporta abre (começa 3 quadros antes do corte)
+whoosh-windy @ 0:54.94 — carbônico: a comporta abre e o CO2 sai em jato
+whoosh-air @ 0:55.68 — demais: o ar azul entra
+ambience-space-drone @ 0:56.58 — trilha: na L20 volta ao estado do começo (pad + pulso no nível do frame 0) até o último quadro

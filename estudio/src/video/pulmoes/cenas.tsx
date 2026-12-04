@@ -36,7 +36,7 @@ const P01: React.FC = () => {
   const t = useT(), i = idx(t, [0, SUB.dolly1, SUB.med1]), f = inflaEm(t);
   if (i === 1) { const k = u01(t, SUB.dolly1, SUB.med1); return (
     <CenaP pov={C([-34 + 10 * k, 26, 150], [-8, 11, 0], 30, 0.08 + 0.3 * k)} alvo={[-8, 11, 0]}><Poeira t={t} /><Corpo t={t} infla={f} entraA={1} opaco={0.3} agita={1.6} sA={0.72 + 0.2 * pulso(t, M.segura, 0.4)} /></CenaP>); }
-  return <CenaP pov={orbita(t, 0.05 * pulso(t, M.comecou, 0.4))}><Poeira t={t} /><Corpo t={t} infla={f} entraA={i === 0 ? c01(t / 0.7) : 1} /></CenaP>;
+  return <CenaP pov={orbita(t, 0.05 * pulso(t, M.comecou, 0.4))}><Poeira t={t} /><Corpo t={t} infla={f} entraA={i === 0 ? c01(t / 0.7) : 1} abre={i === 0 ? 1 - sm(0.5, 0.78, t) : 0} /></CenaP>;
 };
 
 // ---------- L02: nunca dentro da água ----------
@@ -223,7 +223,7 @@ const P19: React.FC = () => {
 };
 
 // ---------- L20 [loop]: tenta de novo — mesmo enquadramento do frame 0 ----------
-const P20: React.FC = () => { const t = useT(), tl = t - TL, f = inflaEm(tl); return <CenaP pov={orbita(tl)}><Poeira t={t} /><Corpo t={t} infla={f} entraA={f} abre={sm(-0.1, -0.5, tl)} /></CenaP>; };
+const P20: React.FC = () => { const t = useT(), tl = t - TL, f = inflaEm(tl); return <CenaP pov={orbita(tl)}><Poeira t={t} /><Corpo t={t} infla={f} entraA={f} abre={1} /></CenaP>; };
 
 export const PLANO: Record<IdPlano, React.FC> = { p01: P01, p02: P02, p03: P03, p04: P04, p05: P05, p06: P06, p07: P07, p08: P08, p09: P09, p10: P10, p11: P11, p12: P12, p13: P13, p14: P14, p15: P15, p16: P16, p17: P17, p18: P18, p19: P19, p20: P20 };
 
@@ -233,5 +233,5 @@ export const CenaCapa1: React.FC = () => <CenaP pov={orbita(1.2, 0.04)}><Poeira 
 /** capa 2: close dos pulmões com o gás carbônico se acumulando */
 export const CenaCapa2: React.FC = () => <CenaP pov={C([-70, 26, 300], [0, 8, 0], 30)}><Poeira t={2} /><Corpo t={45} infla={1} nA={88} nC={84} opaco={0.3} sC={1.15} /></CenaP>;
 /** capa 3: o diafragma em solavanco */
-export const CenaCapa3: React.FC = () => <CenaP pov={C([40, -80, 330], [0, -12, 0], 30)} alvo={[0, -14, 0]}><Poeira t={3} /><Corpo t={42} infla={1.05} nA={84} nC={118} salto={0.75} destaque={1} opaco={0.3} contrai={0.4} /></CenaP>;
+export const CenaCapa3: React.FC = () => <CenaP pov={C([60, -12, 330], [0, -2, 0], 30)} alvo={[0, -14, 0]}><Poeira t={3} /><Corpo t={42} infla={1.05} nA={84} nC={118} salto={0.75} destaque={1} opaco={0.3} contrai={0.4} /></CenaP>;
 export { mola };

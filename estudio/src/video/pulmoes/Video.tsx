@@ -96,7 +96,7 @@ const Capa: React.FC<{ i: number; seg: number; niveis: [number, number]; childre
     {children}
     <Papel />
     <Relogio fixo={seg} />
-    <GanchoFrame0 texto={CAPAS[i]} y={Y_TEXTO} tamanhoMax={88} tamanhoMin={80} {...CAIXA} />
+    <GanchoFrame0 texto={CAPAS[i]} y={Y_TEXTO} tamanhoMax={i === 1 ? 80 : 88} tamanhoMin={76} {...CAIXA} />
     <Medidores fixo={niveis} />
   </AbsoluteFill>
 );

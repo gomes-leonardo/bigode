@@ -270,7 +270,7 @@ export const Medidor3D: React.FC<{ p?: Vec3; nivel: number; cor: CorGas; t: numb
 const texPlaca = () => pinta("pa-placa", 1024, 384, (g) => { g.fillStyle = N.papelL; g.fillRect(0, 0, 1024, 384); g.strokeStyle = N.tinta; g.lineWidth = 18; g.strokeRect(22, 22, 980, 340); g.fillStyle = N.tinta; g.font = "700 190px Oswald"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("FALTA DE AR", 512, 202); });
 /** `cai` = segundos desde que o X caiu (negativo = ainda não) */
 export const Placa: React.FC<{ t: number; cai: number }> = ({ t, cai }) => {
-  const pronto = typeof document !== "undefined" && document.fonts.check('700 190px "Oswald"'), k = cai < -0.4 ? 0 : cai < 0 ? sm(-0.4, 0, cai) : 1, tr = pulso(cai, 0, 0.4), mX = std("xis", N.tinta, 0.5);
+  const pronto = typeof document !== "undefined" && document.fonts.check('700 190px "Oswald"'), k = cai < -0.16 ? 0 : cai < 0 ? sm(-0.16, 0, cai) : 1, tr = pulso(cai, 0, 0.4), mX = std("xis", N.tinta, 0.5);
   return (<group rotation={[0, 0, 0.02 * Math.sin(t * 1.3) + 0.05 * tr * Math.sin(t * 50)]} position={[0, -1.5 * tr, 0]}>
     <Pc g={cx(48, 18, 2.4)} m={pronto ? [0, 1, 2, 3, 4, 5].map((i) => i === 4 ? mat("pa-placaM", () => new THREE.MeshStandardMaterial({ color: "#F6EBD0", map: texPlaca(), roughness: 0.6 })) : std("placaL", "#E3D3AE", 0.7)) : std("placaL", "#E3D3AE", 0.7)} k={casca(0.3, N.tinta)} />
     {[-17, 17].map((x) => <Seg key={x} a={[x, 9, -1]} b={[x * 0.8, 44, -1]} r={0.4} m={std("corda", "#8A7355", 0.7)} junta={false} />)}

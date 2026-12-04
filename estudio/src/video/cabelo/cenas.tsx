@@ -38,7 +38,7 @@ const voltas = (tl: number) => {
 const folgaEm = (tl: number) => tl < SUB.cima1 ? 1.1 * (1 - sm(-0.4, M.aperta1, tl)) - 0.35 * pulso(tl, M.aperta1, 0.5) : tl < SUB.nova1 ? 0.5 * (1 - sm(SUB.cima1, M.estica, tl)) - 0.3 * pulso(tl, M.estica, 0.4) : 1.5 * sm(M.escorrega, M.escorrega + 0.35, tl) * (1 - sm(M.volta3 + 0.3, M.volta3 + 0.9, tl));
 const R_MAO = 1.35;
 /** pintas rosa-quente no fio (as escamas levantadas, vistas de longe) */
-const Pintas: React.FC<{ pts: Vec3[]; n?: number; s?: number }> = ({ pts, n = 46, s = 0.5 }) => {
+const Pintas: React.FC<{ pts: Vec3[]; n?: number; s?: number }> = ({ pts, n = 46, s = 0.62 }) => {
   const ref = React.useRef<THREE.InstancedMesh>(null);
   React.useLayoutEffect(() => { const m = ref.current; if (!m) return; const o = new THREE.Object3D(); for (let i = 0; i < n; i++) {
     const j = Math.min(pts.length - 2, N_ENT - 14 + Math.floor((i / n) * 150 + hash(i, 5) * 3)), p = pts[j], q = pts[j + 1], t = new THREE.Vector3(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize(), a = new THREE.Vector3(0.3, 0.2, 1).cross(t).normalize(), b = t.clone().cross(a), an = (hash(i, 6) - 0.5) * 2.6 - 1.57;
@@ -48,7 +48,7 @@ const Pintas: React.FC<{ pts: Vec3[]; n?: number; s?: number }> = ({ pts, n = 46
 };
 export const CAM_A: Pov = C([-150, 20, 133], O, 40), CAM_B: Pov = C([14, 196, 84], O, 40), CAM_C: Pov = C([125, -33, 158], O, 36);
 /** o macro do frame 0 (e do último plano): o fio dá a volta no dedo e aperta; `dano` = pintas rosa-quente no fio */
-export const Mao0: React.FC<{ tl: number; pov: Pov; dano?: boolean; sobre?: React.ReactNode; pintas?: number; children?: React.ReactNode }> = ({ tl, pov, dano = false, sobre, pintas = 46, children }) => {
+export const Mao0: React.FC<{ tl: number; pov: Pov; dano?: boolean; sobre?: React.ReactNode; pintas?: number; children?: React.ReactNode }> = ({ tl, pov, dano = false, sobre, pintas = 70, children }) => {
   const pts = enrola(voltas(tl), { folga: folgaEm(tl), t: tl, desliza: 0.3 * sm(M.escorrega, M.escorrega + 0.5, tl) }), c = pts[N_ENT];
   return (
     <CenaF pov={pov} area={150} alvo={[20, -10, -10]} amb={0.56} dir={1.05} sobre={sobre}>
@@ -114,12 +114,12 @@ export const P03: React.FC = () => {
 // ================= L04: corte ao longo do fio: as escamas entram uma a uma · a pilha de perto · telhas de telhado =================
 const KA = -4; // primeiro anel que entra em cena na L04
 const Telhado: React.FC<{ k: number; some: number }> = ({ k, some }) => {
-  const m = React.useMemo(() => ({ telha: new THREE.MeshStandardMaterial({ color: "#B98A5A", roughness: 0.85, transparent: true }), ripa: new THREE.MeshStandardMaterial({ color: "#B9A27C", roughness: 0.9, transparent: true }) }), []);
+  const m = React.useMemo(() => ({ telha: new THREE.MeshStandardMaterial({ color: "#B07A45", roughness: 0.85, transparent: true }), ripa: new THREE.MeshStandardMaterial({ color: "#B9A27C", roughness: 0.9, transparent: true }) }), []);
   m.telha.opacity = 1 - some; m.ripa.opacity = 1 - some;
   const g = G("cb-telha", () => { const c = new THREE.CylinderGeometry(0.42, 0.5, 1.9, 20, 1, true, -Math.PI / 2, Math.PI); c.rotateZ(Math.PI / 2); return c; });
   if (k <= 0.01 || some >= 0.99) return null;
   return (
-    <group position={[0.4, 2.5, -0.2]} scale={0.4 * (0.6 + 0.4 * SAI(k))}>
+    <group position={[0.4, 2.55, -0.2]} scale={0.44 * (0.6 + 0.4 * SAI(k))}>
       <Pc g={cx(11, 0.22, 1.2)} m={m.ripa} k={some > 0.02 ? null : casca(0.03, TINTA_F)} p={[0, -0.3, 0]} r={[0, 0, -0.07]} />
       {Array.from({ length: 8 }, (_, i) => { const e = c01(k * 2.2 - i * 0.12); return e <= 0 ? null : <group key={i} position={[-4.6 + i * 1.22, 0.06 + i * -0.085 + (1 - SAI(e)) * 1.4, 0]} rotation={[0, 0, -0.17]}><mesh geometry={g} material={m.telha} castShadow />{some > 0.02 ? null : <mesh geometry={g} material={casca(0.03, TINTA_F)} />}</group>; })}
     </group>
@@ -139,7 +139,7 @@ export const P04: React.FC = () => {
   );
   if (s === 0) return <CenaF pov={C([mix(-2.5, 0.5, u01(t, PL(4), SUB.pilha4)), 3.6, 9], [0.6, 0.75, 0], 40)} sol={[-0.5, 0.7, 0.5]} area={16} longe={[520, 5]} perto={[1400, 6]}>{meio}</CenaF>;
   if (s === 1) return <CenaF pov={C([mix(0.6, 1.6, u01(t, SUB.pilha4, SUB.telha4)), 1.9, 4.4], [mix(0.8, 1.6, u01(t, SUB.pilha4, SUB.telha4)), 1.12, 0], 40)} sol={[-0.5, 0.7, 0.5]} area={10} longe={[500, 6]} perto={[1420, 7]}>{meio}</CenaF>;
-  return <CenaF pov={C([0.4, 1.9, mix(12.8, 12, u01(t, SUB.telha4, PL(5)))], [0.4, 0.7, 0], 40)} sol={[-0.5, 0.7, 0.5]} area={14} perto={[1440, 6]}>{meio}<Telhado k={u01(t, M.igual - 0.03, M.igual + 0.3)} some={sm(M.telhas + 0.05, M.telhas + 0.5, t)} /></CenaF>;
+  return <CenaF pov={C([0.4, 2.6, mix(12.8, 12, u01(t, SUB.telha4, PL(5)))], [0.4, 1.6, 0], 40)} sol={[-0.5, 0.7, 0.5]} area={14}>{meio}<Telhado k={u01(t, M.igual - 0.03, M.igual + 0.3)} some={sm(M.telhas + 0.05, M.telhas + 0.5, t)} /></CenaF>;
 };
 
 // ================= L05: deitadas = brilho: a luz rasante corre pelo fio liso e a câmera vai junto =================

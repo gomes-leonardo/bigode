@@ -17,7 +17,7 @@ import { M, P, PL, SUB, cresceEm, diaEm, numeroAno, type IdPlano } from "./tempo
 const jPerto = (k: number, fi: number) => { let b = 0, d = 9; for (let j = 0; j < NA; j++) { const e = Math.abs(Math.atan2(Math.sin(ondeE(k, j).fi - fi), Math.cos(ondeE(k, j).fi - fi))); if (e < d) { d = e; b = j; } } return b; };
 const HER7 = [-1, 1, 3].map((k) => ({ k, j: jPerto(k, 1.95) })); // as três primeiras (L07): embaixo, na frente, onde a pele esfrega
 const HER11 = [-2, 0, 2].map((k) => ({ k, j: jPerto(k, 0.85) })); // "uma por uma" (L11): em cima, na frente
-const danoEm = (t: number) => (t < PL(11) ? 0 : 0.004 + 0.3 * u01(t, PL(11), PL(12)) ** 1.4);
+const danoEm = (t: number) => (t < PL(11) ? 0 : 0.004 + 0.13 * u01(t, PL(11), PL(12)) ** 1.4);
 const estadoEm = (t: number) => (k: number, j: number): EstadoE | null => {
   const a = HER7.findIndex((e) => e.k === k && e.j === j);
   if (a >= 0) { const m = mola(t, M.flips[a], 0.45); return m <= 0 ? null : { lev: m * (1 + 0.3 * pulso(t, M.nada, 0.4)), rosa: c01((t - M.flips[a]) / 0.12) }; }
@@ -48,7 +48,7 @@ export const P07: React.FC = () => {
   const corpo = <><FioMacro estado={estadoEm(t)} /><PeleMacro gira={giraEm(t)} dy={1.3} /></>;
   if (s === 0) return <CenaF pov={C([-3.2, 0.5, mix(7, 6.2, u01(t, PL(7), SUB.flip7))], CONTATO, 40)} area={18} longe={[540, 5]} perto={[1440, 6]}>{corpo}</CenaF>;
   if (s === 1) return <CenaF pov={C([5.2, -0.1, 4.6 * soco(t, M.flips[0], 0.07) * soco(t, M.flips[1], 0.07)], [0.3, -0.7, 0.5], 40)} area={14} longe={[520, 6]} perto={[1460, 6]}>{corpo}</CenaF>;
-  return <CenaF pov={C([1.4, -0.2, 3.9 * soco(t, M.flips[2], 0.1)], [0.5, -0.5, 0.85], 40)} sol={[-0.4, 0.5, 0.75]} area={10} longe={[480, 6]} perto={[1480, 7]}>{corpo}</CenaF>;
+  return <CenaF pov={C([2.2, 0.1, 7 * soco(t, M.flips[2], 0.1)], [0.4, -0.5, 0.6], 40)} sol={[-0.4, 0.5, 0.75]} area={10} longe={[480, 6]} perto={[1480, 7]}>{corpo}</CenaF>;
 };
 
 // ================= L08: plano aberto: três pontos rosa em milhares de escamas · carimbo QUASE NADA =================
@@ -58,7 +58,7 @@ export const P08: React.FC = () => {
   return (
     <CenaF pov={pov} area={44} sobre={<>
       <Anel k={u01(t, M.quase - 0.05, M.quase + 0.25)} bate={pulso(t, M.nada, 0.4)} r={100} />
-      <Etq x={540} y={745} texto="QUASE NADA" k={u01(t, M.quase, M.quase + 0.22)} tam={78} rot={-7} bate={pulso(t, M.quase, 0.3)} />
+      <Etq x={560} y={770} texto="QUASE NADA" k={u01(t, M.quase, M.quase + 0.22)} tam={78} rot={-7} bate={pulso(t, M.quase, 0.3)} />
     </>}><FioMacro estado={estadoEm(t)} /></CenaF>
   );
 };
@@ -74,7 +74,7 @@ export const P09: React.FC = () => {
 };
 
 // ================= L10: 20 POR DIA → 7.300 POR ANO (EXEMPLO), o calendário de 365 folhas passando =================
-const SOLTAS10 = (() => { const out: number[] = []; let d = 1; for (let t = M.conta0; t <= M.conta1 + 0.01; t += 1 / 240) { const x = diaEm(t); if (x > d) { if (x % 2 === 0 || x - d > 1) out.push(t); d = x; } } return out; })();
+const SOLTAS10 = (() => { const out: number[] = []; let d = 1; for (let t = M.conta0; t <= M.conta1 + 0.01; t += 1 / 240) { const x = diaEm(t); if (x > d) { if (Math.floor(x / 8) > Math.floor(d / 8)) out.push(t); d = x; } } return out; })();
 const Placar: React.FC<{ num: string; rot: string; bate: number }> = ({ num, rot, bate }) => (
   <div style={{ position: "absolute", left: 0, top: 236, width: 1080, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
     <div style={{ padding: "6px 40px 14px", borderRadius: 14, backgroundColor: N.tinta, border: `6px solid ${N.papelL}`, boxShadow: "0 8px 0 rgba(43,29,20,0.25)", transform: `scale(${1 + 0.16 * bate})`, display: "flex", alignItems: "baseline", gap: 22 }}>
@@ -97,7 +97,7 @@ export const P11: React.FC = () => {
   const t = useT(), s = idx(t, [PL(11), SUB.longe11, SUB.uma11]), e = estadoEm(t);
   if (s === 0) return <CenaF pov={C([mix(-3.5, -2.5, u01(t, PL(11), SUB.longe11)), 0.8, 7.5], CONTATO, 40)} area={18} longe={[540, 5]} perto={[1440, 6]}><FioMacro estado={e} /><PeleMacro gira={-0.5 + 0.1 * Math.sin(t * 16)} dy={1.3} /></CenaF>;
   if (s === 1) return <CenaF pov={C([-6, 9, mix(26, 30, u01(t, SUB.longe11, SUB.uma11))], O, 40, 0, -0.5)} area={44}><FioMacro estado={e} /></CenaF>;
-  return <CenaF pov={C([0.3, 1.9, 3.7 * soco(t, M.umas[0], 0.05) * soco(t, M.umas[1], 0.05) * soco(t, M.umas[2], 0.07)], [0.2, 0.7, 0.75], 40)} sol={[-0.5, 0.6, 0.62]} area={10} longe={[470, 6]} perto={[1480, 7]}><FioMacro estado={e} /></CenaF>;
+  return <CenaF pov={C([0.4, 2.8, 6.6 * soco(t, M.umas[0], 0.05) * soco(t, M.umas[1], 0.05) * soco(t, M.umas[2], 0.07)], [0.2, 0.7, 0.75], 40)} sol={[-0.5, 0.6, 0.62]} area={10} longe={[470, 6]} perto={[1480, 7]}><FioMacro estado={e} /></CenaF>;
 };
 
 // ================= L12: a luz chega · o brilho se estilhaça em mil pontinhos · o fio fica fosco =================
@@ -140,7 +140,7 @@ const rosaNo = (t: number) => sm(SUB.fecha15, M.no15, t);
 // ================= L14: [virada] o fio liso vira cacheado (mola) · a câmera desce junto =================
 export const P14: React.FC = () => {
   const t = useT(), s = idx(t, [PL(14), SUB.segue14]), curl = c01(mola(t, M.cacheado - 0.2, 0.55) * 0.92 + 0.08 * sm(PL(14), M.cacheado, t));
-  const heroi = <Tubo pts={cacho({ x: 0, z: 0, A: 6, passo: 11, fase: 0.4, y0: 150, y1: -150, n: 330, curl, t })} r={1} ns={12} m={mFioTex(1)} k={casca(0.09, TINTA_F)} cor={() => C_CACHO} />;
+  const heroi = <Tubo pts={cacho({ x: 0, z: 0, A: 6, passo: 11, fase: 0.4, y0: 150, y1: -150, n: 480, curl, t })} r={1} ns={12} m={mFioTex(1)} k={casca(0.09, TINTA_F)} cor={() => C_CACHO} />;
   if (s === 0) return <CenaF pov={C([mix(8, 0, u01(t, PL(14), SUB.segue14)), 4, 62 * soco(t, M.cacheado, 0.06)], O, 40)} area={80} sol={[-0.5, 0.5, 0.7]}>{heroi}</CenaF>;
   const y = mix(26, -34, u01(t, SUB.segue14, PL(15)));
   return <CenaF pov={C([24, y + 14, 44], [0, y, 0], 40)} area={90} alvo={[0, y, 0]} sol={[-0.5, 0.5, 0.7]}>{heroi}<Cachos t={t} /></CenaF>;
@@ -188,7 +188,7 @@ export const P18: React.FC = () => {
     <CenaF pov={C([-22, 5, 32 * soco(t, M.quebra, 0.14, 0.5)], [-3.2, DY + 3, 0], 40)} area={70} sol={sol}>
       <group position={[0, DY, 0]}>
         {dt <= 0 ? <Tubo key="i" pts={pts} r={1} ns={12} m={mFioTex(1)} k={casca(0.09, TINTA_F)} cor={(_u, i) => mixCor(C_CACHO, C_ROSA, noEm(NF - 1 - i))} /> : <>
-          <Tubo key="c" pts={cima} r={(u) => 1 - 0.4 * sm(0.9, 1, u)} ns={12} m={mFioTex(1)} k={casca(0.09, TINTA_F)} cor={(u) => mixCor(C_CACHO, C_ROSA, sm(0.8, 1, u))} />
+          <Tubo key="c" pts={cima} r={(u) => 1 - 0.4 * sm(0.9, 1, u)} ns={12} m={mFioTex(1)} k={casca(0.09, TINTA_F)} cor={(u) => mixCor(C_CACHO, C_ROSA, sm(0.93, 1, u))} />
           <group position={[9 * dt, 4 - 22 * dt - 30 * dt * dt, 6 * dt]} rotation={[0, 0, -2.2 * dt]}><group position={[0, -4, 0]}><Tubo key="b" pts={baixo} r={(u) => 1 - 0.4 * (1 - sm(0, 0.03, u))} ns={12} m={mFioTex(1)} k={casca(0.09, TINTA_F)} cor={(_u, i) => mixCor(C_CACHO, C_ROSA, noEm(NF - iB - i))} /></group></group>
           <Lascas k={c01(dt / 0.5)} />
         </>}
@@ -222,11 +222,11 @@ export const P19: React.FC = () => {
 // ================= L20: [revelação] o fio por dentro: células achatadas, imóveis × célula viva · o pedaço cai e some =================
 export const P20: React.FC = () => {
   const t = useT(), s = idx(t, [PL(20), SUB.vivo20, SUB.cai20]);
-  if (s === 0) return <CenaF pov={C([mix(7, 3, u01(t, PL(20), SUB.vivo20)), 3, 30 * (1 - 0.2 * pulso(t, M.revela, 0.5))], O, 40)} area={34} sol={[-0.5, 0.55, 0.67]}><SecaoFio /></CenaF>;
+  if (s === 0) return <CenaF pov={C([mix(6, 2, u01(t, PL(20), SUB.vivo20)), 3, 37 * (1 - 0.2 * pulso(t, M.revela, 0.5))], O, 40)} area={34} sol={[-0.5, 0.55, 0.67]}><SecaoFio /></CenaF>;
   if (s === 1) {
-    const pov = C([0, 4, 96], O, 40), b = pulso(t, M.vivo, 0.4) + pulso(t, M.dentro, 0.4);
+    const pov = C([0, 4, 80], [0, -1.5, 0], 40), b = pulso(t, M.vivo, 0.4) + pulso(t, M.dentro, 0.4);
     return (
-      <CenaF pov={pov} area={60} sol={[-0.5, 0.55, 0.67]} sobre={<><Etq x={300} y={1130} texto="FIO" tam={56} escura /><Etq x={780} y={1130} texto="PELE VIVA" tam={56} bate={b} /></>}>
+      <CenaF pov={pov} area={60} sol={[-0.5, 0.55, 0.67]} sobre={<><Etq x={285} y={1185} texto="FIO" tam={56} escura /><Etq x={795} y={1185} texto="PELE VIVA" tam={56} bate={b} /></>}>
         <group position={[-8.8, 0, 0]} rotation={[0, 0.3, 0]}><SecaoFio comp={40} /></group>
         <CelulaViva p={[8.8, 0, 0]} s={6.2} bate={b} t={t} />
       </CenaF>
@@ -254,12 +254,12 @@ export const CenaCapa1: React.FC = () => (
 );
 /** capa 2: o nó em super close, rosa-quente, o fio dobrando quase no ponto de partir */
 export const CenaCapa2: React.FC = () => (
-  <CenaF pov={C([-14, 3, 21], [-3.2, -1.5, 0], 40)} area={50} sol={[-0.5, 0.5, 0.7]}><FioNo s={1.27} dobra={1} A={3.5} dy={-1} /><Cachos /></CenaF>
+  <CenaF pov={C([-14, 5, 23], [-3.2, 2.2, 0], 40)} area={50} sol={[-0.5, 0.5, 0.7]}><FioNo s={1.27} dobra={1} A={3.5} dy={-1} /><Cachos /></CenaF>
 );
 /** capa 3: o calendário de 365 folhas ao fundo, o dedo enrolando o fio em primeiro plano */
 export const CenaCapa3: React.FC = () => (
   <Mao0 tl={0.3} pov={CAM_A} dano pintas={30}>
-    <Calendario dia={365} t={0} p={[105, 52, -95]} s={6.4} r={[-0.1, -0.84, 0]} resto={0.6} />
+    <Calendario dia={365} t={0} p={[105, -62, -95]} s={6.4} r={[-0.1, -0.84, 0]} resto={0.6} />
   </Mao0>
 );
 export const _EXP = EXP;

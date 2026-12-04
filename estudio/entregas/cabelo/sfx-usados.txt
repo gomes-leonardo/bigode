@@ -1,0 +1,169 @@
+SFX e sons usados no stem do Short cabelo (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 58.667 s · -18.0 LUFS integrado · pico real -2.5 dBTP · corte seco da trilha em 0:47.33 (L18), trilha à metade em 0:49.37 (L19), quase só ambiência de 0:51.62 a 0:52.90, hit da revelação em 0:52.90, trilha e ambiência até o último quadro no nível do começo, sem silêncio
+
+ambience-space-drone @ 0:00.00 — trilha: pad suave e agudo (gravação filtrada, em laço), de 0 s até o último quadro; corte seco de 47.33 s a 47.73 s (L18); cai à metade em 49.37 s (L19), quase some de 51.62 s a 52.90 s, volta cheio em 52.90 s (L20)
+ambience-wind-hum @ 0:00.00 — ambiência: ar parado de macro-câmera, bem por baixo, de 0 s até o último quadro, no mesmo nível
+heartbeat-single @ 0:00.00 — trilha: pulso lento e delicado (gravação bem abafada, um a cada 1.96 s), de 0 s até o último quadro
+whoosh-air @ 0:00.00 — frame 0: o fio dá a volta no dedo
+impact-heartbeat @ 0:00.72 — o: a volta aperta o dedo
+whoosh-fast @ 0:00.73 — transição: o mesmo gesto visto de cima (começa 3 quadros antes do corte)
+camera-click @ 0:00.90 — contador: VOLTA 2
+whoosh-air @ 0:00.90 — cabelo: segunda volta
+whoosh-windy @ 0:01.48 — dedo: o fio estica
+whoosh-transition @ 0:01.67 — transição: o fio escorrega (começa 3 quadros antes do corte)
+camera-click @ 0:02.48 — contador: VOLTA 3
+whoosh-air @ 0:02.48 — perceber: uma nova volta começa
+whoosh-tunnel @ 0:03.17 — transição: zoom da mão para o fio (começa 3 quadros antes do corte)
+rumble-bass @ 0:04.03 — fio: o fio enche a tela como um cano
+whoosh-swoosh @ 0:04.46 — transição: o fio gira 90° (começa 3 quadros antes do corte)
+whoosh-windy @ 0:05.78 — transição: a luz rasante (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:05.95 — mas: a luz rasante passa
+whoosh-air @ 0:06.69 — transição: o relevo das escamas de perto (começa 3 quadros antes do corte)
+shimmer-touch @ 0:06.86 — escamas: o relevo aparece
+whoosh-fast @ 0:07.66 — transição: corte ao longo do fio (começa 3 quadros antes do corte)
+footsteps-stones @ 0:07.83 — escama encaixa 1
+footsteps-stones @ 0:07.93 — escama encaixa 2
+footsteps-stones @ 0:08.06 — escama encaixa 3
+footsteps-stones @ 0:08.15 — escama encaixa 4
+footsteps-stones @ 0:08.27 — escama encaixa 5
+footsteps-stones @ 0:08.38 — escama encaixa 6
+footsteps-stones @ 0:08.48 — escama encaixa 7
+footsteps-stones @ 0:08.61 — escama encaixa 8
+footsteps-stones @ 0:08.70 — escama encaixa 9
+footsteps-stones @ 0:08.82 — escama encaixa 10
+footsteps-stones @ 0:08.93 — escama encaixa 11
+whoosh-transition @ 0:09.01 — transição: a pilha de perto (começa 3 quadros antes do corte)
+footsteps-stones @ 0:09.03 — escama encaixa 12
+footsteps-stones @ 0:09.18 — escama empilha 1
+footsteps-stones @ 0:09.32 — escama empilha 2
+footsteps-stones @ 0:09.51 — escama empilha 3
+footsteps-stones @ 0:09.62 — escama empilha 4
+whoosh-arrow @ 0:09.76 — transição: as telhas de telhado (começa 3 quadros antes do corte)
+footsteps-stones @ 0:09.79 — escama empilha 5
+footstep-grass-heavy @ 0:09.93 — igual: a fileira de telhas aparece
+shimmer-touch @ 0:10.50 — telhas: a fileira dissolve
+whoosh-swoosh @ 0:11.12 — transição: o fio liso sob a luz (começa 3 quadros antes do corte)
+camera-click @ 0:11.68 — deitadas: o texto entra
+whoosh-windy @ 0:12.34 — transição: a câmera segue o brilho (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:12.78 — brilha: o brilho branco corre pelo fio
+whoosh-air @ 0:13.45 — transição: o ponto de contato (começa 3 quadros antes do corte)
+rumble-bass @ 0:13.62 — Agora: o dedo se aproxima
+camera-click @ 0:14.37 — contador: volta para VOLTA 1
+whoosh-fast @ 0:14.51 — transição: o dedo roda (começa 3 quadros antes do corte)
+whoosh-air @ 0:14.68 — volta: a volta no dedo
+whoosh-transition @ 0:15.61 — transição: a pele desliza sobre as escamas (começa 3 quadros antes do corte)
+shimmer-touch @ 0:15.71 — trilha, camada 1 (L07, as escamas levantam): notas ralas (a gravação tocada mais devagar em 4 alturas, no lugar das cordas leves, que a biblioteca não tem)
+whoosh-windy @ 0:16.07 — esfrega: a pele raspa
+whoosh-arrow @ 0:16.67 — transição: outro ângulo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:16.98 — escama 1 levanta (rosa-quente)
+shimmer-touch @ 0:17.42 — escama 2 levanta (rosa-quente)
+whoosh-swoosh @ 0:17.84 — transição: as três de perto (começa 3 quadros antes do corte)
+shimmer-touch @ 0:18.01 — escama 3 levanta (rosa-quente)
+whoosh-tunnel @ 0:18.70 — transição: plano aberto do fio (começa 3 quadros antes do corte)
+camera-click @ 0:19.61 — quase: carimbo QUASE NADA
+heartbeat-single @ 0:20.21 — nada: os três pontos pulsam
+whoosh-air @ 0:20.76 — transição: as quatro mãos (começa 3 quadros antes do corte)
+camera-click @ 0:20.86 — montagem: celular
+whoosh-fast @ 0:21.34 — transição: livro (começa 3 quadros antes do corte)
+camera-click @ 0:21.44 — montagem: livro
+whoosh-transition @ 0:21.92 — transição: controle remoto (começa 3 quadros antes do corte)
+camera-click @ 0:22.02 — montagem: controle remoto
+whoosh-arrow @ 0:22.57 — transição: mesa (começa 3 quadros antes do corte)
+camera-click @ 0:22.67 — montagem: mesa
+whoosh-swoosh @ 0:23.16 — transição: o contador (começa 3 quadros antes do corte)
+shimmer-touch @ 0:23.26 — trilha, camada 2 (L10): notas em todos os tempos (0.98 s)
+impact-heartbeat @ 0:23.33 — Vinte: 20 POR DIA
+riser-short @ 0:24.23 — o contador sobe de 20 a 7.300
+whoosh-windy @ 0:24.38 — transição: o calendário (começa 3 quadros antes do corte)
+camera-click @ 0:24.65 — tick do contador 1 (a cada 500)
+camera-click @ 0:24.85 — tick do contador 2 (a cada 500)
+camera-click @ 0:25.02 — tick do contador 3 (a cada 500)
+camera-click @ 0:25.16 — tick do contador 4 (a cada 500)
+camera-click @ 0:25.29 — tick do contador 5 (a cada 500)
+camera-click @ 0:25.43 — tick do contador 6 (a cada 500)
+camera-click @ 0:25.55 — tick do contador 7 (a cada 500)
+camera-click @ 0:25.68 — tick do contador 8 (a cada 500)
+whoosh-air @ 0:25.79 — transição: as folhas voando (começa 3 quadros antes do corte)
+camera-click @ 0:25.80 — tick do contador 9 (a cada 500)
+camera-click @ 0:25.93 — tick do contador 10 (a cada 500)
+camera-click @ 0:26.07 — tick do contador 11 (a cada 500)
+camera-click @ 0:26.22 — tick do contador 12 (a cada 500)
+camera-click @ 0:26.39 — tick do contador 13 (a cada 500)
+camera-click @ 0:26.61 — tick do contador 14 (a cada 500)
+whoosh-fast @ 0:26.78 — transição: 7.300 POR ANO (começa 3 quadros antes do corte)
+impact-movie @ 0:26.95 — ano: 7.300 POR ANO
+whoosh-transition @ 0:27.40 — transição: o fio em time-lapse (começa 3 quadros antes do corte)
+shimmer-touch @ 0:27.50 — trilha, camada 3 (L11): notas uma oitava acima
+shimmer-touch @ 0:27.68 — escama levanta 1
+shimmer-touch @ 0:27.84 — escama levanta 2
+shimmer-touch @ 0:28.06 — escama levanta 3
+whoosh-arrow @ 0:28.12 — transição: mais longe (começa 3 quadros antes do corte)
+shimmer-touch @ 0:28.29 — mais escamas levantam 1
+shimmer-touch @ 0:28.40 — mais escamas levantam 2
+shimmer-touch @ 0:28.55 — mais escamas levantam 3
+shimmer-touch @ 0:28.64 — mais escamas levantam 4
+shimmer-touch @ 0:28.77 — mais escamas levantam 5
+shimmer-touch @ 0:28.88 — mais escamas levantam 6
+shimmer-touch @ 0:29.03 — mais escamas levantam 7
+shimmer-touch @ 0:29.12 — mais escamas levantam 8
+whoosh-swoosh @ 0:29.12 — transição: uma por uma, de perto (começa 3 quadros antes do corte)
+shimmer-touch @ 0:29.29 — uma por uma: escama 1
+shimmer-touch @ 0:29.48 — uma por uma: escama 2
+shimmer-touch @ 0:29.75 — uma por uma: escama 3
+whoosh-windy @ 0:30.17 — transição: a luz rasante de novo (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:30.73 — levantadas: a luz chega
+whoosh-air @ 0:31.46 — transição: o brilho corre (começa 3 quadros antes do corte)
+glass-hit @ 0:31.77 — luz: o brilho se estilhaça
+glass-hit @ 0:32.19 — reflete: os pontinhos somem
+whoosh-fast @ 0:32.64 — transição: o fio fosco (começa 3 quadros antes do corte)
+whoosh-transition @ 0:33.31 — transição: o fio sem brilho (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:33.41 — trilha, camada 4 (L13): brilho do pad
+ambience-wind @ 0:33.41 — trilha, camada 4 (L13): ar (gravação de vento afinada)
+whoosh-tunnel @ 0:34.01 — transição: a mecha (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:34.75 — transição: o frizz (começa 3 quadros antes do corte)
+shimmer-touch @ 0:34.92 — fiozinho arrepia 1
+shimmer-touch @ 0:35.13 — fiozinho arrepia 2
+shimmer-touch @ 0:35.46 — fiozinho arrepia 3
+shimmer-touch @ 0:35.63 — fiozinho arrepia 4
+shimmer-touch @ 0:35.92 — fiozinho arrepia 5
+whoosh-swoosh @ 0:36.02 — transição: virada: o fio cacheado (começa 3 quadros antes do corte)
+ambience-space-engine @ 0:36.12 — trilha, camada tensa (L14): grave contínuo (gravação abafada)
+impact-epic @ 0:36.12 — VIRADA
+shimmer-touch @ 0:36.12 — trilha, camada tensa (L14): nota grave desafinada a cada 3.91 s (a gravação bem mais devagar)
+whoosh-windy @ 0:36.74 — cacheado: o fio vira mola
+whoosh-air @ 0:37.17 — transição: a câmera segue a espiral (começa 3 quadros antes do corte)
+whoosh-fast @ 0:38.65 — transição: duas voltas se cruzam (começa 3 quadros antes do corte)
+whoosh-transition @ 0:39.17 — transição: uma passa por dentro da outra (começa 3 quadros antes do corte)
+whoosh-air @ 0:39.34 — enrola: a volta atravessa
+whoosh-arrow @ 0:40.37 — transição: o nó fecha (começa 3 quadros antes do corte)
+impact-movie @ 0:41.01 — nó: fechou (rosa-quente)
+whoosh-tunnel @ 0:41.38 — transição: zoom-out do nó (começa 3 quadros antes do corte)
+whoosh-windy @ 0:42.40 — transição: a mecha inteira (começa 3 quadros antes do corte)
+camera-click @ 0:43.11 — nem: o anel marca o ponto
+whoosh-air @ 0:43.77 — transição: o pente (começa 3 quadros antes do corte)
+whoosh-air @ 0:44.12 — passada 1 do pente
+whoosh-fast @ 0:44.41 — transição: o dente no nó (começa 3 quadros antes do corte)
+whoosh-air @ 0:44.87 — passada 2 do pente
+impact-heartbeat @ 0:45.21 — aperta: o nó aperta
+whoosh-transition @ 0:45.50 — transição: o fio dobra duro (começa 3 quadros antes do corte)
+whoosh-air @ 0:45.67 — passada 3 do pente
+heartbeat-single @ 0:46.35 — nó: no limite
+whoosh-arrow @ 0:46.67 — transição: câmera lenta (começa 3 quadros antes do corte)
+glass-break @ 0:47.39 — quebra: o fio parte (estalo curto e seco)
+whoosh-swoosh @ 0:47.76 — transição: a ponta quebrada (começa 3 quadros antes do corte)
+camera-click @ 0:48.86 — ali: o ponto da quebra
+whoosh-windy @ 0:49.27 — transição: a raiz e a régua (começa 3 quadros antes do corte)
+camera-click @ 0:50.06 — centímetro: a régua
+whoosh-air @ 0:50.84 — transição: o fio cresce (começa 3 quadros antes do corte)
+riser-short @ 0:51.01 — o calendário passa 30 folhas
+whoosh-fast @ 0:51.75 — transição: um mês (começa 3 quadros antes do corte)
+camera-click @ 0:52.09 — mês: 1 CM
+impact-trailer @ 0:52.90 — REVELAÇÃO: o fio por dentro (o hit mais alto)
+shimmer-whoosh @ 0:52.98 — o corte do fio aparece
+whoosh-transition @ 0:53.39 — transição: fio × célula viva (começa 3 quadros antes do corte)
+heartbeat-single @ 0:53.91 — vivo: a célula viva pulsa
+heartbeat-single @ 0:54.26 — dentro: pulsa de novo
+whoosh-arrow @ 0:54.76 — transição: o pedaço quebrado cai (começa 3 quadros antes do corte)
+glass-hit @ 0:54.93 — Quebrou: o pedaço cai
+camera-click @ 0:55.80 — volta: NÃO SE CONSERTA
+ambience-space-drone @ 0:56.33 — trilha: na L21 volta ao estado do começo (pad + pulso no nível do frame 0) até o último quadro

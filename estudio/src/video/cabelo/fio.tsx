@@ -25,7 +25,7 @@ export const Tubo: React.FC<TuboP> = ({ pts, r, ns = 10, m, k = null, cor, sombr
     const geo = new THREE.BufferGeometry(), nv = n * (ns + 1), idx: number[] = [];
     geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(nv * 3), 3)); geo.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(nv * 3), 3));
     geo.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(nv * 2), 2)); geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(nv * 3).fill(1), 3));
-    for (let i = 0; i < n - 1; i++) for (let j = 0; j < ns; j++) { const a = i * (ns + 1) + j, b = a + ns + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < ns; j++) { const a = i * (ns + 1) + j, b = a + ns + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
     geo.setIndex(idx); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6); return geo;
   }, [n, ns]);
   React.useEffect(() => () => g.dispose(), [g]);

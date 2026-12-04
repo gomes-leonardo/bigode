@@ -73,8 +73,8 @@ export const Calendario: React.FC<{ dia: number; t: number; soltas?: number[]; p
   g.fillStyle = N.tinta; g.font = `700 ${dia > 99 ? 200 : 236}px ${FONTE_NANQUIM}, sans-serif`; g.fillText(String(dia), 192, 222); g.strokeStyle = "#D9CBAA"; g.lineWidth = 4; g.beginPath(); g.moveTo(40, 352); g.lineTo(344, 352); g.stroke(); tex.needsUpdate = true;
   const ref = React.useRef<THREE.InstancedMesh>(null), n = Math.max(1, soltas.length), th = 0.5 + 2.6 * resto;
   React.useLayoutEffect(() => { const m = ref.current; if (!m) return; const o = new THREE.Object3D(); soltas.forEach((t0, i) => {
-    const a = t - t0, vivo = a > 0 && a < 1.5, k = c01(a / 1.5), ang = (hash(i, 31) - 0.5) * 1.5, vx = Math.sin(ang) * (16 + 14 * hash(i, 32)), vy = 26 + 16 * hash(i, 33), vz = 8 + 22 * hash(i, 34);
-    o.position.set(vx * a, -1 + vy * a - 14 * a * a + 4 * Math.min(1, a * 8), th + 0.4 + vz * a); o.rotation.set(-1.2 * Math.min(1, a * 6) - a * (2 + 5 * hash(i, 35)), a * (hash(i, 36) - 0.5) * 9, a * (hash(i, 37) - 0.5) * 7); const e = vivo ? 1 - sm(0.75, 1, k) : 0; o.scale.set(e, e, e); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
+    const a = t - t0, vivo = a > 0 && a < 0.95, k = c01(a / 0.95), ang = (hash(i, 31) - 0.5) * 2.6, vx = Math.sin(ang) * (20 + 16 * hash(i, 32)), vy = 20 + 12 * hash(i, 33), vz = 3 + 9 * hash(i, 34);
+    o.position.set(vx * a, -1 + vy * a - 26 * a * a + 4 * Math.min(1, a * 8), th + 0.4 + vz * a); o.rotation.set(-1.2 * Math.min(1, a * 6) - a * (2 + 5 * hash(i, 35)), a * (hash(i, 36) - 0.5) * 9, a * (hash(i, 37) - 0.5) * 7); const e = vivo ? (1 - 0.45 * k) * (1 - sm(0.7, 1, k)) : 0; o.scale.set(e, e, e); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
     m.count = soltas.length; m.instanceMatrix.needsUpdate = true; });
   return (
     <group position={p} rotation={r} scale={s}>
@@ -84,7 +84,7 @@ export const Calendario: React.FC<{ dia: number; t: number; soltas?: number[]; p
       <Pc g={cx(15, 4.4, 1.2)} m={std("calC", "#5A4634")} k={casca(0.1)} p={[0, 7.6, 0.4]} />
       {Array.from({ length: 7 }, (_, i) => <Pc key={i} g={G("cb-argola", () => new THREE.TorusGeometry(1.1, 0.2, 8, 18))} m={std("calA", "#D9CBAA", 0.4)} k={casca(0.05)} p={[-6 + i * 2, 5.4, th * 0.5 + 0.4]} r={[0, Math.PI / 2, 0]} sombra={false} />)}
       <Seg a={[0, 8, -1]} b={[0, -12, -9]} r={0.7} m={std("calB", "#B9A27C")} k={casca(0.1)} />
-      <instancedMesh ref={ref} args={[G("cb-folha", () => new THREE.PlaneGeometry(13.9, 13.9, 1, 1)), mat("cb-folhaM", () => new THREE.MeshStandardMaterial({ color: "#FBF5E6", roughness: 0.9, side: THREE.DoubleSide })), n]} position={[0, -2.2, 0]} frustumCulled={false} castShadow />
+      <instancedMesh ref={ref} args={[G("cb-folha", () => new THREE.PlaneGeometry(13.9, 13.9, 1, 1)), mat("cb-folhaM", () => new THREE.MeshStandardMaterial({ color: "#F3EAD3", roughness: 0.9, side: THREE.DoubleSide })), n]} position={[0, -2.2, 0]} frustumCulled={false} castShadow />
     </group>
   );
 };
@@ -110,7 +110,7 @@ export const cacho = (o: { x: number; z: number; A: number; passo: number; fase:
 };
 const LOTE = Array.from({ length: 30 }, (_, i) => { const r = 10 + 60 * Math.sqrt((i + 0.5) / 30), a = i * 2.39996 + 0.7; return { x: r * Math.cos(a) * 1.5, z: r * Math.sin(a) * 0.55 - 48, A: 5.5 + 3 * hash(i, 81), passo: 9 + 5 * hash(i, 82), fase: hash(i, 83) * 6, tom: hash(i, 84) }; });
 /** a mecha cacheada (fundo): muitos cachos pendurados; o herói (com o nó) fica em x = 0, z = 0 */
-export const Cachos: React.FC<{ y0?: number; y1?: number; t?: number; n?: number; r?: number; quais?: number }> = ({ y0 = 260, y1 = -260, t = 0, n = 150, r = 1, quais = 30 }) => (
+export const Cachos: React.FC<{ y0?: number; y1?: number; t?: number; n?: number; r?: number; quais?: number }> = ({ y0 = 140, y1 = -140, t = 0, n = 380, r = 1, quais = 30 }) => (
   <group>{LOTE.slice(0, quais).map((c, i) => <Tubo key={i} pts={cacho({ ...c, y0, y1, n, t })} r={r} ns={7} m={mFio()} cor={() => mixCor(C_FIO, rgb("#6E472A"), c.tom)} sombra={false} />)}</group>
 );
 const _rot = new THREE.Matrix4().makeRotationX(-0.4636);
@@ -128,7 +128,7 @@ export const fioComNo = (s: number, o: { A?: number; passo?: number; L?: number;
   return out;
 };
 /** quanto do nó há em u (0..1 ao longo do fio): 1 dentro do nó, cai nas pontas */
-export const noEm = (i: number) => { const a = N_RAB - 8, b = N_RAB + N_NO + 8; return i < a ? sm(a - 14, a, i) : i > b ? 1 - sm(b, b + 14, i) : 1; };
+export const noEm = (i: number) => { const a = N_RAB - 2, b = N_RAB + N_NO + 1; return i < a ? sm(a - 5, a, i) : i > b ? 1 - sm(b, b + 5, i) : 1; };
 
 // ================= o pente (dentes bege) =================
 export const Pente: React.FC<{ p: Vec3; r?: Vec3; s?: number; dentes?: number }> = ({ p, r = [0, 0, 0], s = 1, dentes = 15 }) => (
@@ -162,9 +162,9 @@ export const Couro: React.FC<{ cm: number; t: number }> = ({ cm, t }) => {
       <Pc g={cx(64, 30, 30)} m={mat("cb-couroT", () => { const x = texTopoCouro().clone(); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(5, 2.5); x.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: x, roughness: 0.85 }); })} k={casca(0.14)} p={[0, -15, -15.02]} />
       {/* a raiz viva (bulbo): a única parte que pulsa */}
       <Pc g={G("cb-bolaC", () => new THREE.SphereGeometry(1, 24, 16))} m={mat("cb-bulbo", () => new THREE.MeshStandardMaterial({ color: "#FFF4D8", emissive: new THREE.Color("#FFE9B0"), emissiveIntensity: 0.6, roughness: 0.5 }))} k={casca(0.05)} p={[0, -20.6, 0.2]} s={[0.95 * pulsa, 1.05 * pulsa, 0.5]} sombra={false} />
-      <Seg a={[0, -19.6, 0.05]} b={[0, alt, 0.05]} r={0.62} m={mFioTex(1)} k={casca(0.07, TINTA_F)} junta={false} />
-      <Pc g={G("cb-bolaC", () => new THREE.SphereGeometry(1, 24, 16))} m={mFioTex(1)} k={casca(0.07, TINTA_F)} p={[0, alt, 0.05]} s={[0.62, 0.9, 0.62]} />
-      {PELOS.map((p, i) => <Seg key={i} a={[p.x, -0.5, p.z]} b={[p.x + p.inc * p.l, p.l, p.z - 2]} r={0.6} r2={0.5} m={mFio()} junta={false} />)}
+      <Seg a={[0, -19.6, 0.05]} b={[0, alt, 0.05]} r={0.62} m={cor("#4E3120", 0.4)} k={casca(0.07, TINTA_F)} junta={false} />
+      <Pc g={G("cb-bolaC", () => new THREE.SphereGeometry(1, 24, 16))} m={cor("#4E3120", 0.4)} k={casca(0.07, TINTA_F)} p={[0, alt, 0.05]} s={[0.62, 0.9, 0.62]} />
+      {PELOS.map((p, i) => <Seg key={i} a={[p.x, -0.5, p.z]} b={[p.x + p.inc * p.l, p.l, p.z - 2]} r={0.6} r2={0.5} m={cor("#5A3A24", 0.45)} junta={false} />)}
       <group position={[4.6, 5.2, 0.6]}><Pc g={cx(3.2, 12.4, 0.4)} m={mat("cb-reguaM", () => new THREE.MeshStandardMaterial({ map: texRegua(), roughness: 0.6 }))} k={casca(0.07)} /></group>
     </group>
   );
@@ -173,7 +173,7 @@ export const Couro: React.FC<{ cm: number; t: number }> = ({ cm, t }) => {
 // ================= o fio por dentro: corte transversal (células achatadas, cinza-bege, imóveis) =================
 const RS = 8;
 const CELS = (() => { const out: { x: number; y: number; h: number; tom: number; r: number; rot: number }[] = []; const d = 0.98; for (let j = -10; j <= 10; j++) for (let i = -10; i <= 10; i++) { const x = (i + (j % 2 ? 0.5 : 0)) * d + (hash(i, j) - 0.5) * 0.22, y = j * d * 0.866 + (hash(i + 30, j) - 0.5) * 0.22, rr = Math.hypot(x, y); if (rr > RS - 1.25) continue; out.push({ x, y, h: 0.25 + 0.6 * hash(i, j + 50), tom: hash(i + 7, j + 3), r: rr < 1.3 ? 0.42 : 0.56 + 0.06 * hash(i, j + 9), rot: hash(i, j + 70) * 1 }); } return out; })();
-const TONS_C = ["#CFC4AE", "#BFB39C", "#D8CEB9", "#C6BAA2"].map((h) => new THREE.Color(h)), TOM_MED = new THREE.Color("#8F806A");
+const TONS_C = ["#B4A78E", "#A2957C", "#BDB19A", "#AA9E86"].map((h) => new THREE.Color(h)), TOM_MED = new THREE.Color("#8F806A");
 export const SecaoFio: React.FC<{ comp?: number }> = ({ comp = 70 }) => {
   const ref = React.useRef<THREE.InstancedMesh>(null), kref = React.useRef<THREE.InstancedMesh>(null);
   React.useLayoutEffect(() => { const m = ref.current, k = kref.current; if (!m) return; const o = new THREE.Object3D(); CELS.forEach((c, i) => { o.position.set(c.x, c.y, c.h / 2 - 0.2); o.rotation.set(Math.PI / 2, c.rot, 0); o.scale.set(c.r, c.h + 0.6, c.r * 0.82); o.updateMatrix(); m.setMatrixAt(i, o.matrix); k?.setMatrixAt(i, o.matrix); m.setColorAt(i, Math.hypot(c.x, c.y) < 1.3 ? TOM_MED : TONS_C[Math.floor(c.tom * 4) % 4]); }); m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; if (k) k.instanceMatrix.needsUpdate = true; });
@@ -213,9 +213,9 @@ export const PontaQuebrada: React.FC<{ a: Vec3; b: Vec3; abre?: number; r?: numb
   const corpo: Vec3[] = Array.from({ length: 24 }, (_, i) => { const u = i / 23; return [a[0] + d.x * L * u, a[1] + d.y * L * u, a[2] + d.z * L * u] as Vec3; });
   return (
     <group>
-      <Tubo pts={corpo} r={(u) => r * (1 - 0.25 * sm(0.9, 1, u))} ns={14} m={mFioTex(1)} k={casca(0.1, TINTA_F)} cor={(u) => mixCor(C_FIO, C_ROSA, sm(0.72, 1, u))} />
+      <Tubo pts={corpo} r={(u) => r * (1 - 0.25 * sm(0.9, 1, u))} ns={14} m={mFioTex(1)} k={casca(0.1, TINTA_F)} cor={(u) => mixCor(C_FIO, C_ROSA, sm(0.84, 0.99, u))} />
       {FIAPOS.map((f, i) => { const pts: Vec3[] = Array.from({ length: 8 }, (_, j) => { const u = j / 7, rr = r * 0.62 + f.ab * abre * u * u * 2.2 * r, q = V(b).addScaledVector(d, f.l * u * r).addScaledVector(e1, Math.cos(f.a) * rr).addScaledVector(e2, Math.sin(f.a) * rr); return [q.x, q.y, q.z] as Vec3; }); return <Tubo key={i} pts={pts} r={(u) => f.r * r * (1 - 0.7 * u)} ns={6} m={mFio()} cor={() => (i % 3 ? C_ROSA : mixCor(C_FIO, C_ROSA, 0.5))} sombra={false} />; })}
     </group>
   );
 };
-export { PELE_L, PELE_S, ROSA, cor };
+export { PELE_L, PELE_S, ROSA };

@@ -1,0 +1,148 @@
+SFX e sons usados no stem do Short cachorro (só arquivos gravados de estudio/sfx; nada sintetizado; sem latido)
+stem: 57.200 s · -18.0 LUFS integrado · pico real -3.1 dBTP · trilha à metade em 0:46.88 (L16), quase só ambiência de 0:48.16 a 0:51.36 (L17), hit da revelação em 0:51.36, trilha e ambiência até o último quadro no nível do começo, sem silêncio
+
+ambience-space-drone @ 0:00.00 — trilha: pad suave (gravação abafada, em laço), de 0 s até o último quadro; cai à metade em 46.88 s (L16), quase some de 48.16 s a 51.36 s (L17), volta cheio em 51.36 s
+ambience-wind-hum @ 0:00.00 — ambiência: o zumbido do quarto, bem por baixo, de 0 s até o último quadro, no mesmo nível
+shimmer-touch @ 0:00.00 — trilha: dedilhado leve (a gravação tocada mais devagar em 4 alturas, uma nota a cada 1.51 s; a biblioteca não tem violão/piano)
+whoosh-air @ 0:00.00 — frame 0: o cachorro cruza o quadro correndo
+footstep-grass @ 0:00.02 — corrida no piso (pata 1)
+footstep-grass-heavy @ 0:00.13 — corrida no piso (pata 2)
+footstep-grass @ 0:00.29 — corrida no piso (pata 3)
+footstep-grass-heavy @ 0:00.38 — corrida no piso (pata 4)
+whoosh-arrow @ 0:00.53 — faz: ele salta
+whoosh-fast @ 0:00.66 — transição: plano alto: ele no ar (começa 3 quadros antes do corte)
+footstep-grass-heavy @ 0:01.04 — minutos: aterrissa na cama
+rumble-bass @ 0:01.07 — o colchão afunda e o travesseiro quica
+whoosh-transition @ 0:01.66 — transição: close das patas (começa 3 quadros antes do corte)
+footsteps-snow @ 0:01.82 — as patas afundam no lençol 1
+footsteps-snow @ 0:02.04 — as patas afundam no lençol 2
+whoosh-arrow @ 0:02.31 — transição: o relógio da parede (começa 3 quadros antes do corte)
+footsteps-snow @ 0:02.35 — as patas afundam no lençol 3
+camera-click @ 0:02.86 — cama: o relógio marca 08:02
+whoosh-swoosh @ 0:03.20 — transição: a caminha dele (começa 3 quadros antes do corte)
+shimmer-touch @ 0:03.49 — caminha: MACIA
+whoosh-windy @ 0:04.19 — transição: o osso de brinquedo (começa 3 quadros antes do corte)
+camera-click @ 0:04.35 — ali: LIMPA (o osso)
+whoosh-air @ 0:05.10 — transição: ele olha a caminha por cima do ombro (começa 3 quadros antes do corte)
+heartbeat-single @ 0:06.17 — vazia: VAZIA
+whoosh-fast @ 0:06.77 — transição: replay visto de cima (começa 3 quadros antes do corte)
+riser-short @ 0:06.87 — replay em câmera lenta: a trajetória se desenha
+footstep-grass @ 0:06.94 — replay lento: passadas (pata 1)
+footstep-grass-heavy @ 0:07.05 — replay lento: passadas (pata 2)
+footstep-grass @ 0:07.21 — replay lento: passadas (pata 3)
+footstep-grass-heavy @ 0:07.30 — replay lento: passadas (pata 4)
+footstep-grass @ 0:07.48 — replay lento: passadas (pata 5)
+footstep-grass-heavy @ 0:07.61 — replay lento: passadas (pata 6)
+footstep-grass @ 0:07.72 — replay lento: passadas (pata 7)
+impact-movie @ 0:07.85 — passa: o X cai na caminha
+whoosh-transition @ 0:08.60 — transição: o focinho no lençol (começa 3 quadros antes do corte)
+shimmer-touch @ 0:08.70 — trilha, camada 1 (L04): dedilhado em todos os tempos (0.75 s)
+whoosh-air @ 0:09.23 — fungada 1
+whoosh-arrow @ 0:09.45 — transição: sub-corte: outro ângulo do focinho (começa 3 quadros antes do corte)
+whoosh-air @ 0:09.62 — fungada 2
+whoosh-swoosh @ 0:10.28 — transição: sub-corte: as narinas de frente (começa 3 quadros antes do corte)
+whoosh-air @ 0:10.45 — fungada 3
+whoosh-windy @ 0:11.07 — transição: o quarto escurece (começa 3 quadros antes do corte)
+rumble-bass @ 0:11.87 — cheirar: o quarto escurece em volta
+shimmer-touch @ 0:11.97 — as primeiras manchas de cheiro acendem
+whoosh-air @ 0:12.53 — transição: o mapa de cheiros visto de cima (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:12.69 — enxergar: o mapa de cheiros inteiro
+whoosh-fast @ 0:13.56 — transição: os dois narizes (começa 3 quadros antes do corte)
+camera-click @ 0:14.23 — sensor 1 de 6 acende (1 ponto = 1 milhão)
+camera-click @ 0:14.51 — sensor 2 de 6 acende (1 ponto = 1 milhão)
+camera-click @ 0:14.75 — sensor 3 de 6 acende (1 ponto = 1 milhão)
+camera-click @ 0:15.16 — sensor 4 de 6 acende (1 ponto = 1 milhão)
+camera-click @ 0:15.43 — sensor 5 de 6 acende (1 ponto = 1 milhão)
+camera-click @ 0:15.86 — sensor 6 de 6 acende (1 ponto = 1 milhão)
+whoosh-tunnel @ 0:16.50 — transição: o nariz dele toma a tela (começa 3 quadros antes do corte)
+camera-click @ 0:17.16 — cascata de sensores 1
+riser-synth @ 0:17.16 — cento e vinte e cinco: os pontos caem em cascata
+camera-click @ 0:17.35 — cascata de sensores 2
+camera-click @ 0:17.54 — cascata de sensores 3
+camera-click @ 0:17.73 — cascata de sensores 4
+camera-click @ 0:17.92 — cascata de sensores 5
+camera-click @ 0:18.11 — cascata de sensores 6
+camera-click @ 0:18.30 — cascata de sensores 7
+impact-movie @ 0:18.59 — trezentos: a grade enche a tela
+shimmer-whoosh @ 0:19.06 — milhões: 300 MI
+whoosh-arrow @ 0:19.91 — transição: de volta ao lençol (começa 3 quadros antes do corte)
+heartbeat-single @ 0:20.01 — trilha, camada 2 (L08): pulso lento abafado a cada 1.51 s
+shimmer-touch @ 0:20.01 — trilha, camada 2 (L08): notas uma oitava acima
+whoosh-windy @ 0:20.99 — sente: os fios de cheiro sobem
+shimmer-touch @ 0:21.61 — etiqueta SUOR
+shimmer-touch @ 0:22.75 — etiqueta PELE
+shimmer-touch @ 0:23.41 — etiqueta SHAMPOO
+whoosh-swoosh @ 0:24.02 — transição: time-lapse da cama (começa 3 quadros antes do corte)
+riser-short @ 0:24.12 — time-lapse: o relógio dispara
+whoosh-windy @ 0:25.19 — transição: o relógio girando (começa 3 quadros antes do corte)
+camera-click @ 0:25.36 — horas: tique 1
+camera-click @ 0:25.44 — horas: tique 2
+camera-click @ 0:25.53 — horas: tique 3
+whoosh-air @ 0:25.59 — transição: a mancha de cheiro vista de cima (começa 3 quadros antes do corte)
+camera-click @ 0:25.61 — horas: tique 4
+camera-click @ 0:25.70 — horas: tique 5
+shimmer-touch @ 0:26.49 — sai: 18:00 e a mancha continua
+whoosh-fast @ 0:26.97 — transição: ele sobe na cama (começa 3 quadros antes do corte)
+footstep-grass-heavy @ 0:27.59 — sobe: pula na cama
+whoosh-swoosh @ 0:28.16 — transição: câmera aérea girando (começa 3 quadros antes do corte)
+footsteps-snow @ 0:28.52 — enrola: gira sobre o lençol
+footstep-grass-heavy @ 0:29.14 — lugar: afunda no ponto mais cheiroso
+shimmer-whoosh @ 0:29.86 — cheiroso: o cheiro envolve o focinho
+whoosh-tunnel @ 0:30.70 — transição: o scanner (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:30.80 — trilha, camada 3 (L11–L12): brilho do pad
+ambience-wind @ 0:30.80 — trilha, camada 3 (L11–L12): ar (gravação de vento afinada)
+rumble-bass @ 0:30.80 — o scanner ligado (grave)
+whoosh-tunnel @ 0:31.33 — escaneou: o anel passa (1)
+whoosh-swoosh @ 0:31.94 — transição: dentro do tubo (começa 3 quadros antes do corte)
+whoosh-tunnel @ 0:32.86 — cachorros: o anel passa (2)
+whoosh-windy @ 0:33.21 — transição: a amostra de cheiro (começa 3 quadros antes do corte)
+shimmer-touch @ 0:33.38 — cheirando: a amostra chega ao nariz
+whoosh-air @ 0:34.89 — transição: o cérebro em fatia (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:35.13 — cheiro: a gaze aparece na frente do nariz
+whoosh-arrow @ 0:36.25 — conhecida: o cheiro entra
+whoosh-fast @ 0:37.01 — transição: a área de perto (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:37.18 — acendeu: a área acende
+heartbeat-single @ 0:37.76 — área: pulsa
+heartbeat-single @ 0:38.31 — prazer: pulsa
+whoosh-transition @ 0:38.92 — transição: virada: o mito (começa 3 quadros antes do corte)
+impact-epic @ 0:39.02 — VIRADA
+shimmer-touch @ 0:39.64 — achava: a coroa aparece
+camera-click @ 0:40.35 — queria: o balão de pensamento
+whoosh-arrow @ 0:40.56 — transição: câmera baixa (começa 3 quadros antes do corte)
+rumble-bass @ 0:40.73 — mandar: ele visto de baixo
+whoosh-swoosh @ 0:41.94 — transição: a coroa racha (começa 3 quadros antes do corte)
+glass-break @ 0:42.50 — cientistas: a coroa racha
+footsteps-stones @ 0:43.15 — sabem: a coroa vira pó
+camera-click @ 0:43.27 — o balão estoura
+impact-movie @ 0:43.62 — não: o carimbo MITO cai
+glass-hit @ 0:43.64 — carimbo (estalo)
+whoosh-windy @ 0:44.41 — transição: ele olha a porta (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:44.73 — só: vira a cabeça, orelhas em pé
+riser-short @ 0:45.19 — ficar: a câmera chega ao olho
+heartbeat-single @ 0:46.20 — você: a porta no olho dele
+whoosh-tunnel @ 0:46.78 — transição: plano largo: a porta fechada (começa 3 quadros antes do corte)
+heartbeat-single @ 0:47.55 — está: 18:00, ninguém
+whoosh-fast @ 0:48.06 — transição: de cima: o focinho no lençol (começa 3 quadros antes do corte)
+whoosh-air @ 0:48.62 — fica: respira fundo
+shimmer-touch @ 0:49.13 — lugar: o fio de cheiro entra
+whoosh-transition @ 0:49.52 — transição: ele se enrola (começa 3 quadros antes do corte)
+footsteps-snow @ 0:50.06 — cheira: se enrola no lugar do travesseiro
+impact-trailer @ 0:51.36 — REVELAÇÃO: o cheiro desenha um abraço (o hit mais alto)
+shimmer-whoosh @ 0:51.44 — os braços se desenham
+shimmer-touch @ 0:52.55 — cama: ele se encaixa
+whoosh-arrow @ 0:52.72 — transição: o abraço inteiro (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:52.88 — abraço: aperta
+whoosh-swoosh @ 0:53.95 — transição: manhã de novo (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:54.05 — trilha: na L19 volta ao estado do começo (pad + dedilhado ralo no nível do frame 0) até o último quadro
+footsteps-stones @ 0:54.48 — você: seus passos saindo
+footstep-grass-heavy @ 0:55.13 — novo: a porta fecha
+camera-click @ 0:55.17 — o trinco
+whoosh-air @ 0:56.11 — sabe: ele arranca (loop)
+footstep-grass @ 0:56.16 — corrida (loop) (pata 1)
+footstep-grass-heavy @ 0:56.27 — corrida (loop) (pata 2)
+footstep-grass @ 0:56.43 — corrida (loop) (pata 3)
+footstep-grass-heavy @ 0:56.52 — corrida (loop) (pata 4)
+footstep-grass @ 0:56.70 — corrida (loop) (pata 5)
+footstep-grass-heavy @ 0:56.83 — corrida (loop) (pata 6)
+footstep-grass @ 0:56.94 — corrida (loop) (pata 7)
+footstep-grass-heavy @ 0:57.10 — corrida (loop) (pata 8)

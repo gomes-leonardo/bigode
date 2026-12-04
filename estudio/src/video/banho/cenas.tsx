@@ -7,11 +7,11 @@ import { NANQUIM as N } from "../../kit";
 import type { Vec3 } from "../../kit/Planeta3D";
 import { FONTE_NANQUIM } from "../../fontes";
 import { c01, hash, mix, pulso, rampa, useT } from "../papel/base";
-import { CenaM, G, Pc, bola, casca, mat, type Pov } from "../mosca/base";
+import { CenaM, G, mat, type Pov } from "../mosca/base";
 import { Trilha } from "../mosca/mosca";
 import { l3, olha, proj } from "../cachorro/geo";
-import { Acaro, Bacteria, Bolinha, Chuva, Floco, Flocos, Fuligem, Gota, IlhaPele, LUGARES, MESA, ManchaMel, Mesa, NarinaFora, Poeira, Poeirinha, Polen, Pontos, SuorSeco, Tunel, flocosDe, pataDe, type FlocoDef } from "./atores";
-import { MEL, Mundo, QuartoCima, texLonge, yT, yTopo, type MundoP } from "./tecido";
+import { Acaro, Bacteria, Bolinha, Chuva, Floco, Flocos, Fuligem, Gota, IlhaPele, LUGARES, MESA, Mesa, NarinaFora, Poeira, Poeirinha, Polen, Pontos, SuorSeco, Tunel, flocosDe, pataDe, type FlocoDef } from "./atores";
+import { MEL, Mundo, QuartoCima, injeta, texLonge, yT, yTopo, type MundoP } from "./tecido";
 import { DURACAO, FPS, M, PL, SUB, TICKS, horaTela, type IdPlano } from "./tempo";
 
 const TL = DURACAO / FPS;
@@ -78,13 +78,13 @@ const MONTE: Vec3 = [-2.2, 3.6, -6.6];
 const Sujeira: React.FC<{ t?: number }> = ({ t = 99 }) => <Chuva t={t} n={700} seed={11} area={[-46, 40, -70, 22]} dur={3.4} vel={21} esc={1} />;
 export const P02: React.FC = () => {
   const t = useT(), i = idx(t, [PL(2), SUB.esc2, SUB.esc3]), u = u01(t, [PL(2), SUB.esc2, SUB.esc3][i], [SUB.esc2, SUB.esc3, PL(3)][i]);
-  const pov = [C([13, 15, 24], [MONTE[0], 3.2, MONTE[2]], 44, 0.1 * u), C([5, 9, 6], MONTE, 40, 0.1 * u), C([1.6, 7.2, 0.6], [MONTE[0], 4.6, MONTE[2]], 36, 0.1 * u)][i];
+  const pov = [C([13, 15, 24], [MONTE[0], 3.2, MONTE[2]], 44, 0.1 * u), C([8, 12, 11], MONTE, 40, 0.1 * u), C([4.5, 10, 4], [MONTE[0], 4.4, MONTE[2]], 38, 0.1 * u)][i];
   return (
     <Mundo pov={pov} area={40} alvo={[MONTE[0], 0, MONTE[2]]} longe={i === 0 ? [640, 4] : null}>
       <Sujeira t={t - PL(2) + 2.6} />
-      <Chuva t={t - PL(2) + 1.1} n={300} seed={31} dur={2.9} vel={12} esc={0.8} monte={[MONTE[0], MONTE[2], 2.3, 3.0]} />
-      <Chuva t={t - PL(2) + 1.4} n={110} seed={41} dur={2.6} vel={12} esc={0.75} monte={[MONTE[0] + 9.2, MONTE[2] + 4.2, 1.7, 1.8]} />
-      <Chuva t={t - PL(2) + 1.4} n={100} seed={51} dur={2.6} vel={12} esc={0.75} monte={[MONTE[0] - 8.6, MONTE[2] - 4.6, 1.6, 1.6]} />
+      <Chuva t={t - PL(2) + 1.1} n={520} seed={31} dur={2.9} vel={12} esc={0.5} monte={[MONTE[0], MONTE[2], 2.2, 3.0]} />
+      <Chuva t={t - PL(2) + 1.4} n={200} seed={41} dur={2.6} vel={12} esc={0.5} monte={[MONTE[0] + 9.2, MONTE[2] + 4.2, 1.7, 1.8]} />
+      <Chuva t={t - PL(2) + 1.4} n={180} seed={51} dur={2.6} vel={12} esc={0.5} monte={[MONTE[0] - 8.6, MONTE[2] - 4.6, 1.6, 1.6]} />
     </Mundo>
   );
 };
@@ -107,7 +107,8 @@ export const P03: React.FC = () => {
 };
 
 // ================= L04: tudo escorre pro lençol e pro travesseiro (mancha de mel translúcido) =================
-const Travesseiro: React.FC<{ k: number }> = ({ k }) => <><Pc g={bola(48)} m={mat("btravMM", () => { const t = texLonge().clone(); t.repeat.set(110, 44); t.needsUpdate = true; return new THREE.MeshStandardMaterial({ color: "#FCF8EC", bumpMap: t, bumpScale: 0.9, roughness: 0.95 }); })} k={casca(0.004)} p={[0, -34, -84]} s={[170, 70, 64]} /><ManchaMel p={[4, 12.2, -34]} r={[0.9, 0.3, 0]} s={[30 * k, 4, 15 * k]} /><ManchaMel p={[-30, 3.5, -27.5]} r={[1.05, 2, 0.1]} s={[12 * k, 2.5, 8 * k]} /></>;
+/** o travesseiro: um morro de tecido logo atrás; a mancha de mel do lençol sobe por ele (mesmo shader da trama) */
+const Travesseiro: React.FC = () => <mesh geometry={G("btravPerto", () => { const g = new THREE.SphereGeometry(1, 64, 40); g.scale(170, 70, 64); g.translate(0, -34, -84); return g; })} material={mat("btravMM", () => { const t = texLonge().clone(); t.repeat.set(110, 44); t.needsUpdate = true; return injeta(new THREE.MeshStandardMaterial({ color: "#F6EFDD", bumpMap: t, bumpScale: 0.9, roughness: 0.95 })); })} castShadow receiveShadow />;
 export const P04: React.FC = () => {
   const t = useT(), i = idx(t, [PL(4), SUB.mancha4, SUB.trav4]);
   if (i === 0) {
@@ -130,7 +131,7 @@ export const P04: React.FC = () => {
   }
   const u = u01(t, SUB.trav4, PL(5));
   return (
-    <Mundo pov={{ ...C([6, 15, 44], [0, 12, -30], 46 * soco(t, M.punch4, 0.16), 0.05 * u) }} mancha={[0, -6, 30 + 5 * u, 1]} area={80} alvo={[0, 0, -10]} trav={false} longe={[640, 4]} fora={<Travesseiro k={0.75 + 0.25 * SAI(u01(t, SUB.trav4, M.punch4 + 0.4))} />}>
+    <Mundo pov={{ ...C([10, 26, 72], [0, 13, -40], 46 * soco(t, M.punch4, 0.16), 0.05 * u) }} mancha={[2, -20, 30 + 9 * SAI(u), 1]} area={80} alvo={[0, 0, -10]} trav={false} longe={[640, 4]} fora={<Travesseiro />}>
       <Sujeira />
     </Mundo>
   );
@@ -265,16 +266,16 @@ const ORD = [0, 1, 2, 3, 7, 6, 5, 4]; // ordem da contagem: desce por um lado, s
 export const P12: React.FC = () => {
   const t = useT(), cs = [PL(12), SUB.patas12, SUB.boca12], i = idx(t, cs), u = u01(t, cs[i], [...cs.slice(1), PL(13)][i]);
   const anda = i === 0 ? 1 : 0, z = i === 0 ? -5 + 5 * u : 0, come = Math.max(0, u01(t, M.come, PL(13))), fs = 2.5 - 0.9 * come - 0.3 * rampa(t, M.morta, M.morta + 0.1);
-  const pov = [C([13, 10.5, 23], [0, 4.4, 2.5], 40 * soco(t, M.acaro, 0.1), 0.07 * u), C([0, 62, 7], [0, 2, 0], 40, 0.04 * u), C([7.5, 5.4, 17.5], [0.3, 3.1, 7.2], 34 * soco(t, M.morta, 0.08), 0.07 * u)][i];
+  const pov = [C([13, 10.5, 23], [0, 4.4, 2.5], 40 * soco(t, M.acaro, 0.1), 0.07 * u), C([0, 62, 7], [0, 2, 0], 40, 0.04 * u), C([8, 7, 19.5], [0.3, 3.6, 7.6], 34 * soco(t, M.morta, 0.08), 0.07 * u)][i];
   const n = TICKS.filter((x) => t >= x).length, bate = Array.from({ length: 8 }, (_, k) => { const q = ORD.indexOf(k); return pulso(t, TICKS[q], 0.28); });
-  const pes = ORD.map((k) => { const sg = k >= 4 ? 1 : -1, f = pataDe(sg, k % 4); return proj(pov, [AC[0] + f[0] * 0.98, AC[1] + 0.5, AC[2] + z + f[2] * 0.98]); });
+  const pes = ORD.map((k) => { const sg = k >= 4 ? 1 : -1, f = pataDe(sg, k % 4); return proj(pov, [AC[0] + f[0] * 0.82, AC[1] + 0.5, AC[2] + z + f[2] * 0.86]); });
   return (
     <Mundo pov={pov} noite={1} area={34} alvo={[0, 0, 2]} longe={i === 1 ? null : [640, 4]} sobre={i === 1 ? <>
       {pes.map((e, q) => q < n ? <div key={q} style={{ ...TXT, left: e[0] - 30, top: e[1] - 30, width: 60, height: 60, borderRadius: 30, backgroundColor: N.tinta, color: N.papelL, fontSize: 40, display: "flex", alignItems: "center", justifyContent: "center", border: `3px solid ${N.papelL}`, transform: `scale(${1 + 0.5 * pulso(t, TICKS[q], 0.25)})` }}>{q + 1}</div> : null)}
       <Etq x={540} y={748} texto={`PATAS: ${n}`} tam={54} escura bate={n ? pulso(t, TICKS[n - 1], 0.25) : 0} />
     </> : null}>
       <Flocos fl={FL_E} t={99} />
-      <Floco p={[0.2, yT(0, 8) + 0.5, 8.2]} s={fs} r={[0.1, 0.5, 0.05]} v={0} />
+      <Floco p={[0.2, 3.4, 8.4]} s={fs} r={[0.1, 0.5, 0.05]} v={0} />
       <Acaro p={[AC[0], AC[1], AC[2] + z]} fase={t * 5} anda={anda} masca={i === 2 || t > M.come ? t * 15 : t * 4} bate={i === 1 ? bate : undefined} rx={i === 2 ? 0.1 : 0} />
       {i === 2 ? Array.from({ length: 7 }, (_, k) => <Bolinha key={k} p={[0.2 + 1.6 * (hash(k, 3) - 0.5), yT(0, 6.6) + 0.3 + 0.15 * Math.abs(Math.sin(t * 9 + k)), 6.6 + 0.9 * hash(k, 4)]} s={come > k / 9 ? 0.16 : 0.0001} />) : null}
     </Mundo>
@@ -285,7 +286,7 @@ export const P12: React.FC = () => {
 const COCOS: Vec3[] = [[1.2, 0, -8.6], [-1.6, 0, -10.4], [0.6, 0, -12.6], [-0.4, 0, -6.8]];
 export const P13: React.FC = () => {
   const t = useT(), cs = [PL(13), SUB.atras13, SUB.po13], i = idx(t, cs), u = u01(t, cs[i], [...cs.slice(1), PL(14)][i]);
-  const pov = [C([2, 7, 25], [0, 4.2, 4], 38, 0.07 * u), C([-12, 12, -28], [0, 3.6, -4], 38 * soco(t, M.coco, 0.14), 0.06 * u), C([-8, 8, -25], [0, 4.2, -9.5], 38, 0.06 * u)][i];
+  const pov = [C([2, 7, 25], [0, 4.2, 4], 38, 0.07 * u), C([-12, 13, -28], [0, 8.5, -4], 38 * soco(t, M.coco, 0.14), 0.06 * u), C([-8, 8, -25], [0, 4.2, -9.5], 38, 0.06 * u)][i];
   const cai = u01(t, M.coco, M.coco + 0.25), vira = i === 2 ? rampa(t, SUB.po13, M.deles + 0.5) : 0, e = proj(pov, [0, 9.2, 3]);
   return (
     <Mundo pov={pov} noite={1} area={36} alvo={[0, 0, -4]} longe={[620, 4]} sobre={i === 0 ? <Etq x={e[0]} y={Math.max(745, e[1])} texto="NÃO PICA" k={u01(t, M.picam, M.picam + 0.16)} tam={58} /> : null}>
@@ -300,15 +301,16 @@ export const P13: React.FC = () => {
 // ================= L14: [virada] você se vira: a onda passa e a poeira sobe em nuvem =================
 const NP = 300;
 const poDe = (i: number): [number, number] => [-34 + 68 * hash(i, 21), -30 + 44 * hash(i, 22)];
-const XO = (t: number) => mix(-78, 86, u01(t, PL(14) + 0.1, M.onda + 0.62)); // a crista cruza o centro em "vira"
+const XO0 = -30, XO1 = 44, TA = PL(14) + 0.2, TB = M.onda + 0.9;
+const XO = (t: number) => mix(XO0, XO1, u01(t, TA, TB)); // a crista cruza o meio do quadro em "vira"
 const Nuvem: React.FC<{ t: number }> = ({ t }) => (
-  <Poeirinha n={NP} seed={7} s={0.26} t={t} abre={0.01} c={(i) => { const [x, z] = poDe(i), tc = PL(14) + 0.1 + ((x + 78) / 164) * (M.onda + 0.62 - PL(14) - 0.1), d = Math.max(0, t - tc), h = (9 + 22 * hash(i, 23)) * (1 - Math.exp(-1.5 * d)); return [x + 5 * (1 - Math.exp(-1.2 * d)) + 1.6 * Math.sin(d * 2 + i) * Math.min(1, d), yT(x, z) + 0.4 + h, z + 2.5 * Math.sin(i) * Math.min(1, d)]; }} />
+  <Poeirinha n={NP} seed={7} s={0.26} t={t} abre={0.01} c={(i) => { const [x, z] = poDe(i), tc = TA + ((x - XO0) / (XO1 - XO0)) * (TB - TA), d = Math.max(0, t - tc), h = (9 + 22 * hash(i, 23)) * (1 - Math.exp(-1.5 * d)); return [x + 5 * (1 - Math.exp(-1.2 * d)) + 1.6 * Math.sin(d * 2 + i) * Math.min(1, d), yT(x, z) + 0.4 + h, z + 2.5 * Math.sin(i) * Math.min(1, d)]; }} />
 );
 export const P14: React.FC = () => {
   const t = useT(), i = t < SUB.nuvem14 ? 0 : 1, u = i ? u01(t, SUB.nuvem14, PL(15)) : u01(t, PL(14), SUB.nuvem14);
-  const pov: Pov = i ? C([6, 10 + 8 * SAI(u), 46], [4, 8 + 9 * SAI(u), -4], 46) : { p: [0, 9, 42], yaw: 0, pitch: -0.11, fov: 46 };
+  const pov: Pov = i ? C([66, 12 + 9 * SAI(u), -16], [0, 8 + 10 * SAI(u), -16], 48) : { p: [66, 13, -16], yaw: Math.PI / 2, pitch: -0.14, fov: 50 };
   return (
-    <Mundo pov={pov} noite={1} onda={[XO(t), 9, 8.5, -16]} area={70} alvo={[0, 0, -6]} rel={i ? null : { h: "06:00", em: [850, 772], larg: 250 }} longe={i ? null : [860, 4]}>
+    <Mundo pov={pov} noite={1} onda={[XO(t), 9, 8.5, -16]} area={70} alvo={[10, 0, -16]} rel={i ? null : { h: "06:00", em: [832, 745], larg: 226 }} longe={i ? null : [860, 4]}>
       <Flocos fl={FL_E} t={99} /><Flocos fl={FL_D} t={99} molha={molhaD} />
       <Nuvem t={t} />
     </Mundo>
@@ -367,13 +369,13 @@ const MP: Vec3 = [0, 2.6, -2];
 const Jantar: React.FC<{ t: number }> = ({ t }) => (
   <>
     <Mesa p={MP} t={t} />
-    {LUGARES.map(([x, z, ry], i) => <Bacteria key={i} p={[MP[0] + x, 2.9 + 3.5 + 0.35 * Math.abs(Math.sin(t * 5 + i * 1.7)), MP[2] + z]} r={[0.16 * Math.sin(t * 4 + i) * (z > 0 ? 1 : -1) + (z > 0 ? -0.2 : z < -5 ? 0.2 : 0), ry, (Math.abs(z) < 5 ? -0.2 : 0) + 0.08 * Math.sin(t * 6 + i * 2)]} s={3.3} />)}
+    {LUGARES.map(([x, z, ry], i) => <Bacteria key={i} p={[MP[0] + x, 2.9 + 3.5 + (z < -5 ? 3.4 : 0) + 0.35 * Math.abs(Math.sin(t * 5 + i * 1.7)), MP[2] + z]} r={[0.16 * Math.sin(t * 4 + i) * (z > 0 ? 1 : -1) + (z > 0 ? -0.2 : z < -5 ? 0.2 : 0), ry, (Math.abs(z) < 5 ? -0.2 : 0) + 0.08 * Math.sin(t * 6 + i * 2)]} s={3.3} />)}
     <Acaro p={[MP[0] + MESA.w / 2 + 7.6, 2.7, MP[2]]} ry={-Math.PI / 2} s={0.88} senta={1} masca={t * 9} fase={t * 3} anda={0.12} />
   </>
 );
 export const P18: React.FC = () => {
   const t = useT(), cs = [PL(18), SUB.conv18, SUB.cima18], i = idx(t, cs), u = u01(t, cs[i], [...cs.slice(1), PL(19)][i]);
-  const pov = [C([-30, 50, 84], [6, 4, -2], 44 * soco(t, M.revela, 0.16, 0.45), 0.07 * u), C([-10, 17, 38], [8, 8.4, -2], 40, 0.08 * u), C([56, 30, -2], [-2, 5, -2], 46 * soco(t, M.jantar, 0.08), 0.05 * u)][i];
+  const pov = [C([-13, 42, 72], [13, 3, -2], 46 * soco(t, M.revela, 0.16, 0.45), 0.07 * u), C([7, 16, 37], [20, 7, -2], 42, 0.08 * u), C([56, 30, -2], [-2, 5, -2], 46 * soco(t, M.jantar, 0.08), 0.05 * u)][i];
   return <Mundo pov={pov} noite={0.4} resp={0.5} area={60} alvo={[0, 4, -2]} longe={i === 1 ? [640, 4] : null}><Flocos fl={FL_E17} t={99} /><Jantar t={t} /></Mundo>;
 };
 
@@ -399,11 +401,11 @@ export const PLANO: Record<IdPlano, React.FC> = { p01: P01, p02: P02, p03: P03, 
 // ---------- capas ----------
 export const CenaCapa1: React.FC = () => <Macro0 tl={0.35} sujo capa />;
 export const CenaCapa2: React.FC = () => (
-  <Mundo pov={C([12.5, 9.5, 21], [0.4, 4.6, 3], 40)} vivo={0} area={34} alvo={[0, 0, 2]} longe={[640, 4]}>
-    <Sujeira /><Flocos fl={FL_E} t={99} />
-    <Floco p={[0.2, yT(0, 8) + 0.5, 8.2]} s={3.3} r={[0.1, 0.5, 0.05]} v={0} />
+  <Mundo pov={C([17, 12, 31], [0.4, 4.6, 2], 40)} vivo={0} area={40} alvo={[0, 0, 2]} longe={[600, 4]}>
+    <Flocos fl={FL_E} t={99} /><Flocos fl={FL_D} t={99} />
+    <Floco p={[0.2, 3.4, 8.4]} s={3.4} r={[0.1, 0.5, 0.05]} v={0} />
     <Acaro p={AC} fase={1.2} anda={0.6} masca={1} />
   </Mundo>
 );
-export const CenaCapa3: React.FC = () => <Mundo pov={C([-30, 50, 84], [6, 4, -2], 44)} vivo={0} area={60} alvo={[0, 4, -2]}><Flocos fl={FL_E17} t={99} /><Jantar t={0.4} /></Mundo>;
+export const CenaCapa3: React.FC = () => <Mundo pov={C([64, 38, -2], [0, 4, -2], 46)} vivo={0} area={60} alvo={[0, 4, -2]}><Flocos fl={FL_E17} t={99} /><Jantar t={0.4} /></Mundo>;
 export { MEL, G };

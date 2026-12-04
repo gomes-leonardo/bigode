@@ -88,8 +88,6 @@ export const Floco: React.FC<Tr & { v?: number; molhado?: number }> = ({ p, s = 
     {molhado > 0.02 ? <mesh geometry={gFloco(v)} material={mVerniz()} scale={1.04} position={[0, 0.03, 0]} renderOrder={2} /> : null}
   </group>
 );
-/** mancha de suor e óleo (mel translúcido) deitada numa superfície */
-export const ManchaMel: React.FC<{ p: Vec3; r?: Vec3; s?: Vec3 }> = ({ p, r, s = [1, 1, 1] }) => <mesh geometry={gFloco(1)} material={mat("bmanchaMel", () => new THREE.MeshStandardMaterial({ color: MEL, roughness: 0.1, transparent: true, opacity: 0.62, depthWrite: false }))} position={p} rotation={r} scale={s} renderOrder={2} />;
 /** gota de suor/óleo: mel translúcido com brilho */
 export const Gota: React.FC<{ p: Vec3; s?: number; a?: number }> = ({ p, s = 1, a = 0.66 }) => s < 0.02 ? null : (
   <group position={p} scale={[s, s * a, s]}>

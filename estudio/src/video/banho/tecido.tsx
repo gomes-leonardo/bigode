@@ -23,7 +23,7 @@ const U = { dip: { value: new THREE.Vector4(0, 0, 0, 1) }, onda: { value: new TH
 const GLSL = `uniform vec4 uDip; uniform vec4 uOnda; float desl(vec2 q){ vec2 d = q - uDip.xy; float w = q.x - uOnda.x - 6.0 * sin(q.y * 0.045); float zz = (q.y - uOnda.w) / 30.0; return -uDip.z * exp(-dot(d, d) / (uDip.w * uDip.w)) + uOnda.z * exp(-w * w / (uOnda.y * uOnda.y)) * exp(-zz * zz); }`;
 /** deslocamento vertical do lençol em (x, z) com os valores do quadro atual */
 export const desl = (x: number, z: number) => { const d = U.dip.value, o = U.onda.value, dx = x - d.x, dz = z - d.y, w = x - o.x - 6 * Math.sin(z * 0.045), zz = (z - o.w) / 30; return -d.z * Math.exp(-(dx * dx + dz * dz) / (d.w * d.w)) + o.z * Math.exp(-(w * w) / (o.y * o.y)) * Math.exp(-zz * zz); };
-const injeta = <T extends THREE.Material>(m: T, mancha = true): T => {
+export const injeta = <T extends THREE.Material>(m: T, mancha = true): T => {
   m.onBeforeCompile = (s) => {
     s.uniforms.uDip = U.dip; s.uniforms.uOnda = U.onda; s.uniforms.uMancha = U.mancha;
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${GLSL}\nvarying vec3 vLocal;`).replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.y += desl(position.xz); vLocal = transformed;");

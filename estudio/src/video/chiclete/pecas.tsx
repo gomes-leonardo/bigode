@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { NANQUIM as N } from "../../kit";
 import type { Vec3 } from "../../kit/Planeta3D";
 import { FONTE_NANQUIM } from "../../fontes";
-import { CenaM, G, Inst, Pc, Seg, bola, casca, cil, cx, liso, mat, pinta, type Pov } from "../mosca/base";
+import { CenaM, G, Inst, Pc, Seg, bola, casca, cascaI, cil, cx, liso, mat, pinta, type Pov } from "../mosca/base";
 import { c01, hash, mix } from "../papel/base";
 import { aro, sm, std, vidro } from "../pulmoes/base";
 
@@ -31,19 +31,26 @@ export const CenaC: React.FC<CenaCP> = ({ pov, t = 0, sol = SOL_C, area = 40, al
   </CenaM>
 );
 /** fumaça fina atrás do tubo: bolhas enormes quase transparentes derivando devagar */
+const texFumo = () => pinta("ch-fumoT", 128, 128, (g) => { const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, "rgba(255,255,255,1)"); rg.addColorStop(0.45, "rgba(255,255,255,0.45)"); rg.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); });
 export const Fumaca: React.FC<{ t: number; c?: Vec3; raio?: number; n?: number; s?: number }> = ({ t, c = [0, 0, -40], raio = 40, n = 14, s = 1 }) => (
-  <Inst g={bola(16)} m={mat("ch-fumo", () => new THREE.MeshBasicMaterial({ color: "#B08A62", transparent: true, opacity: 0.07, depthWrite: false }))} n={n} sombra={false} ordem={-5} f={(i, o) => { o.position.set(c[0] + (hash(i, 51) - 0.5) * 2 * raio + 3 * Math.sin(t * 0.5 + i), c[1] + (hash(i, 52) - 0.5) * 3 * raio + ((t * (1.5 + hash(i, 55) * 2)) % 8), c[2] - hash(i, 53) * raio * 0.6); o.scale.set(s * (6 + 12 * hash(i, 54)), s * (9 + 16 * hash(i, 56)), 2); }} />
+  <Inst g={G("ch-fumoG", () => new THREE.PlaneGeometry(2, 2))} m={mat("ch-fumo2", () => new THREE.MeshBasicMaterial({ color: "#C49A6C", map: texFumo(), transparent: true, opacity: 0.17, depthWrite: false }))} n={n} sombra={false} ordem={-5} f={(i, o) => { o.position.set(c[0] + (hash(i, 51) - 0.5) * 2 * raio + 3 * Math.sin(t * 0.5 + i), c[1] + (hash(i, 52) - 0.5) * 3 * raio + ((t * (1.5 + hash(i, 55) * 2)) % 8), c[2] - hash(i, 53) * raio * 0.6); o.scale.set(s * (8 + 14 * hash(i, 54)), s * (12 + 20 * hash(i, 56)), 1); }} />
 );
 
 // ---------- materiais de tecido ----------
-const texTec = () => pinta("ch-tec", 512, 512, (g, r) => {
+const texTec = () => pinta("ch-tec2", 512, 512, (g, r) => {
   g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 90; i++) { const x = r() * 512, w = 3 + r() * 14; g.fillStyle = r() > 0.45 ? `rgba(176,120,66,${0.08 + r() * 0.16})` : `rgba(255,250,236,${0.25 + r() * 0.35})`; g.fillRect(x, 0, w, 512); }
-  for (let i = 0; i < 500; i++) { const x = r() * 512, y = r() * 512, q = 1 + r() * 4; g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.5)" : "rgba(150,96,52,0.2)"; g.beginPath(); g.arc(x, y, q, 0, 6.283); g.fill(); }
-  for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(150,92,50,${0.2 + r() * 0.2})`; g.lineWidth = 1 + r() * 2; g.beginPath(); let x = r() * 512, y = r() * 512; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 50; y += 20 + r() * 40; g.lineTo(x, y); } g.stroke(); }
+  // manchas macias de mucosa (sem linha reta: nada que lembre madeira)
+  for (let i = 0; i < 70; i++) { const x = r() * 512, y = r() * 512, q = 30 + r() * 90, rg = g.createRadialGradient(x, y, 0, x, y, q), e = r() > 0.4; rg.addColorStop(0, e ? `rgba(188,134,78,${0.1 + r() * 0.12})` : `rgba(255,252,240,${0.3 + r() * 0.3})`); rg.addColorStop(1, e ? "rgba(188,134,78,0)" : "rgba(255,252,240,0)"); g.fillStyle = rg; for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { g.setTransform(1, 0, 0, 1, ox, oy); g.fillRect(x - q, y - q, 2 * q, 2 * q); } g.setTransform(1, 0, 0, 1, 0, 0); }
+  // pregas longitudinais onduladas: sombra larga e macia + fio de brilho ao lado
+  for (let i = 0; i < 7; i++) { const x0 = (i + 0.5) * (512 / 7) + (r() - 0.5) * 20, am = 8 + r() * 10, fa = r() * 6.28, nw = 1 + Math.floor(r() * 2); const linha = (dx: number) => { g.beginPath(); for (let y = -8; y <= 520; y += 8) { const x = x0 + dx + am * Math.sin((y / 512) * 6.283 * nw + fa); if (y < 0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); };
+    g.lineCap = "round"; g.strokeStyle = "rgba(170,112,60,0.07)"; g.lineWidth = 26; linha(0); g.strokeStyle = "rgba(160,104,56,0.1)"; g.lineWidth = 10; linha(0); g.strokeStyle = "rgba(255,253,244,0.55)"; g.lineWidth = 3; linha(11); }
+  // capilares finos, ramificados (ocre-escuro, nunca rosa)
+  for (let i = 0; i < 9; i++) { let x = r() * 512, y = r() * 512, a = r() * 6.28; g.strokeStyle = `rgba(146,88,44,${0.16 + r() * 0.14})`; g.lineWidth = 1.2 + r(); g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 9; k++) { a += (r() - 0.5) * 1.1; x += Math.cos(a) * 22; y += Math.sin(a) * 22; g.lineTo(x, y); } g.stroke(); }
+  // poros e brilhos de umidade
+  for (let i = 0; i < 380; i++) { const x = r() * 512, y = r() * 512, q = 0.8 + r() * 2.6; g.fillStyle = r() > 0.45 ? "rgba(255,255,255,0.55)" : "rgba(150,96,52,0.14)"; g.beginPath(); g.arc(x, y, q, 0, 6.283); g.fill(); }
 }, true);
 /** tecido úmido (bege/ocre, brilho de mucosa); `rep` repete a textura (em volta, ao longo) */
-export const mTec = (k = "a", c: string = TEC, rep: [number, number] = [2, 5], lado: THREE.Side = THREE.DoubleSide, rug = 0.3) => mat(`ch-tec${k}`, () => { const x = texTec().clone(); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(rep[0], rep[1]); x.needsUpdate = true; return new THREE.MeshStandardMaterial({ color: c, map: x, roughness: rug, side: lado }); });
+export const mTec = (k = "a", c: string = TEC, rep: [number, number] = [2, 5], lado: THREE.Side = THREE.DoubleSide, rug = 0.3) => mat(`ch-tec2${k}`, () => { const x = texTec().clone(); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(rep[0], rep[1]); x.needsUpdate = true; return new THREE.MeshPhysicalMaterial({ color: c, map: x, bumpMap: x, bumpScale: 0.6, roughness: rug, clearcoat: 0.7, clearcoatRoughness: 0.22, side: lado }); });
 /** face do corte: mucosa clara por dentro, músculo circular e músculo longitudinal por fora (camadas) */
 const texCorte = () => pinta("ch-corte", 128, 256, (g, r) => {
   const faixas: [number, number, string][] = [[0, 22, "#FBEFD2"], [22, 34, "#E2BC86"], [34, 82, "#C28B55"], [82, 90, "#EBD0A0"], [90, 128, "#A8743E"]];
@@ -89,7 +96,7 @@ export const Tubo: React.FC<TuboP> = ({ cv, r, n = 90, m = 28, esp = 0.5, corte 
   const a0 = corte ? Math.PI : 0, a1 = Math.PI * 2, rE: RaioF = (p, v, a) => r(p, v, a) + esp;
   const gi = useLoft(cv, n, m, r, a0, a1, B, v0, v1), ge = useLoft(cv, n, m, rE, a0, a1, B, v0, v1), f0 = useFita(cv, n, r, esp, Math.PI, B, v0, v1), f1 = useFita(cv, n, r, esp, 0, B, v0, v1);
   return (<group>
-    <mesh geometry={gi} material={mi ?? mTec()} receiveShadow renderOrder={1} />
+    <mesh geometry={gi} material={mi ?? mTec("tubo", TEC, [1, 10])} receiveShadow renderOrder={1} />
     {casco ? <mesh geometry={ge} material={mVidro()} renderOrder={3} /> : null}
     {casco ? <mesh geometry={ge} material={aroC()} renderOrder={4} /> : null}
     {corte ? <><mesh geometry={f0} material={mCorte(rep)} renderOrder={2} /><mesh geometry={f1} material={mCorte(rep)} renderOrder={2} /></> : null}
@@ -130,14 +137,14 @@ export const Garganta: React.FC<GargantaP> = ({ yg, fecha, aperto = 1, t = 0, ch
   const g = esoEm(yg), r = rEso(yg, aperto, 2.0, onda), mE = std("ch-epi", "#F0D6A6", 0.35), K = casca(0.07, "#4A2E16");
   return (<group>
     <Tubo cv={CV_ESO} r={r} n={150} m={30} esp={0.62} v1={v1} rep={14} />
-    <Tubo cv={CV_TRA} r={() => 2.0} n={40} m={24} esp={0.45} v1={v1 * 0.98} mi={mTec("tra", "#F3E2BE", [2, 8])} rep={14} />
+    <Tubo cv={CV_TRA} r={(p) => 2.0 - 0.2 * Math.abs(Math.cos(((p.y + 1.4) * Math.PI) / 1.75)) ** 8} n={230} m={24} esp={0.45} v1={v1 * 0.98} mi={mTec("tra", "#F3E2BE", [1, 8])} rep={14} />
     {/* anéis de cartilagem da traqueia (em C, por trás) */}
-    <Inst g={G("ch-anel", () => new THREE.TorusGeometry(2.28, 0.3, 10, 28, Math.PI))} m={std("ch-cart", "#FBF3DC", 0.45)} k={casca(0.05, "#4A2E16")} n={28} sombra={false} f={(i, o) => { o.position.set(2.9, -1.4 - i * 1.75, 0); o.rotation.set(-Math.PI / 2, 0, 0); }} />
+    <Inst g={G("ch-anel", () => new THREE.TorusGeometry(2.28, 0.3, 10, 28, Math.PI))} m={std("ch-cart", "#FBF3DC", 0.45)} k={cascaI(0.05, "#4A2E16")} n={28} sombra={false} f={(i, o) => { o.position.set(2.9, -1.4 - i * 1.75, 0); o.rotation.set(-Math.PI / 2, 0, 0); }} />
     {/* a tampinha (epiglote): folha presa na frente da entrada da traqueia; fecha = 1 → dobrada sobre a traqueia */}
     <group position={[4.9, 1.5, 0]} rotation={[0, 0, mix(0.2, 1.72, fecha)]}><Pc g={bola(28)} m={mE} k={K} p={[0, 2.25, 0]} s={[0.5, 2.35, 1.9]} /><Pc g={bola(16)} m={mE} k={K} p={[0, 0.1, 0]} s={[0.7, 0.7, 1.5]} /></group>
     {/* base da língua (na frente, em cima) e a coluna (atrás): dão profundidade ao corte */}
     <Pc g={bola(32)} m={mTec("lingua", "#DDB57E", [2, 2], THREE.FrontSide, 0.42)} k={K} p={[9.2, 8.6, -0.4]} s={[4.4, 7.4, 3.2]} sombra={false} />
-    <Inst g={cx(2.3, 2.1, 3)} m={mat("ch-vert", () => new THREE.MeshStandardMaterial({ color: "#F4E8CC", roughness: 0.6, transparent: true, opacity: 0.55 }))} k={casca(0.05, "#4A2E16")} n={30} sombra={false} f={(i, o) => { o.position.set(-7.2 + 0.25 * Math.sin(i * 0.5), 14 - i * 2.75, -1.2); o.rotation.set(0, 0, 0.04 * Math.sin(i)); }} />
+    <Inst g={cx(2.3, 2.1, 3)} m={mat("ch-vert", () => new THREE.MeshStandardMaterial({ color: "#F4E8CC", roughness: 0.6, transparent: true, opacity: 0.55 }))} k={cascaI(0.05, "#4A2E16")} n={30} sombra={false} f={(i, o) => { o.position.set(-7.2 + 0.25 * Math.sin(i * 0.5), 14 - i * 2.75, -1.2); o.rotation.set(0, 0, 0.04 * Math.sin(i)); }} />
     {chiclete ? <Chiclete p={[g[0], g[1], 0.15]} s={[1.72, 1.9, 1.72]} r={[0.25 * Math.sin(t * 2.2) + giro, giro * 0.6 + 0.3, -0.25 + 0.2 * Math.sin(t * 3.1)]} /> : null}
     {chiclete && saliva ? <Saliva fios={[[[g[0] - 0.9, g[1] + 1.2, 0.5], [g[0] - 1.25 + 0.2 * Math.sin(t * 5), g[1] + 4.6, 0.1]], [[g[0] + 0.7, g[1] + 1.3, 0.6], [g[0] + 1.0, g[1] + 5.4, 0.2]], [[g[0], g[1] + 1.5, 0.9], [g[0] - 0.2, g[1] + 6.4, 0.3]], [[g[0] + 1.2, g[1] + 0.7, 0.4], [g[0] + 1.45, g[1] + 3.6, 0]]]} /> : null}
   </group>);
@@ -153,10 +160,10 @@ export const SetaAr: React.FC<{ a: Vec3; b: Vec3; x?: number; r?: number }> = ({
 
 // ---------- o corpo: silhueta transparente de lado, sem rosto, com o trato dentro ----------
 type Ch = [number, number, number, number];
-const SEC: Ch[] = [[76, 1, 0.4, 0.4], [73.5, 1, 5.2, 4.8], [67, 1.3, 8.7, 7.5], [60.5, 1.6, 8.3, 7.1], [55, 1.4, 6.0, 5.6], [51, 0.4, 4.5, 4.6], [47.5, 0, 5.0, 6.0], [43, 0, 8.0, 15.5], [36, 0.5, 10.5, 17.5], [20, 1, 11.4, 16], [0, 1.6, 10.8, 14.4], [-14, 1.6, 11.3, 15], [-30, 0.5, 11, 16.6], [-44, 0, 10, 16], [-56, 0, 8.6, 15]];
-const secEm = (y: number): [number, number, number] => { for (let i = 0; i < SEC.length - 1; i++) { const a = SEC[i], b = SEC[i + 1]; if (y >= b[0]) { const k = sm(a[0], b[0], y); return [mix(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k)]; } } const u = SEC[SEC.length - 1]; return [u[1], u[2], u[3]]; };
-const geoCorpo = () => G("ch-corpo", () => { const NU = 56, NV = 130, pos: number[] = [], idx: number[] = [];
-  for (let j = 0; j <= NV; j++) { const y = mix(76, -56, j / NV), [c, dx, dz] = secEm(y); for (let i = 0; i <= NU; i++) { const a = (i / NU) * Math.PI * 2, cs = Math.cos(a), sn = Math.sin(a), e = y < 46 ? 2.6 : 2; pos.push(c + Math.sign(cs) * Math.abs(cs) ** (2 / e) * dx, y, Math.sign(sn) * Math.abs(sn) ** (2 / e) * dz); if (j < NV && i < NU) { const p = j * (NU + 1) + i, q = p + NU + 1; idx.push(p, q, p + 1, p + 1, q, q + 1); } } }
+const SEC: Ch[] = [[76, 1, 0.4, 0.4], [73.5, 1, 5.2, 4.8], [67, 1.3, 8.7, 7.5], [60.5, 1.6, 8.3, 7.1], [55, 1.4, 6.0, 5.6], [51, 0.4, 4.5, 4.6], [47.5, 0, 5.0, 6.0], [43, 0, 8.0, 15.5], [36, 0.5, 10.5, 17.5], [20, 1, 11.4, 16], [0, 1.6, 10.8, 14.4], [-14, 1.6, 11.3, 15], [-30, 0.5, 11, 16.6], [-44, -0.6, 10.6, 16], [-56, 0, 9, 15], [-72, 0.6, 7.8, 13.5], [-104, 0.8, 6, 11.5]];
+const SEC_C: Ch[] = [[79, 1, 0.4, 0.4], [76, 1, 7.2, 6.6], [68, 1.5, 11.4, 9.8], [59.5, 1.7, 10.8, 9.2], [53.5, 1.4, 7.2, 6.8], [50, 0.4, 4.8, 5], [47.5, 0, 5.2, 6.2], [43, 0, 7.6, 13.5], [36, 0.5, 10.2, 15.5], [20, 1.2, 11.6, 15], [0, 2.2, 12, 14.4], [-14, 2.2, 12, 15], [-30, 0.5, 11, 15.6], [-44, -0.6, 10.2, 15], [-56, 0, 9, 14], [-72, 0.6, 8, 13], [-104, 0.8, 6.4, 11.5]];
+const geoCorpo = (cr = false) => G(cr ? "ch-corpoC" : "ch-corpo", () => { const SECS = cr ? SEC_C : SEC, secEm = (y: number): [number, number, number] => { for (let i = 0; i < SECS.length - 1; i++) { const a = SECS[i], b = SECS[i + 1]; if (y >= b[0]) { const k = sm(a[0], b[0], y); return [mix(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k)]; } } const u = SECS[SECS.length - 1]; return [u[1], u[2], u[3]]; }; const NU = 56, NV = 130, pos: number[] = [], idx: number[] = [];
+  for (let j = 0; j <= NV; j++) { const y = mix(cr ? 79 : 76, -104, j / NV), [c, dx, dz] = secEm(y); for (let i = 0; i <= NU; i++) { const a = (i / NU) * Math.PI * 2, cs = Math.cos(a), sn = Math.sin(a), e = y < 46 ? 2.6 : 2; pos.push(c + Math.sign(cs) * Math.abs(cs) ** (2 / e) * dx, y, Math.sign(sn) * Math.abs(sn) ** (2 / e) * dz); if (j < NV && i < NU) { const p = j * (NU + 1) + i, q = p + NU + 1; idx.push(p, q, p + 1, p + 1, q, q + 1); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; });
 /** o caminho inteiro: boca → faringe → esôfago → estômago → delgado (zigue-zague) → grosso (moldura) → saída */
 export const TRATO = curva("trato", [[8.6, 59, 0], [4, 58.4, 0], [0.8, 55, 0], [-0.8, 47, 0], [-1.4, 30, 0], [-1, 14, 0], [1, 8.5, 0], [4.6, 5, 0], [5.6, -0.5, 0], [3.2, -4.6, 0], [0, -7.5, 0], [-1.4, -12, 0], [1, -16.5, 1.5], [6.8, -18.5, 1.5], [0, -21, 1.5], [6.8, -23.5, 1.5], [0, -26, 1.5], [6.6, -28.5, 1.5], [9.6, -31.5, 0], [10, -22, -1], [9, -13.5, -1.5], [2, -12.5, -2.5], [-4.6, -14.5, -1.5], [-5, -30, -1], [-4.4, -42, 0], [-5.6, -52, 0]], 0.5);
@@ -167,14 +174,14 @@ const geoTrato = () => G("ch-tratoG", () => new THREE.TubeGeometry(TRATO, 520, 1
 export type CorpoP = { u?: number; t?: number; linha?: number; metro?: number; vidroA?: number; ponto?: number; crianca?: boolean };
 /** silhueta lateral (sem rosto) + trato; `u` = onde está o chiclete (ponto rosa); `linha` = quanto do caminho tracejado rosa já se desenhou */
 export const Corpo: React.FC<CorpoP> = ({ u = -1, t = 0, linha = 0, metro = 0, vidroA = 0.07, ponto = 1.7, crianca = false }) => {
-  const g = u >= 0 ? tratoEm(u) : null, e = crianca ? ([1.12, 1, 1.12] as Vec3) : ([1, 1, 1] as Vec3);
+  const g = u >= 0 ? tratoEm(u) : null;
   return (<group>
-    <group scale={e}><mesh geometry={geoCorpo()} material={vidro(`ch-corpo${vidroA}`, "#F1DDB8", vidroA, 0.55, 1.8, THREE.DoubleSide)} renderOrder={8} /><mesh geometry={geoCorpo()} material={aroC(2.4, 0.95)} renderOrder={9} /></group>
+    <group><mesh geometry={geoCorpo(crianca)} material={vidro(`ch-corpo${vidroA}`, "#F1DDB8", vidroA, 0.55, 1.8, THREE.DoubleSide)} renderOrder={8} /><mesh geometry={geoCorpo(crianca)} material={aroC(2.4, 0.95)} renderOrder={9} /></group>
     <mesh geometry={geoTrato()} material={metro > 0.5 ? std("ch-trilho", "#F3E3BE", 0.5) : mat("ch-tratoM", () => new THREE.MeshStandardMaterial({ color: TEC, roughness: 0.4, transparent: true, opacity: 0.82 }))} renderOrder={2} />
     {metro > 0.5 ? null : <mesh geometry={geoTrato()} material={casca(0.16, "#4A2E16")} />}
     {/* o estômago: bolsa em J */}
     <Pc g={bola(28)} m={mat("ch-estoW", () => new THREE.MeshStandardMaterial({ color: "#E6C48C", roughness: 0.4, transparent: true, opacity: metro > 0.5 ? 0.35 : 0.85 }))} k={casca(0.14, "#4A2E16")} p={[4.6, 1.4, 0]} r={[0, 0, 0.5]} s={[4.4, 6.6, 3.6]} sombra={false} ordem={3} />
-    {linha > 0 ? <Inst g={G("ch-traco", () => new THREE.CapsuleGeometry(0.42, 1.3, 4, 10))} m={mat("ch-tracoM", () => new THREE.MeshBasicMaterial({ color: ROSA }))} n={74} sombra={false} ordem={12} f={(i, o) => { const v = U.garganta + (1 - U.garganta) * (i / 73); if (i / 73 > linha) { o.scale.setScalar(0); return; } const p = TRATO.getPointAt(v), d = TRATO.getTangentAt(v); o.position.set(p.x, p.y, p.z + 4.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); }} /> : null}
+    {linha > 0 ? <Inst g={G("ch-traco", () => new THREE.CapsuleGeometry(0.42, 1.3, 4, 10))} m={mat("ch-tracoM", () => new THREE.MeshBasicMaterial({ color: ROSA }))} n={74} sombra={false} ordem={12} f={(i, o) => { const v = U.garganta + (1 - U.garganta) * (i / 73); if (i / 73 > linha) { o.scale.setScalar(0); return; } const p = TRATO.getPointAt(v), d = TRATO.getTangentAt(v); o.position.set(p.x, p.y, p.z + 1.8); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); }} /> : null}
     {g ? <Chiclete p={[g[0], g[1], g[2] + (metro > 0.5 ? 0 : 0.4)]} s={ponto} halo={1 + 0.3 * Math.sin(t * 6)} r={[0, t * 1.2, 0.3]} tinta={0.06} /> : null}
   </group>);
 };
@@ -201,7 +208,7 @@ export const Estomago: React.FC<EstomagoP> = ({ t, nivel = -4, amassa = 0, bolha
 export const Iris: React.FC<{ p: Vec3; r?: Vec3; raio?: number; abre: number; n?: number; lado?: number }> = ({ p, r = [0, 0, 0], raio = 3, abre, n = 7, lado = 1 }) => (
   <group position={p} rotation={r}>
     <Pc g={G("ch-irisA", () => new THREE.TorusGeometry(1, 0.2, 14, 44))} m={std("ch-iris", "#D9AE74", 0.4)} k={casca(0.035, "#4A2E16")} s={raio} sombra={false} />
-    {Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return (<group key={i} rotation={[0, 0, a]}><group position={[raio * 0.98, 0, 0]} rotation={[0, 1.25 * abre * lado, 0]}><Pc g={G(`ch-petala${n}`, () => { const s = new THREE.Shape(), h = Math.tan(Math.PI / n) * 1.12; s.moveTo(0, -h); s.quadraticCurveTo(-0.6, -h * 0.5, -1.04, 0); s.quadraticCurveTo(-0.6, h * 0.5, 0, h); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2 }); })} m={mTec("pet", "#E4BD86", [1, 1], THREE.DoubleSide, 0.4)} k={casca(0.02, "#4A2E16")} s={raio} sombra={false} /></group></group>); })}
+    {Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return (<group key={i} rotation={[0, 0, a]}><group position={[raio * 0.98, 0, 0]} rotation={[0, 1.25 * abre * lado, 0]}><Pc g={G(`ch-petala${n}`, () => { const s = new THREE.Shape(), h = Math.tan(Math.PI / n) * 1.12; s.moveTo(0, -h); s.quadraticCurveTo(-0.6, -h * 0.5, -1.04, 0); s.quadraticCurveTo(-0.6, h * 0.5, 0, h); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2 }); })} m={mat("ch-petM", () => new THREE.MeshPhysicalMaterial({ color: "#E6BE86", roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.25, side: THREE.DoubleSide }))} k={casca(0.02, "#4A2E16")} s={raio} sombra={false} /></group></group>); })}
     <mesh geometry={G("ch-irisF", () => new THREE.CircleGeometry(1, 40))} material={liso("#170D07")} scale={raio * 0.98} position={[0, 0, -0.5]} />
   </group>
 );
@@ -217,7 +224,7 @@ export const Tunel: React.FC<{ t: number; onda?: number; graos?: number; vg?: nu
     <mesh geometry={g} material={mTec("int", "#E7C28A", [10, 24], THREE.DoubleSide, 0.38)} renderOrder={0} />
     {/* vilosidades: dedinhos de tecido na parede */}
     <Inst g={G("ch-vilo", () => new THREE.CapsuleGeometry(0.14, 0.55, 3, 8))} m={std("ch-viloM", "#F3D9A8", 0.4)} n={1500} sombra={false} f={(i, o) => { const v = mix(v0, v1, hash(i, 1)), a = hash(i, 2) * 6.283; CV_INT.getPointAt(v, v3); CV_INT.getTangentAt(v, tg); const nx = tg.z, nz = -tg.x, R = R_INT * (1 - 0.13 * Math.abs(Math.sin(v * 120)) ** 3) - 0.3; o.position.set(v3.x + nx * Math.cos(a) * R, v3.y + Math.sin(a) * R, v3.z + nz * Math.cos(a) * R); o.lookAt(v3.x, v3.y, v3.z); o.rotateX(Math.PI / 2); o.rotateZ(0.25 * Math.sin(t * 3 + i)); o.scale.setScalar(0.8 + 0.9 * hash(i, 3)); }} />
-    {graos > 0 ? <Inst g={bola(10)} m={std("ch-grao", "#C9A66B", 0.7)} k={casca(0.05, "#4A2E16")} n={26} f={(i, o) => { if (i / 26 > graos) { o.scale.setScalar(0); return; } const v = vg + (hash(i, 7) - 0.5) * 0.12, a = hash(i, 8) * 6.283, R = 0.6 + 2.2 * hash(i, 9); CV_INT.getPointAt(c01(v), v3); CV_INT.getTangentAt(c01(v), tg); o.position.set(v3.x + tg.z * Math.cos(a + t * 0.6) * R, v3.y + Math.sin(a + t * 0.6) * R - 0.6, v3.z - tg.x * Math.cos(a + t * 0.6) * R); o.rotation.set(t * (1 + hash(i, 10)), i, t * 0.7); o.scale.set(0.5 + 0.5 * hash(i, 11), 0.35 + 0.3 * hash(i, 12), 0.45 + 0.4 * hash(i, 13)); }} /> : null}
+    {graos > 0 ? <Inst g={G("ch-graoG", () => { const g = new THREE.SphereGeometry(1, 20, 14), q = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), n = 1 + 0.12 * Math.sin(x * 5 + y * 3) * Math.sin(z * 4 + 1); q.setXYZ(i, x * n, y * n, z * n); } g.computeVertexNormals(); return g; })} m={std("ch-grao2", "#BE9052", 0.6)} k={cascaI(0.035, "#4A2E16")} n={30} f={(i, o) => { if (i / 30 > graos) { o.scale.setScalar(0); return; } const v = vg - 0.012 + hash(i, 7) * 0.085, a = hash(i, 8) * 6.283 + t * 0.5 * (hash(i, 14) - 0.5), R = 1.7 + 1.5 * hash(i, 9); CV_INT.getPointAt(c01(v), v3); CV_INT.getTangentAt(c01(v), tg); o.position.set(v3.x + tg.z * Math.cos(a) * R, v3.y - 0.9 + Math.sin(a) * R * 0.8 + 0.12 * Math.sin(t * 4 + i), v3.z - tg.x * Math.cos(a) * R); o.rotation.set(t * (1 + hash(i, 10)), i, t * 0.7); o.scale.set(0.3 + 0.3 * hash(i, 11), 0.22 + 0.2 * hash(i, 12), 0.28 + 0.26 * hash(i, 13)); }} /> : null}
   </group>);
 };
 /** casca de milho: película amarelo-pálido, inteira */
@@ -236,7 +243,9 @@ export const Pao: React.FC<{ p?: Vec3; s?: number; k?: number; t?: number }> = (
 );
 
 // ---------- L07–L08: borracha, tesourinhas, cristais, sabor ----------
-const geoFios = () => G("ch-fios", () => Array.from({ length: 22 }, (_, i) => { const pts = Array.from({ length: 9 }, (_, k) => new THREE.Vector3((hash(i, k * 3 + 1) - 0.5) * 16, (hash(i, k * 3 + 2) - 0.5) * 22, (hash(i, k * 3 + 3) - 0.5) * 9)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.6), 120, 0.42 + 0.2 * hash(i, 77), 10, false); }) as unknown as THREE.BufferGeometry) as unknown as THREE.TubeGeometry[];
+const geoFios = () => G("ch-fios2", () => Array.from({ length: 26 }, (_, i) => { const pts: THREE.Vector3[] = []; let x = (hash(i, 1) - 0.5) * 13, y = (hash(i, 2) - 0.5) * 20, z = (hash(i, 3) - 0.5) * 7, a = hash(i, 4) * 6.283, e = (hash(i, 5) - 0.5) * 1.2;
+  for (let k = 0; k < 16; k++) { pts.push(new THREE.Vector3(x, y, z)); a += (hash(i, 10 + k) - 0.5) * 2.4; e += (hash(i, 40 + k) - 0.5) * 1.2; e *= 0.8; x += Math.cos(a) * Math.cos(e) * 2.5; y += Math.sin(a) * Math.cos(e) * 2.5; z += Math.sin(e) * 2.5; x *= 0.94; y *= 0.96; z *= 0.9; }
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.5), 150, 0.46 + 0.16 * hash(i, 77), 12, false); }) as unknown as THREE.BufferGeometry) as unknown as THREE.TubeGeometry[];
 /** macro do núcleo: fios longos de borracha sintética, emaranhados como macarrão */
 export const Fios: React.FC<{ t: number }> = ({ t }) => (<group rotation={[0.1 * Math.sin(t * 0.8), t * 0.25, 0.05 * Math.sin(t)]}>{geoFios().map((g, i) => <Pc key={i} g={g} m={mRosa(0, [ROSA, ROSA_L, "#FF7FB3", ROSA_S][i % 4])} k={casca(0.07, "#5E1438")} p={[0, 0.4 * Math.sin(t * 1.3 + i), 0]} sombra={i % 2 === 0} />)}</group>);
 const CV_RETA = new THREE.LineCurve3(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(1, 0, 0));
@@ -256,7 +265,7 @@ export const Tesoura: React.FC<{ p: Vec3; r?: Vec3; abre: number; s?: number }> 
     <Pc g={bola(10)} m={std("ch-pino", "#D9B880", 0.4)} s={0.16} p={[0, 0, 0.14]} sombra={false} /></group>); };
 /** cristais brancos de açúcar que se soltam do ponto c e se desfazem (k 0..1) */
 export const Cristais: React.FC<{ c: Vec3; k: number; t: number; n?: number; r?: number }> = ({ c, k, t, n = 30, r = 1 }) => (
-  <Inst g={cx(1, 1, 1)} m={mat("ch-cristal", () => new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.15, emissive: new THREE.Color("#FFF6E0"), emissiveIntensity: 0.35, transparent: true, opacity: 0.9 }))} k={casca(0.04, "#8A6A4C")} n={n} sombra={false} ordem={6} f={(i, o) => { const u = c01(k * 1.6 - hash(i, 31) * 0.6); if (u <= 0) { const a = hash(i, 32) * 6.283, b = Math.acos(2 * hash(i, 33) - 1); o.position.set(c[0] + r * 1.1 * Math.sin(b) * Math.cos(a), c[1] + r * 0.8 * Math.cos(b), c[2] + r * Math.sin(b) * Math.sin(a)); o.scale.setScalar(0.2); o.rotation.set(i, i * 2, 0); return; }
+  <Inst g={cx(1, 1, 1)} m={mat("ch-cristal", () => new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.15, emissive: new THREE.Color("#FFF6E0"), emissiveIntensity: 0.35, transparent: true, opacity: 0.9 }))} k={cascaI(0.04, "#8A6A4C")} n={n} sombra={false} ordem={6} f={(i, o) => { const u = c01(k * 1.6 - hash(i, 31) * 0.6); if (u <= 0) { const a = hash(i, 32) * 6.283, b = Math.acos(2 * hash(i, 33) - 1); o.position.set(c[0] + r * 1.1 * Math.sin(b) * Math.cos(a), c[1] + r * 0.8 * Math.cos(b), c[2] + r * Math.sin(b) * Math.sin(a)); o.scale.setScalar(0.2); o.rotation.set(i, i * 2, 0); return; }
     const a = hash(i, 32) * 6.283, b = Math.acos(2 * hash(i, 33) - 1), d = r * (1.1 + 3.4 * u); o.position.set(c[0] + d * Math.sin(b) * Math.cos(a), c[1] + d * 0.7 * Math.cos(b) - 0.8 * u * u, c[2] + d * Math.sin(b) * Math.sin(a)); o.rotation.set(t * 2 + i, i * 2 + t, t); o.scale.setScalar(0.24 * (1 - u) ** 0.8); }} />
 );
 /** fiapos de sabor: fumaça branca fina que sobe e some */
@@ -306,8 +315,8 @@ export const Vaso: React.FC<{ t: number; gira?: number; children?: React.ReactNo
 // ---------- alerta coral (só L15–L17) ----------
 export const Alerta: React.FC<{ p?: Vec3; s?: number; r?: Vec3 }> = ({ p = [0, 0, 0], s = 1, r = [0, 0, 0] }) => (
   <group position={p} rotation={r} scale={s}>
-    <Pc g={G("ch-tri", () => { const sh = new THREE.Shape(), R = 6, q = (a: number): [number, number] => [R * Math.cos(a), R * Math.sin(a)], A = [Math.PI / 2, Math.PI / 2 + 2.094, Math.PI / 2 + 4.189].map(q); sh.moveTo((A[0][0] + A[1][0]) / 2, (A[0][1] + A[1][1]) / 2); [1, 2, 0].forEach((i) => { const n = A[(i + 1) % 3]; sh.quadraticCurveTo(A[i][0], A[i][1], (A[i][0] + n[0]) / 2, (A[i][1] + n[1]) / 2); }); const g = new THREE.ExtrudeGeometry(sh, { depth: 1.2, bevelEnabled: true, bevelSize: 0.3, bevelThickness: 0.3, bevelSegments: 3 }); g.translate(0, 0, -0.6); return g; })} m={mat("ch-coral", () => new THREE.MeshStandardMaterial({ color: CORAL, roughness: 0.35, emissive: new THREE.Color(CORAL_S), emissiveIntensity: 0.35 }))} k={casca(0.22, "#2B1D14")} />
-    <Pc g={cx(1.1, 3.6, 0.5)} m={std("ch-excl", "#2B1D14", 0.5)} p={[0, 0.4, 1.0]} sombra={false} /><Pc g={bola(14)} m={std("ch-excl", "#2B1D14", 0.5)} p={[0, -2.3, 1.0]} s={0.68} sombra={false} />
+    <Pc g={G("ch-tri", () => { const sh = new THREE.Shape(), R = 6.6, A = [Math.PI / 2, Math.PI / 2 + 2.094, Math.PI / 2 + 4.189].map((a): [number, number] => [R * Math.cos(a), R * Math.sin(a) - 0.8]), em = (i: number, j: number, k: number): [number, number] => [A[i][0] + (A[j][0] - A[i][0]) * k, A[i][1] + (A[j][1] - A[i][1]) * k]; const p0 = em(0, 1, 0.14); sh.moveTo(p0[0], p0[1]); [1, 2, 0].forEach((i) => { const ant = (i + 2) % 3, prox = (i + 1) % 3, e = em(i, ant, 0.14), f = em(i, prox, 0.14); sh.lineTo(e[0], e[1]); sh.quadraticCurveTo(A[i][0], A[i][1], f[0], f[1]); }); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 1.2, bevelEnabled: true, bevelSize: 0.3, bevelThickness: 0.3, bevelSegments: 3 }); g.translate(0, 0, -0.6); return g; })} m={mat("ch-coral", () => new THREE.MeshStandardMaterial({ color: CORAL, roughness: 0.35, emissive: new THREE.Color(CORAL_S), emissiveIntensity: 0.35 }))} k={casca(0.22, "#2B1D14")} />
+    <Pc g={cx(1.15, 3.7, 0.5)} m={std("ch-excl", "#2B1D14", 0.5)} p={[0, 0.5, 1.0]} sombra={false} /><Pc g={bola(14)} m={std("ch-excl", "#2B1D14", 0.5)} p={[0, -2.5, 1.0]} s={0.7} sombra={false} />
   </group>
 );
 

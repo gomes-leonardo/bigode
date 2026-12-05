@@ -19,7 +19,7 @@ const Carimbo: React.FC<{ x: number; y: number; texto: string; cor: string; tam:
   <div style={{ ...TXT, left: x, top: y, fontSize: tam, color: cor, padding: `${Math.round(tam * 0.14)}px ${Math.round(tam * 0.3)}px`, border: `${Math.round(tam * 0.085)}px solid ${cor}`, borderRadius: Math.round(tam * 0.12), backgroundColor: "rgba(249,242,224,0.9)", transform: `translate(-50%, -50%) rotate(${rot}deg) scale(${mix(2.3, 1, c01(k)) * (1 + 0.1 * bate)})`, opacity: c01(k * 4), boxShadow: "0 8px 0 rgba(20,12,6,0.4)", letterSpacing: "0.02em" }}>{texto}</div>
 );
 const Divisor: React.FC = () => <div style={{ position: "absolute", left: 496, top: 600, width: 8, height: 640, borderRadius: 4, backgroundColor: N.papelL, opacity: 0.9, boxShadow: "0 0 0 3px rgba(43,29,20,0.6)" }} />;
-const XIS: React.FC<{ x: number; y: number; k: number; tam?: number }> = ({ x, y, k, tam = 150 }) => k <= 0.01 ? null : (<>{[-1, 1].map((l) => <div key={l} style={{ position: "absolute", left: x - tam / 2, top: y - 13, width: tam, height: 26, borderRadius: 8, backgroundColor: N.tinta, border: `4px solid ${N.papelL}`, boxSizing: "border-box", transform: `rotate(${l * 45}deg) scale(${mix(2, 1, c01(k))})`, opacity: c01(k * 3) }} />)}</>);
+const XIS: React.FC<{ x: number; y: number; k: number; tam?: number }> = ({ x, y, k, tam = 150 }) => k <= 0.01 ? null : (<>{[-1, 1].map((l) => <div key={l} style={{ position: "absolute", left: x - tam / 2, top: y - Math.round(tam * 0.055), width: tam, height: Math.round(tam * 0.11), borderRadius: 10, backgroundColor: N.tinta, border: `4px solid ${N.papelL}`, boxSizing: "border-box", transform: `rotate(${l * 45}deg) scale(${mix(2, 1, c01(k))})`, opacity: c01(k * 3) }} />)}</>);
 const rotY = (p: Vec3, a: number): Vec3 => [p[0] * Math.cos(a) + p[2] * Math.sin(a), p[1], -p[0] * Math.sin(a) + p[2] * Math.cos(a)];
 
 // ================= FRAME 0 (e o fim do loop): corte sagital, o chiclete já escorregando, a epiglote acabando de dobrar =================
@@ -32,7 +32,7 @@ export const Zero: React.FC<{ tl: number; t?: number; perto?: boolean; largo?: b
 
 // ---------- o corpo nos planos largos: 3/4 de lado, sem rosto ----------
 const BY = -0.42;
-const corpoPov = (cy: number, ext: number, dx = 0, rol = 0): Pov => { const D = ext * 3.798; return olha([dx + 10 + (ext * 40) / 1920, cy + ext * 0.02, D], [dx + (ext * 40) / 1920, cy, 0], 30, rol); };
+const corpoPov = (cy: number, ext: number, dx = 0, rol = 0): Pov => { const D = ext * 2.4; return olha([dx + 10 + (ext * 40) / 1920, cy + ext * 0.02, D], [dx + (ext * 40) / 1920, cy, 0], 30, rol); };
 const CenaCorpo: React.FC<{ pov: Pov; t: number; sobre?: React.ReactNode; children?: React.ReactNode } & React.ComponentProps<typeof Corpo>> = ({ pov, t, sobre, children, ...c }) => (
   <CenaC t={t} pov={pov} area={90} alvo={[0, 10, 0]} sobre={sobre}><Fumaca t={t} c={[0, 20, -60]} raio={90} s={3} /><group rotation={[0, BY, 0]}><Corpo t={t} {...c} />{children}</group></CenaC>
 );
@@ -105,10 +105,10 @@ export const P05: React.FC = () => {
 export const P06: React.FC = () => {
   const t = useT(), s = sub(6, t), kp = u01(t, S(6, 1), S(6, 2) - 0.08), gP: Vec3 = [-3.3, NIV + 0.35 + 0.2 * Math.sin(t * 2.2), 0], gC = boia(t, 3.3);
   const cena = (pov: Pov, sobre?: React.ReactNode) => (<CenaC t={t} pov={pov} area={30} amb={0.78} sobre={sobre}><Estomago t={t} nivel={NIV} amassa={0.3}><Pao p={gP} s={1.35} k={kp} t={t} /><Chiclete p={gC} s={1.5} r={giroB(t)} /></Estomago></CenaC>);
-  if (s.i === 0) return cena(cam([0.4, -0.8, 17], [0.4, -1.2, 15.5], [0.4, -3.3, 0], [0.4, -3.4, 0], s.u, 50), <Divisor />);
+  if (s.i === 0) return cena(cam([0.35, -0.6, 17], [0.35, -1, 16], [0.35, -3.1, 0], [0.35, -3.2, 0], s.u, 70), <Divisor />);
   if (s.i === 1) return cena(cam([-2.5, -1.4, 10], [-3, -1.8, 8.5], [-3.1, -3.5, 0], [-3.1, -3.6, 0], s.u, 50));
   if (s.i === 2) return cena(cam([5.5, -1.2, 10], [4.8, -1.6, 8.6], [3.5, -3.4, 0], [3.5, -3.5, 0], s.u, 48));
-  if (s.i === 3) { const pov = cam([2, -1.4, 12.5], [2.2, -1.6, 11.8], [1.5, -3.2, 0], [1.5, -3.3, 0], s.u, 50), kx = u01(t, M.nao6, M.nao6 + 0.1); return cena(pov, <><Etq x={290} y={840} texto="DIGERIR" tam={66} k={u01(t, s.a + 0.02, s.a + 0.12)} /><XIS x={290} y={840} k={kx} tam={300} /></>); }
+  if (s.i === 3) { const pov = cam([2, -1.4, 12.5], [2.2, -1.6, 11.8], [1.5, -3.2, 0], [1.5, -3.3, 0], s.u, 50), kx = u01(t, M.nao6, M.nao6 + 0.1); return cena(pov, <><Etq x={300} y={800} texto="DIGERIR" tam={84} k={u01(t, s.a + 0.02, s.a + 0.12)} /><XIS x={300} y={800} k={kx} tam={360} /></>); }
   const z = pulso(t, M.chiclete6, 0.4);
   return cena(olha([4.4, -1.8, 8.2 - 1.6 * s.u - 1.2 * z], [3.4, -3.5, 0], 46));
 };
@@ -126,7 +126,7 @@ export const P07: React.FC = () => {
     <CenaC t={t} pov={olha([3, 1, 30], [0.5, 0, 0], 38)} area={16}><Fumaca t={t} c={[0, 0, -26]} /><group rotation={[0, 0, 1.25]}><Elastico L={L} t={t} /></group></CenaC>); }
   if (s.i === 3) { const f = (em: number) => 1 - c01(mola(t, em - 0.18, 0.25)), d = (em: number) => SAI(u01(t, em + 0.02, em + 0.5)), d1 = d(M.estomago7), d2 = d(M.nao7); return (
     <CenaC t={t} pov={cam([2.5, 0.8, 22], [2, 0.6, 20], [0.5, 0, 0], [0.5, 0, 0], s.u, 38)} area={16}><Fumaca t={t} c={[0, 0, -26]} /><group rotation={[0, 0, 1.25]}><Elastico L={4.6} t={t} /></group>
-      <Tesoura p={[-3.3 - 2.6 * d1, 1.6 + 2.8 * d1, 0.6]} r={[0, 0, -1.9 - 1.5 * d1]} abre={f(M.estomago7)} s={1.15} /><Tesoura p={[3.3 + 2.6 * d2, -1.3 - 2.8 * d2, 0.6]} r={[0, 0, 1.3 + 1.5 * d2]} abre={f(M.nao7)} s={1.15} /></CenaC>); }
+      <Tesoura p={[-2.5 - 1.3 * d1, 1.9 + 2.2 * d1, 0.6]} r={[0, 0, -1.9 - 1.3 * d1]} abre={f(M.estomago7)} s={1.2} /><Tesoura p={[2.9 + 1.1 * d2, -1.5 - 2.2 * d2, 0.6]} r={[0, 0, 1.3 + 1.3 * d2]} abre={f(M.nao7)} s={1.2} /></CenaC>); }
   const g = boia(t);
   return (<CenaC t={t} pov={cam([3.5, -1.2, 11], [3, -1.5, 9.8], [0, -3.2, 0], [0, -3.4, 0], s.u, 50)} area={30} amb={0.78}><Estomago t={t} nivel={NIV} amassa={0.3}><Chiclete p={g} s={1.5} r={giroB(t)} />
     {[0, 1, 2].map((i) => <Tesoura key={i} p={[g[0] + [-3.6, 3.4, 0.6][i] * (1 + 0.5 * s.u), NIV + 2.2 + [0.4, 1, 2.6][i] + s.u, [1, 0.4, -2][i]]} r={[0.3, i, [2.2, -2, 0.4][i] + s.u * (i - 1)]} abre={0.6 + 0.4 * Math.sin(t * 9 + i)} s={0.75} />)}</Estomago></CenaC>);
@@ -151,8 +151,9 @@ export const P09: React.FC = () => {
   if (s.i === 2) { const gx = mix(12, 23.5, s.u * s.u * 0.6 + 0.4 * s.u); return (
     <CenaC t={t} pov={cam([6, 0.4, 5], [10, -0.2, 3.6], PIL, PIL, s.u, 56)} area={30} amb={0.78}><Estomago t={t} nivel={NIV - 1.6} amassa={0.8}><Iris p={PIL} r={[0, -Math.PI / 2, 0]} raio={2.9} lado={-1} abre={c01(0.25 + s.u * 2.4)} /><Chiclete p={[gx, -1.9, 0.2]} s={1.15} r={[t * 2, t, 0]} fosco={1} /></Estomago></CenaC>); }
   const v = 0.06 + 0.05 * s.u, g = intEm(v + 0.035), c = intEm(v), a = intEm(v + 0.09);
-  return (<CenaC t={t} pov={olha([c[0], 0.9, c[2]], [a[0], -0.5, a[2]], 62)} area={30} amb={0.8}><Tunel t={t} onda={v + 0.012} v1={0.5} /><Chiclete p={[g[0], -0.9, g[2]]} s={1.05} r={[t * 2, 0, t]} fosco={1} />
-    <SetaAr a={[a[0] + 0.2, 1.7, g[2] + 2.5]} b={[a[0] + 0.2, 1.7, g[2] - 3 - 2 * SAI(s.u)]} r={0.38} /></CenaC>);
+  return (<CenaC t={t} pov={olha([c[0], 0.9, c[2]], [a[0], -0.5, a[2]], 62)} area={30} amb={0.8} sobre={<>{[0, 1, 2].map((i) => { const f = ((s.tl * 1.6 - i * 0.33) % 1 + 1) % 1, e = 1 - 0.55 * f; return (
+      <svg key={i} width={260} height={150} viewBox="0 0 260 150" style={{ position: "absolute", left: 500 - 130, top: 1010 - 250 * f - 75, transform: `scale(${e})`, opacity: Math.sin(Math.PI * f) ** 0.6 }}><path d="M 26 122 L 130 30 L 234 122" fill="none" stroke={N.tinta} strokeWidth={46} strokeLinecap="round" strokeLinejoin="round" /><path d="M 26 122 L 130 30 L 234 122" fill="none" stroke={N.papelL} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" /></svg>); })}</>}>
+    <Tunel t={t} onda={v + 0.012} v1={0.5} /><Chiclete p={[g[0], -1.5, g[2]]} s={1.05} r={[t * 2, 0, t]} fosco={1} /></CenaC>);
 };
 
 // ================= L10 · no intestino, ele passa junto com a comida =================
@@ -165,12 +166,12 @@ export const P10: React.FC = () => {
 
 // ================= L11 · inteiro, igual a uma casca de milho =================
 const ParTubo: React.FC<{ t: number; y: number; pov: Pov }> = ({ t, y, pov }) => (
-  <CenaC t={t} pov={pov} area={30} alvo={[0, y, 0]}><Fumaca t={t} c={[0, y, -30]} /><Tubo cv={CV_V} r={rHaustro(4.3, 999, 0, [y + 5.5], "y")} n={110} m={30} esp={0.7} rep={10} mi={mTec("grosso", "#E3BC84", [2, 6])} />
+  <CenaC t={t} pov={pov} area={30} alvo={[0, y, 0]}><Fumaca t={t} c={[0, y, -30]} /><Tubo cv={CV_V} r={rHaustro(4.3, 999, 0, [y + 5.5], "y")} n={110} m={30} esp={0.7} rep={10} mi={mTec("grosso", "#E3BC84", [2, 9])} />
     <Milho p={[-1.75, y + 0.3 * Math.sin(t * 3), 0.5]} s={1.25} r={[0.2 * Math.sin(t * 2), 0.5 + 0.3 * Math.sin(t), 0.25]} /><Chiclete p={[1.75, y + 0.2 + 0.3 * Math.cos(t * 3), 0.5]} s={1.3} r={[t, 0.4, 0.2]} fosco={1} /></CenaC>
 );
 const ParTunel: React.FC<{ t: number; u: number }> = ({ t, u }) => { const z = -8 - 5 * u; return (
-  <CenaC t={t} pov={olha([0.2, 0.3, z + 7.6 - 0.8 * u], [0.2, -0.5, z], 52)} area={30} amb={0.8}><Tunel t={t} onda={0.19} v0={0.08} v1={0.62} />
-    <Milho p={[-1.55, -0.6 + 0.15 * Math.sin(t * 3), z]} s={1.12} r={[0.2 * Math.sin(t * 2), 0.5, 0.2]} /><Chiclete p={[1.65, -0.6 + 0.15 * Math.cos(t * 3), z]} s={1.12} r={[0.3, t * 0.8, 0.2]} fosco={1} /></CenaC>); };
+  <CenaC t={t} pov={olha([0.15, 0.3, z + 11.5 - 1 * u], [0.15, -0.55, z], 52)} area={30} amb={0.8}><Tunel t={t} onda={0.19} v0={0.08} v1={0.62} />
+    <Milho p={[-1.5, -0.6 + 0.15 * Math.sin(t * 3), z]} s={1.1} r={[0.2 * Math.sin(t * 2), 0.5, 0.2]} /><Chiclete p={[1.5, -0.6 + 0.15 * Math.cos(t * 3), z]} s={1.1} r={[0.3, t * 0.8, 0.2]} fosco={1} /></CenaC>); };
 export const P11: React.FC = () => {
   const t = useT(), s = sub(11, t);
   if (s.i === 0) return <><ParTunel t={t} u={s.u} /><Divisor /></>;
@@ -189,20 +190,20 @@ export const P12: React.FC = () => {
   const t = useT(), s = sub(12, t);
   if (s.i <= 1) { const v = s.i === 0 ? 0.9 * s.u : 1 + 5.99 * SAI(s.u * 1.05), n = Math.min(7, 1 + Math.floor(v)); return (
     <CenaC t={t} pov={cam([4, 2, 44], [2.5, 1.6, 39], [0.6, 0.2, 0], [0.6, 0.2, 0], u01(t, S(12, 0), S(12, 2)), 36)} area={20}><Fumaca t={t} c={[0, 0, -30]} />
-      <Calend texto={anos(n)} sub="TEMPO NA BARRIGA" p={CAL} r={[-0.06, 0.18 * Math.sin(t * 1.4), 0]} vira={v} s={1 + 0.05 * pulso(t, S(12, 1) + 0.6, 0.3)} /><Chiclete p={[4.2, 8.6 + 0.15 * Math.sin(t * 3), 0.6]} s={1.05} r={[0.2, t * 0.6, 0.2]} /></CenaC>); }
+      <Calend texto={anos(n)} sub="TEMPO NA BARRIGA" p={CAL} r={[-0.06, 0.18 * Math.sin(t * 1.4), 0]} vira={v} s={1 + 0.05 * pulso(t, S(12, 1) + 0.6, 0.3)} /><Chiclete p={[4.3, -7.3 + 0.2 * Math.sin(t * 3), 1.5]} s={1.25} r={[0.2, t * 0.6, 0.2]} /></CenaC>); }
   if (s.i === 2) { const g: Vec3 = [0, 2.2, -15.3], w = (x: number, y: number): Vec3 => [x, y, -16.6 + 0.02 * x * x]; return (
     <CenaC t={t} pov={cam([4, 3.2, -4], [3.2, 3, -5.4], [0, 2.2, -15], [0, 2.2, -15], s.u, 46)} area={30} amb={0.74}><Estomago t={t} nivel={NIV - 3} bolhas={0.3}>
       <Chiclete p={g} s={[1.5, 1.3, 1.1]} r={[0.2, 0.3, 0.1]} fosco={1} /><Poeira c={g} t={t} /><Teia c={[g[0], g[1] + 0.9, g[2] + 0.6]} fim={[w(-5.5, 6.5), w(-1, 8.5), w(4.5, 7), w(6.5, 2.5), w(4, -1.8), w(-4.5, -1.2), w(-7, 2.6)]} /></Estomago></CenaC>); }
   const g: Vec3 = [0.4, 0.6 + 0.3 * Math.sin(t * 2.4), 6];
   return (<CenaC t={t} pov={cam([2.5, 1.6, 17.5], [2, 1.3, 16], [0.4, 0.8, 5], [0.4, 0.8, 5], s.u, 44)} area={20}><Fumaca t={t} c={[0, 0, -34]} />
-    <Calend texto="7 ANOS" sub="TEMPO NA BARRIGA" p={[0.5, 1, -7]} r={[0, s.tl * 2.6 + 0.4, 0.05]} s={1.25 + 0.5 * s.u} /><Chiclete p={g} s={[1.6, 1.4, 1.3]} r={[0.2, t * 0.5, 0.1]} fosco={1} /><Poeira c={g} t={t} /></CenaC>);
+    <Calend texto="7 ANOS" sub="TEMPO NA BARRIGA" p={[0.5, 3.4, -16]} r={[0, s.tl * 2.6 + 0.4, 0.05]} s={1.1 + 0.25 * s.u} /><Chiclete p={g} s={[1.6, 1.4, 1.3]} r={[0.2, t * 0.5, 0.1]} fosco={1} /><Poeira c={g} t={t} /></CenaC>);
 };
 
 // ================= L13 · isso é mito =================
 const MITO_COR = "#7A5A34";
-const CenaMito: React.FC<{ t: number; k: number; racha: number; quebra: number; bate?: number; u?: number }> = ({ t, k, racha, quebra, bate = 0, u = 0 }) => { const pov = cam([3, 1.8, 39], [2.4, 1.6, 36], [0.6, 0.2, 0], [0.6, 0.2, 0], u, 36), q = proj(pov, [CAL[0], CAL[1] - 0.6, 1]); return (
+const CenaMito: React.FC<{ t: number; k: number; racha: number; quebra: number; bate?: number; u?: number; goma?: Vec3; dy?: number }> = ({ t, k, racha, quebra, bate = 0, u = 0, goma = [4.4, -4.6, 4.5], dy = 0 }) => { const pov = cam([3, 1.8 + dy, 39], [2.4, 1.6 + dy, 36], [0.6, 0.2 + dy, 0], [0.6, 0.2 + dy, 0], u, 36), q = proj(pov, [CAL[0], CAL[1] - 0.6, 1]); return (
   <CenaC t={t} pov={pov} area={20} sobre={quebra < 0.5 ? <Carimbo x={q[0]} y={q[1]} texto="MITO" cor={MITO_COR} tam={190} rot={-11} k={k} bate={bate} /> : <Carimbo x={q[0]} y={q[1] + 300 * (quebra - 0.5)} texto="MITO" cor={MITO_COR} tam={190} rot={-11 - 14 * (quebra - 0.5)} k={1} />}><Fumaca t={t} c={[0, 0, -30]} />
-    <Calend texto="7 ANOS" sub="TEMPO NA BARRIGA" p={CAL} r={[-0.06, 0.1, 0.02 * bate]} racha={racha} quebra={quebra} s={1 - 0.04 * bate} /><Chiclete p={[0.5, -3.4 + 0.25 * Math.sin(t * 3), 4.5]} s={1.35} r={[0.2, t * 0.7, 0.15]} /></CenaC>); };
+    <Calend texto="7 ANOS" sub="TEMPO NA BARRIGA" p={CAL} r={[-0.06, 0.1, 0.02 * bate]} racha={racha} quebra={quebra} s={1 - 0.04 * bate} /><Chiclete p={[goma[0], goma[1] + 0.25 * Math.sin(t * 3), goma[2]]} s={1.35} r={[0.2, t * 0.7, 0.15]} /></CenaC>); };
 export const P13: React.FC = () => {
   const t = useT(), s = sub(13, t);
   if (s.i === 0) return <CenaMito t={t} u={s.u} k={u01(t, CARIMBO - 0.2, CARIMBO)} bate={pulso(t, CARIMBO, 0.25)} racha={u01(t, CARIMBO, CARIMBO + 0.05)} quebra={0} />;
@@ -213,20 +214,20 @@ export const P13: React.FC = () => {
 export const P14: React.FC = () => {
   const t = useT(), s = sub(14, t);
   if (s.i === 0) { const v = Math.min(2.999, [0, 1, 2].reduce((m, i) => m + SAI(u01(t, T(14) + 0.1 + 0.2 * i, T(14) + 0.28 + 0.2 * i)), 0)), n = Math.floor(v); return (
-    <CenaC t={t} pov={cam([3.6, 1.8, 40], [2.6, 1.5, 36], [0.6, 0.2, 0], [0.6, 0.2, 0], s.u, 36)} area={20}><Fumaca t={t} c={[0, 0, -30]} /><Calend texto={["SEG", "TER", "QUA"][n]} sub="POUCOS DIAS" p={CAL} r={[-0.06, 0.15 * Math.sin(t * 1.6), 0]} vira={v} s={0.92} /><Chiclete p={[4, 7.9 + 0.15 * Math.sin(t * 3), 0.6]} s={1.05} r={[0.2, t * 0.6, 0.2]} fosco={1} /></CenaC>); }
-  if (s.i === 1) { const y = mix(7, -15, sm(0.05, 0.95, s.u)), pov = olha([3.2, 1.5, 44], [0.6, -1.2, 0], 34), q = proj(pov, [5.5, -12.5, 0]); return (
-    <CenaC t={t} pov={pov} area={30} sobre={<Etq x={q[0] + 60} y={q[1]} texto="SAÍDA ↓" tam={54} k={u01(t, s.a + 0.03, s.a + 0.13)} />}><Fumaca t={t} c={[0, 0, -30]} />
-      <Tubo cv={CV_V} r={(p) => rHaustro(3.6, 999, 0, [y + 5], "y")(p, 0, 0) * mix(0.42, 1, sm(-8.8, -3.5, p.y)) + 1.2 * Math.exp(-(((p.y - y) / 2) ** 2)) * sm(-3.5, -8.8, p.y)} n={110} m={30} esp={0.7} rep={10} v1={0.652} mi={mTec("grosso", "#E3BC84", [2, 6])} /><Chiclete p={[0, y, 0.4]} s={1.3} r={[t, 0.4, 0.2]} fosco={1} /></CenaC>); }
+    <CenaC t={t} pov={cam([3.6, 1.8, 40], [2.6, 1.5, 36], [0.6, 0.2, 0], [0.6, 0.2, 0], s.u, 36)} area={20}><Fumaca t={t} c={[0, 0, -30]} /><Calend texto={["SEG", "TER", "QUA"][n]} sub="DIA" p={[CAL[0], -0.6, 0]} r={[-0.06, 0.15 * Math.sin(t * 1.6), 0]} vira={v} s={0.86} /><Chiclete p={[4.4, -8 + 0.2 * Math.sin(t * 3), 1.5]} s={1.25} r={[0.2, t * 0.6, 0.2]} fosco={1} /></CenaC>); }
+  if (s.i === 1) { const y = mix(5, -15, sm(0.05, 0.95, s.u)), pov = olha([3.2, -3.4, 44], [0.6, -6, 0], 34), q = proj(pov, [3.2, -9.6, 0]); return (
+    <CenaC t={t} pov={pov} area={30} sobre={<Etq x={q[0] + 100} y={q[1]} texto="SAÍDA ↓" tam={54} k={u01(t, s.a + 0.03, s.a + 0.13)} />}><Fumaca t={t} c={[0, 0, -30]} />
+      <Tubo cv={CV_V} r={(p) => rHaustro(3.6, 999, 0, [y + 5], "y")(p, 0, 0) * mix(0.42, 1, sm(-8.8, -3.5, p.y)) + 1.2 * Math.exp(-(((p.y - y) / 2) ** 2)) * sm(-3.5, -8.8, p.y)} n={110} m={30} esp={0.7} rep={10} v1={0.652} mi={mTec("grosso", "#E3BC84", [2, 9])} /><Chiclete p={[0, y, 0.4]} s={1.3} r={[t, 0.4, 0.2]} fosco={1} /></CenaC>); }
   const k = u01(t, s.a + 0.12, s.b), R = 5.2 * (1 - k) ** 1.4 + 0.3, a = 1.2 + k * 9;
-  return (<CenaC t={t} pov={cam([0, 62, 9], [0, 54, 7], [0, 0, -4.5], [0, 0, -3.5], s.u, 40)} area={34} sol={[-0.3, 0.9, 0.3]} amb={0.74}><Fumaca t={t} c={[0, -30, 0]} /><Vaso t={t} gira={c01(k * 5)}><Chiclete p={[R * Math.cos(a), -2.9 - 3.4 * c01((k - 0.72) / 0.28), R * 1.3 * Math.sin(a)]} s={1.15 * (1 - 0.75 * c01((k - 0.75) / 0.25))} r={[0, a, 0.2]} fosco={1} /></Vaso></CenaC>);
+  return (<CenaC t={t} pov={cam([0, 86, 9], [0, 76, 7], [0, 0, -6], [0, 0, -5], s.u, 40)} area={34} sol={[-0.3, 0.9, 0.3]} amb={0.74}><Fumaca t={t} c={[0, -30, 0]} /><Vaso t={t} gira={c01(k * 5)}><Chiclete p={[R * Math.cos(a), -2.9 - 3.4 * c01((k - 0.72) / 0.28), R * 1.3 * Math.sin(a)]} s={1.15 * (1 - 0.75 * c01((k - 0.75) / 0.25))} r={[0, a, 0.2]} fosco={1} /></Vaso></CenaC>);
 };
 
 // ================= L15 · só existe perigo num caso raro =================
-const TuboH: React.FC<{ r: ReturnType<typeof rHaustro>; children?: React.ReactNode }> = ({ r, children }) => (<><Tubo cv={CV_H} r={r} n={130} m={30} esp={0.7} rep={12} mi={mTec("fino", "#E7C28A", [2, 8])} />{children}</>);
+const TuboH: React.FC<{ r: ReturnType<typeof rHaustro>; children?: React.ReactNode }> = ({ r, children }) => (<><Tubo cv={CV_H} r={r} n={130} m={30} esp={0.7} rep={12} mi={mTec("fino", "#E7C28A", [2, 11])} />{children}</>);
 export const P15: React.FC = () => {
   const t = useT(), s = sub(15, t), gx = -6 + 3 * u01(t, PL(15), PL(16));
   if (s.i === 0) { const k = c01(mola(t, T(15) - 0.03, 0.3)); return (
-    <CenaC t={t} pov={cam([3, 4, 44], [2.4, 3.4, 40], [0.5, 1.5, 0], [0.5, 1.5, 0], s.u, 36)} area={30}><Fumaca t={t} c={[0, 0, -30]} /><group position={[0, -6.5, 0]}><TuboH r={rHaustro(3.1)}><Chiclete p={[gx, -1.2, 0.4]} s={1.2} r={[t, 0.4, 0.2]} fosco={1} /></TuboH></group><Alerta p={[0.5, 5, 3]} s={1.15 * k} r={[0, 0.25 * Math.sin(t * 2.5), 0.06 * Math.sin(t * 9) * (1 - c01((t - T(15)) * 3))]} /></CenaC>); }
+    <CenaC t={t} pov={cam([3, 4, 44], [2.4, 3.4, 40], [0.5, 1.5, 0], [0.5, 1.5, 0], s.u, 36)} area={30}><Fumaca t={t} c={[0, 0, -30]} /><group position={[0, -6.5, 0]}><TuboH r={rHaustro(3.1)}><Chiclete p={[gx, -1.2, 0.4]} s={1.2} r={[t, 0.4, 0.2]} fosco={1} /></TuboH></group><Alerta p={[0.5, 3.6, 3]} s={1.05 * k} r={[0, 0.25 * Math.sin(t * 2.5), 0.06 * Math.sin(t * 9) * (1 - c01((t - T(15)) * 3))]} /></CenaC>); }
   if (s.i === 1) { const pov = cam([3, 2, 30], [2.2, 1.4, 24], [0.5, -0.4, 0], [0.5, -0.4, 0], s.u, 36), on = Math.sin((t - s.a) * 15) > -0.3 ? 1 : 0.25; return (
     <CenaC t={t} pov={pov} area={30} sobre={<div style={{ ...TXT, left: 500, top: 660, fontSize: 300, color: CORAL, WebkitTextStroke: `10px ${N.tinta}`, paintOrder: "stroke fill", transform: `translate(-50%, -50%) scale(${1 + 0.12 * pulso(t, M.perigo, 0.3)})`, opacity: on }}>?</div>}><Fumaca t={t} c={[0, 0, -30]} /><TuboH r={rHaustro(3.1)}><Chiclete p={[gx, -1.2, 0.4]} s={1.2} r={[t, 0.4, 0.2]} fosco={1} /></TuboH></CenaC>); }
   return (<CenaC t={t} pov={cam([3, 3, 40], [2.6, 2.8, 37], [0.5, 1.6, 0], [0.5, 1.6, 0], s.u, 36)} area={30} sobre={<Etq x={500} y={1085} texto="MUITO RARO" tam={56} k={u01(t, M.raro - 0.03, M.raro + 0.08)} bate={pulso(t, M.raro, 0.3)} />}><Fumaca t={t} c={[0, 0, -30]} />
@@ -236,7 +237,7 @@ export const P15: React.FC = () => {
 // ================= L16 · crianças que engoliam vários por dia já travaram o intestino =================
 const PILHA: Vec3[] = [[4.6, -1.5, 0.3], [3.3, -1.3, 0.9], [4.2, 0.2, 0.5], [2.6, 0.3, 0.2], [3.5, 1.5, 0.7]];
 const UB = U.delgado + 0.012;
-const Dias: React.FC<{ t: number }> = ({ t }) => (<div style={{ position: "absolute", left: 500 - 395, top: 470, width: 790, display: "flex", gap: 10 }}>{DIAS16.map((d, i) => { const on = t >= d, b = pulso(t, d, 0.25); return (
+const Dias: React.FC<{ t: number }> = ({ t }) => (<div style={{ position: "absolute", left: 500 - 395, top: 600, width: 790, display: "flex", gap: 10 }}>{DIAS16.map((d, i) => { const on = t >= d, b = pulso(t, d, 0.25); return (
   <div key={i} style={{ flex: 1, height: 150, borderRadius: 12, border: `5px solid ${N.tinta}`, backgroundColor: N.papelL, overflow: "hidden", transform: `scale(${1 + 0.12 * b})`, boxShadow: "0 6px 0 rgba(20,12,6,0.4)" }}>
     <div style={{ ...TXT, position: "relative", fontSize: 30, color: N.papelL, backgroundColor: "#5A3A20", textAlign: "center", padding: "7px 0" }}>DIA {i + 1}</div>
     {on ? <div style={{ width: 62, height: 52, margin: "22px auto 0", borderRadius: "46% 54% 50% 50%", background: "radial-gradient(circle at 35% 30%, #FFA6CB, #FF5C9E 55%, #C93577)", border: `4px solid #5E1438` }} /> : null}</div>); })}</div>);
@@ -250,7 +251,7 @@ export const P16: React.FC = () => {
         {s.i === 4 ? <>{PILHA.map((p, i) => { const g = tratoEm(UB); return <Chiclete key={i} p={[g[0] + (p[0] - 3.6) * 0.8, g[1] + p[1] * 0.8, g[2] + 2 + p[2]]} s={1.7} halo={1 + 0.4 * Math.sin(t * 7)} r={[i, i * 2, 0]} tinta={0.06} />; })}<Alerta p={[19, -14, 4]} s={1.25} r={[0, -BY, 0]} /></> : null}</group></CenaC>); }
   if (s.i === 2) return (<CenaC t={t} pov={cam([3, 3, 36], [3.6, 2.4, 31], [1.4, 0, 0], [2.4, 0, 0], s.u, 36)} area={30}><Fumaca t={t} c={[0, 0, -30]} /><TuboH r={rHaustro(3.1, 3.6, 2.4 + 0.25 * PILHA16.filter((d) => t >= d).length)}><Monte t={t} n={(i) => u01(t, PILHA16[i] - 0.14, PILHA16[i])} /></TuboH></CenaC>);
   const o = -24 + ((s.tl * 30) % 22), volta = pulso(t, s.a + 0.72, 0.5) + pulso(t, M.travaram + 0.08, 0.5);
-  return (<CenaC t={t} pov={cam([1, 3, 40], [0, 2.6, 37], [-2.5, 0, 0], [-2.5, 0, 0], s.u, 36)} area={30}><Fumaca t={t} c={[0, 0, -30]} /><TuboH r={rHaustro(3.1, 3.6, 3.7, [Math.min(-1.8, o) - 3.5 * volta, Math.min(-1.8, o - 11)])}><Monte t={t} n={() => 1} /></TuboH></CenaC>);
+  return (<CenaC t={t} pov={cam([2.5, 3, 40], [1.5, 2.6, 37], [-0.5, 0, 0], [-0.5, 0, 0], s.u, 36)} area={30}><Fumaca t={t} c={[0, 0, -30]} /><TuboH r={rHaustro(3.1, 3.6, 3.7, [Math.min(-1.8, o) - 3.5 * volta, Math.min(-1.8, o - 11)])}><Monte t={t} n={() => 1} /></TuboH></CenaC>);
 };
 
 // ================= L17 · se juntaram numa bola; um só não faz isso =================
@@ -265,9 +266,9 @@ export const P17: React.FC = () => {
   if (s.i === 2 || s.i === 3) { const gx = mix(-13, 13, u01(t, S(17, 2), S(17, 4))); return (
     <CenaC t={t} pov={olha([gx * 0.3 + 2, 3, 34], [gx * 0.3 + 0.5, 0, 0], 36)} area={30}><Fumaca t={t} c={[0, 0, -30]} /><TuboH r={rHaustro(4.2, gx, 1.2, [gx - 4.5])}><Chiclete p={[gx, -1.6 + 0.3 * Math.sin(t * 4), 0.4]} s={1.25} r={[t * 2, 0.4, t]} /></TuboH></CenaC>); }
   const y = 9 - 16 * s.u;
-  return (<><CenaC t={t} pov={cam([0.6, 2, 50], [0.6, 1.6, 47], [0.6, 0, 0], [0.6, 0, 0], s.u, 34)} area={34}><Fumaca t={t} c={[0, 0, -30]} />
-    <group position={[-6.4, 0, 0]}><Tubo cv={CV_V} r={rHaustro(2.6, 0, 4.1, [9 - ((s.tl * 14) % 7)], "y")} n={110} m={30} esp={0.6} rep={10} mi={mTec("fino", "#E7C28A", [2, 8])} /><Bola p={[0, 0, 0.3]} s={0.86} t={t} /></group>
-    <group position={[7.4, 0, 0]}><Tubo cv={CV_V} r={rHaustro(3.3, y, 1.2, [y + 4.5], "y")} n={110} m={30} esp={0.6} rep={10} mi={mTec("fino", "#E7C28A", [2, 8])} /><Chiclete p={[0, y, 0.4]} s={1.25} r={[t * 2, 0.4, t]} /></group></CenaC><Divisor /></>);
+  return (<><CenaC t={t} pov={cam([0.6, 2, 76], [0.6, 1.6, 72], [0.6, 0, 0], [0.6, 0, 0], s.u, 34)} area={40}><Fumaca t={t} c={[0, 0, -30]} />
+    <group position={[-6.2, 0, 0]}><Tubo cv={CV_V} r={rHaustro(2.6, 0, 4.1, [9 - ((s.tl * 14) % 7)], "y")} n={110} m={30} esp={0.6} rep={10} mi={mTec("fino", "#E7C28A", [2, 11])} /><Bola p={[0, 0, 0.3]} s={0.86} t={t} /></group>
+    <group position={[6.9, 0, 0]}><Tubo cv={CV_V} r={rHaustro(3.3, y, 1.2, [y + 4.5], "y")} n={110} m={30} esp={0.6} rep={10} mi={mTec("fino", "#E7C28A", [2, 11])} /><Chiclete p={[0, y, 0.4]} s={1.25} r={[t * 2, 0.4, t]} /></group></CenaC><Divisor /></>);
 };
 
 // ================= L18 · revelação: pro seu corpo, o chiclete é só um passageiro =================
@@ -277,14 +278,14 @@ const Estacao: React.FC<{ u: number; on: number; bate?: number }> = ({ u, on, ba
   <Pc g={G("ch-estL", () => { const x = new THREE.CylinderGeometry(1.5, 1.5, 1.1, 28); x.rotateX(Math.PI / 2); return x; })} m={on > 0.5 ? mat("ch-estOn", () => new THREE.MeshStandardMaterial({ color: "#FFF6D6", emissive: new THREE.Color("#FFE9A8"), emissiveIntensity: 0.9, roughness: 0.3 })) : std("ch-estOff", "#8A6A4C", 0.6)} sombra={false} ordem={12} /></group>); };
 const vagaoEm = (u: number, extra = 0): { p: Vec3; r: Vec3 } => { const q = TRATO.getPointAt(c01(u)), d = TRATO.getTangentAt(c01(u)); return { p: [q.x + d.x * extra, q.y + d.y * extra, q.z + 2.6], r: [0, 0, 0.5 * Math.atan2(d.y, Math.abs(d.x) + 0.25)] }; };
 const Metro: React.FC<{ t: number; pov: Pov; u: number; extra?: number; sv?: number; rotulos?: boolean; sobre?: React.ReactNode }> = ({ t, pov, u, extra = 0, sv = 1, rotulos = false, sobre }) => { const v = vagaoEm(u, extra); return (
-  <CenaC t={t} pov={pov} area={90} alvo={[0, 10, 0]} sobre={<>{rotulos ? U_EST.map((ue, i) => { const q = proj(pov, rotY(tratoEm(ue), BY)), on = t >= T_EST[i], esq = i === 1 || i === 3; return <Etq key={i} x={q[0] + (esq ? 215 : -215) + (i === 0 ? 30 : 0)} y={q[1] + (i === 0 ? -70 : 0)} texto={ESTACOES[i]} tam={46} escura={!on} bate={pulso(t, T_EST[i], 0.3)} />; }) : null}{sobre}</>}>
+  <CenaC t={t} pov={pov} area={90} alvo={[0, 10, 0]} sobre={<>{rotulos ? U_EST.map((ue, i) => { const q = proj(pov, rotY(tratoEm(ue), BY)), on = t >= T_EST[i], esq = i === 1 || i === 3; return <Etq key={i} x={q[0] + (esq ? 215 : -215) + (i === 0 ? 30 : 0)} y={q[1] + (i === 0 ? -70 : 0)} texto={ESTACOES[i]} tam={52} escura={!on} bate={pulso(t, T_EST[i], 0.3)} />; }) : null}{sobre}</>}>
     <Fumaca t={t} c={[0, 20, -60]} raio={90} s={3} /><group rotation={[0, BY, 0]}><Corpo t={t} metro={1} vidroA={0.05} />{U_EST.map((ue, i) => <Estacao key={i} u={ue} on={t >= T_EST[i] ? 1 : 0} bate={pulso(t, T_EST[i], 0.35)} />)}<Vagao p={v.p} r={v.r} s={sv} t={t} /></group></CenaC>); };
 const uMetro = (t: number) => { const ks: [number, number][] = [[S(18, 1), 0.004], [T_EST[0], U_EST[0]], [T_EST[1], U_EST[1]], [T_EST[2], U_EST[2]], [T_EST[3], U_EST[3] - 0.012], [S(18, 2), U_EST[3] - 0.006]]; for (let i = 0; i < ks.length - 1; i++) if (t <= ks[i + 1][0]) return mix(ks[i][1], ks[i + 1][1], c01((t - ks[i][0]) / (ks[i + 1][0] - ks[i][0]))); return ks[ks.length - 1][1]; };
 const perto = (u: number, d: number, fov = 30, dy = 0): Pov => { const v = vagaoEm(u), w = rotY(v.p, BY); return olha([w[0] + d * 0.16, w[1] + d * 0.06 + dy, w[2] + d], [w[0], w[1] + dy, w[2]], fov); };
 export const P18: React.FC = () => {
   const t = useT(), s = sub(18, t);
   if (s.i === 0) return <Metro t={t} pov={perto(0.004, mix(64, 52, s.u), 30, -3)} u={0.002 + 0.002 * s.u} sv={1.25} />;
-  if (s.i === 1) { const z = pulso(t, HIT, 0.4); return <Metro t={t} pov={corpoPov(9, 152 - 6 * z)} u={uMetro(t)} sv={1.7} rotulos />; }
+  if (s.i === 1) { const z = pulso(t, HIT, 0.4); return <Metro t={t} pov={corpoPov(-21.5, 183 - 7 * z)} u={uMetro(t)} sv={2.3} rotulos />; }
   if (s.i === 2) { const u = U_TRANS + 0.012 - 0.014 * s.u; return <Metro t={t} pov={perto(u, mix(21, 17.5, s.u), 30, 0.2)} u={u} sv={1.25} />; }
   const u = mix(0.93, 0.972, s.u);
   return <Metro t={t} pov={perto(0.965, mix(70, 60, s.u), 30, 4)} u={u} sv={1.5} />;
@@ -307,5 +308,5 @@ export const CenaCapa1: React.FC = () => <Zero tl={0} />;
 /** capa 2: o chiclete ao lado de uma casca de milho no túnel do intestino, os dois inteiros */
 export const CenaCapa2: React.FC = () => <ParTunel t={1.3} u={0.4} />;
 /** capa 3: o calendário "7 ANOS" rachando sob o carimbo MITO, o chiclete pairando no centro */
-export const CenaCapa3: React.FC = () => <CenaMito t={0.6} u={0.6} k={1} racha={1} quebra={0.07} />;
+export const CenaCapa3: React.FC = () => <CenaMito t={0.6} u={0.6} k={1} racha={1} quebra={0.07} goma={[0.5, -5.3, 4.5]} dy={1.7} />;
 void [cx, R_INT, CV_H, PL, ESTACOES];

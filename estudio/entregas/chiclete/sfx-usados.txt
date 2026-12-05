@@ -140,8 +140,8 @@ rumble-bass @ 0:47.40 — travaram: as ondas batem no bloqueio e voltam
 whoosh-arrow @ 0:47.97 — transição: a etiqueta final (começa 3 quadros antes do corte)
 camera-click @ 0:48.12 — etiqueta CRIANÇAS · TODO DIA
 whoosh-windy @ 0:48.80 — transição: os chicletes se fundem (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:49.42 — os chicletes se fundem numa bola (hit)
 whoosh-transition @ 0:49.63 — transição: close da bola presa (começa 3 quadros antes do corte)
-impact-heartbeat @ 0:50.08 — juntaram: os chicletes se fundem numa bola (hit)
 whoosh-swoosh @ 0:50.47 — transição: um tubo largo, um chiclete sozinho (começa 3 quadros antes do corte)
 whoosh-air @ 0:50.63 — o chiclete sozinho passa folgado
 whoosh-air @ 0:51.33 — transição: o carimbo (começa 3 quadros antes do corte)

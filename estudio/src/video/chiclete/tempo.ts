@@ -66,8 +66,8 @@ export const CARIMBO = M.mito;
 /** L16: um chiclete por dia (sub-corte b) e a pilha (sub-corte c) */
 export const DIAS16 = Array.from({ length: 5 }, (_, i) => S(16, 1) + 0.05 + 0.15 * i);
 export const PILHA16 = Array.from({ length: 5 }, (_, i) => S(16, 2) + 0.06 + 0.15 * i);
-/** L17: os chicletes se fundem na bola em "juntaram" */
-export const FUNDE = M.juntaram;
+/** L17: os chicletes se fundem na bola ainda no sub-plano a (palavra "chicletes") */
+export const FUNDE = P(17, 1);
 /** L18: as quatro estações acendem no sub-corte b; a última (SAÍDA) cai em "chiclete" com o hit mais alto do vídeo */
 export const ESTACOES = ["BOCA", "ESTÔMAGO", "INTESTINO", "SAÍDA"];
 export const T_EST = ESTACOES.map((_, i) => quadro(S(18, 1) + 0.03 + ((M.chiclete18 - S(18, 1) - 0.03) * i) / 3));
@@ -160,7 +160,7 @@ export const SFX: Sfx[] = [
   ...PILHA16.map((t, i) => clique(t, `chiclete ${i + 1} empilha no mesmo ponto`, 0.2)), corte(S(16, 3), 0, "o tubo entope", 0.08), { t: M.travaram, som: "rumble-bass", vol: 0.14, nota: "travaram: as ondas batem no bloqueio e voltam", dur: 0.7 }, corte(S(16, 4), 2, "a etiqueta final", 0.07),
   clique(S(16, 4) + 0.05, "etiqueta CRIANÇAS · TODO DIA", 0.16),
   // L17
-  corte(PL(17), 4, "os chicletes se fundem", 0.07), { t: FUNDE, som: "impact-heartbeat", vol: 0.4, nota: "juntaram: os chicletes se fundem numa bola (hit)", dur: 0.9 }, corte(S(17, 1), 1, "close da bola presa", 0.07), corte(S(17, 2), 3, "um tubo largo, um chiclete sozinho", 0.07),
+  corte(PL(17), 4, "os chicletes se fundem", 0.07), { t: FUNDE, som: "impact-heartbeat", vol: 0.4, nota: "os chicletes se fundem numa bola (hit)", dur: 0.9 }, corte(S(17, 1), 1, "close da bola presa", 0.07), corte(S(17, 2), 3, "um tubo largo, um chiclete sozinho", 0.07),
   { t: S(17, 2) + 0.06, som: "whoosh-air", vol: 0.1, nota: "o chiclete sozinho passa folgado", dur: 0.5 }, corte(S(17, 3), 5, "o carimbo", 0.07), { t: M.so17, som: "glass-hit", vol: 0.2, nota: "só: carimbo UM SÓ: PASSA", dur: 0.4 }, corte(S(17, 4), 0, "split final", 0.07), clique(S(17, 4) + 0.05, "o split final", 0.14),
   // L18
   { t: T(18), som: "whoosh-tunnel", vol: 0.2, nota: "Pro: o corpo vira linha de metrô, a trilha volta cheia", dur: 0.8 }, corte(S(18, 1), 2, "o vagão percorre o tubo", 0.12), ...T_EST.slice(0, 3).map((t, i) => toque(t, `estação ${ESTACOES[i]} acende`, 0.2, 0.3)),

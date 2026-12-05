@@ -1,0 +1,152 @@
+SFX e sons usados no stem do Short lagartixa (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 56.167 s · -18.0 LUFS integrado · pico real -3.2 dBTP · trilha à metade em 0:42.93 (L13), quase só ambiência de 0:45.40 a 0:48.84 (L14), hit da revelação em 0:48.84 (L15), trilha e ambiência até o último quadro no nível do começo, sem silêncio
+
+ambience-city @ 0:00.00 — ambiência: a rua lá fora, abafada e muito baixa, de 0 s até o último quadro
+ambience-space-drone @ 0:00.00 — trilha: pad grave suave (gravação filtrada, em laço), de 0 s até o último quadro; cai à metade em 42.93 s (L13), quase some de 45.40 s a 48.84 s (L14), volta cheio em 48.84 s (L15)
+ambience-wind-hum @ 0:00.00 — ambiência: ar parado da sala à noite, bem por baixo, de 0 s até o último quadro, no mesmo nível
+heartbeat-single @ 0:00.00 — trilha: pulso lento e abafado, base rítmica; 36 batidas, uma a cada 1.56 s, constante do frame 0 ao fim
+impact-movie @ 0:00.00 — frame 0: impacto de abertura
+whoosh-swoosh @ 0:00.00 — frame 0: a mão desce com o chinelo (whoosh grave de abertura)
+whoosh-fast @ 0:00.63 — transição: plano rasante: o chinelo passa em borrão (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:01.40 — transição: close do golpe (começa 3 quadros antes do corte)
+impact-movie @ 0:01.76 — mão: o chinelo bate seco na parede
+whoosh-windy @ 0:02.13 — transição: a lagartixa a salvo no alto da parede (começa 3 quadros antes do corte)
+camera-click @ 0:02.27 — ILESA: o carimbo de texto
+whoosh-tunnel @ 0:02.87 — transição: a cena volta: a sala vista do rodapé (começa 3 quadros antes do corte)
+camera-click @ 0:03.02 — carimbo UM MINUTO ANTES
+whoosh-swoosh @ 0:03.63 — transição: close da lâmpada (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:03.78 — os insetos orbitam a lâmpada
+whoosh-air @ 0:04.37 — transição: órbita por cima da lagartixa (começa 3 quadros antes do corte)
+whoosh-air @ 0:04.81 — a língua lambe o focinho
+whoosh-fast @ 0:05.13 — transição: o cardápio no ar (começa 3 quadros antes do corte)
+shimmer-touch @ 0:05.29 — cardápio: etiqueta MOSQUITO
+shimmer-touch @ 0:05.59 — cardápio: etiqueta MARIPOSA
+whoosh-arrow @ 0:05.87 — transição: punch-in no olho: a pupila dilata (começa 3 quadros antes do corte)
+shimmer-touch @ 0:05.89 — cardápio: etiqueta ARANHA
+whoosh-windy @ 0:06.63 — transição: ela sobe a parede lisa (começa 3 quadros antes do corte)
+shimmer-touch @ 0:06.73 — trilha, camada 1 (L03): notas curtas agudas e ralas (a gravação em 4 alturas com corte curto, no lugar das cordas curtas, que a biblioteca não tem)
+camera-click @ 0:06.85 — passo 1 na parede
+camera-click @ 0:07.07 — passo 2 na parede
+camera-click @ 0:07.29 — passo 3 na parede
+whoosh-tunnel @ 0:07.43 — transição: a câmera gira 180° e a parede vira teto (começa 3 quadros antes do corte)
+whoosh-transition @ 0:08.20 — transição: close do pé tocando o teto (começa 3 quadros antes do corte)
+camera-click @ 0:08.50 — os dedos abrem e fecham
+whoosh-swoosh @ 0:09.00 — transição: o tubo de cola (começa 3 quadros antes do corte)
+impact-movie @ 0:09.27 — Sem: o X cai sobre o tubo de cola
+whoosh-tunnel @ 0:09.77 — transição: plano aberto: ela corre no teto (começa 3 quadros antes do corte)
+whoosh-fast @ 0:10.57 — transição: macro da sola do pé (começa 3 quadros antes do corte)
+shimmer-touch @ 0:10.67 — trilha, camada 2 (L04): notas curtas em todos os tempos (0.78 s)
+whoosh-tunnel @ 0:11.43 — zoom 10×: as almofadinhas viram floresta de pelinhos (começa 3 quadros antes do corte)
+shimmer-touch @ 0:11.65 — os pelinhos menta aparecem
+whoosh-tunnel @ 0:12.33 — zoom 10× de novo: cada pelinho abre em mil pontinhas (começa 3 quadros antes do corte)
+shimmer-touch @ 0:12.72 — pelinhos: as pontinhas brilham
+whoosh-arrow @ 0:13.20 — transição: os pelinhos acendem em onda (começa 3 quadros antes do corte)
+shimmer-touch @ 0:13.38 — onda de pelinhos 1
+shimmer-touch @ 0:13.62 — onda de pelinhos 2
+shimmer-touch @ 0:13.86 — onda de pelinhos 3
+whoosh-swoosh @ 0:14.07 — transição: escala microscópica: a ponta do pelinho e a parede (começa 3 quadros antes do corte)
+shimmer-touch @ 0:14.17 — trilha, camada 3 (L05): notas curtas uma oitava acima
+whoosh-air @ 0:14.83 — transição: a régua fininha (começa 3 quadros antes do corte)
+camera-click @ 0:14.99 — régua: UM NADA DE DISTÂNCIA
+whoosh-fast @ 0:15.60 — transição: as moléculas (começa 3 quadros antes do corte)
+riser-short @ 0:15.75 — os fios elásticos esticam entre as moléculas
+whoosh-arrow @ 0:16.37 — transição: o puxão (começa 3 quadros antes do corte)
+camera-click @ 0:17.07 — se: as moléculas se aproximam com um clique
+whoosh-tunnel @ 0:17.13 — transição: zoom-out rápido para o pé inteiro (começa 3 quadros antes do corte)
+whoosh-windy @ 0:17.90 — transição: o título sobre o pé grudado (começa 3 quadros antes do corte)
+glass-hit @ 0:18.07 — Esse: o título SEU GRUDE INVISÍVEL carimba
+whoosh-transition @ 0:18.83 — transição: cabo de guerra das setas (começa 3 quadros antes do corte)
+riser-short @ 0:19.03 — as duas setas puxam, empate
+whoosh-swoosh @ 0:19.77 — transição: de lado: parada no teto (começa 3 quadros antes do corte)
+whoosh-air @ 0:20.73 — transição: close do dedo descolando (começa 3 quadros antes do corte)
+whoosh-air @ 0:20.92 — Pra: o dedo descola da ponta para trás, como fita
+whoosh-fast @ 0:21.67 — transição: os dois rótulos (começa 3 quadros antes do corte)
+camera-click @ 0:21.82 — rótulo PÉ RETO: GRUDA
+camera-click @ 0:22.41 — vira: rótulo PÉ VIRADO: SOLTA
+whoosh-arrow @ 0:22.60 — transição: três passinhos no teto (começa 3 quadros antes do corte)
+camera-click @ 0:22.78 — passinho 1 no teto (clique seco)
+camera-click @ 0:23.04 — passinho 2 no teto (clique seco)
+camera-click @ 0:23.30 — passinho 3 no teto (clique seco)
+whoosh-windy @ 0:23.53 — transição: macro extremo do olho (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:23.63 — trilha, camada 4 (L07): brilho do pad
+ambience-wind @ 0:23.63 — trilha, camada 4 (L07): ar (gravação de vento afinada)
+whoosh-transition @ 0:24.43 — transição: poeira cai no olho (começa 3 quadros antes do corte)
+shimmer-touch @ 0:24.63 — a poeira pousa no olho
+whoosh-swoosh @ 0:25.30 — transição: a língua varre o olho (começa 3 quadros antes do corte)
+whoosh-air @ 0:25.50 — limpa: a língua varre o olho
+whoosh-air @ 0:26.20 — transição: o olho limpo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:26.52 — língua: o olho brilha limpo
+whoosh-fast @ 0:27.07 — transição: CALLBACK do frame 0 (começa 3 quadros antes do corte)
+ambience-space-engine @ 0:27.17 — trilha, camada tensa (L08 em diante): grave contínuo (gravação abafada)
+shimmer-touch @ 0:27.17 — trilha, camada tensa (L08 em diante): nota grave desafinada a cada 3.12 s (a gravação bem mais devagar)
+riser-short @ 0:27.22 — a sombra da mão cresce na parede
+heartbeat-single @ 0:27.94 — repente: batida abafada
+whoosh-arrow @ 0:28.00 — transição: ela congela (começa 3 quadros antes do corte)
+heartbeat-single @ 0:28.52 — mão: a pupila encolhe, batida abafada
+whoosh-windy @ 0:28.90 — transição: a mão desce pelo ar (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:29.05 — a mão desce em direção ao rabo
+whoosh-transition @ 0:29.83 — transição: ela dispara pela parede (começa 3 quadros antes do corte)
+whoosh-fast @ 0:29.97 — a lagartixa dispara
+whoosh-swoosh @ 0:30.60 — transição: POV da mão (começa 3 quadros antes do corte)
+whoosh-air @ 0:31.40 — transição: câmera baixa: os dedos no rabo (começa 3 quadros antes do corte)
+impact-movie @ 0:31.52 — agarra: os dedos fecham na ponta do rabo
+rumble-bass @ 0:32.15 — rabo: o corpo travado, as patas correm no vazio
+whoosh-fast @ 0:32.17 — transição: close do rosto olhando para trás (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:32.93 — transição: close da base do rabo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:33.47 — a linha menta do plano de quebra acende
+glass-break @ 0:34.00 — solta: o rabo se desprende (curto e seco)
+whoosh-windy @ 0:34.57 — transição: a mão fecha no vazio (começa 3 quadros antes do corte)
+whoosh-air @ 0:34.73 — a mão fecha no vazio com o rabo entre os dedos
+whoosh-transition @ 0:35.37 — transição: raio-X do rabo (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:36.17 — transição: os anéis piscam (começa 3 quadros antes do corte)
+shimmer-touch @ 0:36.31 — anel 1 pisca
+shimmer-touch @ 0:36.51 — anel 2 pisca
+shimmer-touch @ 0:36.71 — anel 3 pisca
+camera-click @ 0:36.88 — quebra: o anel se separa limpo
+shimmer-touch @ 0:36.91 — anel 4 pisca
+whoosh-air @ 0:36.97 — transição: zoom numa vértebra (começa 3 quadros antes do corte)
+whoosh-fast @ 0:37.73 — transição: o rótulo final (começa 3 quadros antes do corte)
+glass-hit @ 0:37.87 — rótulo PONTO DE QUEBRA
+whoosh-arrow @ 0:38.53 — transição: o rabo pula sozinho no chão (começa 3 quadros antes do corte)
+footsteps-stones @ 0:38.68 — o rabo bate no chão (1) — muito baixo e picado
+whoosh-windy @ 0:39.40 — transição: os dedos parados acompanham (começa 3 quadros antes do corte)
+footsteps-stones @ 0:39.84 — o rabo bate no chão (2) — muito baixo e picado
+footsteps-stones @ 0:40.26 — o rabo bate no chão (3) — muito baixo e picado
+whoosh-tunnel @ 0:40.27 — transição: plano aberto: o rabo no centro (começa 3 quadros antes do corte)
+footsteps-stones @ 0:40.47 — o rabo bate no chão (4) — muito baixo e picado
+footsteps-stones @ 0:40.87 — o rabo bate no chão (5) — muito baixo e picado
+whoosh-swoosh @ 0:41.10 — transição: ao fundo, ela sobe a parede (começa 3 quadros antes do corte)
+whoosh-air @ 0:41.97 — transição: close do rabo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:42.17 — faíscas menta nos nervos (1)
+footsteps-stones @ 0:42.22 — o rabo bate no chão (6) — muito baixo e picado
+shimmer-touch @ 0:42.49 — faíscas menta nos nervos (2)
+footsteps-stones @ 0:42.57 — o rabo bate no chão (7) — muito baixo e picado
+whoosh-fast @ 0:42.83 — transição: corrida baixa até a fresta (começa 3 quadros antes do corte)
+whoosh-air @ 0:42.97 — ela corre para trás do armário
+whoosh-arrow @ 0:43.67 — transição: ela entra na fresta (começa 3 quadros antes do corte)
+whoosh-windy @ 0:44.47 — transição: de dentro da fresta (começa 3 quadros antes do corte)
+whoosh-transition @ 0:45.30 — transição: o calendário na fresta (começa 3 quadros antes do corte)
+riser-short @ 0:45.48 — o calendário vira as folhas
+shimmer-touch @ 0:46.31 — o broto menta começa no toco do rabo
+shimmer-touch @ 0:47.11 — time-lapse: estágio 1 do rabo novo
+shimmer-touch @ 0:47.38 — time-lapse: estágio 2 do rabo novo
+shimmer-touch @ 0:47.65 — time-lapse: estágio 3 do rabo novo
+whoosh-swoosh @ 0:47.83 — transição: ela sai da fresta de rabo novo (começa 3 quadros antes do corte)
+impact-trailer @ 0:48.84 — REVELAÇÃO: o rabo acende o botão menta (o hit mais alto do vídeo)
+whoosh-air @ 0:49.43 — transição: os carimbos (começa 3 quadros antes do corte)
+camera-click @ 0:49.56 — carimbo DERROTA
+impact-movie @ 0:49.73 — perder: o X risca DERROTA
+whoosh-fast @ 0:50.23 — transição: replay do estalo (começa 3 quadros antes do corte)
+glass-hit @ 0:50.24 — rabo: o carimbo FUGA cai por cima
+glass-break @ 0:50.43 — replay 1× do estalo do rabo
+glass-break @ 0:50.83 — replay 0,5× do estalo do rabo
+whoosh-arrow @ 0:51.00 — transição: o rabo novo balançando (começa 3 quadros antes do corte)
+whoosh-windy @ 0:51.80 — transição: ela no teto, tranquila (começa 3 quadros antes do corte)
+whoosh-transition @ 0:52.57 — transição: no dia seguinte (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:52.67 — trilha: na L16 volta ao estado do começo (pad + pulso no nível do frame 0) até o último quadro
+camera-click @ 0:53.28 — luz: a lâmpada acende
+whoosh-swoosh @ 0:53.43 — transição: os insetos voltam (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:53.58 — os insetos voltam a orbitar
+whoosh-air @ 0:54.33 — transição: a sombra de mão ao fundo (começa 3 quadros antes do corte)
+heartbeat-single @ 0:54.53 — a sombra da mão aparece e cresce (batida baixa)
+heartbeat-single @ 0:55.08 — A (mão também): batida baixa

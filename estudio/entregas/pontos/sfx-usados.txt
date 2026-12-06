@@ -1,0 +1,133 @@
+SFX e sons usados no stem do Short pontos (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 49.700 s · -18.0 LUFS integrado · pico real -4.1 dBTP · a trilha cresce por camadas de 0:16.93 (L05) a 0:35.17 (L09), cai à metade em 0:39.27 (L10), quase só ambiência de 0:41.07 a 0:42.89, volta cheia em 0:42.89 (L11) com o hit mais alto (impact-trailer), trilha e ambiência no nível do começo na L12 (loop)
+
+ambience-space-drone @ 0:00.00 — ambiência: drone grave (gravação mais lenta e abafada), bem por baixo, de 0 s até o último quadro, no mesmo nível
+ambience-space-drone @ 0:00.00 — trilha: pad grave suave (gravação filtrada, em laço), de 0 s até o último quadro; começa a esvaziar em 35.17 s (L09), cai à metade em 39.27 s (L10), quase some de 41.07 s a 42.89 s (respiro pré-payoff), volta cheia em 42.89 s (L11)
+ambience-wind-hum @ 0:00.00 — ambiência: zumbido de ar quase inaudível, de 0 s até o último quadro
+heartbeat-single @ 0:00.00 — trilha: pulso lento e abafado, base rítmica; 32 batidas, uma a cada 1.55 s, do frame 0 ao fim
+impact-movie @ 0:00.00 — frame 0: impacto curto no furo da agulha
+shimmer-touch @ 0:00.00 — trilha: notas curtas de vidro, ralas, desde o frame 0 (a gravação em 4 alturas com corte curto, no lugar da celesta, que a biblioteca não tem)
+whoosh-swoosh @ 0:00.00 — frame 0: a agulha cruza as duas beiras (whoosh de abertura)
+riser-short @ 0:00.12 — o fio estica e puxa a pele (baixo)
+whoosh-fast @ 0:00.77 — transição: push-in na ponta da agulha saindo (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:01.60 — transição: plano rasante: o fio desliza (começa 3 quadros antes do corte)
+riser-short @ 0:01.78 — o fio desliza pela beira e estica
+whoosh-windy @ 0:02.47 — transição: close das duas beiras caminhando (começa 3 quadros antes do corte)
+whoosh-transition @ 0:03.30 — transição: o carimbo sobre o fio (começa 3 quadros antes do corte)
+glass-hit @ 0:03.48 — não: carimbo NÃO É O PONTO cai sobre o fio (impacto curto)
+whoosh-tunnel @ 0:04.17 — transição: whip pan: a fatia inteira à vista (começa 3 quadros antes do corte)
+camera-click @ 0:04.33 — texto A PELE SE FECHA · NÃO É O PONTO
+whoosh-air @ 0:05.00 — transição: vista lateral: o corte em V aberto (começa 3 quadros antes do corte)
+whoosh-fast @ 0:05.82 — passa: a agulha entra por baixo da superfície (baixinho)
+whoosh-fast @ 0:05.93 — transição: a agulha entra na beira esquerda (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:06.83 — transição: a agulha cruza o vão como ponte (começa 3 quadros antes do corte)
+whoosh-air @ 0:07.01 — a agulha cruza o vão, o fio atrás
+whoosh-arrow @ 0:07.77 — transição: a agulha sai pela beira direita (começa 3 quadros antes do corte)
+whoosh-fast @ 0:07.97 — a agulha sai pela beira direita (baixinho)
+riser-short @ 0:08.44 — fio: o fio desliza pelo túnel
+whoosh-windy @ 0:08.67 — transição: o puxão (começa 3 quadros antes do corte)
+riser-short @ 0:08.76 — puxa: o fio estica e as beiras se aproximam
+whoosh-transition @ 0:09.60 — transição: plano de cima: o nó (começa 3 quadros antes do corte)
+camera-click @ 0:09.92 — o laço aperta num nó
+camera-click @ 0:10.07 — outra: etiqueta DUAS BEIRAS
+whoosh-swoosh @ 0:10.50 — transição: close do nó travado (começa 3 quadros antes do corte)
+camera-click @ 0:10.72 — o nó trava
+whoosh-air @ 0:11.37 — transição: as setas de força (começa 3 quadros antes do corte)
+shimmer-touch @ 0:11.55 — as setas apontam para dentro (1)
+shimmer-touch @ 0:11.87 — as setas apontam para dentro (2)
+whoosh-tunnel @ 0:12.20 — transição: zoom out: três pontos em fila (começa 3 quadros antes do corte)
+camera-click @ 0:12.36 — ponto 1 da fileira
+camera-click @ 0:12.56 — ponto 2 da fileira
+camera-click @ 0:12.76 — ponto 3 da fileira
+whoosh-fast @ 0:13.07 — transição: a câmera desliza pela fileira (começa 3 quadros antes do corte)
+glass-hit @ 0:13.20 — segurar: carimbo SÓ SEGURA
+whoosh-arrow @ 0:13.90 — transição: a fatia fica translúcida (começa 3 quadros antes do corte)
+shimmer-touch @ 0:14.10 — as camadas ganham brilho por dentro
+whoosh-windy @ 0:14.63 — transição: o pulso menta nas beiras (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:14.77 — um pulso de luz menta nasce nas duas beiras (baixo)
+whoosh-transition @ 0:15.37 — transição: close na linha do corte (começa 3 quadros antes do corte)
+shimmer-touch @ 0:15.62 — partículas menta sobem pelas bordas
+whoosh-air @ 0:16.10 — transição: a etiqueta (começa 3 quadros antes do corte)
+glass-hit @ 0:16.24 — seu: etiqueta SEU CORPO
+whoosh-swoosh @ 0:16.83 — transição: close do vão (começa 3 quadros antes do corte)
+shimmer-touch @ 0:16.93 — trilha, camada 1 (L05): notas de vidro em todos os tempos (0.78 s)
+shimmer-touch @ 0:17.07 — o gel enche o fundo do corte
+whoosh-fast @ 0:17.73 — transição: a tampa endurece (começa 3 quadros antes do corte)
+shimmer-touch @ 0:17.98 — sangue: a tampa de gel endurece, brilho de vidro
+whoosh-arrow @ 0:18.60 — transição: as células de defesa chegam (começa 3 quadros antes do corte)
+shimmer-touch @ 0:18.82 — esfera de defesa rola até a tampa (1)
+shimmer-touch @ 0:19.06 — esfera de defesa rola até a tampa (2)
+shimmer-touch @ 0:19.30 — esfera de defesa rola até a tampa (3)
+whoosh-windy @ 0:19.50 — transição: uma esfera engole um grão (começa 3 quadros antes do corte)
+shimmer-touch @ 0:20.02 — a esfera engole o grão de poeira (pulso curto)
+whoosh-tunnel @ 0:20.40 — transição: órbita rápida sobre o vão (começa 3 quadros antes do corte)
+shimmer-touch @ 0:21.12 — limpam: as esferas limpam em volta (1)
+whoosh-transition @ 0:21.27 — transição: whip: a tampa pronta (começa 3 quadros antes do corte)
+camera-click @ 0:21.42 — etiqueta TAMPA · LIMPEZA
+shimmer-touch @ 0:21.42 — limpam: as esferas limpam em volta (2)
+whoosh-air @ 0:22.17 — transição: os fios de colágeno crescem (começa 3 quadros antes do corte)
+shimmer-touch @ 0:22.27 — trilha, camada 2 (L06): notas uma oitava acima
+shimmer-whoosh @ 0:22.35 — os fios menta crescem do fundo do corte
+whoosh-swoosh @ 0:23.10 — transição: macro dos fios cruzando (começa 3 quadros antes do corte)
+shimmer-touch @ 0:23.52 — fios: a trama se entrelaça
+whoosh-fast @ 0:24.00 — transição: o fio do ponto por cima, a trama por baixo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:24.18 — a trama menta aparece por baixo do ponto
+whoosh-tunnel @ 0:24.93 — transição: órbita de 120° sobre a trama (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:25.83 — transição: punch-in na ligação (começa 3 quadros antes do corte)
+camera-click @ 0:25.98 — etiqueta COSTURA POR DENTRO
+whoosh-windy @ 0:26.77 — transição: vista de cima: a pele nova (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:26.87 — trilha, camada 3 (L07): brilho do pad
+ambience-wind @ 0:26.87 — trilha, camada 3 (L07): ar (gravação de vento afinada)
+whoosh-air @ 0:26.95 — a pele nova avança das duas beiras (baixo)
+whoosh-transition @ 0:27.57 — transição: close na frente da pele nova (começa 3 quadros antes do corte)
+whoosh-air @ 0:27.77 — a frente avança sobre a trama
+whoosh-swoosh @ 0:28.37 — transição: as duas frentes se encontram (começa 3 quadros antes do corte)
+shimmer-touch @ 0:29.05 — as frentes se encontram no meio (brilho curto)
+whoosh-air @ 0:29.17 — transição: plano lateral: a camada cobre a trama (começa 3 quadros antes do corte)
+whoosh-tunnel @ 0:29.97 — transição: recuo: a superfície lisa de novo (começa 3 quadros antes do corte)
+camera-click @ 0:30.12 — etiqueta PELE NOVA
+whoosh-fast @ 0:30.77 — transição: o carimbo sobre o fio (começa 3 quadros antes do corte)
+shimmer-touch @ 0:30.87 — trilha, camada 4 (L08): toque de vidro a cada 6.21 s (a gravação aguda, solta)
+glass-hit @ 0:31.31 — ponto: carimbo NÃO CURA cai sobre o fio
+whoosh-arrow @ 0:31.63 — transição: split: com ponto e sem ponto (começa 3 quadros antes do corte)
+camera-click @ 0:31.78 — o split aparece
+camera-click @ 0:32.03 — a régua de vidro mede os dois
+whoosh-windy @ 0:32.50 — transição: close do split (começa 3 quadros antes do corte)
+shimmer-touch @ 0:32.72 — partículas menta: poucas de um lado, muitas do outro
+whoosh-transition @ 0:33.33 — transição: as duas barras (começa 3 quadros antes do corte)
+camera-click @ 0:33.53 — a barra curta para
+camera-click @ 0:33.93 — a barra comprida para
+whoosh-swoosh @ 0:34.20 — transição: volta à fatia com o ponto (começa 3 quadros antes do corte)
+camera-click @ 0:34.32 — pertinho: etiqueta SÓ APROXIMA
+whoosh-air @ 0:35.07 — transição: o calendário (começa 3 quadros antes do corte)
+shimmer-touch @ 0:35.17 — trilha, camada 5 (L09): vidro dobrado no contratempo
+riser-short @ 0:35.22 — o calendário vira folhas rápido (baixo)
+whoosh-fast @ 0:35.90 — transição: a trama amadurece (começa 3 quadros antes do corte)
+shimmer-touch @ 0:36.15 — a trama fica firme: o menta vira bege
+whoosh-arrow @ 0:36.70 — transição: close da trama firme, o fio frouxo (começa 3 quadros antes do corte)
+whoosh-windy @ 0:37.53 — transição: o calendário mostra SEMANAS (começa 3 quadros antes do corte)
+riser-short @ 0:37.66 — as folhas viram até SEMANAS
+whoosh-transition @ 0:38.33 — transição: as pinças puxam as beiras (começa 3 quadros antes do corte)
+camera-click @ 0:38.53 — pinça 1 prende a beira
+camera-click @ 0:38.56 — sozinho: o tecido segura
+camera-click @ 0:38.69 — pinça 2 prende a beira
+whoosh-swoosh @ 0:39.17 — transição: close do nó e a tesourinha (começa 3 quadros antes do corte)
+glass-hit @ 0:39.71 — ponto: a tesourinha de vidro corta o fio (curto)
+whoosh-air @ 0:40.07 — transição: o fio sai pelo túnel (começa 3 quadros antes do corte)
+whoosh-air @ 0:40.23 — o fio sai deslizando e enrola
+whoosh-fast @ 0:40.97 — transição: a pele: só uma linha (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:41.83 — transição: close da cicatriz (começa 3 quadros antes do corte)
+camera-click @ 0:41.90 — cicatriz: etiqueta CICATRIZ
+impact-trailer @ 0:42.89 — Quem: REVELAÇÃO — o pulso menta percorre a cicatriz (o hit mais alto do vídeo)
+whoosh-tunnel @ 0:42.89 — Quem: a fatia inteira, o corte fechado; a trilha volta cheia
+whoosh-windy @ 0:43.63 — transição: o carimbo grande (começa 3 quadros antes do corte)
+glass-hit @ 0:43.83 — carimbo QUEM FECHOU: VOCÊ
+whoosh-transition @ 0:44.53 — transição: a prateleira de vidro (começa 3 quadros antes do corte)
+shimmer-touch @ 0:44.75 — o fio solto na prateleira, etiqueta AJUDANTE
+whoosh-swoosh @ 0:45.40 — transição: órbita lenta sobre a fatia fechada (começa 3 quadros antes do corte)
+whoosh-air @ 0:46.30 — transição: o hit final (começa 3 quadros antes do corte)
+glass-hit @ 0:46.40 — ajudante: texto QUEM FECHOU: VOCÊ · O PONTO: AJUDANTE
+impact-movie @ 0:46.40 — ajudante: hit final da revelação (abaixo do hit principal)
+whoosh-swoosh @ 0:47.20 — transição: corte seco: uma fatia nova, a agulha descendo (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:47.30 — trilha: na L12 volta ao estado do começo (pad + pulso + notas ralas no nível do frame 0) até o último quadro
+whoosh-fast @ 0:48.00 — transição: push-in na agulha cruzando as beiras (começa 3 quadros antes do corte)

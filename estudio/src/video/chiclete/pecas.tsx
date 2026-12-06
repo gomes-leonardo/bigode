@@ -276,14 +276,14 @@ export const Sabor: React.FC<{ c: Vec3; k: number; t: number; n?: number }> = ({
 // ---------- calendário 3D (texto livre; racha e se despedaça) ----------
 const texFolha = (txt: string, sub: string) => pinta(`ch-folha${txt}${sub}${document.fonts.check(`700 64px "${FONTE_NANQUIM}"`) ? 1 : 0}`, 512, 640, (g) => {
   g.fillStyle = "#FBF3DE"; g.fillRect(0, 0, 512, 640); g.fillStyle = "#5A3A20"; g.fillRect(0, 0, 512, 132); g.fillStyle = "#FBF3DE"; g.font = `700 64px "${FONTE_NANQUIM}", Impact, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(sub, 256, 70);
-  g.fillStyle = "#2B1D14"; const ps = txt.split(" "); if (ps.length > 1) { g.font = `700 290px "${FONTE_NANQUIM}", Impact, sans-serif`; g.fillText(ps[0], 256, 320); g.font = `700 150px "${FONTE_NANQUIM}", Impact, sans-serif`; g.fillText(ps.slice(1).join(" "), 256, 540); } else { g.font = `700 190px "${FONTE_NANQUIM}", Impact, sans-serif`; g.fillText(txt, 256, 390); }
+  g.fillStyle = "#2B1D14"; const ps = txt.split(" "); if (ps.length > 1) { g.font = `700 290px "${FONTE_NANQUIM}", Impact, sans-serif`; g.fillText(ps[0], 256, 320); g.font = `700 150px "${FONTE_NANQUIM}", Impact, sans-serif`; g.fillText(ps.slice(1).join(" "), 256, 540); } else { let f = 190; g.font = `700 ${f}px "${FONTE_NANQUIM}", Impact, sans-serif`; while (g.measureText(txt).width > 452 && f > 60) { f -= 6; g.font = `700 ${f}px "${FONTE_NANQUIM}", Impact, sans-serif`; } g.fillText(txt, 256, 390); }
   g.strokeStyle = "rgba(90,58,32,0.35)"; g.lineWidth = 6; g.strokeRect(10, 10, 492, 620);
 });
 const CACOS = (() => { const NX = 4, NY = 5, P: [number, number][][] = [], pt = (i: number, j: number): [number, number] => [(i + (i > 0 && i < NX ? (hash(i, j + 60) - 0.5) * 0.6 : 0)) / NX, (j + (j > 0 && j < NY ? (hash(i + 30, j) - 0.5) * 0.6 : 0)) / NY];
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = pt(i, j), b = pt(i + 1, j), c = pt(i + 1, j + 1), d = pt(i, j + 1); if ((i + j) % 2) { P.push([a, b, c], [a, c, d]); } else { P.push([a, b, d], [b, c, d]); } } return P; })();
-export type CalendP = { texto: string; sub?: string; p?: Vec3; s?: number; r?: Vec3; vira?: number; racha?: number; quebra?: number };
+export type CalendP = { texto: string; sub?: string; p?: Vec3; s?: number; r?: Vec3; vira?: number; racha?: number; quebra?: number; /** a folha que vira também traz o texto (padrão: folha em branco) */ pag?: boolean };
 /** bloco de calendário (10 × 12,5): folha com texto grande; `vira` = folhas virando; `racha` = trincas; `quebra` = cacos voando */
-export const Calend: React.FC<CalendP> = ({ texto, sub = "CALENDÁRIO", p = [0, 0, 0], s = 1, r = [0, 0, 0], vira = 0, racha = 0, quebra = 0 }) => {
+export const Calend: React.FC<CalendP> = ({ texto, sub = "CALENDÁRIO", p = [0, 0, 0], s = 1, r = [0, 0, 0], vira = 0, racha = 0, quebra = 0, pag = false }) => {
   const W = 10, H = 12.5, g = React.useMemo(() => { const x = new THREE.BufferGeometry(); x.setAttribute("position", new THREE.BufferAttribute(new Float32Array(CACOS.length * 9), 3)); const uv = new Float32Array(CACOS.length * 6); CACOS.forEach((tr, i) => tr.forEach((q, k) => { uv[i * 6 + k * 2] = q[0]; uv[i * 6 + k * 2 + 1] = q[1]; })); x.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); return x; }, []);
   React.useEffect(() => () => g.dispose(), [g]);
   const pos = g.attributes.position as THREE.BufferAttribute, e = new THREE.Euler(), v = new THREE.Vector3();
@@ -295,7 +295,7 @@ export const Calend: React.FC<CalendP> = ({ texto, sub = "CALENDÁRIO", p = [0, 
     {quebra < 0.6 ? <Pc g={cx(W, H, 1)} m={std("ch-calB", "#E8D9B4", 0.7)} k={K} s={1 - 0.3 * c01(quebra * 2)} /> : null}
     <mesh geometry={g} material={mF} castShadow renderOrder={4} />
     {racha > 0.02 && quebra < 0.05 ? <lineSegments geometry={G("ch-trinca", () => { const pts: number[] = []; CACOS.forEach((tr) => tr.forEach((a, k) => { const b = tr[(k + 1) % 3]; pts.push((a[0] - 0.5) * W, (a[1] - 0.5) * H, 0.6, (b[0] - 0.5) * W, (b[1] - 0.5) * H, 0.6); })); const x = new THREE.BufferGeometry(); x.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)); return x; })} material={mat(`ch-trincaM${Math.round(racha * 10)}`, () => new THREE.LineBasicMaterial({ color: "#2B1D14", transparent: true, opacity: c01(racha) }))} renderOrder={5} /> : null}
-    {fv > 0.01 && quebra <= 0 ? <group position={[0, H / 2, 0.62]} rotation={[-Math.PI * 0.92 * fv, 0, 0]}><mesh geometry={G("ch-pag", () => { const x = new THREE.PlaneGeometry(W, H); x.translate(0, -H / 2, 0); return x; })} material={mat("ch-pagM", () => new THREE.MeshStandardMaterial({ color: "#FBF3DE", roughness: 0.7, side: THREE.DoubleSide }))} /></group> : null}
+    {fv > 0.01 && quebra <= 0 ? <group position={[0, H / 2, 0.62]} rotation={[-Math.PI * 0.92 * fv, 0, 0]}><mesh geometry={G("ch-pag", () => { const x = new THREE.PlaneGeometry(W, H); x.translate(0, -H / 2, 0); return x; })} material={pag ? mF : mat("ch-pagM", () => new THREE.MeshStandardMaterial({ color: "#FBF3DE", roughness: 0.7, side: THREE.DoubleSide }))} /></group> : null}
     {quebra <= 0 ? [-1, 1].map((l) => <Pc key={l} g={G("ch-argola", () => new THREE.TorusGeometry(0.7, 0.14, 8, 22))} m={std("ch-arg", "#6B4A2E", 0.4)} p={[l * 2.6, H / 2, 0.2]} r={[0, Math.PI / 2, 0]} sombra={false} />) : null}
   </group>);
 };

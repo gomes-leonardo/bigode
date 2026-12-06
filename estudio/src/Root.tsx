@@ -8,6 +8,7 @@ import { CapaPulmoes1, CapaPulmoes2, CapaPulmoes3, FIM as FIM_PULMOES, VideoPulm
 import { CapaLagartixa1, CapaLagartixa2, CapaLagartixa3, FIM as FIM_LAGARTIXA, VideoLagartixa } from "./video/lagartixa/Video";
 import { CapaChiclete1, CapaChiclete2, CapaChiclete3, FIM as FIM_CHICLETE, VideoChiclete } from "./video/chiclete/Video";
 import { CapaPontos1, CapaPontos2, CapaPontos3, FIM as FIM_PONTOS, VideoPontos } from "./video/pontos/Video";
+import { CapaMcflurry1, CapaMcflurry2, CapaMcflurry3, FIM as FIM_MCFLURRY, VideoMcflurry } from "./video/mcflurry/Video";
 import { CapaCachorro1, CapaCachorro2, CapaCachorro3, FIM as FIM_CACHORRO, VideoCachorro } from "./video/cachorro/Video";
 import { CapaPapel, FIM as FIM_PAPEL, VideoPapel } from "./video/papel/Video";
 import { CapaGalio, FIM as FIM_GALIO, VideoGalio } from "./video/galio/Video";
@@ -175,6 +176,10 @@ export const RemotionRoot: React.FC = () => (
     <Still id="PontosCapa1" component={CapaPontos1} width={1080} height={1920} />
     <Still id="PontosCapa2" component={CapaPontos2} width={1080} height={1920} />
     <Still id="PontosCapa3" component={CapaPontos3} width={1080} height={1920} />
+    <Composition id="Mcflurry" component={VideoMcflurry} durationInFrames={FIM_MCFLURRY} fps={30} width={1080} height={1920} />
+    <Still id="McflurryCapa1" component={CapaMcflurry1} width={1080} height={1920} />
+    <Still id="McflurryCapa2" component={CapaMcflurry2} width={1080} height={1920} />
+    <Still id="McflurryCapa3" component={CapaMcflurry3} width={1080} height={1920} />
     <Composition id="QiCompleto" component={QiCompleto} durationInFrames={FRAMES_COMPLETO} fps={30} width={1920} height={1080} />
   </>
 );

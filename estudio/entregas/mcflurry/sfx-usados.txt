@@ -1,0 +1,111 @@
+SFX e sons usados no stem do Short mcflurry (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 41.200 s · -18.0 LUFS integrado · pico real -1.9 dBTP · a trilha cresce por camadas de 0:07.17 (L03) a 0:19.63 (L06), fica travada de 0:21.13 a 0:27.57 (L07), cai à metade em 0:27.57 (L08), quase só ambiência de 0:30.10 a 0:32.71, volta cheia em 0:32.71 (L09) com o hit mais alto (impact-trailer), trilha e ambiência no nível do começo na L11 (loop)
+
+ambience-city @ 0:00.00 — ambiência: cidade ao longe, quase inaudível, de 0 s até o último quadro
+ambience-space-drone @ 0:00.00 — trilha: pad leve (gravação mais aguda e filtrada, em laço), de 0 s até o último quadro; cai à metade em 27.57 s (L08), quase some de 30.10 s a 32.71 s (respiro pré-payoff), volta cheio em 32.71 s (L09)
+ambience-wind-hum @ 0:00.00 — ambiência: zumbido de ar bem baixo, de 0 s até o último quadro, no mesmo nível
+glass-hit @ 0:00.00 — trilha: notas curtas de 'marimba' desde o frame 0 (a gravação de vidro mais grave e abafada, em escala maior, com corte curto; a biblioteca não tem marimba gravada)
+heartbeat-single @ 0:00.00 — trilha: pulso médio e abafado, base rítmica; 80 batidas, uma a cada 0.52 s, do frame 0 ao fim
+impact-movie @ 0:00.00 — frame 0: impacto curto no ataque
+shimmer-touch @ 0:00.00 — trilha: notas curtas de vidro, ralas, desde o frame 0
+whoosh-swoosh @ 0:00.00 — frame 0: a colher oca já girando no copo (whoosh de abertura)
+whoosh-tunnel @ 0:00.77 — transição: push-in ao longo do cabo oco, entrando no túnel (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:01.63 — transição: plano rasante sobre a borda do copo (começa 3 quadros antes do corte)
+whoosh-windy @ 0:02.50 — transição: o carimbo ao lado do cabo (começa 3 quadros antes do corte)
+glass-hit @ 0:02.86 — oca: carimbo OCA cai ao lado do cabo
+whoosh-air @ 0:03.37 — transição: a mão de luva sobe o copo (começa 3 quadros antes do corte)
+whoosh-air @ 0:03.53 — a mão de luva leva o copo para cima (baixinho)
+whoosh-fast @ 0:04.30 — transição: a haste desce do alto da máquina (começa 3 quadros antes do corte)
+riser-short @ 0:04.45 — a haste ciano desce em direção ao cabo (baixo)
+whoosh-swoosh @ 0:05.23 — transição: macro do alinhamento: a ponta da haste e a boca do cabo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:05.67 — haste: a ponta da haste brilha a milímetros da boca do cabo
+whoosh-transition @ 0:06.13 — transição: o encaixe (começa 3 quadros antes do corte)
+camera-click @ 0:06.55 — máquina: clique — a haste encaixa no cabo
+whoosh-arrow @ 0:07.07 — transição: corte de vidro: a haste por dentro do cabo (começa 3 quadros antes do corte)
+glass-hit @ 0:07.17 — trilha, camada 1 (L03): marimba em todos os tempos (0.52 s)
+riser-short @ 0:07.25 — a haste desliza por dentro do cabo oco
+whoosh-windy @ 0:07.93 — transição: close da conexão (começa 3 quadros antes do corte)
+camera-click @ 0:08.21 — o encaixe e a haste travando
+whoosh-air @ 0:08.83 — transição: a chave de vidro e a fechadura (começa 3 quadros antes do corte)
+shimmer-touch @ 0:09.07 — oco: a chave de vidro entra na fechadura de vidro
+shimmer-touch @ 0:09.37 — a chave gira na fechadura
+whoosh-fast @ 0:09.70 — transição: volta ao cabo (começa 3 quadros antes do corte)
+camera-click @ 0:09.99 — chave: o encaixe trava
+whoosh-tunnel @ 0:10.60 — transição: órbita de 90° sobre haste + cabo (começa 3 quadros antes do corte; baixinho)
+camera-click @ 0:10.75 — texto CHAVE NA FECHADURA
+whoosh-swoosh @ 0:11.47 — transição: a haste começa a girar (começa 3 quadros antes do corte)
+shimmer-touch @ 0:11.57 — trilha, camada 2 (L04): vidro uma oitava acima, no contratempo
+rumble-bass @ 0:11.63 — a máquina gira (MUITO baixo), até o fim da L05
+whoosh-swoosh @ 0:11.63 — a colher começa a girar junto
+whoosh-transition @ 0:12.27 — transição: vista de cima: o redemoinho (começa 3 quadros antes do corte)
+whoosh-windy @ 0:13.03 — transição: corte lateral: a colher girando no fundo do copo (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:13.83 — transição: close da calda puxada para o centro (começa 3 quadros antes do corte)
+shimmer-touch @ 0:14.13 — a calda é puxada para o centro
+whoosh-air @ 0:14.60 — transição: a seta circular (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:14.74 — seta circular GIRA JUNTO em volta da colher
+whoosh-fast @ 0:15.40 — transição: close da cabeça achatada cortando o sorvete (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:15.50 — trilha, camada 3 (L05): brilho do pad
+ambience-wind @ 0:15.50 — trilha, camada 3 (L05): ar (gravação de vento afinada)
+whoosh-swoosh @ 0:16.23 — transição: corte translúcido: os pedaços entram no sorvete (começa 3 quadros antes do corte)
+shimmer-touch @ 0:16.45 — pedaço de cobertura entra no sorvete (1)
+shimmer-touch @ 0:16.83 — pedaço de cobertura entra no sorvete (2)
+whoosh-transition @ 0:17.07 — transição: vista de cima: a cobertura se espalha (começa 3 quadros antes do corte)
+shimmer-touch @ 0:17.63 — cobertura: a calda se espalha no sorvete
+whoosh-windy @ 0:17.87 — transição: punch-in na aba plana (começa 3 quadros antes do corte)
+shimmer-touch @ 0:18.27 — a aba plana empurra a calda
+whoosh-arrow @ 0:18.70 — transição: split: antes e depois (começa 3 quadros antes do corte)
+camera-click @ 0:18.85 — split antes/depois: cobertura só em cima x misturada
+whoosh-air @ 0:19.53 — transição: o carimbo sobre a colher girando (começa 3 quadros antes do corte)
+shimmer-touch @ 0:19.63 — trilha, camada 4 (L06): toque de vidro solto a cada 4.12 s
+impact-movie @ 0:19.76 — Você: carimbo BATEDOR bate sobre a colher girando (impacto curto)
+whoosh-swoosh @ 0:20.30 — transição: a silhueta do batedor de vidro (começa 3 quadros antes do corte)
+glass-hit @ 0:20.44 — batedor: a silhueta do batedor de vidro encaixa na colher
+whoosh-fast @ 0:21.03 — transição: a máquina com um batedor fixo (começa 3 quadros antes do corte)
+glass-hit @ 0:21.13 — trilha (L07): tom 'travado' de 21.13 s a 27.57 s — a melodia para e a mesma nota repete em dobro (lavar, lavar)
+whoosh-fast @ 0:21.19 — o batedor fixo no lugar da colher (baixinho)
+whoosh-arrow @ 0:21.97 — transição: o batedor fixo entra no copo (começa 3 quadros antes do corte)
+whoosh-windy @ 0:22.87 — transição: sorvete grudado no batedor (começa 3 quadros antes do corte)
+shimmer-touch @ 0:23.17 — o sorvete pinga do batedor
+whoosh-transition @ 0:23.80 — transição: o jato de água (começa 3 quadros antes do corte)
+whoosh-windy @ 0:23.94 — jato de água e bolhas lavando o batedor (baixo)
+whoosh-air @ 0:24.70 — transição: a fila de copos cresce (começa 3 quadros antes do corte)
+camera-click @ 0:24.90 — entra outro copo na fila (1)
+camera-click @ 0:25.30 — entra outro copo na fila (2)
+whoosh-swoosh @ 0:25.63 — transição: o ciclo lavar–sujar, mais rápido (começa 3 quadros antes do corte)
+camera-click @ 0:25.75 — ciclo lavar–sujar 1
+whoosh-windy @ 0:25.79 — jato de água do ciclo 1 (curto)
+camera-click @ 0:26.19 — ciclo lavar–sujar 2
+whoosh-windy @ 0:26.23 — jato de água do ciclo 2 (curto)
+whoosh-fast @ 0:26.53 — transição: corte seco: a colher de plástico no copo (começa 3 quadros antes do corte)
+glass-hit @ 0:26.71 — sorvete: carimbo SEM LAVAR
+whoosh-arrow @ 0:27.47 — transição: a haste sobe e solta a colher (começa 3 quadros antes do corte)
+camera-click @ 0:28.15 — máquina: clique do desencaixe — a haste solta a colher
+whoosh-air @ 0:28.30 — transição: a colher sai do copo (começa 3 quadros antes do corte)
+whoosh-windy @ 0:29.17 — transição: a colher gira 180° (começa 3 quadros antes do corte)
+whoosh-transition @ 0:30.00 — transição: o cartão MEXER (começa 3 quadros antes do corte)
+whoosh-air @ 0:30.47 — mexer: o cartão MEXER vira e mostra COMER
+whoosh-swoosh @ 0:30.83 — transição: a colher pega uma porção (começa 3 quadros antes do corte)
+whoosh-fast @ 0:31.70 — transição: close da porção na colher (começa 3 quadros antes do corte)
+shimmer-touch @ 0:31.92 — brilho na porção de sorvete com calda
+riser-short @ 0:32.09 — subida curta antes da revelação (o túnel vai acender)
+impact-trailer @ 0:32.71 — O: REVELAÇÃO — a haste entra e o túnel todo acende em ciano (o hit mais alto do vídeo)
+whoosh-tunnel @ 0:32.71 — O: a trilha volta cheia
+whoosh-windy @ 0:33.37 — transição: close na boca do cabo oco (começa 3 quadros antes do corte)
+whoosh-transition @ 0:34.20 — transição: o pulso ciano (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:34.33 — pulso ciano percorre o cabo de ponta a ponta
+whoosh-tunnel @ 0:35.00 — transição: zoom out: a colher inteira com o túnel iluminado (começa 3 quadros antes do corte)
+impact-movie @ 0:35.55 — pega: hit final da revelação (abaixo do hit principal)
+whoosh-swoosh @ 0:35.83 — transição: o carimbo DEFEITO (começa 3 quadros antes do corte)
+glass-hit @ 0:36.48 — defeito: carimbo DEFEITO (curto)
+whoosh-fast @ 0:36.62 — risco por cima de DEFEITO
+whoosh-air @ 0:37.00 — transição: o carimbo ENFEITE (começa 3 quadros antes do corte)
+glass-hit @ 0:37.43 — enfeite: carimbo ENFEITE (curto)
+whoosh-fast @ 0:37.53 — risco por cima de ENFEITE
+whoosh-fast @ 0:38.07 — transição: o carimbo ENCAIXE (começa 3 quadros antes do corte)
+camera-click @ 0:38.23 — É: o clique do encaixe junto do carimbo
+glass-hit @ 0:38.23 — É: carimbo ENCAIXE, grande, sem risco
+whoosh-arrow @ 0:38.57 — transição: vista explodida: haste e cabo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:38.77 — a haste e o cabo se separam
+shimmer-touch @ 0:39.13 — a haste e o cabo se juntam de novo
+whoosh-swoosh @ 0:39.17 — transição: corte seco: outro copo, outra colher já girando (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:39.27 — trilha: na L11 volta ao estado do começo (pad + pulso + notas ralas no nível do frame 0) até o último quadro

@@ -344,7 +344,7 @@ export const S16: React.FC = () => {
   const kp = molaS(t, B.s16.pula, 0.5), kc = c01(kp), D = 200 * (pxu / 500), h = proj(pov, [2.95, 0.31, 0.3]), salto = 0;
   return (<Mundo t={t} pov={pov} area={10} alvo={[2, 0, 0]} indigo={0.12} dia={0.5 + 0.3 * lin(t, c, c + 0.8)} sobre={<>
     <Svg><PalitoG x={h[0]} y={h[1] - 6 - D * 0.8 * kc - salto} D={D} rot={mix(-78, 0, kp)} pose={mixPose({ ...POSE.deitado, pE: [-40, 46], pD: [-30, 52] }, mixPose(POSE.bracosCima, POSE.emPe, lin(t, B.s16.pula + 0.5, B.s16.pula + 0.7) * 0), kc)} expr={mixExpr(EXPR.E2, ACORDOU, troca(t, B.s16.pula))} t={t} piscaAuto={false} respira={false} /></Svg>
-    <Rot x={r[0]} y={r[1] + 104} texto="20 MIN" tam={80} em={B.s16.rot} t={t} /></>}>
+    <Rot x={r[0]} y={Math.min(1080, r[1] + 76)} texto="20 MIN" tam={76} em={B.s16.rot} t={t} /></>}>
     <Regua /><Despertador p={[2, yM, 0]} t={t} s={0.64} toca={lin(t, c, c + 5 / FPS) * (1 - lin(t, c + 0.9, c + 1.3))} />
   </Mundo>);
 };

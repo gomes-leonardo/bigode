@@ -64,11 +64,11 @@ export const VideoSonecaV3: React.FC = () => {
 };
 
 const Capa: React.FC<{ texto: string; y?: number; children: React.ReactNode }> = ({ texto, y = Y_GANCHO, children }) => (
-  <AbsoluteFill style={{ backgroundColor: "#1A110A" }}>{children}<Topo texto={texto} em={-1} t={0} y={y} max={150} min={G_MIN} /></AbsoluteFill>
+  <AbsoluteFill style={{ backgroundColor: "#1A110A" }}>{children}<Topo texto={texto} em={-1} t={0} y={y} max={130} min={G_MIN} /></AbsoluteFill>
 );
 /** capa 1 = o frame 0: o rosto destruído do Palito em close extremo */
 export const CapaSonecaV31: React.FC = () => <AbsoluteFill style={{ backgroundColor: "#1A110A" }}><CenaCapa1 /><Topo texto={GANCHO} em={-1} t={0} y={Y_GANCHO} max={G_MAX} min={G_MIN} /></AbsoluteFill>;
 /** capa 2: a régua ocupando o quadro — 20 MIN e 90 MIN com visto, o meio índigo com X coral, o Palito descansado */
 export const CapaSonecaV32: React.FC = () => <Capa texto="20 OU 90 MIN"><CenaCapa2 /></Capa>;
 /** capa 3: tela dividida — o Palito de olhos arregalados na cama e a bolinha-cérebro presa no degrau índigo */
-export const CapaSonecaV33: React.FC = () => <Capa texto="SEU CÉREBRO FICOU LÁ"><CenaCapa3 /></Capa>;
+export const CapaSonecaV33: React.FC = () => <Capa texto="SEU CÉREBRO FICOU LÁ" y={836}><CenaCapa3 /></Capa>;

@@ -282,7 +282,7 @@ export const S12: React.FC = () => {
 };
 /** capa 3: tela dividida — em cima o Palito de olhos arregalados na cama (E3), embaixo a bolinha presa no degrau índigo */
 export const CenaCapa3: React.FC = () => (<AbsoluteFill>
-  <Metade cima><QuartoCima t={0} s={1} km={1} expr={EXPR.E3} /></Metade><Metade cima={false}><EscadaBaixo t={0} k={3} dist={17} /></Metade>
+  <Metade cima><QuartoCima t={0} s={1.25} km={1} expr={EXPR.E3} /></Metade><Metade cima={false}><EscadaBaixo t={0} k={3} dist={17} /></Metade>
   <div style={{ position: "absolute", left: 0, top: 957, width: 1080, height: 6, backgroundColor: PEROLA }} />
 </AbsoluteFill>);
 
@@ -354,12 +354,12 @@ export const S20: React.FC = () => {
     <Regua pulso={t >= B.s20.para ? 0.5 + 0.5 * Math.sin((t - B.s20.para) * 7) : 0} /><Despertador p={[x, 0.31, 0]} t={t} />
   </Mundo><Topo texto="NO MEIO = PIOR" em={B.s20.texto} t={t} /></>);
 };
-/** capa 2: a régua ocupando o quadro, 20 MIN e 90 MIN com visto, o meio índigo com X coral; o Palito descansado pequeno embaixo à esquerda */
-export const CenaCapa2: React.FC = () => { const pov = orb([4.7, 0.1, 0], 31, 0.3, 0.26, 20, 40), p = (x: number, y: number) => proj(pov, [x, y, 0.3]), e = (m: number) => proj(pov, [m / 10, -1.1, 0.45]);
-  return (<Mundo t={0} pov={pov} area={14} alvo={[4.7, 0, 0]} indigo={0.35} sobre={<>
-    <Svg><Visto x={p(2, 1.1)[0]} y={p(2, 1.1)[1]} s={170} /><Visto x={p(9, 1.1)[0] - 20} y={p(9, 1.1)[1]} s={170} /><Xis x={p(5.3, 0.9)[0]} y={p(5.3, 0.9)[1]} s={230} />
-      <SombraPalito x={250} y={1640} w={230} /><PalitoG x={250} y={1640 - 0.8 * 230 - 8} D={230} pose={POSE.bracosCima} expr={EXPR.E5} t={0} piscaAuto={false} /></Svg>
-    <Rot x={e(20)[0]} y={e(20)[1] + 20} texto="20 MIN" tam={60} em={0} t={1} /><Rot x={e(90)[0] - 10} y={e(90)[1] + 20} texto="90 MIN" tam={60} em={0} t={1} /></>}>
+/** capa 2: a régua ocupando o quadro (em perspectiva), 20 MIN e 90 MIN com visto, o meio índigo com X coral; o Palito descansado pequeno embaixo à esquerda */
+export const CenaCapa2: React.FC = () => { const pov = orb([4.7, 0.1, 0], 29, -0.35, 0.3, 215, 40), p = (x: number, y: number) => proj(pov, [x, y, 0.2]), e = (m: number) => proj(pov, [m / 10, -1.0, 0.5]);
+  return (<Mundo t={0} pov={pov} area={14} alvo={[4.7, 0, 0]} indigo={0.35} dia={0.2} sobre={<>
+    <Svg><Visto x={p(2, 1.3)[0]} y={p(2, 1.3)[1]} s={190} cor={CEU} /><Visto x={p(9, 1.2)[0] - 10} y={p(9, 1.2)[1]} s={170} cor={CEU} /><Xis x={p(5.3, 1.1)[0]} y={p(5.3, 1.1)[1]} s={230} />
+      <SombraPalito x={240} y={1490} w={190} /><PalitoG x={240} y={1490 - 0.8 * 184 - 8} D={184} pose={POSE.emPe} expr={EXPR.E5} t={0} piscaAuto={false} /></Svg>
+    <Rot x={e(20)[0]} y={e(20)[1] + 24} texto="20 MIN" tam={70} em={0} t={1} /><Rot x={e(90)[0] - 20} y={e(90)[1] + 24} texto="90 MIN" tam={70} em={0} t={1} /></>}>
     <Regua pulso={0.6} />
   </Mundo>); };
 

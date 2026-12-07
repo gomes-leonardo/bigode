@@ -1,0 +1,144 @@
+SFX e sons usados no stem do Short farpa (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 50.633 s · -18.0 LUFS integrado · pico real -1.9 dBTP · a trilha cresce por camadas de 0:10.13 (L05) a 0:23.43 (L09), ganha o pulso mais vivo de 0:26.37 a 0:38.63 (L10–L13), dá o solavanco em 0:38.90 e cai à metade (L14), quase só ambiência de 0:40.67 a 0:44.15 (L15), volta cheia em 0:44.15 (L16) com o hit mais alto (impact-trailer), trilha e ambiência no nível do começo na L17 (loop)
+
+ambience-space-drone @ 0:00.00 — trilha: pad suave (gravação filtrada, em laço), de 0 s até o último quadro; solavanco em 38.90 s (L14) e cai à metade; quase some de 40.67 s a 44.15 s (L15, respiro pré-payoff); volta cheio em 44.15 s (L16)
+ambience-wind-hum @ 0:00.00 — ambiência: zumbido de ar bem baixo, de 0 s até o último quadro, no mesmo nível
+glass-hit @ 0:00.00 — trilha: pizzicato curto desde o frame 0 (a gravação de vidro mais grave e abafada, em escala maior, com corte bem curto; a biblioteca não tem pizzicato gravado)
+heartbeat-single @ 0:00.00 — trilha: pulso lento e abafado, base rítmica; 40 batidas, uma a cada 1.27 s, do frame 0 ao fim
+shimmer-touch @ 0:00.00 — trilha: um toque de sino ralo desde o frame 0 (a cada 10.13 s)
+whoosh-fast @ 0:00.00 — frame 0: a farpa já subindo no corte de vidro (whoosh de abertura)
+impact-movie @ 0:00.03 — frame 0: impacto baixo, 1 quadro depois do ataque
+whoosh-tunnel @ 0:00.70 — transição: a ponta do dedo inteira em corte (começa 3 quadros antes do corte)
+camera-click @ 0:00.96 — a farpa sobe um degrau
+whoosh-arrow @ 0:01.47 — transição: close da bolinha manteiga pulsando (começa 3 quadros antes do corte)
+heartbeat-single @ 0:01.69 — a bolinha pulsa na base da farpa (abafado)
+whoosh-windy @ 0:02.27 — transição: punch-in: a pele se abre sobre a ponta (começa 3 quadros antes do corte)
+glass-hit @ 0:02.41 — Veja: carimbo VEJA COMO
+whoosh-fast @ 0:03.03 — transição: replay: a farpa entra pela pele (começa 3 quadros antes do corte)
+impact-movie @ 0:03.49 — a farpa entra e para no fundo (baixo)
+whoosh-air @ 0:03.70 — transição: close: capilares coral se abrem (começa 3 quadros antes do corte)
+shimmer-touch @ 0:03.98 — os capilares coral se abrem em volta da farpa
+whoosh-swoosh @ 0:04.33 — transição: o alarme (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:04.45 — três ondas coral de alarme partem da farpa (baixo)
+glass-hit @ 0:04.48 — invasor: carimbo INVASOR
+whoosh-transition @ 0:05.00 — transição: corte lateral do vaso sanguíneo (começa 3 quadros antes do corte)
+whoosh-air @ 0:05.16 — as células brancas saem do vaso em fila
+whoosh-arrow @ 0:05.70 — transição: travelling rente seguindo a primeira célula (começa 3 quadros antes do corte)
+shimmer-touch @ 0:05.95 — a célula atravessa a parede do vaso
+shimmer-touch @ 0:06.27 — as células rolam pelo tecido
+whoosh-tunnel @ 0:06.40 — transição: plano largo: as células correm até a farpa (começa 3 quadros antes do corte)
+shimmer-touch @ 0:06.70 — célula chegando (1)
+shimmer-touch @ 0:07.02 — célula chegando (2)
+whoosh-windy @ 0:07.10 — transição: close: a célula estica um braço (começa 3 quadros antes do corte)
+shimmer-touch @ 0:07.42 — sangue: o braço da célula toca a farpa
+whoosh-air @ 0:07.80 — transição: close: gotinhas sobre a madeira (começa 3 quadros antes do corte)
+shimmer-touch @ 0:08.20 — gotinha cai na madeira (1)
+shimmer-touch @ 0:08.40 — gotinha cai na madeira (2)
+whoosh-fast @ 0:08.53 — transição: macro das fibras da madeira (começa 3 quadros antes do corte)
+shimmer-touch @ 0:08.60 — gotinha cai na madeira (3)
+whoosh-air @ 0:08.75 — a célula escorrega pela madeira sem arranhar (baixinho)
+whoosh-swoosh @ 0:09.30 — transição: o X sobre a farpa (começa 3 quadros antes do corte)
+impact-movie @ 0:09.48 — madeira: X coral sobre a farpa (hit seco, curto)
+whoosh-transition @ 0:10.03 — transição: as células cercam a farpa (começa 3 quadros antes do corte)
+glass-hit @ 0:10.13 — trilha, camada 1 (L05): pizzicato em todos os tempos (0.63 s)
+rumble-bass @ 0:10.23 — as células fecham o anel em volta da farpa (curto)
+whoosh-arrow @ 0:10.87 — transição: o líquido manteiga aparece (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:11.07 — a bolinha começa a inflar (baixo)
+whoosh-windy @ 0:11.67 — transição: plano lateral: o líquido se junta (começa 3 quadros antes do corte)
+shimmer-touch @ 0:12.03 — as gotas manteiga se juntam numa bolinha só
+whoosh-tunnel @ 0:12.50 — transição: órbita de 90° sobre a bolinha (começa 3 quadros antes do corte; baixinho)
+camera-click @ 0:12.65 — texto BOLINHA DE PUS
+whoosh-swoosh @ 0:13.30 — transição: zoom para dentro da bolinha (começa 3 quadros antes do corte)
+shimmer-touch @ 0:13.40 — trilha, camada 2 (L06): vidro uma oitava acima, no contratempo
+whoosh-air @ 0:14.03 — transição: as células murcham (começa 3 quadros antes do corte)
+shimmer-touch @ 0:14.27 — célula murcha (1)
+shimmer-touch @ 0:14.55 — célula murcha (2)
+whoosh-fast @ 0:14.80 — transição: as células cinza boiam (começa 3 quadros antes do corte)
+shimmer-touch @ 0:15.20 — célula murcha (3)
+whoosh-tunnel @ 0:15.53 — transição: recuo rápido: a bolinha cheia (começa 3 quadros antes do corte)
+whoosh-transition @ 0:16.27 — transição: a bolinha incha (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:16.37 — trilha, camada 3 (L07): brilho do pad
+ambience-wind @ 0:16.37 — trilha, camada 3 (L07): ar (gravação de vento afinada)
+heartbeat-single @ 0:16.47 — pulso 1 da bolinha (abafado)
+heartbeat-single @ 0:16.73 — pulso 2 da bolinha (abafado)
+heartbeat-single @ 0:16.99 — pulso 3 da bolinha (abafado)
+whoosh-arrow @ 0:17.10 — transição: as setas manteiga saem da bolinha (começa 3 quadros antes do corte)
+riser-short @ 0:17.26 — tensão: as setas de pressão crescem para todos os lados
+whoosh-windy @ 0:17.93 — transição: a pele comprimida, as fibras esticam (começa 3 quadros antes do corte)
+shimmer-touch @ 0:18.28 — as fibras elásticas esticam
+whoosh-tunnel @ 0:18.73 — transição: plano largo: o calombo na ponta do dedo (começa 3 quadros antes do corte)
+heartbeat-single @ 0:18.95 — o calombo levanta a pele (abafado)
+whoosh-air @ 0:19.57 — transição: as setas tentam os lados e para baixo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:19.67 — trilha, camada 4 (L08): sino solto a cada 2.53 s
+impact-heartbeat @ 0:19.97 — seta bloqueada à esquerda: X (curto)
+impact-heartbeat @ 0:20.12 — seta bloqueada à direita: X (curto)
+impact-heartbeat @ 0:20.27 — seta bloqueada embaixo: X (curto)
+whoosh-swoosh @ 0:20.50 — transição: as setas de cima passam (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:20.68 — as setas para cima atravessam a camada fina
+whoosh-fast @ 0:21.47 — transição: a câmera sobe com as setas (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:22.40 — transição: punch-zoom na seta de cima (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:22.73 — cima: a seta de cima (punch)
+whoosh-windy @ 0:23.33 — transição: a trilha tracejada até a superfície (começa 3 quadros antes do corte)
+glass-hit @ 0:23.43 — trilha, camada 5 (L09): pizzicato dobrado (colcheias)
+shimmer-touch @ 0:23.68 — a trilha tracejada se desenha
+whoosh-transition @ 0:24.07 — transição: a farpa sobe em degraus (começa 3 quadros antes do corte)
+camera-click @ 0:24.27 — degrau 1 da farpa
+camera-click @ 0:24.50 — degrau 2 da farpa
+camera-click @ 0:24.73 — degrau 3 da farpa
+whoosh-air @ 0:24.80 — transição: close: a ponta encosta na pele de cima (começa 3 quadros antes do corte)
+shimmer-touch @ 0:25.20 — a ponta da farpa levanta a camada de cima
+whoosh-tunnel @ 0:25.53 — transição: plano largo: a farpa mais perto da superfície (começa 3 quadros antes do corte)
+camera-click @ 0:25.68 — texto SOBE
+whoosh-tunnel @ 0:26.27 — transição: whip-pan descendo pelo corte (começa 3 quadros antes do corte)
+camera-click @ 0:26.37 — trilha (L10–L13): tique bem baixo e filtrado no contratempo da camada viva
+heartbeat-single @ 0:26.37 — trilha (L10–L13): camada de pulso mais vivo de 26.37 s a 38.63 s — batida em todos os tempos
+whoosh-arrow @ 0:27.13 — transição: o carimbo SEGUNDA FORÇA (começa 3 quadros antes do corte)
+glass-hit @ 0:27.30 — força: carimbo SEGUNDA FORÇA
+whoosh-fast @ 0:27.97 — transição: macro da base da pele de cima (começa 3 quadros antes do corte)
+shimmer-touch @ 0:28.37 — células novas brotam
+whoosh-swoosh @ 0:28.83 — transição: macro: células empilhadas como tijolos (começa 3 quadros antes do corte)
+whoosh-air @ 0:29.77 — transição: time-lapse da pele (começa 3 quadros antes do corte)
+whoosh-air @ 0:29.91 — time-lapse: as células sobem e achatam (baixo)
+whoosh-transition @ 0:30.70 — transição: as células do topo se soltam (começa 3 quadros antes do corte)
+shimmer-touch @ 0:31.00 — flocos se soltam do topo
+whoosh-windy @ 0:31.63 — transição: close da base: a célula se divide (começa 3 quadros antes do corte)
+camera-click @ 0:32.20 — novas: a célula se divide em duas
+whoosh-arrow @ 0:32.47 — transição: o dominó coluna acima (começa 3 quadros antes do corte)
+shimmer-touch @ 0:32.77 — a célula nova empurra a de cima (1)
+shimmer-touch @ 0:33.03 — a célula nova empurra a de cima (2)
+whoosh-fast @ 0:33.30 — transição: vista lateral: as colunas sobem (começa 3 quadros antes do corte)
+shimmer-touch @ 0:33.80 — a esteira de células sobe
+whoosh-air @ 0:34.13 — transição: no topo, a célula velha cai (começa 3 quadros antes do corte)
+shimmer-touch @ 0:34.48 — a célula velha se solta em flocos
+whoosh-swoosh @ 0:34.97 — transição: a farpa rasa na camada de cima (começa 3 quadros antes do corte)
+whoosh-transition @ 0:35.87 — transição: a esteira carrega a farpa (começa 3 quadros antes do corte)
+shimmer-touch @ 0:36.27 — o fio de luz marca o caminho
+whoosh-windy @ 0:36.77 — transição: a farpa se solta no topo (começa 3 quadros antes do corte)
+glass-hit @ 0:37.03 — a farpa rasa se solta e cai da pele (baixo)
+whoosh-tunnel @ 0:37.63 — transição: plano largo: a ponta do dedo limpa (começa 3 quadros antes do corte)
+camera-click @ 0:37.78 — texto RASA: SAI SÓ
+whoosh-arrow @ 0:38.53 — transição: o carimbo NEM TODA (começa 3 quadros antes do corte)
+impact-movie @ 0:38.90 — nem: carimbo NEM TODA (hit seco; a trilha dá o solavanco e cai à metade)
+whoosh-fast @ 0:39.20 — transição: corte para a farpa funda (começa 3 quadros antes do corte)
+whoosh-air @ 0:39.90 — transição: a esteira passa por cima (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:40.57 — transição: a sujeira entra junto (começa 3 quadros antes do corte)
+heartbeat-single @ 0:40.79 — a sujeira entra com a farpa funda (abafado)
+rumble-bass @ 0:40.87 — a farpa funda e suja (curto)
+whoosh-transition @ 0:41.43 — transição: a bolinha cresce com a borda coral (começa 3 quadros antes do corte)
+heartbeat-single @ 0:41.83 — a bolinha com borda de alerta (abafado)
+whoosh-windy @ 0:42.30 — transição: o tecido em volta pulsa (começa 3 quadros antes do corte)
+heartbeat-single @ 0:42.65 — o tecido coral pulsa devagar (abafado)
+whoosh-arrow @ 0:43.13 — transição: a ponta do dedo inchada (começa 3 quadros antes do corte)
+riser-short @ 0:43.55 — subida curta antes da revelação
+impact-trailer @ 0:44.15 — Quando: REVELAÇÃO — volta ao corte da farpa-herói, a luz sobe (o hit mais alto do vídeo)
+whoosh-tunnel @ 0:44.15 — Quando: a trilha volta cheia
+whoosh-air @ 0:44.93 — transição: a seta PUS (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:45.08 — seta manteiga PUS empurra de dentro
+whoosh-swoosh @ 0:45.87 — transição: a seta PELE NOVA (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:46.27 — seta bege PELE NOVA empurra por baixo (9 quadros depois)
+whoosh-transition @ 0:46.80 — transição: as duas setas somam (começa 3 quadros antes do corte)
+camera-click @ 0:47.37 — pele: as duas forças somam, a farpa dá um degrau grande
+whoosh-fast @ 0:47.73 — transição: a farpa pula para fora (começa 3 quadros antes do corte)
+impact-epic @ 0:47.99 — a farpa pula para fora da pele (1 quadro depois do salto; abaixo do hit da revelação)
+whoosh-swoosh @ 0:48.67 — transição: push-in no dedo limpo: outra farpa já sobe (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:48.77 — trilha: na L17 volta ao estado do começo (pad + pulso lento + pizzicato ralo no nível do frame 0) até o último quadro

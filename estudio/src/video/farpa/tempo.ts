@@ -110,6 +110,15 @@ export const PONTA17 = Math.max(PL(17) + 0.2, M.outra - 0.25);
 /** re-edição v2 (densidade): zoom-punches extras no trecho 8–24 s, todos em t0 de palavra ou no auge de uma ação já marcada */
 export const PUNCH4 = M.nao4, PUNCH5 = INFLA5 + 0.3, PUNCH7B = M.bolinha7, PUNCH7D = M.pele7, PUNCH8B = M.facil1;
 
+/** re-edição v3 (densidade de 22 s até o fim): uma troca clara (zoom-punch + ângulo) dentro de cada sub-plano longo,
+ *  sempre em t0 de palavra — exceções: p15b = fim de "suja," e p15d = início do respiro de 0,3 s antes do hit */
+export const V3 = {
+  p8c: M.facil2, p10a: M.segunda, p10b: P(10, 5), p10c: M.baixo10, p11a: P(11, 3), p11b: M.renova, p11c: M.todo,
+  p12a: M.novas, p12b: P(12, 3), p12c: P(12, 6), p12d: M.cima12, p13a: M.rasa, p13b: M.esteira, p13c: M.basta, p13d: P(13, 11),
+  p15a: M.funda, p15b: VOZ[14].palavras[5].t1, p15c: M.infeccao, p15d: HIT - 0.3,
+  p16a: M.certo, p16b: M.forcas, p16c: M.pus16, p16d: DEGRAU16, p16e: M.baixo16, p17a: PONTA17, p17z: M.subindo,
+} as const;
+
 export const GANCHO = { texto: "SEU DEDO EXPULSA A FARPA", ate: PL(2), volta: S(17, 1) };
 /** textos de tela (caixa escura na faixa do título) */
 export const TEXTOS: { texto: string; de: number; ate: number }[] = [
@@ -221,4 +230,5 @@ export const EVENTOS: Evento[] = [
   ...ORDEM.map((id) => E(PLANOS[id], "corte", id)), ...Object.entries(SUB).map(([k, v]) => E(v, "corte", k)), ...TEXTOS.map((x) => E(x.de, "entra", x.texto)),
   ...Object.entries(M).map(([k, v]) => E(v, "estado", k)), E(VEJA1, "zoom-punch", "VEJA COMO"), E(CARIMBO2, "zoom-punch", "INVASOR"), E(X4, "zoom-punch", "X"), E(CARIMBO10, "zoom-punch", "SEGUNDA FORÇA"), E(CARIMBO14, "zoom-punch", "NEM TODA"), E(HIT, "zoom-punch", "revelação"), E(SALTO16, "zoom-punch", "salto"),
   E(PUNCH4, "zoom-punch", "gotas"), E(PUNCH5, "zoom-punch", "bolinha infla"), E(PUNCH7B, "zoom-punch", "setas"), E(PUNCH7D, "zoom-punch", "calombo"), E(PUNCH8B, "zoom-punch", "setas passam"),
+  ...Object.entries(V3).map(([k, v]) => E(v, "zoom-punch", `v3 ${k}`)),
 ];

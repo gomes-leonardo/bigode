@@ -13,7 +13,7 @@ import { Etq, SAI, sm, u01 } from "../pulmoes/base";
 import { CenaC, Fumaca } from "../chiclete/pecas";
 import { Luz, Poeira } from "../pontos/pecas";
 import { Bloco, Braco, C0, CORAL, Capilares, Celulas, Divisao, Elasticas, Epiderme, type Est, Farpa, Gordura, Gotas, Jorros, LF, Labios, MarPus, Onda, PB, PontaDedo, Pus, RF, S0, Seta, Sujeira, TH, Trilha, UX, UY, VO, Vaso, XE, XF, cF, vasoEm, xCol, yJ, yPonta } from "./pecas";
-import { BATE2, BATE_PELE, BATE_PUS, BATIDAS8, CARIMBO10, CARIMBO14, CARIMBO2, DEGRAU1, DEGRAU16, DEGRAUS9, DIVIDE12, DOMINO12, ENTRA2, FILA3, FPS, GOTAS4, HIT, INFLA5, JUNTA5, MORRE6, ONDAS2, PASSA8, PL, PULSOS7, PUNCH4, PUNCH5, PUNCH7B, PUNCH7D, PUNCH8, PUNCH8B, S, SAIDA3, SALTO16, SETAS7, SETA_PELE, SETA_PUS, SOLTA13, SUBN, TL, TOCA9, TOQUE3, VEJA1, X4, type IdPlano } from "./tempo";
+import { BATE2, BATE_PELE, BATE_PUS, BATIDAS8, CARIMBO10, CARIMBO14, CARIMBO2, DEGRAU1, DEGRAU16, DEGRAUS9, DIVIDE12, DOMINO12, ENTRA2, FILA3, FPS, GOTAS4, HIT, INFLA5, JUNTA5, MORRE6, ONDAS2, PASSA8, PL, PULSOS7, PUNCH4, PUNCH5, PUNCH7B, PUNCH7D, PUNCH8, PUNCH8B, S, V3, SAIDA3, SALTO16, SETAS7, SETA_PELE, SETA_PUS, SOLTA13, SUBN, TL, TOCA9, TOQUE3, VEJA1, X4, type IdPlano } from "./tempo";
 
 const PI = Math.PI;
 const sub = (n: number, t: number) => { let i = 0; for (let k = 0; k < SUBN[n - 1]; k++) if (t >= S(n, k)) i = k; const a = S(n, i), b = S(n, i + 1); return { i, a, b, tl: t - a, u: c01((t - a) / (b - a)) }; };
@@ -25,6 +25,8 @@ const orb = (alvo: Vec3, dist: number, yaw: number, el: number, fov = 34, rol = 
 };
 /** câmera no corte: alvo (x, y) no plano do corte; ≈ 3140/dist px por unidade; o alvo cai em (500, 960 − dy) */
 const cam = (x: number, y: number, dist: number, yaw = 0.16, el = 0.09, dy = 190, rol = 0): Pov => orb([x, y, 0], dist, yaw, el, 34, rol, dy, 40);
+/** troca seca de enquadramento dentro do sub-plano (re-edição v3): antes de `em` vale a, depois b */
+const pz = (t: number, em: number, a: Pov, b: Pov): Pov => (t < em ? a : b);
 
 // ---------- 2D por cima ----------
 const TXT: React.CSSProperties = { position: "absolute", fontFamily: FONTE_NANQUIM, fontWeight: 700, lineHeight: 1, whiteSpace: "nowrap", textAlign: "center" };
@@ -200,7 +202,7 @@ export const P08: React.FC = () => {
     </Mundo>); }
   const sobe = 0.7 + 2.9 * SAI(u01(t, PASSA8 - 0.06, PASSA8 + 0.5));
   if (q.i === 1) return <Mundo t={t} pov={t < PUNCH8B ? cam(0.05, -1.75, 10.6 - 0.5 * q.u, 0.2, 0.1, 170) : cam(eixoPB(3.4)[0], eixoPB(3.4)[1], 5.4 - 0.3 * q.u, -0.32, 0.18, 190)}><Heroi t={t} s={-S0} pus={R} vivas={8}><Cima l={sobe} /></Heroi></Mundo>;
-  if (q.i === 2) { const c = eixoPB(1.4 + 2.5 * sm(0, 1, q.u)); return <Mundo t={t} pov={cam(c[0], c[1], 6.6, 0.86, 0.1, 190)}><Heroi t={t} s={-S0} pus={R} vivas={8}><Cima l={3.5 + 0.2 * Math.sin(t * 10)} /></Heroi></Mundo>; }
+  if (q.i === 2) { const c = eixoPB(1.4 + 2.5 * sm(0, 1, q.u)); return <Mundo t={t} pov={pz(t, V3.p8c, cam(c[0], c[1], 6.6, 0.86, 0.1, 190), cam(c[0], c[1], 3.9, -0.3, 0.22, 190))}><Heroi t={t} s={-S0} pus={R} vivas={8}><Cima l={3.5 + 0.2 * Math.sin(t * 10)} /></Heroi></Mundo>; }
   const c = eixoPB(4.05), pn = pulso(t, PUNCH8, 0.3);
   return <Mundo t={t} pov={cam(c[0], c[1], 7.2 - 2 * SAI(u01(t, PUNCH8, PUNCH8 + 0.1)) - 0.3 * q.u, 0.22, 0.14, 170)}><Heroi t={t} s={-S0} pus={R}><Cima l={3.55 + 0.25 * pn + 0.12 * Math.sin(t * 10)} /></Heroi></Mundo>;
 };
@@ -221,31 +223,31 @@ export const P09: React.FC = () => {
 const XM = -0.3; // a coluna de pele dos macros (a ponta da farpa fica no canto de baixo)
 export const P10: React.FC = () => {
   const t = useT(), q = sub(10, t);
-  if (q.i === 0) { const k = SAI(q.u * 1.7); return <Mundo t={t} pov={cam(XM, mix(3.2, -1.2, k), 7 - 0.4 * q.u, 0.18, 0.12, 190, 0.2 * (1 - k))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={0.3 + 0.2 * q.u} /></Mundo>; }
+  if (q.i === 0) { const k = SAI(q.u * 1.7); return <Mundo t={t} pov={pz(t, V3.p10a, cam(XM, mix(3.2, -1.2, k), 7 - 0.4 * q.u, 0.18, 0.12, 190, 0.2 * (1 - k)), cam(XM + 0.1, yJ(XM) + 0.1, 4.1 - 0.3 * q.u, -0.36, 0.2, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={0.3 + 0.2 * q.u} /></Mundo>; }
   if (q.i === 1) { const b = pulso(t, CARIMBO10, 0.25), p = 0.5 + 0.5 * Math.sin(q.tl * 9);
-    return <Mundo t={t} pov={cam(XM, -1.5, 7.6 - 0.4 * q.u, 0.18, 0.1, 190)} sobre={<Carimbo x={500} y={430} texto="SEGUNDA FORÇA" tam={108} rot={-4} k={u01(t, CARIMBO10, CARIMBO10 + 0.1)} bate={b} />}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={0.5 + 0.25 * q.u} novo={0.5 + 0.5 * p}><Seta a={[XM - 0.5, -2.75, 0.5]} ang={0} l={1.15 + 0.22 * p} cor="bege" w={1.5} /></Heroi></Mundo>; }
-  return <Mundo t={t} pov={cam(XM, -1.02, 3.5 - 0.25 * q.u, 0.2, 0.08, 190)}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={0.75 + 0.7 * q.u} novo={1} /></Mundo>;
+    return <Mundo t={t} pov={pz(t, V3.p10b, cam(XM, -1.5, 7.6 - 0.4 * q.u, 0.18, 0.1, 190), cam(XM - 0.25, -2.0, 4.5 - 0.2 * q.u, -0.3, 0.18, 190))} sobre={<Carimbo x={500} y={430} texto="SEGUNDA FORÇA" tam={108} rot={-4} k={u01(t, CARIMBO10, CARIMBO10 + 0.1)} bate={b} />}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={0.5 + 0.25 * q.u} novo={0.5 + 0.5 * p}><Seta a={[XM - 0.5, -2.75, 0.5]} ang={0} l={1.15 + 0.22 * p} cor="bege" w={1.5} /></Heroi></Mundo>; }
+  return <Mundo t={t} pov={pz(t, V3.p10c, cam(XM, -1.02, 3.5 - 0.25 * q.u, 0.2, 0.08, 190), cam(XM + 0.15, yJ(XM) + 0.3, 2.0 - 0.1 * q.u, -0.36, 0.18, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={0.75 + 0.7 * q.u} novo={1} /></Mundo>;
 };
 
 // L11 — a camada de cima da pele se renova o tempo todo
 export const P11: React.FC = () => {
   const t = useT(), q = sub(11, t);
-  if (q.i === 0) return <Mundo t={t} pov={cam(XM, -0.68, 5.3 - 0.35 * q.u, 0.2, 0.1, 190)}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={1.45 + 0.2 * q.u} novo={0.3} /></Mundo>;
-  if (q.i === 1) return <Mundo t={t} pov={cam(XM, -0.68, 5.6 - 0.3 * q.u, 0.34, 0.1, 190)}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={1.65 + 3.4 * sm(0, 1, q.u)} novo={0.5} flocos={0.6} /></Mundo>;
-  return <Mundo t={t} pov={cam(XM, -0.12, 4.5 - 0.3 * q.u, 0.26, 0.3, 190)}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={5.05 + 0.6 * q.u} flocos={1} /></Mundo>;
+  if (q.i === 0) return <Mundo t={t} pov={pz(t, V3.p11a, cam(XM, -0.68, 5.3 - 0.35 * q.u, 0.2, 0.1, 190), cam(XM, -0.16, 2.9 - 0.2 * q.u, -0.36, 0.3, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={1.45 + 0.2 * q.u} novo={0.3} /></Mundo>;
+  if (q.i === 1) return <Mundo t={t} pov={pz(t, V3.p11b, cam(XM, -0.68, 5.6 - 0.3 * q.u, 0.34, 0.1, 190), cam(XM + 0.3, -0.78, 3.3 - 0.2 * q.u, -0.4, 0.16, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={1.65 + 3.4 * sm(0, 1, q.u)} novo={0.5} flocos={0.6} /></Mundo>;
+  return <Mundo t={t} pov={pz(t, V3.p11c, cam(XM, -0.12, 4.5 - 0.3 * q.u, 0.26, 0.3, 190), cam(0.2, -0.9, 8.6 - 0.4 * q.u, -0.32, 0.2, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={5.05 + 0.6 * q.u} flocos={1} /></Mundo>;
 };
 
 // L12 — células novas nascem embaixo e empurram as velhas pra cima
 const CD = 23, XD = xCol(CD), F12 = 0.24; // a coluna da divisão (fase par: a célula de baixo acabou de nascer)
 export const P12: React.FC = () => {
   const t = useT(), q = sub(12, t), kd = SAI(u01(t, DIVIDE12, DIVIDE12 + 0.4)), tp = (x: number, y: number) => Math.abs(x - XD) < 0.2 && y < yJ(XD) + 0.34;
-  if (q.i === 0) return <Mundo t={t} pov={cam(XD, yJ(XD) + 0.22, 3 - 0.2 * q.u, 0.2, 0.08, 190)}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={F12} novo={0.6} tampa2={tp}><Divisao p={[XD, yJ(XD) + 0.17, 0.2]} k={kd} s={0.86} /></Heroi></Mundo>;
+  if (q.i === 0) return <Mundo t={t} pov={pz(t, V3.p12a, cam(XD - 0.1, yJ(XD) + 0.45, 5.3 - 0.3 * q.u, 0.55, 0.14, 190), cam(XD, yJ(XD) + 0.22, 3 - 0.2 * q.u, 0.2, 0.08, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={F12} novo={0.6} tampa2={tp}><Divisao p={[XD, yJ(XD) + 0.17, 0.2]} k={kd} s={0.86} /></Heroi></Mundo>;
   if (q.i === 1) { const k = u01(t, DOMINO12, DOMINO12 + 0.62);
-    return <Mundo t={t} pov={cam(XD + 0.12, -0.66, 5.1 - 0.3 * q.u, 0.2, 0.1, 190)}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={F12 + 0.5 * SAI(k)} novo={0.8} domino={[XD, k]}><Seta a={[XD + 0.42, yJ(XD) - 0.05, 0.45]} ang={0} l={1.3 * SAI(k * 1.2)} cor="bege" w={0.9} /></Heroi></Mundo>; }
-  if (q.i === 2) return (<Mundo t={t} pov={cam(XM, -0.66, 5.8 - 0.3 * q.u, 0.82, 0.16, 190)}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={F12 + 0.5 + 2.4 * q.u} novo={0.6} flocos={0.5}>
+    return <Mundo t={t} pov={pz(t, V3.p12b, cam(XD + 0.12, -0.66, 5.1 - 0.3 * q.u, 0.2, 0.1, 190), cam(XD + 0.3, -0.55, 3.3 - 0.2 * q.u, -0.38, 0.2, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={F12 + 0.5 * SAI(k)} novo={0.8} domino={[XD, k]}><Seta a={[XD + 0.42, yJ(XD) - 0.05, 0.45]} ang={0} l={1.3 * SAI(k * 1.2)} cor="bege" w={0.9} /></Heroi></Mundo>; }
+  if (q.i === 2) return (<Mundo t={t} pov={pz(t, V3.p12c, cam(XM, -0.66, 5.8 - 0.3 * q.u, 0.82, 0.16, 190), cam(XM - 0.25, -1.0, 3.6 - 0.2 * q.u, 0.08, 0.1, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={F12 + 0.5 + 2.4 * q.u} novo={0.6} flocos={0.5}>
     {[-1.5, -0.55, 0.4].map((x, i) => { const w = (q.u * 2.2 + i * 0.33) % 1; return <Seta key={i} a={[x, -1.4 + 0.5 * w, 0.42]} ang={0} l={0.85 * Math.sin(PI * w) ** 0.6} cor="bege" w={0.8} />; })}
   </Heroi></Mundo>);
-  return <Mundo t={t} pov={cam(XM, -0.1, 4.3 - 0.3 * q.u, 0.3, 0.32, 190)}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={F12 + 2.9 + 0.9 * q.u} flocos={1} /></Mundo>;
+  return <Mundo t={t} pov={pz(t, V3.p12d, cam(XM, -0.1, 4.3 - 0.3 * q.u, 0.3, 0.32, 190), cam(XM + 0.3, 0.05, 2.5 - 0.15 * q.u, -0.32, 0.46, 190))}><Heroi t={t} s={S9} pus={1.05} tenda={0.36} fase={F12 + 2.9 + 0.9 * q.u} flocos={1} /></Mundo>;
 };
 
 // L13 — numa farpa rasa, essa esteira de pele já basta pra tirar ela
@@ -253,10 +255,10 @@ const EM = 0.2, cM = (d: number): Vec3 => [0.15 + d * UX, -0.57 + d * UY, 0.12];
 const mFio = () => mat("fp-fio", () => new THREE.MeshBasicMaterial({ color: "#FFF6D8" }));
 export const P13: React.FC = () => {
   const t = useT(), q = sub(13, t);
-  if (q.i === 3) return <MundoD t={t} pov={povDedo(q.u)}><PontaDedo t={t} s={null} brilho={0.35 + 0.25 * SAI(q.u * 2)} /></MundoD>;
+  if (q.i === 3) return <MundoD t={t} pov={pz(t, V3.p13d, povDedo(q.u), orb([XF - 0.2, -0.6, 0], 11.5 - 0.5 * q.u, -0.15, 0.4, 34, 0, 150, 40))}><PontaDedo t={t} s={null} brilho={0.35 + 0.25 * SAI(q.u * 2)} /></MundoD>;
   const d = q.i === 0 ? 0 : q.i === 1 ? 0.75 * sm(0, 1, q.u) : 0.75 + 0.32 * u01(t, S(13, 2), SOLTA13), w = Math.max(0, t - SOLTA13) * 0.62, c0 = cM(d);
   const c: Vec3 = w > 0 ? [c0[0] + 0.2 * UX + 0.75 * w, c0[1] + 0.2 * UY + 1.5 * w - 3.1 * w * w, 0.2 + 0.5 * w] : c0;
-  const pov = q.i === 0 ? cam(0.3, -0.55, 4.7 - 0.3 * q.u, 0.2, 0.12, 190) : q.i === 1 ? cam(0.35, -0.42, 4.6 - 0.2 * q.u, 0.3, 0.14, 190) : cam(0.7, 0.05, 4.3 - 0.2 * q.u, 0.22, 0.26, 190);
+  const pov = q.i === 0 ? pz(t, V3.p13a, cam(0.3, -0.55, 4.7 - 0.3 * q.u, 0.2, 0.12, 190), cam(0.2, -0.45, 2.7 - 0.15 * q.u, -0.32, 0.22, 190)) : q.i === 1 ? pz(t, V3.p13b, cam(0.35, -0.42, 4.6 - 0.2 * q.u, 0.3, 0.14, 190), cam(0.35, -0.6, 7.6 - 0.4 * q.u, -0.3, 0.12, 190)) : pz(t, V3.p13c, cam(0.7, 0.05, 4.3 - 0.2 * q.u, 0.22, 0.26, 190), cam(0.95, 0.62, 3.0, -0.26, 0.2, 190));
   return (<Mundo t={t} pov={pov}><Heroi t={t} s={null} fase={0.3 + (q.i === 1 ? 1.6 * q.u : q.i === 2 ? 1.6 + 0.8 * q.u : 0)} novo={q.i === 1 ? 0.5 : 0.2} tampa2={(x, y) => w <= 0 && perto(c0, x, y, EM, 0.1)} tenda={w > 0 ? 0 : 0.1 * c01(d / 0.6)} calombo={0}>
     <Farpa c={c} s={EM} ang={TH + 3.4 * w} />
     {q.i >= 1 && w <= 0 ? <><Seg a={[cM(0)[0] - 0.56 * UX, cM(0)[1] - 0.56 * UY, 0.26]} b={[c0[0] - 0.5 * UX, c0[1] - 0.5 * UY, 0.26]} r={0.016} m={mFio()} sombra={false} /><Luz p={[c0[0] - 0.5 * UX, c0[1] - 0.5 * UY, 0.34]} s={0.7} a={0.85} c="#FFF2C8" soma ordem={9} /></> : null}
@@ -277,11 +279,11 @@ export const P14: React.FC = () => {
 // L15 — se ela é funda ou suja, pode virar uma infecção de verdade
 export const P15: React.FC = () => {
   const t = useT(), q = sub(15, t), c = cF(SF);
-  if (q.i === 0) return <Mundo t={t} amb={0.52} pov={cam(c[0] + 0.5, c[1] + 1.3, 10.4 - 0.6 * q.u, 0.2, 0.1, 170)}><Heroi t={t} s={SF} tom={TOM}><Sujeira c={c} k={0.25 + 0.9 * q.u} t={t} /></Heroi></Mundo>;
-  if (q.i === 1) return <Mundo t={t} amb={0.52} pov={cam(PB15[0], PB15[1] + 0.2, 8.4 - 0.5 * q.u, 0.24, 0.1, 170)}><Heroi t={t} s={SF} tom={TOM} pus={0.4 + 0.85 * sm(0, 1, q.u)} pb={PB15} coral={1}><Sujeira c={c} k={1.2} t={t} /></Heroi></Mundo>;
+  if (q.i === 0) return <Mundo t={t} amb={0.52} pov={pz(t, V3.p15a, cam(c[0] + 0.5, c[1] + 1.3, 10.4 - 0.6 * q.u, 0.2, 0.1, 170), cam(c[0] - 0.3, c[1] - 0.4, 5.6 - 0.3 * q.u, -0.32, 0.18, 170))}><Heroi t={t} s={SF} tom={TOM}><Sujeira c={c} k={0.25 + 0.9 * q.u} t={t} /></Heroi></Mundo>;
+  if (q.i === 1) return <Mundo t={t} amb={0.52} pov={pz(t, V3.p15b, cam(PB15[0], PB15[1] + 0.2, 8.4 - 0.5 * q.u, 0.24, 0.1, 170), cam(PB15[0] + 0.2, PB15[1], 4.9 - 0.3 * q.u, -0.36, 0.2, 170))}><Heroi t={t} s={SF} tom={TOM} pus={0.4 + 0.85 * sm(0, 1, q.u)} pb={PB15} coral={1}><Sujeira c={c} k={1.2} t={t} /></Heroi></Mundo>;
   if (q.i === 2) { const p = 0.5 + 0.5 * Math.sin(q.tl * 4.2 - 1.5);
-    return <Mundo t={t} amb={0.5} pov={cam(PB15[0] + 0.3, PB15[1] + 0.3, 6.6 - 0.3 * q.u, 0.42, 0.12, 170)}><Heroi t={t} s={SF} tom={TOM} pus={1.25 + 0.04 * p} pb={PB15} coral={1}><Sujeira c={c} k={1.2} t={t} /><Luz p={[PB15[0], PB15[1], 0.25]} s={9 + 1.5 * p} a={0.34 + 0.26 * p} c={CORAL} ordem={2} /></Heroi></Mundo>; }
-  return <MundoD t={t} amb={0.54} pov={povDedo(q.u)}><PontaDedo t={t} s={SF} tom={TOM} pus={1.3} cal={0.62 + 0.04 * Math.sin(q.tl * 4.2)} coral={1} /></MundoD>;
+    return <Mundo t={t} amb={0.5} pov={pz(t, V3.p15c, cam(PB15[0] + 0.3, PB15[1] + 0.3, 6.6 - 0.3 * q.u, 0.42, 0.12, 170), cam(PB15[0] + 0.4, PB15[1] + 1.5, 12.5 - 0.5 * q.u, -0.2, 0.12, 170))}><Heroi t={t} s={SF} tom={TOM} pus={1.25 + 0.04 * p} pb={PB15} coral={1}><Sujeira c={c} k={1.2} t={t} /><Luz p={[PB15[0], PB15[1], 0.25]} s={9 + 1.5 * p} a={0.34 + 0.26 * p} c={CORAL} ordem={2} /></Heroi></Mundo>; }
+  return <MundoD t={t} amb={0.54} pov={pz(t, V3.p15d, povDedo(q.u), orb([XF - 0.2, -0.9, 0], 12.5 - 0.6 * q.u, 0.12, 0.34, 34, 0, 150, 40))}><PontaDedo t={t} s={SF} tom={TOM} pus={1.3} cal={0.62 + 0.04 * Math.sin(q.tl * 4.2)} coral={1} /></MundoD>;
 };
 
 // L16 [revelação] — são duas forças: o pus por dentro e a pele nova por baixo
@@ -290,20 +292,20 @@ export const P16: React.FC = () => {
   const t = useT(), q = sub(16, t), luz = 0.12 + 0.5 * SAI(u01(t, HIT, HIT + 0.45)) + 0.25 * pulso(t, HIT, 0.5);
   const lp = 2.0 * SAI(u01(t, SETA_PUS, SETA_PUS + 0.3)), ll = 1.75 * SAI(u01(t, SETA_PELE, SETA_PELE + 0.3)), bp = pulso(t, BATE_PUS, 0.3), bl = pulso(t, BATE_PELE, 0.3), p = 0.5 + 0.5 * Math.sin(t * 9);
   const etq = (pov: Pov, a: Vec3, texto: string, k: number, b: number, dx: number, dyy: number) => { const w = proj(pov, a); return <Etq x={Math.min(770, Math.max(170, w[0] + dx))} y={w[1] + dyy} texto={texto} k={k} tam={62} bate={b} />; };
-  if (q.i === 0) return <Mundo t={t} amb={0.6 + 0.1 * luz} pov={orb([0.05, -2.4, 0], 19.6 - 1.4 * q.u, 0.2, 0.1, 34, 0, 80, 40)}><Heroi t={t} s={S16} pus={1.0} vivas={8} tenda={0.4} brilho={luz}><Luz p={[0.2, -1.5, 1]} s={16} a={0.4 * pulso(t, HIT, 0.6)} c="#FFF0C8" soma ordem={11} /></Heroi></Mundo>;
-  if (q.i === 1) { const pov = cam(-0.95, -3.0, 10.2 - 0.5 * q.u, 0.2, 0.1, 250);
+  if (q.i === 0) return <Mundo t={t} amb={0.6 + 0.1 * luz} pov={pz(t, V3.p16a, orb([0.05, -2.4, 0], 19.6 - 1.4 * q.u, 0.2, 0.1, 34, 0, 80, 40), orb([-0.1, -2.6, 0], 11.4 - 0.6 * q.u, -0.3, 0.2, 34, 0, 110, 40))}><Heroi t={t} s={S16} pus={1.0} vivas={8} tenda={0.4} brilho={luz}><Luz p={[0.2, -1.5, 1]} s={16} a={0.4 * pulso(t, HIT, 0.6)} c="#FFF0C8" soma ordem={11} /></Heroi></Mundo>;
+  if (q.i === 1) { const pov = pz(t, V3.p16b, cam(-0.95, -3.0, 10.2 - 0.5 * q.u, 0.2, 0.1, 250), cam(-1.0, -3.64, 7.0 - 0.3 * q.u, -0.3, 0.18, 250));
     return <Mundo t={t} amb={0.7} pov={pov} sobre={etq(pov, A_PUS, "PUS", u01(t, SETA_PUS + 0.1, SETA_PUS + 0.28), bp, -60, -55)}><Heroi t={t} s={S16} pus={1.0 + 0.05 * p} vivas={8} tenda={0.4} brilho={0.62}><Seta a={A_PUS} ang={-TH} l={lp + 0.12 * p + 0.2 * bp} w={1.5} /></Heroi></Mundo>; }
-  if (q.i === 2) { const pov = cam(-0.3, -2.5, 12.2 - 0.5 * q.u, 0.2, 0.1, 250);
-    return (<Mundo t={t} amb={0.7} pov={pov} sobre={<>{etq(pov, A_PUS, "PUS", 1, bp, -60, -55)}{etq(pov, A_PELE, "PELE NOVA", u01(t, SETA_PELE + 0.1, SETA_PELE + 0.28), bl, -30, 100)}</>}>
+  if (q.i === 2) { const pov = pz(t, V3.p16c, cam(-0.3, -2.5, 12.2 - 0.5 * q.u, 0.2, 0.1, 250), cam(0.9, -1.62, 7.6 - 0.3 * q.u, -0.28, 0.16, 250));
+    return (<Mundo t={t} amb={0.7} pov={pov} sobre={<>{t < V3.p16c ? etq(pov, A_PUS, "PUS", 1, bp, -60, -55) : null}{etq(pov, A_PELE, "PELE NOVA", u01(t, SETA_PELE + 0.1, SETA_PELE + 0.28), bl, -30, 100)}</>}>
       <Heroi t={t} s={S16} pus={1.0 + 0.05 * p} vivas={8} tenda={0.4} brilho={0.62} novo={0.8} fase={0.3 + 0.8 * q.u}><Seta a={A_PUS} ang={-TH} l={2.0 + 0.12 * p} w={1.5} /><Seta a={A_PELE} ang={-TH} l={ll + 0.12 * (1 - p)} cor="bege" w={1.5} /></Heroi>
     </Mundo>); }
-  if (q.i === 3) { const k = SAI(u01(t, DEGRAU16, DEGRAU16 + 0.24)), s = S16 + 1.1 * k, b = pulso(t, DEGRAU16, 0.3), pov = cam(-0.15, -2.3, 13.4 - 0.6 * q.u, 0.2, 0.1, 250), d: Vec3 = [1.1 * k * UX, 1.1 * k * UY, 0];
+  if (q.i === 3) { const k = SAI(u01(t, DEGRAU16, DEGRAU16 + 0.24)), s = S16 + 1.1 * k, b = pulso(t, DEGRAU16, 0.3), pov = pz(t, V3.p16d, cam(-0.15, -2.3, 13.4 - 0.6 * q.u, 0.2, 0.1, 250), cam(0.9, -0.5, 6.4 - 0.3 * q.u, -0.28, 0.2, 250)), d: Vec3 = [1.1 * k * UX, 1.1 * k * UY, 0];
     const aP: Vec3 = [A_PUS[0] + d[0], A_PUS[1] + d[1], 0.5], aL: Vec3 = [A_PELE[0] + d[0] * 0.6, A_PELE[1] + d[1] * 0.6, 0.5];
-    return (<Mundo t={t} amb={0.7} pov={pov} sobre={<>{etq(pov, aP, "PUS", 1, Math.max(b, bp), -60, -55)}{etq(pov, aL, "PELE NOVA", 1, Math.max(b, bl), -30, 100)}</>}>
+    return (<Mundo t={t} amb={0.7} pov={pov} sobre={<>{t < V3.p16d ? etq(pov, aP, "PUS", 1, Math.max(b, bp), -60, -55) : null}{etq(pov, aL, "PELE NOVA", 1, Math.max(b, bl), -30, 100)}</>}>
       <Heroi t={t} s={s} pus={1.0 + 0.08 * b} vivas={8} brilho={0.62} novo={0.8} fase={1.1 + 0.6 * q.u}><Seta a={aP} ang={-TH} l={2.0 + 0.3 * b} w={1.5} /><Seta a={aL} ang={-TH} l={1.75 + 0.3 * b} cor="bege" w={1.5} /></Heroi>
     </Mundo>); }
   const w = Math.max(0, t - SALTO16), s = -1 + 7.4 * (1 - Math.exp(-w * 5.2)), cai = Math.max(0, w - 0.3), c0 = cF(s), c: Vec3 = [c0[0] + 1.5 * cai, c0[1] - 5.5 * cai * cai, 0.3 * c01(w * 3)], fora = c01((s - 3.6) / 1.2);
-  return (<Mundo t={t} amb={0.72} pov={cam(1.9, mix(-0.4, 1.3, SAI(w * 2.2)), 20 - 0.8 * q.u, 0.2, 0.12, 60)}>
+  return (<Mundo t={t} amb={0.72} pov={pz(t, V3.p16e, cam(1.9, mix(-0.4, 1.3, SAI(w * 2.2)), 20 - 0.8 * q.u, 0.2, 0.12, 60), cam(3.1, 2.3, 11.5 - 0.4 * q.u, -0.25, 0.16, 60))}>
     <Heroi t={t} s={null} pus={mix(1.0, 0.5, SAI(w * 2))} vivas={8} brilho={0.62} tenda={0.55 * (1 - fora)} novo={0.6} fase={1.7 + 0.6 * q.u} tampa2={(x, y) => fora < 1 && perto(cF(0), x, y)}>
       <Farpa c={c} ang={TH + 2.6 * cai * cai + 0.5 * cai} /><Labios e={{ tenda: 0.55 * (1 - fora) }} k={1 - 0.5 * fora} />
     </Heroi>
@@ -313,9 +315,11 @@ export const P16: React.FC = () => {
 // L17 [loop] — e já tem outra farpa subindo
 export const P17: React.FC = () => {
   const t = useT(), q = sub(17, t);
-  if (q.i === 1) return <Zero tl={t - TL + 1 / FPS} />;
+  const tz = t - TL + 1 / FPS;
+  // b (v3): a ponta do dedo inteira com o gancho de volta e, em "subindo", o punch para a composição do frame 0 (o último quadro = frame 0)
+  if (q.i === 1) return t < V3.p17z ? <MundoD t={tz} pov={povDedo(0.6)}><PontaDedo t={tz} s={0.28 * tz} pus={0.8} cal={0.3} setas={0.55} /></MundoD> : <Zero tl={tz} />;
   const k = sm(0, 1, q.u), TZ = S(17, 1) - TL + 1 / FPS, s = mix(-1.75, 0.28 * TZ, k);
-  return <Mundo t={t - TL} pov={orb(C0, mix(25, 17.1 * (1 - 0.04 * TZ), SAI(q.u)), 0.2, 0.1, 34, 0, -92, 40)}><Heroi t={t - TL} s={s} pus={mix(0.3, 0.8, k)} vivas={6} brilho={0.3 * (1 - k)} /></Mundo>;
+  return <Mundo t={t - TL} pov={pz(t, V3.p17a, orb(C0, 25 - 1.5 * q.u, 0.2, 0.1, 34, 0, -92, 40), orb([XE + 0.1, -0.4, 0], 9.5 - 0.5 * q.u, -0.3, 0.22, 34, 0, 60, 40))}><Heroi t={t - TL} s={s} pus={mix(0.3, 0.8, k)} vivas={6} brilho={0.3 * (1 - k)} /></Mundo>;
 };
 
 export const PLANO: Record<IdPlano, React.FC> = { p01: P01, p02: P02, p03: P03, p04: P04, p05: P05, p06: P06, p07: P07, p08: P08, p09: P09, p10: P10, p11: P11, p12: P12, p13: P13, p14: P14, p15: P15, p16: P16, p17: P17 };

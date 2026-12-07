@@ -1,0 +1,198 @@
+SFX e sons usados no stem do Short soneca (só arquivos gravados de estudio/sfx; nada sintetizado)
+stem: 57.033 s · -18.0 LUFS integrado · pico real -3.6 dBTP · a trilha desce com a escada (passa-baixa fechando de 0:04.60 a 0:13.38, L02–L05), fica mais escura e grave de 0:10.60 a 0:30.90 (L04–L09), cresce por camadas de 0:17.93 (L06) a 0:30.90 (L10), dá o solavanco em 0:34.68 e cai à metade (L11), quase só ambiência de 0:38.23 a 0:40.68 (L12), volta cheia e clara em 0:40.68 (L13) com o hit mais alto (impact-trailer), forte até a L15, trilha e ambiência no nível do começo na L16 (loop)
+
+ambience-space-drone @ 0:00.00 — trilha: pad suave (gravação filtrada, em laço), de 0 s até o último quadro; o passa-baixa fecha a cada degrau em 4.60, 6.06, 6.50, 10.68, 11.95, 13.38 s (L02–L05); solavanco em 34.68 s (L11) e cai à metade; quase some de 38.23 s a 40.68 s (L12, respiro pré-payoff); volta cheio e claro em 40.68 s (L13)
+ambience-wind-hum @ 0:00.00 — ambiência: zumbido de ar bem baixo, de 0 s até o último quadro, no mesmo nível
+glass-hit @ 0:00.00 — trilha: pizzicato curto desde o frame 0 (a gravação de vidro mais grave e abafada, em escala maior, com corte bem curto; a biblioteca não tem pizzicato gravado)
+heartbeat-single @ 0:00.00 — trilha: pulso lento e abafado, base rítmica; 44 batidas, uma a cada 1.30 s, do frame 0 ao fim
+rumble-bass @ 0:00.00 — frame 0: grave curto e abafado embaixo
+shimmer-touch @ 0:00.00 — trilha: caixinha de música discreta desde o frame 0 (uma nota a cada 2.59 s; a biblioteca não tem glockenspiel gravado)
+whoosh-fast @ 0:00.00 — frame 0: close do rosto destruído (whoosh de abertura no ataque)
+impact-movie @ 0:00.03 — frame 0: impacto baixo, 1 quadro depois do ataque
+whoosh-air @ 0:00.57 — transição: o boneco no sofá, a cabeça tomba (começa 3 quadros antes do corte)
+impact-movie @ 0:00.87 — a cabeça tomba no sofá (bem baixo)
+whoosh-arrow @ 0:01.20 — transição: a luz da janela corre do meio-dia para a tarde (começa 3 quadros antes do corte)
+whoosh-windy @ 0:01.35 — a luz da janela corre até a tarde (baixo)
+whoosh-transition @ 0:01.87 — transição: close dos olhos abrindo devagar (começa 3 quadros antes do corte)
+shimmer-touch @ 0:02.09 — os olhos abrem devagar
+whoosh-swoosh @ 0:02.53 — transição: ele se senta de uma vez (começa 3 quadros antes do corte)
+whoosh-fast @ 0:03.20 — transição: de pé, cambaleando (começa 3 quadros antes do corte)
+footstep-grass-heavy @ 0:03.40 — cambaleia: passo 1
+footstep-grass @ 0:03.67 — cambaleia: passo 2
+whoosh-tunnel @ 0:03.83 — transição: mergulho para dentro da cabeça (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:04.50 — transição: o cérebro de vidro acordado (começa 3 quadros antes do corte)
+whoosh-transition @ 0:05.10 — transição: a escada de vidro surge (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:05.23 — a escada de vidro surge (baixo)
+whoosh-swoosh @ 0:05.70 — transição: a bolinha no topo (começa 3 quadros antes do corte)
+camera-click @ 0:06.26 — cérebro: a bolinha pula para o degrau 1
+whoosh-fast @ 0:06.27 — transição: a bolinha desce um tom (começa 3 quadros antes do corte)
+camera-click @ 0:06.70 — desce: a bolinha pula para o degrau azul-céu
+whoosh-tunnel @ 0:06.87 — transição: plano largo da escada (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:07.47 — transição: close do degrau azul-céu (começa 3 quadros antes do corte)
+whoosh-transition @ 0:08.07 — transição: o boneco dormindo de lado (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:08.67 — transição: o despertador na mesinha (começa 3 quadros antes do corte)
+shimmer-touch @ 0:08.86 — leve: o despertador toca na mesinha (toque 1; a biblioteca não tem despertador)
+shimmer-touch @ 0:09.00 — leve: o despertador toca na mesinha (toque 2)
+shimmer-touch @ 0:09.14 — leve: o despertador toca na mesinha (toque 3)
+whoosh-fast @ 0:09.30 — transição: a bolinha volta ao topo (começa 3 quadros antes do corte)
+camera-click @ 0:09.70 — a bolinha volta ao topo num pulo
+whoosh-air @ 0:09.90 — transição: o carimbo SONO LEVE (começa 3 quadros antes do corte)
+glass-hit @ 0:10.05 — carimbo SONO LEVE (baixo)
+whoosh-arrow @ 0:10.50 — transição: a bolinha desce o degrau 2 (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:10.60 — ambiência do sono profundo: por baixo e ainda mais baixo, de 10.60 s (L04) a 34.60 s (sai na L11)
+ambience-space-drone @ 0:10.60 — trilha do sono profundo: o pad uma oitava abaixo, de 10.60 s (L04) a 30.90 s (L09) — mais escuro e grave, sem terror
+camera-click @ 0:10.88 — a bolinha desce o degrau 2
+whoosh-transition @ 0:11.13 — transição: a régua do cochilo (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:11.77 — transição: a bolinha desce o degrau 3 (começa 3 quadros antes do corte)
+camera-click @ 0:11.78 — vinte: o marcador passa de 20 MIN na régua
+rumble-bass @ 0:12.05 — a cor vai para índigo, a luz cai (baixo)
+camera-click @ 0:12.15 — a bolinha desce o degrau 3
+whoosh-fast @ 0:12.40 — transição: órbita baixa olhando a escada (começa 3 quadros antes do corte)
+whoosh-air @ 0:13.03 — transição: o último degrau (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:13.38 — chega: a bolinha pousa no último degrau (batida grave)
+rumble-bass @ 0:13.40 — o índigo toma o quadro
+whoosh-tunnel @ 0:13.67 — transição: plano largo do fundo (começa 3 quadros antes do corte)
+whoosh-transition @ 0:14.30 — transição: o carimbo SONO PROFUNDO (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:14.45 — carimbo SONO PROFUNDO
+whoosh-swoosh @ 0:14.93 — transição: close da bolinha no fundo (começa 3 quadros antes do corte)
+heartbeat-single @ 0:15.18 — as ondas ficam longas e lentas (abafado)
+whoosh-fast @ 0:15.50 — transição: o cérebro de vidro (começa 3 quadros antes do corte)
+shimmer-touch @ 0:15.74 — luzinha apaga (1)
+shimmer-touch @ 0:15.98 — luzinha apaga (2)
+whoosh-air @ 0:16.10 — transição: quase tudo apagado (começa 3 quadros antes do corte)
+heartbeat-single @ 0:16.32 — só um pulso fraco no centro (abafado, lento)
+whoosh-arrow @ 0:16.67 — transição: macro de uma luzinha (começa 3 quadros antes do corte)
+shimmer-touch @ 0:17.08 — desliga: a última luzinha treme e apaga
+whoosh-transition @ 0:17.27 — transição: o carimbo QUASE DESLIGADO (começa 3 quadros antes do corte)
+heartbeat-single @ 0:17.42 — carimbo QUASE DESLIGADO (abafado)
+whoosh-swoosh @ 0:17.83 — transição: close do plugue na tomada (começa 3 quadros antes do corte)
+glass-hit @ 0:17.93 — trilha, camada 1 (L06): pizzicato em todos os tempos (0.65 s)
+whoosh-fast @ 0:18.47 — transição: a mão de luva entra (começa 3 quadros antes do corte)
+camera-click @ 0:18.68 — acorda: a mão de luva agarra o cabo
+whoosh-air @ 0:19.07 — transição: o puxão (começa 3 quadros antes do corte)
+impact-movie @ 0:19.22 — o puxão: o plugue sai da tomada
+explosion-short @ 0:19.24 — o puxão (estalo bem baixo)
+whoosh-arrow @ 0:19.70 — transição: a máquina-cérebro (começa 3 quadros antes do corte)
+rumble-bass @ 0:19.98 — puxar: a máquina-cérebro dá um tranco e apaga
+whoosh-transition @ 0:20.33 — transição: close do boneco no susto (começa 3 quadros antes do corte)
+shimmer-touch @ 0:20.51 — cabo: o boneco acorda num susto
+whoosh-swoosh @ 0:20.93 — transição: plano largo da tomada vazia (começa 3 quadros antes do corte)
+whoosh-fast @ 0:21.57 — transição: tela dividida: corpo em cima, bolinha embaixo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:21.67 — trilha, camada 2 (L07): vidro uma oitava acima, no contratempo
+heartbeat-single @ 0:21.87 — corpo em cima, cérebro embaixo (abafado)
+whoosh-air @ 0:22.27 — transição: ele tenta levantar (começa 3 quadros antes do corte)
+impact-movie @ 0:22.68 — os braços cedem, ele cai de volta (baixo)
+whoosh-arrow @ 0:22.97 — transição: a bolinha tenta subir (começa 3 quadros antes do corte)
+whoosh-transition @ 0:23.67 — transição: close do rosto sem foco (começa 3 quadros antes do corte)
+camera-click @ 0:23.67 — cérebro: a bolinha escorrega de volta
+heartbeat-single @ 0:23.97 — piscada lenta, sem foco (abafado)
+whoosh-swoosh @ 0:24.37 — transição: as duas etiquetas (começa 3 quadros antes do corte)
+glass-hit @ 0:24.52 — etiqueta CORPO SIM
+glass-hit @ 0:24.82 — embaixo: etiqueta CÉREBRO NÃO
+whoosh-fast @ 0:25.07 — transição: a cabeça pesa (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:25.17 — trilha, camada 3 (L08): brilho do pad
+ambience-wind @ 0:25.17 — trilha, camada 3 (L08): ar (gravação de vento afinada)
+rumble-bass @ 0:25.25 — a cabeça pesa (baixo)
+whoosh-air @ 0:25.67 — transição: dentro da cabeça: a névoa (começa 3 quadros antes do corte)
+heartbeat-single @ 0:25.97 — a névoa cobre o cérebro (abafado)
+whoosh-arrow @ 0:26.23 — transição: a visão dele: imagem dupla (começa 3 quadros antes do corte)
+whoosh-transition @ 0:26.83 — transição: close do rosto confuso (começa 3 quadros antes do corte)
+glass-hit @ 0:27.07 — confusa: o ? coral carimba ao lado do rosto
+whoosh-swoosh @ 0:27.40 — transição: ele tropeça no tapete (começa 3 quadros antes do corte)
+footstep-grass-heavy @ 0:27.64 — ele tropeça no tapete
+footstep-grass @ 0:27.88 — e se apoia na parede
+whoosh-fast @ 0:28.00 — transição: o carimbo INÉRCIA DO SONO (começa 3 quadros antes do corte)
+shimmer-touch @ 0:28.10 — trilha, camada 4 (L09): sino solto a cada 2.59 s
+impact-movie @ 0:28.17 — Isso: carimbo INÉRCIA DO SONO (hit seco)
+whoosh-air @ 0:28.70 — transição: a bola parada na ladeira (começa 3 quadros antes do corte)
+rumble-bass @ 0:28.86 — nome: a seta empurra a bola e ela quase não se mexe (lento, baixo)
+whoosh-arrow @ 0:29.40 — transição: a bola começa a rolar (começa 3 quadros antes do corte)
+rumble-bass @ 0:29.65 — inércia: a bola começa a rolar devagar (baixo)
+whoosh-transition @ 0:30.10 — transição: o cérebro acendendo devagar (começa 3 quadros antes do corte)
+shimmer-touch @ 0:30.35 — luzinha acende (1)
+shimmer-touch @ 0:30.65 — luzinha acende (2)
+whoosh-tunnel @ 0:30.80 — transição: a régua do cochilo toma o quadro (começa 3 quadros antes do corte)
+glass-hit @ 0:30.90 — trilha, camada 5 (L10): pizzicato dobrado (colcheias)
+whoosh-fast @ 0:31.43 — transição: o marcador anda pela barra (começa 3 quadros antes do corte)
+camera-click @ 0:31.93 — o marcador passa de 30 MIN
+whoosh-air @ 0:32.03 — transição: close do despertador tocando (começa 3 quadros antes do corte)
+shimmer-touch @ 0:32.18 — o despertador toca dentro da zona índigo (toque 1; a biblioteca não tem despertador)
+shimmer-touch @ 0:32.32 — o despertador toca dentro da zona índigo (toque 2)
+shimmer-touch @ 0:32.46 — o despertador toca dentro da zona índigo (toque 3)
+whoosh-arrow @ 0:32.67 — transição: o alçapão (começa 3 quadros antes do corte)
+glass-break @ 0:32.88 — hora: o alçapão de vidro se abre (baixo)
+whoosh-transition @ 0:33.27 — transição: a queda (começa 3 quadros antes do corte)
+glass-hit @ 0:33.67 — armadilha: a bolinha quica no fundo (baixo)
+whoosh-tunnel @ 0:33.90 — transição: plano largo da régua (começa 3 quadros antes do corte)
+rumble-bass @ 0:34.05 — a zona índigo pulsa (baixo)
+whoosh-fast @ 0:34.50 — transição: o boneco dormindo no sofá (começa 3 quadros antes do corte)
+whoosh-air @ 0:35.10 — transição: o visto (começa 3 quadros antes do corte)
+camera-click @ 0:35.32 — não: visto bege sobre o sofá
+whoosh-arrow @ 0:35.70 — transição: corte brusco para a régua (começa 3 quadros antes do corte)
+whoosh-transition @ 0:36.33 — transição: a seta estica e encolhe a barra (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:36.93 — transição: zoom-punch na barra (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:36.97 — zoom-punch na barra esticada
+whoosh-fast @ 0:37.53 — transição: close do boneco pensativo (começa 3 quadros antes do corte)
+whoosh-air @ 0:38.13 — transição: o ponto de interrogação (começa 3 quadros antes do corte)
+heartbeat-single @ 0:38.37 — Então: o ? pérola pousa na régua (abafado)
+whoosh-arrow @ 0:38.73 — transição: close do boneco coçando a cabeça (começa 3 quadros antes do corte)
+riser-short @ 0:38.78 — tensão baixa nos últimos 2 s antes da revelação
+heartbeat-single @ 0:39.03 — ele coça a cabeça (abafado)
+whoosh-transition @ 0:39.33 — transição: whip-pan rente à barra (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:39.90 — transição: a régua vazia, o marcador no zero (começa 3 quadros antes do corte)
+camera-click @ 0:40.68 — trilha (L13–L15): tique bem baixo e filtrado no contratempo da camada viva
+heartbeat-single @ 0:40.68 — trilha (L13–L15): camada de pulso mais vivo de 40.68 s a 53.63 s — batida em todos os tempos
+impact-trailer @ 0:40.71 — REVELAÇÃO — Uns: o marcador cai em 20 MIN (o hit mais alto do vídeo, 1 quadro depois da imagem)
+whoosh-fast @ 0:41.13 — transição: close: ele acorda desperto (começa 3 quadros antes do corte)
+shimmer-touch @ 0:41.28 — vinte: o despertador toca em 20 MIN (toque 1; a biblioteca não tem despertador)
+shimmer-touch @ 0:41.42 — vinte: o despertador toca em 20 MIN (toque 2)
+shimmer-touch @ 0:41.56 — vinte: o despertador toca em 20 MIN (toque 3)
+whoosh-air @ 0:41.73 — transição: a bolinha sobe fácil (começa 3 quadros antes do corte)
+camera-click @ 0:42.13 — a bolinha sobe fácil ao topo
+whoosh-arrow @ 0:42.37 — transição: ele se espreguiça na sala (começa 3 quadros antes do corte)
+whoosh-transition @ 0:43.00 — transição: close da bolinha no topo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:43.20 — a bolinha brilha no topo
+whoosh-swoosh @ 0:43.60 — transição: o carimbo 20 MIN (começa 3 quadros antes do corte)
+camera-click @ 0:43.78 — leve: carimbo 20 MIN
+whoosh-tunnel @ 0:44.23 — transição: a escada completa em curva (começa 3 quadros antes do corte)
+whoosh-air @ 0:44.83 — transição: o marcador desliza até o fim (começa 3 quadros antes do corte)
+impact-movie @ 0:45.23 — o marcador chega ao fim: 90 MIN (baixo)
+whoosh-arrow @ 0:45.47 — transição: a bolinha no fundo índigo (começa 3 quadros antes do corte)
+whoosh-transition @ 0:46.07 — transição: a bolinha sobe a curva (começa 3 quadros antes do corte)
+camera-click @ 0:46.37 — a bolinha sobe um degrau
+camera-click @ 0:46.62 — a bolinha sobe outro degrau
+whoosh-swoosh @ 0:46.70 — transição: close do cérebro acendendo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:46.90 — luzinha acende (1)
+shimmer-touch @ 0:47.16 — luzinha acende (2)
+whoosh-fast @ 0:47.30 — transição: a bolinha no topo manteiga (começa 3 quadros antes do corte)
+shimmer-touch @ 0:47.64 — cérebro: o despertador toca no topo (toque 1; a biblioteca não tem despertador)
+shimmer-touch @ 0:47.78 — cérebro: o despertador toca no topo (toque 2)
+whoosh-air @ 0:47.90 — transição: close: ele acorda leve (começa 3 quadros antes do corte)
+shimmer-touch @ 0:47.92 — cérebro: o despertador toca no topo (toque 3)
+whoosh-arrow @ 0:48.53 — transição: o carimbo CICLO INTEIRO (começa 3 quadros antes do corte)
+glass-hit @ 0:48.68 — carimbo CICLO INTEIRO (baixo)
+whoosh-transition @ 0:49.13 — transição: a régua inteira (começa 3 quadros antes do corte)
+whoosh-swoosh @ 0:49.77 — transição: o X coral (começa 3 quadros antes do corte)
+camera-click @ 0:49.83 — pior: o marcador para no meio
+impact-movie @ 0:49.92 — X coral gigante (hit seco, curto)
+whoosh-fast @ 0:50.40 — transição: a bolinha arrancada do fundo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:50.52 — o despertador toca no meio (toque 1; a biblioteca não tem despertador)
+whoosh-arrow @ 0:50.64 — a bolinha é arrancada do fundo como um elástico
+shimmer-touch @ 0:50.66 — o despertador toca no meio (toque 2)
+glass-hit @ 0:50.80 — o elástico estala (baixo)
+whoosh-air @ 0:51.03 — transição: close da cara destruída (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:51.63 — transição: pan pela zona índigo (começa 3 quadros antes do corte)
+camera-click @ 0:51.78 — caminho: etiqueta coral NO MEIO
+whoosh-tunnel @ 0:52.27 — transição: os três resultados lado a lado (começa 3 quadros antes do corte)
+camera-click @ 0:52.45 — visto em 20 MIN
+camera-click @ 0:52.57 — visto em 90 MIN
+camera-click @ 0:52.69 — X no meio
+whoosh-swoosh @ 0:52.90 — transição: push-in no X (começa 3 quadros antes do corte)
+impact-movie @ 0:53.10 — NO MEIO = PIOR (baixo)
+whoosh-fast @ 0:53.53 — transição: o boneco volta ao sofá (começa 3 quadros antes do corte)
+ambience-space-drone @ 0:53.63 — trilha: na L16 volta ao estado do começo (pad + pulso lento + pizzicato ralo + caixinha no nível do frame 0) até o último quadro
+camera-click @ 0:53.96 — Senão: o dedo põe o marcador no meio da régua
+whoosh-air @ 0:54.20 — transição: push-in no rosto (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:54.90 — transição: corte seco: ele abre os olhos (começa 3 quadros antes do corte)
+shimmer-touch @ 0:55.15 — ele abre os olhos, destruído
+whoosh-transition @ 0:55.57 — transição: push-in na cara destruída (começa 3 quadros antes do corte)

@@ -9,6 +9,7 @@ import { CapaLagartixa1, CapaLagartixa2, CapaLagartixa3, FIM as FIM_LAGARTIXA, V
 import { CapaChiclete1, CapaChiclete2, CapaChiclete3, FIM as FIM_CHICLETE, VideoChiclete } from "./video/chiclete/Video";
 import { CapaPontos1, CapaPontos2, CapaPontos3, FIM as FIM_PONTOS, VideoPontos } from "./video/pontos/Video";
 import { CapaFarpa1, CapaFarpa2, CapaFarpa3, FIM as FIM_FARPA, VideoFarpa } from "./video/farpa/Video";
+import { CapaSoneca1, CapaSoneca2, CapaSoneca3, FIM as FIM_SONECA, VideoSoneca } from "./video/soneca/Video";
 import { CapaMcflurry1, CapaMcflurry2, CapaMcflurry3, FIM as FIM_MCFLURRY, VideoMcflurry } from "./video/mcflurry/Video";
 import { CapaCachorro1, CapaCachorro2, CapaCachorro3, FIM as FIM_CACHORRO, VideoCachorro } from "./video/cachorro/Video";
 import { CapaPapel, FIM as FIM_PAPEL, VideoPapel } from "./video/papel/Video";
@@ -185,6 +186,10 @@ export const RemotionRoot: React.FC = () => (
     <Still id="FarpaCapa1" component={CapaFarpa1} width={1080} height={1920} />
     <Still id="FarpaCapa2" component={CapaFarpa2} width={1080} height={1920} />
     <Still id="FarpaCapa3" component={CapaFarpa3} width={1080} height={1920} />
+    <Composition id="Soneca" component={VideoSoneca} durationInFrames={FIM_SONECA} fps={30} width={1080} height={1920} />
+    <Still id="SonecaCapa1" component={CapaSoneca1} width={1080} height={1920} />
+    <Still id="SonecaCapa2" component={CapaSoneca2} width={1080} height={1920} />
+    <Still id="SonecaCapa3" component={CapaSoneca3} width={1080} height={1920} />
     <Composition id="QiCompleto" component={QiCompleto} durationInFrames={FRAMES_COMPLETO} fps={30} width={1920} height={1080} />
   </>
 );

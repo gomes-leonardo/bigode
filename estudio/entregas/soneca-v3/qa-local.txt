@@ -1,0 +1,15 @@
+quadros 1317 (43.900 s) · mediana do MAE entre vizinhos 0.882
+(1) LOOP: MAE cinza (último quadro 1316 × frame 0) = 0.182 ≤ mediana 0.882 → OK
+(2) FREEZE (freezedetect n=-60dB d=0.5): 0 trecho(s) → OK
+(3) CORTES: limiar 10.00 · detectados 21: [50, 105, 152, 216, 276, 354, 417, 469, 546, 600, 652, 748, 805, 868, 943, 1000, 1049, 1108, 1167, 1226, 1272]
+    fora da lista dos 21 (±3 quadros): nenhum · pares a menos de 1,5 s: nenhum · da lista não detectados: nenhum · MAE ≥ limiar sem mudança de histograma: nenhum → OK
+    maior MAE global fora dos cortes: 8.31 no quadro 201
+(4) DENSIDADE (cortes + picos locais na grade 6×10; mediana da célula mais ativa 11.61; picos a ≥ 0,3 s um do outro):
+    limiar 15: 94 eventos · mínimo por janela de 10 s = 19 (≥ 13) · maior intervalo = 0.87 s (≤ 1,6) → OK
+    limiar 20: 89 eventos · mínimo por janela de 10 s = 18 (≥ 13) · maior intervalo = 0.87 s (≤ 1,6) → OK
+    limiar 25: 85 eventos · mínimo por janela de 10 s = 18 (≥ 13) · maior intervalo = 0.97 s (≤ 1,6) → OK  ← critério local
+    limiar 30: 83 eventos · mínimo por janela de 10 s = 17 (≥ 13) · maior intervalo = 1.07 s (≤ 1,6) → OK
+    limiar 35: 75 eventos · mínimo por janela de 10 s = 15 (≥ 13) · maior intervalo = 1.80 s (≤ 1,6) → REPROVA
+    janelas (limiar 25): 0:20 1:20 2:20 3:20 4:20 5:20 6:19 7:18 8:18 9:18 10:19 11:20 12:20 13:19 14:19 15:18 16:19 17:20 18:19 19:21 20:20 21:19 22:19 23:19 24:20 25:21 26:20 27:19 28:20 29:19 30:18 31:18 32:18 33:19
+(5) FLASH: 0 → OK · maior salto de brilho médio fora dos cortes: 4.11
+RESULTADO: APROVADO

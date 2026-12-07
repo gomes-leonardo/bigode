@@ -172,7 +172,7 @@ const Quarto: React.FC<{ t: number; cam: Cam; expr: ExprPalito; zzz?: number; re
 </Palco>);
 const SONOLENTO: ExprPalito = { ...EXPR.neutro, palE: 0.5, palD: 0.55, bs: 0, bw: 0.12, sobE: 6, sobD: 6 };
 export const S04: React.FC = () => {
-  const { t } = useP(4), kr = sst(t, B.s04.recua, B.s04.recua + 0.9), cam: Cam = { s: mix(mix(1.38, 1.28, lin(t, TS(4), B.s04.recua)), 1, kr), cx: mix(RX, 540, kr), cy: mix(RY, 960, kr), px: 540, py: mix(880, 960, kr) };
+  const { t } = useP(4), kr = sst(t, B.s04.recua, B.s04.recua + 0.9), cam: Cam = { s: mix(mix(1.32, 1.22, lin(t, TS(4), B.s04.recua)), 1, kr), cx: mix(RX, 540, kr), cy: mix(RY, 960, kr), px: 540, py: mix(880, 960, kr) };
   const kg = sua(t, B.s04.gira, B.s04.gira + 0.78), ks = ent(t, B.s04.seta, 7), kf = troca(t, B.s04.fecha, 8 / FPS);
   return (<><Quarto t={t} cam={cam} expr={mixExpr(SONOLENTO, EXPR.E2, kf)} zzz={vis(t, B.s04.fecha + 0.1, 6)} relogio={<Relogio x={RX} y={RY} R={RR} h={305 + 150 * kg} m={62 + 1440 * kg} />}>
     {t >= B.s04.seta ? <Seta x0={RX + 228 + 150 * (1 - ks)} y0={RY - 356 - 190 * (1 - ks)} x1={RX + 108} y1={RY - 172} e={38} o={vis(t, B.s04.seta)} /> : null}
@@ -209,7 +209,7 @@ export const S06: React.FC = () => {
 // S07 — a régua do cochilo: 20 MIN, 30 MIN, e a escada escura embaixo
 export const S07: React.FC = () => {
   const { t, a } = useP(7), ki = sst(t, B.s07.inclina, B.s07.inclina + 0.55), x = mix(0.5, 2, sua(t, a - 0.1, B.s07.vinte + 0.02)) + sua(t, B.s07.vinte + 0.2, B.s07.trinta + 0.02) + 0.15 * lin(t, B.s07.trinta, TS(8));
-  const pov = orb(m3([1.6, 0.1, 0], [1.9, -0.9, 0], ki), mix(11.5, 13, ki) - 0.3 * lin(t, a, TS(8)), 0.26, mix(0.14, 0.22, ki), mix(250, 150, ki)), ate = mix(3.02, R_FIM, ent(t, B.s07.trinta, 9));
+  const pov = orb(m3([1.6, 0.1, 0], [1.75, -0.45, 0], ki), mix(11.5, 12.2, ki) - 0.3 * lin(t, a, TS(8)), 0.26, mix(0.14, 0.18, ki), mix(250, 200, ki)), ate = mix(3.02, R_FIM, ent(t, B.s07.trinta, 9));
   const r = (m: number) => proj(pov, [m / 10, -1.08, 0.45]);
   return (<Mundo t={t} pov={pov} area={15} alvo={[2.6, -2, 0]} indigo={mix(0.15, 0.3, ki)} dia={0.3} sobre={<>
     <Rot x={r(20)[0] - mix(48, 26, ki)} y={r(20)[1]} texto="20 MIN" tam={mix(62, 56, ki)} em={B.s07.vinte} t={t} /><Rot x={r(30)[0] + mix(40, 66, ki)} y={r(30)[1]} texto="30 MIN" tam={mix(62, 56, ki)} em={B.s07.trinta} t={t} /></>}>
@@ -339,13 +339,13 @@ export const S15: React.FC = () => {
 const ACORDOU: ExprPalito = { ...EXPR.E5, bs: 0.85 };
 export const S16: React.FC = () => {
   const { t, u } = useP(16), c = B.s16.cai, kd = sst(t, B.s16.desliza, B.s16.desliza + 0.56), z = 1 + 0.12 * lin(t, c, c + 4 / FPS) - 0.08 * sua(t, c + 4 / FPS, c + 1.0), pxu = 460 * z * (1 + 0.02 * u);
-  const pov = orb([mix(1.7, 2.35, kd), 0.35, 0], 3140 / pxu, 0.16, 0.12, 110, 40), q = lin(t, c - 0.34, c), yM = 0.31 + 1.5 * (1 - q * q) - 0.06 * eco(t, c, 0.2), r = proj(pov, [2, 0, 0.5]);
+  const pov = orb([mix(1.85, 2.2, kd), 0.35, 0], 3140 / pxu, 0.16, 0.12, 110, 40), q = lin(t, c - 0.34, c), yM = 0.31 + 1.5 * (1 - q * q) - 0.06 * eco(t, c, 0.2), r = proj(pov, [2, 0, 0.5]);
   // o Palito pequeno deitado na zona azul-céu (entre 20 e 30 MIN), que pula de pé acordado
-  const kp = molaS(t, B.s16.pula, 0.5), kc = c01(kp), D = 200 * (pxu / 500), h = proj(pov, [3.0, 0.31, 0.3]), salto = 0;
+  const kp = molaS(t, B.s16.pula, 0.5), kc = c01(kp), D = 200 * (pxu / 500), h = proj(pov, [2.95, 0.31, 0.3]), salto = 0;
   return (<Mundo t={t} pov={pov} area={10} alvo={[2, 0, 0]} indigo={0.12} dia={0.5 + 0.3 * lin(t, c, c + 0.8)} sobre={<>
     <Svg><PalitoG x={h[0]} y={h[1] - 6 - D * 0.8 * kc - salto} D={D} rot={mix(-78, 0, kp)} pose={mixPose({ ...POSE.deitado, pE: [-40, 46], pD: [-30, 52] }, mixPose(POSE.bracosCima, POSE.emPe, lin(t, B.s16.pula + 0.5, B.s16.pula + 0.7) * 0), kc)} expr={mixExpr(EXPR.E2, ACORDOU, troca(t, B.s16.pula))} t={t} piscaAuto={false} respira={false} /></Svg>
     <Rot x={r[0]} y={r[1] + 104} texto="20 MIN" tam={80} em={B.s16.rot} t={t} /></>}>
-    <Regua /><Despertador p={[2, yM, 0]} t={t} s={0.72} toca={lin(t, c, c + 5 / FPS) * (1 - lin(t, c + 0.9, c + 1.3))} />
+    <Regua /><Despertador p={[2, yM, 0]} t={t} s={0.64} toca={lin(t, c, c + 5 / FPS) * (1 - lin(t, c + 0.9, c + 1.3))} />
   </Mundo>);
 };
 export const S20: React.FC = () => {

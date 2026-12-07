@@ -196,14 +196,14 @@ export const S05: React.FC = () => {
 };
 // S06 — close do degrau azul-céu: sono leve, fácil de acordar
 export const S06: React.FC = () => {
-  const { t, u } = useP(6), k = 1 - pul(t, B.s06.pula) + pul(t, B.s06.volta), pov = orb([1.0, -0.2, 0], 11.2 - 0.4 * u, 0.25, 0.14, 330), pb = posBola(k), ko = ent(t, B.s06.ondas, 6);
+  const { t, u } = useP(6), k = 1 - sst(t, B.s06.pula, B.s06.pula + PULO) + sst(t, B.s06.volta, B.s06.volta + PULO), pov = orb([1.0, -0.2, 0], 14.5 - 0.4 * u, 0.25, 0.14, 200), pb = posBola(k), p1 = posBola(1), ko = ent(t, B.s06.ondas, 6);
   const r = proj(pov, [1.9, -1.44, 1.25]), s = proj(pov, [3.3, 0.55, 0]), ds = t - B.s06.sino;
   return (<Mundo t={t} pov={pov} area={10} alvo={[1.2, -0.6, 0]} indigo={0.08} dia={0.5} sobre={<>
     <Svg><Sino x={Math.min(880, s[0])} y={s[1]} s={120} k={ent(t, B.s06.sino)} bal={ds > 0 ? 20 * Math.sin(ds * 30) * Math.exp(-ds * 3.2) : 0} toca={ds > 0 ? Math.exp(-ds * 2.6) : 0} /></Svg>
     <Rot x={r[0]} y={r[1]} texto="SONO LEVE" tam={78} em={B.s06.rot} t={t} tom="ceu" rot={-3} /></>}>
     <Escada aceso={1} brilho={0.5} />
-    <Bola p={pb} cor={corBola(k)} t={t} />
-    <Ondas c={[pb[0], pb[1] + 0.95, 0.3]} larg={1.9} amp={0.11} freq={17} vel={22} t={t} a={ko} />
+    <Bola p={pb} cor={corBola(k)} t={t} brilho={0.3} />
+    <Ondas c={[p1[0], p1[1] + 0.95, 0.3]} larg={1.9} amp={0.11} freq={17} vel={22} t={t} a={ko * (0.3 + 0.7 * c01(k))} />
   </Mundo>);
 };
 // S07 — a régua do cochilo: 20 MIN, 30 MIN, e a escada escura embaixo
@@ -229,14 +229,15 @@ export const S08: React.FC = () => {
 // S09 — close da bolinha-cérebro no fundo: as luzinhas apagam, sobra um pulso
 const LZ9: [number, number][] = [[-0.5, 0.3], [0.02, 0.46], [0.5, 0.26], [-0.3, -0.16], [0.56, -0.28], [-0.62, -0.02], [0.12, 0.02]];
 export const S09: React.FC = () => {
-  const { t, u } = useP(9), ko = sua(t, B.s09.ondas, B.s09.ondas + 0.45), dp = t - B.s09.pulso, ry = -0.4 + 0.06 * Math.sin(t * 0.9), S = 1.22;
+  const { t, u } = useP(9), ko = sua(t, B.s09.ondas, B.s09.ondas + 0.45), kf = lin(t, B.s09.ondas, B.s09.ondas + 0.45), dp = t - B.s09.pulso, ry = -0.4 + 0.06 * Math.sin(t * 0.9), S = 1.22;
   // 6 luzinhas pérola apagam uma a uma (4 quadros de intervalo); a 7ª fica como um pulso fraco
   const luz = (j: number) => (j < 6 ? (0.8 + 0.2 * Math.sin(t * 5 + j * 2)) * (1 - lin(t, B.s09.apaga + (j * 4) / FPS, B.s09.apaga + (j * 4 + 3) / FPS)) : dp < 0 ? 0.85 : 0.3 + 0.4 * Math.sin(dp * 5.2) ** 2);
   return (<><Mundo t={t} pov={orb([0, 0, 0], 9.6 - 0.5 * u, 0.4, 0.1, 150)} area={8} indigo={1}>
     <Cerebro s={S} rot={[0.1, ry, 0]} aceso={mix(0.5, 0.14, lin(t, B.s09.apaga, B.s09.pulso))} luz={() => 0} t={t} />
     <group rotation={[0.1, ry, 0]}>{LZ9.map(([a, b], j) => { const c = Math.sqrt(1 - a * a - b * b), k = luz(j), q: Vec3 = [(Math.cos(0.8) * a + Math.sin(0.8) * c) * 0.86 * S * 1.02, b * 0.74 * S * 1.04, (-Math.sin(0.8) * a + Math.cos(0.8) * c) * 1.04 * S * 1.02];
       return k < 0.02 ? null : <group key={j} position={q}><mesh geometry={bola(12)} material={liso(PEROLA)} scale={0.075 * (0.4 + 0.6 * k)} renderOrder={8} /><Luz p={[0, 0, 0.05]} s={0.62} a={0.85 * k} c={PEROLA} ordem={12} /></group>; })}</group>
-    <Ondas c={[0, 1.5, 0.4]} larg={4.6} amp={mix(0.12, 0.3, ko)} freq={mix(9, 3.1, ko)} vel={mix(13, 3, ko)} t={t} gr={0.045} />
+    {/* a fase é a integral da velocidade (13 → 3 rad/s): a onda desacelera sem pular */}
+    <Ondas c={[0, 1.5, 0.4]} larg={4.6} amp={mix(0.12, 0.3, ko)} freq={mix(9, 3.1, ko)} vel={1} t={13 * (t - TS(9)) - 10 * (0.45 * (kf ** 6 - 3 * kf ** 5 + 2.5 * kf ** 4) + Math.max(0, t - B.s09.ondas - 0.45))} gr={0.045} />
   </Mundo><Rot x={500} y={1405} texto="QUASE DESLIGA" tam={84} em={B.s09.rot} t={t} rot={-3} /></>);
 };
 

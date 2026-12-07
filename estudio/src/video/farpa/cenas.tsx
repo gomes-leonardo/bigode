@@ -12,8 +12,8 @@ import { l3, olha, proj } from "../cachorro/geo";
 import { Etq, SAI, sm, u01 } from "../pulmoes/base";
 import { CenaC, Fumaca } from "../chiclete/pecas";
 import { Luz, Poeira } from "../pontos/pecas";
-import { Bloco, Braco, C0, CORAL, Capilares, Celulas, Divisao, Elasticas, Epiderme, type Est, Farpa, Gordura, Gotas, Jorros, LF, Labios, MarPus, Onda, PB, PontaDedo, Pus, RF, S0, Seta, Sujeira, TH, Trilha, UX, UY, VO, Vaso, XE, cF, vasoEm, xCol, yJ, yPonta } from "./pecas";
-import { BATE2, BATE_PELE, BATE_PUS, BATIDAS8, CARIMBO10, CARIMBO14, CARIMBO2, DEGRAU1, DEGRAU16, DEGRAUS9, DIVIDE12, DOMINO12, ENTRA2, FILA3, GOTAS4, HIT, INFLA5, JUNTA5, MORRE6, ONDAS2, PASSA8, PL, PULSOS7, PUNCH8, S, SAIDA3, SALTO16, SETAS7, SETA_PELE, SETA_PUS, SOLTA13, SUBN, TL, TOCA9, TOQUE3, VEJA1, X4, type IdPlano } from "./tempo";
+import { Bloco, Braco, C0, CORAL, Capilares, Celulas, Divisao, Elasticas, Epiderme, type Est, Farpa, Gordura, Gotas, Jorros, LF, Labios, MarPus, Onda, PB, PontaDedo, Pus, RF, S0, Seta, Sujeira, TH, Trilha, UX, UY, VO, Vaso, XE, XF, cF, vasoEm, xCol, yJ, yPonta } from "./pecas";
+import { BATE2, BATE_PELE, BATE_PUS, BATIDAS8, CARIMBO10, CARIMBO14, CARIMBO2, DEGRAU1, DEGRAU16, DEGRAUS9, DIVIDE12, DOMINO12, ENTRA2, FILA3, FPS, GOTAS4, HIT, INFLA5, JUNTA5, MORRE6, ONDAS2, PASSA8, PL, PULSOS7, PUNCH4, PUNCH5, PUNCH7B, PUNCH7D, PUNCH8, PUNCH8B, S, SAIDA3, SALTO16, SETAS7, SETA_PELE, SETA_PUS, SOLTA13, SUBN, TL, TOCA9, TOQUE3, VEJA1, X4, type IdPlano } from "./tempo";
 
 const PI = Math.PI;
 const sub = (n: number, t: number) => { let i = 0; for (let k = 0; k < SUBN[n - 1]; k++) if (t >= S(n, k)) i = k; const a = S(n, i), b = S(n, i + 1); return { i, a, b, tl: t - a, u: c01((t - a) / (b - a)) }; };
@@ -143,7 +143,8 @@ export const P03: React.FC = () => {
 export const P04: React.FC = () => {
   const t = useT(), q = sub(4, t), T2 = 20;
   if (q.i === 0) { const pa = fund(0.6, -0.5, 0.32);
-    return <Mundo t={t} pov={cam(CEL_A[0] + 0.3, CEL_A[1] - 0.12, 3.6 - 0.2 * q.u, 0.24, 0.08, 170)}><Heroi t={t} s={-S0}><Capilares k={1} t={t} /><Celulas n={NCEL} f={fCel((j) => celPos(j, T2), t)} /><Braco a={CEL_A} b={pa} k={1} /><Gotas a={pa} b={fund(0.6, -0.27, 0.34)} k={(i) => (t - GOTAS4[i]) / 0.17} /></Heroi></Mundo>; }
+    const pov = t < PUNCH4 ? cam(CEL_A[0] + 0.35, CEL_A[1] - 0.1, 5 - 0.2 * q.u, -0.5, 0.16, 170) : cam(pa[0] + 0.08, pa[1] - 0.06, 2.7 - 0.1 * q.u, 0.34, 0.05, 170);
+    return <Mundo t={t} pov={pov}><Heroi t={t} s={-S0}><Capilares k={1} t={t} /><Celulas n={NCEL} f={fCel((j) => celPos(j, T2), t)} /><Braco a={CEL_A} b={pa} k={1} /><Gotas a={pa} b={fund(0.6, -0.27, 0.34)} k={(i) => (t - GOTAS4[i]) / 0.17} /></Heroi></Mundo>; }
   if (q.i === 1) { const c = fund(0.35, -0.12);
     return <Mundo t={t} pov={cam(c[0], c[1], 2.8 - 0.15 * q.u, 0.25, 0.06, 150)}><Heroi t={t} s={-S0}><Celulas n={NCEL} f={fCel((j) => (j === 0 ? fund(mix(1.35, -0.55, sm(0, 1, q.u)), -0.5, 0.3) : celPos(j, T2)), t * 2.2)} /></Heroi></Mundo>; }
   const c = fund(0.4, 0), pov = cam(c[0], c[1], 11 - 0.6 * q.u, 0.16, 0.09, 150), px = proj(pov, fund(0.4, 0, 0.3));
@@ -155,7 +156,7 @@ export const P05: React.FC = () => {
   const t = useT(), q = sub(5, t);
   const R = q.i === 0 ? 0 : q.i === 1 ? 0.55 * mola(t, INFLA5, 0.8) : q.i === 2 ? 0.55 + 0.25 * sm(JUNTA5, JUNTA5 + 0.6, t) : 0.8 + 0.02 * Math.sin(t * 6);
   const pos = (i: number): Vec3 => q.i === 0 ? l3(celPos(i, 20), anel5(i, 0, t), sm(0, 1, u01(t, PL(5) + 0.012 * i, S(5, 1) - 0.1 + 0.012 * i - 0.26))) : anel5(i, R, t);
-  const pov = q.i === 0 ? cam(PB[0] - 0.1, PB[1] - 0.15, 9.2 - 1.2 * q.u, 0.2, 0.1, 170) : q.i === 1 ? cam(PB[0], PB[1], 6.6 - 0.4 * q.u, 0.24, 0.1, 170) : q.i === 2 ? cam(PB[0], PB[1], 9.4 - 0.5 * q.u, 0.64, 0.16, 170) : cam(PB[0], PB[1] + 0.1, 8, mix(-0.8, 0.77, sm(0, 1, q.u)), 0.14, 170);
+  const pov = q.i === 0 ? cam(PB[0] - 0.1, PB[1] - 0.15, 9.2 - 1.2 * q.u, 0.2, 0.1, 170) : q.i === 1 ? (t < PUNCH5 ? cam(PB[0], PB[1], 6.6 - 0.4 * q.u, 0.24, 0.1, 170) : cam(PB[0], PB[1], 4.1 - 0.2 * q.u, -0.4, 0.22, 170)) : q.i === 2 ? cam(PB[0], PB[1], 9.4 - 0.5 * q.u, 0.64, 0.16, 170) : cam(PB[0], PB[1] + 0.1, 8, mix(-0.8, 0.77, sm(0, 1, q.u)), 0.14, 170);
   return (<Mundo t={t} pov={pov}><Heroi t={t} s={-S0} pus={R} mortas={0}>
     <Celulas n={NCEL} f={fCel(pos, t, (i) => (i < 13 ? 1 : 1 - c01((R - 0.2) / 0.25)))} />
     {q.i === 2 ? <Jorros k={u01(t, S(5, 2) - 0.1, JUNTA5 + 0.6)} t={t} /> : null}
@@ -167,8 +168,10 @@ const MORTE = (i: number) => hash(i, 151) < 0.64;
 export const P06: React.FC = () => {
   const t = useT(), q = sub(6, t);
   if (q.i === 3) return <Mundo t={t} pov={cam(PB[0], PB[1], mix(3, 10.5, SAI(q.u * 1.7)), 0.2, 0.1, 170)}><Heroi t={t} s={-S0} pus={0.8} mortas={1} vivas={8} /></Mundo>;
+  // b (re-edição v2): corte de escala para a bolinha na farpa — as células dentro dela murcham; c: o mar visto de outro ângulo
+  if (q.i === 1) return <Mundo t={t} pov={cam(PB[0] + 0.15, PB[1], 4.7 - 0.5 * q.u, -0.5, 0.2, 170)}><Heroi t={t} s={-S0} pus={0.8} mortas={sm(MORRE6, MORRE6 + 0.5, t)} vivas={8} /></Mundo>;
   const morte = (i: number) => (MORTE(i) ? (t - (MORRE6 + 0.62 * hash(i, 152))) / 0.42 : 0);
-  const pov = q.i === 0 ? orb([0, 0, -8], 36 - 15 * SAI(q.u * 1.3), 0.12, 0.05, 40, 0, 190) : q.i === 1 ? orb([0.5 * q.u, 0.3, -8], 20.5 - 1.5 * q.u, 0.12 + 0.1 * q.u, 0.05, 40, 0, 190) : orb([1 + 1.2 * q.u, 0.6, -8], 17.5 - 1.2 * q.u, 0.3 + 0.16 * q.u, 0.08, 40, 0, 190);
+  const pov = q.i === 0 ? orb([0, 0, -8], 36 - 15 * SAI(q.u * 1.3), 0.12, 0.05, 40, 0, 190) : orb([-1, 1.5, -10], 27 - 2.5 * q.u, -0.62, -0.22, 40, 0.32, 190);
   return <CenaC t={t} pov={pov} area={30} alvo={[0, 0, -8]} amb={0.9} dir={0.85}><MarPus t={t} morte={morte} fiapos={q.i === 2 ? 1 : 0} /></CenaC>;
 };
 
@@ -178,11 +181,11 @@ const Radiais: React.FC<{ r: number; l: (i: number) => number; n?: number }> = (
 export const P07: React.FC = () => {
   const t = useT(), q = sub(7, t), r = Math.min(1.12, rP7(t));
   if (q.i === 0) return <Mundo t={t} pov={cam(PB[0], PB[1] + 0.1, 7.7 - 0.5 * q.u, 0.2, 0.1, 170)}><Heroi t={t} s={-S0} pus={r} vivas={8} /></Mundo>;
-  if (q.i === 1) return <Mundo t={t} pov={cam(PB[0], PB[1], 10.6 - 0.5 * q.u, 0.5, 0.14, 170)}><Heroi t={t} s={-S0} pus={1.1} vivas={8}><Radiais r={1.1} l={(i) => 1.05 * SAI(u01(t, SETAS7 + 0.02 * i, SETAS7 + 0.3 + 0.02 * i)) + 0.1 * Math.sin(t * 11 - i)} /></Heroi></Mundo>;
+  if (q.i === 1) return <Mundo t={t} pov={t < PUNCH7B ? cam(PB[0], PB[1], 10.6 - 0.5 * q.u, 0.5, 0.14, 170) : cam(PB[0] + 0.95, PB[1] + 0.95, 5.6 - 0.3 * q.u, -0.28, 0.2, 170)}><Heroi t={t} s={-S0} pus={1.1} vivas={8}><Radiais r={1.1} l={(i) => 1.05 * SAI(u01(t, SETAS7 + 0.02 * i, SETAS7 + 0.3 + 0.02 * i)) + 0.1 * Math.sin(t * 11 - i)} /></Heroi></Mundo>;
   if (q.i === 2) { const p = 0.5 + 0.5 * Math.sin(q.tl * 8 - 1.5), rr = 1.12 + 0.1 * p;
     return <Mundo t={t} pov={cam(PB[0] + 1.25, PB[1] + 0.15, 5.4 - 0.3 * q.u, -0.3, 0.1, 170)}><Heroi t={t} s={-S0} pus={rr} vivas={8}><Elasticas r={rr} k={p} lados={[0.1, PI - 0.2]} /><Radiais r={rr} l={() => 0.5 + 0.1 * p} /></Heroi></Mundo>; }
   const k = SAI(q.u * 1.4), p = 0.5 + 0.5 * Math.sin(q.tl * 8.5);
-  return <MundoD t={t} pov={povDedo(q.u)}><PontaDedo t={t} s={-S0} pus={1.15 + 0.06 * p} cal={0.22 + 0.42 * k + 0.05 * p} /></MundoD>;
+  return <MundoD t={t} pov={t < PUNCH7D ? povDedo(q.u) : orb([XF - 0.2, -0.9, 0], 12.5 - 0.6 * q.u, 0.12, 0.34, 34, 0, 150, 40)}><PontaDedo t={t} s={-S0} pus={1.15 + 0.06 * p} cal={0.22 + 0.42 * k + 0.05 * p} /></MundoD>;
 };
 
 // L08 — a pressão procura o caminho mais fácil. E o mais fácil é pra cima
@@ -196,7 +199,7 @@ export const P08: React.FC = () => {
       </Heroi>
     </Mundo>); }
   const sobe = 0.7 + 2.9 * SAI(u01(t, PASSA8 - 0.06, PASSA8 + 0.5));
-  if (q.i === 1) return <Mundo t={t} pov={cam(0.05, -1.75, 10.6 - 0.5 * q.u, 0.2, 0.1, 170)}><Heroi t={t} s={-S0} pus={R} vivas={8}><Cima l={sobe} /></Heroi></Mundo>;
+  if (q.i === 1) return <Mundo t={t} pov={t < PUNCH8B ? cam(0.05, -1.75, 10.6 - 0.5 * q.u, 0.2, 0.1, 170) : cam(eixoPB(3.4)[0], eixoPB(3.4)[1], 5.4 - 0.3 * q.u, -0.32, 0.18, 190)}><Heroi t={t} s={-S0} pus={R} vivas={8}><Cima l={sobe} /></Heroi></Mundo>;
   if (q.i === 2) { const c = eixoPB(1.4 + 2.5 * sm(0, 1, q.u)); return <Mundo t={t} pov={cam(c[0], c[1], 6.6, 0.86, 0.1, 190)}><Heroi t={t} s={-S0} pus={R} vivas={8}><Cima l={3.5 + 0.2 * Math.sin(t * 10)} /></Heroi></Mundo>; }
   const c = eixoPB(4.05), pn = pulso(t, PUNCH8, 0.3);
   return <Mundo t={t} pov={cam(c[0], c[1], 7.2 - 2 * SAI(u01(t, PUNCH8, PUNCH8 + 0.1)) - 0.3 * q.u, 0.22, 0.14, 170)}><Heroi t={t} s={-S0} pus={R}><Cima l={3.55 + 0.25 * pn + 0.12 * Math.sin(t * 10)} /></Heroi></Mundo>;
@@ -310,9 +313,9 @@ export const P16: React.FC = () => {
 // L17 [loop] — e já tem outra farpa subindo
 export const P17: React.FC = () => {
   const t = useT(), q = sub(17, t);
-  if (q.i === 1) return <Zero tl={t - TL} />;
-  const k = sm(0, 1, q.u), s = mix(-1.75, 0.28 * (S(17, 1) - TL), k);
-  return <Mundo t={t - TL} pov={orb(C0, mix(25, 17.1 * (1 - 0.04 * (S(17, 1) - TL)), SAI(q.u)), 0.2, 0.1, 34, 0, -92, 40)}><Heroi t={t - TL} s={s} pus={mix(0.3, 0.8, k)} vivas={6} brilho={0.3 * (1 - k)} /></Mundo>;
+  if (q.i === 1) return <Zero tl={t - TL + 1 / FPS} />;
+  const k = sm(0, 1, q.u), TZ = S(17, 1) - TL + 1 / FPS, s = mix(-1.75, 0.28 * TZ, k);
+  return <Mundo t={t - TL} pov={orb(C0, mix(25, 17.1 * (1 - 0.04 * TZ), SAI(q.u)), 0.2, 0.1, 34, 0, -92, 40)}><Heroi t={t - TL} s={s} pus={mix(0.3, 0.8, k)} vivas={6} brilho={0.3 * (1 - k)} /></Mundo>;
 };
 
 export const PLANO: Record<IdPlano, React.FC> = { p01: P01, p02: P02, p03: P03, p04: P04, p05: P05, p06: P06, p07: P07, p08: P08, p09: P09, p10: P10, p11: P11, p12: P12, p13: P13, p14: P14, p15: P15, p16: P16, p17: P17 };

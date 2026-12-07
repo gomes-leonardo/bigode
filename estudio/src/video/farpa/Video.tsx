@@ -8,7 +8,7 @@
 // (Will) NÃO está no repositório: o canal fica reservado (public/farpa/voz.mp3 + REMOTION_COM_VOZ=1).
 import React from "react";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Freeze, Img, staticFile, useCurrentFrame } from "remotion";
 import { GanchoFrame0, LegendaPalavra, NANQUIM as N, blocosDaVoz, contarEventos, resumoDensidade, useFontesProntas, validarVoz } from "../../kit";
 import { larguraTexto, quebrar } from "../../kit/lib/texto";
 import { FONTE_NANQUIM } from "../../fontes";
@@ -30,7 +30,9 @@ const Quadro: React.FC = () => {
   return <C />;
 };
 /** legenda karaokê em sépia/marrom-escuro (createTikTokStyleCaptions, dentro de LegendaPalavra); nunca numa cor reservada */
-const Legenda: React.FC = () => <LegendaPalavra palavras={VOZ_LEGENDA} maxPalavras={4} cor={N.tinta} corBase="#7A6242" corContorno={N.papelL} sombra={false} fonte={FONTE_NANQUIM} peso={700} tamanho={80} tamanhoMin={56} yCentro={1152} ritmo="aviso" />;
+/** re-edição v2 (loop): nos últimos 8 quadros sai a legenda da última fala e volta a legenda do frame 0 ("O seu dedo", 1ª palavra acesa) */
+const LOOP_LEGENDA = 8;
+const Legenda: React.FC = () => { const f = useCurrentFrame(), L = <LegendaPalavra palavras={VOZ_LEGENDA} maxPalavras={4} cor={N.tinta} corBase="#7A6242" corContorno={N.papelL} sombra={false} fonte={FONTE_NANQUIM} peso={700} tamanho={80} tamanhoMin={56} yCentro={1152} ritmo="aviso" />; return f >= DURACAO - LOOP_LEGENDA ? <Freeze frame={0}>{L}</Freeze> : L; };
 const Papel: React.FC = () => <Img src={staticFile("quesito/papel.jpg")} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, mixBlendMode: "multiply", opacity: 0.85 }} />;
 /** vinheta escura-quente nos cantos (o fundo é escuro; a fatia bege fica no centro) */
 const Noite: React.FC = () => <AbsoluteFill style={{ background: "radial-gradient(120% 90% at 50% 46%, rgba(255,236,196,0) 55%, rgba(30,18,10,0.42) 100%)" }} />;

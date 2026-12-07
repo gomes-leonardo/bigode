@@ -107,6 +107,9 @@ export const SALTO16 = S(16, 4) + 0.12;
 /** L17 a: a ponta da outra farpa aparece em "outra" */
 export const PONTA17 = Math.max(PL(17) + 0.2, M.outra - 0.25);
 
+/** re-edição v2 (densidade): zoom-punches extras no trecho 8–24 s, todos em t0 de palavra ou no auge de uma ação já marcada */
+export const PUNCH4 = M.nao4, PUNCH5 = INFLA5 + 0.3, PUNCH7B = M.bolinha7, PUNCH7D = M.pele7, PUNCH8B = M.facil1;
+
 export const GANCHO = { texto: "SEU DEDO EXPULSA A FARPA", ate: PL(2), volta: S(17, 1) };
 /** textos de tela (caixa escura na faixa do título) */
 export const TEXTOS: { texto: string; de: number; ate: number }[] = [
@@ -217,4 +220,5 @@ const E = (t: number, tipo: Evento["tipo"], nome: string): Evento => ({ t, tipo,
 export const EVENTOS: Evento[] = [
   ...ORDEM.map((id) => E(PLANOS[id], "corte", id)), ...Object.entries(SUB).map(([k, v]) => E(v, "corte", k)), ...TEXTOS.map((x) => E(x.de, "entra", x.texto)),
   ...Object.entries(M).map(([k, v]) => E(v, "estado", k)), E(VEJA1, "zoom-punch", "VEJA COMO"), E(CARIMBO2, "zoom-punch", "INVASOR"), E(X4, "zoom-punch", "X"), E(CARIMBO10, "zoom-punch", "SEGUNDA FORÇA"), E(CARIMBO14, "zoom-punch", "NEM TODA"), E(HIT, "zoom-punch", "revelação"), E(SALTO16, "zoom-punch", "salto"),
+  E(PUNCH4, "zoom-punch", "gotas"), E(PUNCH5, "zoom-punch", "bolinha infla"), E(PUNCH7B, "zoom-punch", "setas"), E(PUNCH7D, "zoom-punch", "calombo"), E(PUNCH8B, "zoom-punch", "setas passam"),
 ];

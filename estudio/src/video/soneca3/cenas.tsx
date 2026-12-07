@@ -379,8 +379,8 @@ export const S18: React.FC = () => {
 export const S19: React.FC = () => {
   const { t } = useP(19), k = 3 + pul(t, B.s19.pula) + pul(t, B.s19.pula + 0.32) + pul(t, B.s19.topo), kc = sua(t, TS(19), TS(20));
   // câmera firme e lenta (um empurrão suave em direção ao topo); quem se move é a bolinha
-  const pov = orb(m3([9.0, -1.7, 0], [9.5, -1.25, 0], kc), mix(28.5, 26, kc), 0.16, 0.12, 110, 40), pb = posBola(k), dia = c01((k - 4.4) / 1.6), ds = t - B.s19.sino, ks = ent(t, B.s19.sino, 8);
-  const h = proj(pov, [12.62, 0.24, 0.4]), sn = proj(pov, [10.6, 2.5, 0]), D = 136;
+  const pov = orb(m3([9.0, -1.7, 0], [9.5, -1.25, 0], kc), mix(28.5, 26, kc), 0.16, 0.12, -40, 40), pb = posBola(k), dia = c01((k - 4.4) / 1.6), ds = t - B.s19.sino, ks = ent(t, B.s19.sino, 8);
+  const h = proj(pov, [12.62, 0.24, 0.4]), sn = proj(pov, [10.6, 2.1, 0]), D = 136;
   const luz = (i: number) => (i % 3 ? 0 : mix(0.2, 1, lin(t, B.s19.luzes + (i / 3) * (1 / FPS), B.s19.luzes + (i / 3) * (1 / FPS) + 0.12)));
   return (<><Mundo t={t} pov={pov} area={16} alvo={[8.5, -1.5, 0]} indigo={mix(0.7, 0, c01((k - 3) / 2.4))} dia={0.75 * dia} sobre={<Svg>
     <PalitoG x={h[0]} y={h[1] - 6 - 10 * ks} D={D} pose={mixPose({ ...POSE.sentado, cab: 8, tr: 4 }, { ...POSE.sentado, bE: POSE.bracosCima.bE, bD: POSE.bracosCima.bD }, ks)} expr={mixExpr(EXPR.E2, EXPR.E5, ks)} t={t} piscaAuto={false} />

@@ -1,0 +1,100 @@
+Sons usados no stem do Short soneca v3 (só arquivos gravados de estudio/sfx; nada sintetizado; SEM cama de ambiência: nenhum arquivo ambience-*, nenhum pad/drone/room tone)
+stem: 43.900 s · -18.0 LUFS integrado · pico real -1.8 dBTP · a única camada contínua é a música
+
+MÚSICA (caixinha de música gravada, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks)
+música @ 0:00.00–0:07.96 — faixa A (musicbox3_sad_tune) · velocidade 0,9× · passa-baixa leve em 6000 Hz (S01–S04) · nível -23.5 dB RMS
+música @ 0:07.96–0:14.05 — faixa A (musicbox3_sad_tune) · velocidade 0,9× · passa-baixa fechando a cada degrau: 6000 → 4000 Hz em 0:07.96, → 2700 Hz em 0:11.80; −1 dB por degrau (S05–S07) · nível -26.4 dB RMS
+música @ 0:14.05–0:21.13 — faixa A (musicbox3_sad_tune) · velocidade 0,85× · passa-baixa → 1800 Hz em 0:14.05, → 1200 Hz em 0:15.63 (o fundo: quase só os graves); −4 dB (S08–S11) · nível -28.5 dB RMS
+música @ 0:21.13–0:21.38 — faixa — · velocidade — · corte seco de 0,25 s no puxão da tomada (silêncio de música)
+música @ 0:21.38–0:29.94 — faixa A (musicbox3_sad_tune) · velocidade 0,85× · passa-baixa em 1000 Hz, volta abafada (S11–S15) · nível -29.1 dB RMS
+música @ 0:29.94–0:31.35 — faixa A (musicbox3_sad_tune) · velocidade 0,85× · passa-baixa em 1000 Hz; cai à metade (−6 dB) em "tamanho" e esvazia até o payoff · nível -35.2 dB RMS
+música @ 0:31.35–0:31.65 — faixa — · velocidade — · música a zero nos 0,3 s antes do payoff
+música @ 0:31.65–0:38.90 — faixa B (musicbox2_cute_tune) · velocidade 1,0× · sem filtro, clara e cheia (+1,5 dB), entra junto do hit mais alto (S16–S19) · nível -23.0 dB RMS
+música @ 0:38.90–0:42.40 — faixa A (musicbox3_sad_tune) · velocidade 0,85× · passa-baixa em 1000 Hz, volta num cruzamento de 0,2 s (S20–S21) · nível -28.6 dB RMS
+música @ 0:42.40–0:43.90 — faixa A (musicbox3_sad_tune) · velocidade 0,9× · passa-baixa leve em 6000 Hz, mesmo volume do frame 0; o trecho da gravação termina onde o frame 0 começa (S22, loop) · nível -23.4 dB RMS
+
+EFEITOS E TRANSIÇÕES (84 entradas)
+impact-movie @ 0:00.03 — frame 0: impacto baixo, 1 quadro depois do ataque
+yawn-deep @ 0:00.45 — S01: a piscada pesada (bocejo baixo, −16 dB) (recorte de 0.9 s, sob a voz)
+whoosh-air @ 0:01.57 — transição S01→S02: o Palito no sofá (começa 3 quadros antes do corte)
+footstep-grass-heavy @ 0:01.86 — S02: senta num tranco (o corpo no sofá, baixo)
+camera-click @ 0:02.57 — S02: a bateria esvazia, degrau 1
+camera-click @ 0:02.65 — S02: a bateria esvazia, degrau 2
+camera-click @ 0:02.72 — S02: a bateria esvazia, degrau 3
+whoosh-transition @ 0:03.40 — transição S02→S03: o Palito dormindo na cama (começa 3 quadros antes do corte)
+whoosh-arrow @ 0:03.86 — S03: a seta coral entra girando
+glass-hit @ 0:04.72 — S03: visto bege no travesseiro (baixo)
+whoosh-arrow @ 0:04.97 — transição S03→S04: close do despertador (começa 3 quadros antes do corte)
+clock-tick-tock @ 0:05.90 — S04: os ponteiros giram rápido, tempo passando (recorte de 0.7 s)
+whoosh-air @ 0:06.30 — S04: a câmera recua (baixo)
+whoosh-swoosh @ 0:07.10 — transição S04→S05: a escada do sono (começa 3 quadros antes do corte)
+shimmer-whoosh @ 0:07.34 — S05: a bolinha-cérebro surge no topo (baixo)
+camera-click @ 0:08.26 — S05: pulinho para o degrau 1
+whoosh-transition @ 0:09.10 — transição S05→S06: close do degrau azul-céu (começa 3 quadros antes do corte)
+clock-alarm-beep @ 0:10.70 — S06: sininho manteiga ao lado (baixo) (recorte de 0,3 s)
+camera-click @ 0:11.44 — S06: a bolinha pula fácil um degrau para cima
+whoosh-air @ 0:11.70 — transição S06→S07: a régua do cochilo (começa 3 quadros antes do corte)
+clock-tick-tock @ 0:11.86 — S07: o marcador anda pela régua (recorte de 0.6 s)
+camera-click @ 0:12.08 — S07: rótulo 20 MIN
+camera-click @ 0:12.68 — S07: rótulo 30 MIN
+whoosh-swoosh @ 0:13.80 — transição S07→S08: a escada vista de baixo (começa 3 quadros antes do corte)
+impact-heartbeat @ 0:14.08 — S08: a bolinha pousa no degrau índigo
+rumble-bass @ 0:14.47 — S08: o índigo toma o quadro (curto e baixo)
+whoosh-transition @ 0:15.53 — transição S08→S09: close da bolinha no fundo (começa 3 quadros antes do corte)
+shimmer-touch @ 0:16.55 — S09: luzinha apaga (1)
+shimmer-touch @ 0:16.81 — S09: luzinha apaga (2, mais grave)
+shimmer-touch @ 0:17.08 — S09: luzinha apaga (3, mais grave)
+heartbeat-single @ 0:17.18 — S09: só um pulso fraco no centro (lento, abafado)
+whoosh-air @ 0:18.10 — transição S09→S10: o quarto com o despertador (começa 3 quadros antes do corte)
+clock-morning-alarm @ 0:19.04 — S10: o despertador toca no quarto (recorte de 1.0 s, abafado com passa-baixa em 900 Hz)
+whoosh-arrow @ 0:19.90 — transição S10→S11: close do plugue na tomada (começa 3 quadros antes do corte)
+camera-click @ 0:20.64 — S11: a mão do Palito agarra o cabo
+impact-movie @ 0:21.16 — S11: puxão seco, o plugue sai (curto)
+rumble-bass @ 0:21.40 — S11: a bolinha-cérebro apaga (curto)
+whoosh-swoosh @ 0:21.63 — transição S11→S12: tela dividida (começa 3 quadros antes do corte)
+whoosh-air @ 0:22.16 — S12: o Palito senta na cama (baixo)
+glass-hit @ 0:23.40 — S12: a bolinha escorrega (1, baixo)
+glass-hit @ 0:23.90 — S12: a bolinha escorrega (2, mais baixo)
+whoosh-transition @ 0:24.83 — transição S12→S13: close do rosto: cabeça pesada (começa 3 quadros antes do corte)
+rumble-bass @ 0:25.48 — S13: a névoa enche a cabeça (baixo)
+heartbeat-single @ 0:26.19 — S13: a cabeça tomba (abafado)
+whoosh-air @ 0:26.73 — transição S13→S14: o Palito andando na sala (começa 3 quadros antes do corte)
+impact-movie @ 0:27.14 — S14: a bola de ferro cai no chão (bem baixo)
+footstep-grass-heavy @ 0:28.27 — S14: arrasta um passo
+footstep-grass @ 0:28.70 — S14: segundo passo
+whoosh-swoosh @ 0:28.83 — transição S14→S15: a régua vazia (começa 3 quadros antes do corte)
+camera-click @ 0:29.52 — S15: o ponto de interrogação pousa na régua
+riser-short @ 0:30.15 — S15: tensão baixa nos últimos 1,5 s antes do payoff
+heartbeat-single @ 0:30.25 — S15: espera (abafado)
+heartbeat-single @ 0:30.95 — S15: espera (abafado)
+whoosh-fast @ 0:31.33 — transição S15→S16: PAYOFF: o começo da régua (começa 3 quadros antes do corte)
+impact-trailer @ 0:31.68 — PAYOFF — o marcador cai em 20 MIN (o hit mais alto do vídeo, 1 quadro depois da imagem)
+clock-morning-alarm @ 0:31.71 — PAYOFF: o despertador toca em 20 MIN, junto do hit (recorte de 1.5 s, claro)
+camera-click @ 0:31.96 — S16: rótulo 20 MIN
+whoosh-air @ 0:32.77 — S16: a câmera desliza até o Palito
+whoosh-transition @ 0:33.23 — transição S16→S17: close do rosto descansado (começa 3 quadros antes do corte)
+glass-hit @ 0:33.69 — S17: visto azul-céu (baixo)
+yawn-deep @ 0:34.14 — S17: espreguiçada (recorte de 0.5 s, sob a voz)
+whoosh-tunnel @ 0:34.87 — transição S17→S18: zoom-out: a escada em V (começa 3 quadros antes do corte)
+camera-click @ 0:35.38 — S18: degrau 1 do lado que sobe
+camera-click @ 0:35.54 — S18: degrau 2 do lado que sobe
+camera-click @ 0:35.70 — S18: degrau 3 do lado que sobe
+impact-movie @ 0:36.25 — S18: rótulo 90 MIN (baixo)
+whoosh-swoosh @ 0:36.83 — transição S18→S19: a bolinha sobe a curva (começa 3 quadros antes do corte)
+camera-click @ 0:37.42 — S19: pulinho para cima (1)
+shimmer-touch @ 0:37.58 — S19: luzinha acende (1)
+shimmer-touch @ 0:37.68 — S19: luzinha acende (2, mais aguda)
+camera-click @ 0:37.74 — S19: pulinho para cima (2)
+shimmer-touch @ 0:37.78 — S19: luzinha acende (3, mais aguda)
+camera-click @ 0:38.06 — S19: chega ao degrau manteiga
+clock-alarm-beep @ 0:38.31 — S19: sininho no topo (bipe 1) (recorte de 0,3 s)
+clock-alarm-beep @ 0:38.55 — S19: sininho no topo (bipe 2) (recorte de 0,3 s)
+whoosh-air @ 0:38.80 — transição S19→S20: a régua inteira (começa 3 quadros antes do corte)
+clock-tick-tock @ 0:39.14 — S20: o marcador anda (recorte de 0.5 s)
+impact-movie @ 0:40.32 — S20: X coral (curto)
+whoosh-transition @ 0:40.77 — transição S20→S21: o fundo índigo e o elástico (começa 3 quadros antes do corte)
+clock-morning-alarm @ 0:41.10 — S21: o despertador coral toca no alto (recorte de 0.8 s, abafado com passa-baixa em 900 Hz)
+whoosh-arrow @ 0:41.75 — S21: a bolinha é arrancada para cima
+glass-hit @ 0:41.83 — S21: o elástico estala (baixo)
+whoosh-air @ 0:42.30 — transição S21→S22: close do loop (começa 3 quadros antes do corte)
+yawn-deep @ 0:42.63 — S22: os olhos abrem pela metade (bocejo baixo) (recorte de 0.6 s, sob a voz)

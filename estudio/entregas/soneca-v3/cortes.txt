@@ -1,0 +1,28 @@
+Cortes secos do Short soneca v3 na timeline do código (src/video/soneca3/tempo.ts → CORTES): primeiro quadro do plano novo
+total: 21 cortes · pedidos: 21 · iguais aos pedidos: SIM · 1317 quadros (43.900 s a 30 fps)
+plano mais curto: 45 quadros (1.50 s) · plano mais longo: 96 quadros (3.20 s) · menor intervalo entre cortes: 1.53 s
+nenhuma outra troca de plano existe no código: a cena é escolhida só por planoEm(frame); dentro do plano só há movimento contínuo (sem crossfade, wipe, flash, tremida ou whip-pan)
+
+quadro  tempo     corte        duração do plano que começa
+    0    0.000 s  (frame 0)    S01 50 quadros (1.67 s)
+   50    1.667 s  S01→S02    S02 55 quadros (1.83 s)
+  105    3.500 s  S02→S03    S03 47 quadros (1.57 s)
+  152    5.067 s  S03→S04    S04 64 quadros (2.13 s)
+  216    7.200 s  S04→S05    S05 60 quadros (2.00 s)
+  276    9.200 s  S05→S06    S06 78 quadros (2.60 s)
+  354   11.800 s  S06→S07    S07 63 quadros (2.10 s)
+  417   13.900 s  S07→S08    S08 52 quadros (1.73 s)
+  469   15.633 s  S08→S09    S09 77 quadros (2.57 s)
+  546   18.200 s  S09→S10    S10 54 quadros (1.80 s)
+  600   20.000 s  S10→S11    S11 52 quadros (1.73 s)
+  652   21.733 s  S11→S12    S12 96 quadros (3.20 s)
+  748   24.933 s  S12→S13    S13 57 quadros (1.90 s)
+  805   26.833 s  S13→S14    S14 63 quadros (2.10 s)
+  868   28.933 s  S14→S15    S15 75 quadros (2.50 s)
+  943   31.433 s  S15→S16    S16 57 quadros (1.90 s)
+ 1000   33.333 s  S16→S17    S17 49 quadros (1.63 s)
+ 1049   34.967 s  S17→S18    S18 59 quadros (1.97 s)
+ 1108   36.933 s  S18→S19    S19 59 quadros (1.97 s)
+ 1167   38.900 s  S19→S20    S20 59 quadros (1.97 s)
+ 1226   40.867 s  S20→S21    S21 46 quadros (1.53 s)
+ 1272   42.400 s  S21→S22    S22 45 quadros (1.50 s)

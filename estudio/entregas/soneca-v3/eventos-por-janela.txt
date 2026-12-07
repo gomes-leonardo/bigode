@@ -1,0 +1,145 @@
+Eventos por janela de 10 s do Short soneca v3, na timeline do código (cortes + batidas dentro do plano; src/video/soneca3/tempo.ts)
+total: 104 eventos = 21 cortes + 83 batidas em 43.900 s
+mínimo por janela: 20 · máximo: 27 (exigido pela QA: ≥ 13) · maior intervalo sem evento: 0.84 s (de 31.93 a 32.77 s; limite da QA: 1,6 s)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           23        5       18
+ 1,0–11,0 s           23        5       18
+ 2,0–12,0 s           23        5       18
+ 3,0–13,0 s           22        5       17
+ 4,0–14,0 s           22        5       17
+ 5,0–15,0 s           23        5       18
+ 6,0–16,0 s           23        5       18
+ 7,0–17,0 s           22        5       17
+ 8,0–18,0 s           21        4       17
+ 9,0–19,0 s           22        5       17
+10,0–20,0 s           22        4       18
+11,0–21,0 s           22        5       17
+12,0–22,0 s           22        5       17
+13,0–23,0 s           22        5       17
+14,0–24,0 s           22        4       18
+15,0–25,0 s           21        5       16
+16,0–26,0 s           20        4       16
+17,0–27,0 s           23        5       18
+18,0–28,0 s           22        5       17
+19,0–29,0 s           23        5       18
+20,0–30,0 s           23        5       18
+21,0–31,0 s           23        4       19
+22,0–32,0 s           23        4       19
+23,0–33,0 s           23        4       19
+24,0–34,0 s           23        5       18
+25,0–35,0 s           24        5       19
+26,0–36,0 s           23        5       18
+27,0–37,0 s           23        5       18
+28,0–38,0 s           25        5       20
+29,0–39,0 s           24        5       19
+30,0–40,0 s           24        5       19
+31,0–41,0 s           25        6       19
+32,0–42,0 s           25        5       20
+33,0–43,0 s           27        6       21
+
+LISTA DE EVENTOS
+  0.446 s  q  13  batida  s01.pisca — piscada pesada e lenta
+  0.842 s  q  25  batida  s01.z — um z escapa do tufo e estoura
+  1.248 s  q  37  batida  s01.sobr — sobrancelhas caem, olheiras escurecem
+  1.667 s  q  50  corte   S01→S02
+  1.738 s  q  52  batida  s02.senta — senta num tranco
+  2.245 s  q  67  batida  s02.bat — bateria pérola surge cheia
+  2.538 s  q  76  batida  s02.esvazia — a bateria esvazia até coral
+  2.757 s  q  83  batida  s02.desaba — ombros e cabeça desabam; texto MAIS CANSADO
+  3.500 s  q 105  corte   S02→S03
+  3.858 s  q 116  batida  s03.seta — seta coral entra girando
+  4.308 s  q 129  batida  s03.etq — etiqueta CULPADO?
+  4.682 s  q 140  batida  s03.visto — visto bege no travesseiro; a seta sai
+  5.067 s  q 152  corte   S03→S04
+  5.478 s  q 164  batida  s04.seta — seta coral aponta o relógio; texto É DO RELÓGIO
+  5.899 s  q 177  batida  s04.gira — ponteiros giram rápido
+  6.299 s  q 189  batida  s04.recua — câmera recua 35%
+  6.682 s  q 200  batida  s04.fecha — olhos fecham, zZz sobe
+  7.200 s  q 216  corte   S04→S05
+  7.338 s  q 220  batida  s05.surge — a bolinha-cérebro surge no topo
+  7.962 s  q 239  batida  s05.pula — pulinho para o degrau 1
+  8.538 s  q 256  batida  s05.acende — degraus acendem em sequência; texto ESCADA DO SONO
+  9.200 s  q 276  corte   S05→S06
+  9.618 s  q 289  batida  s06.ondas — ondas pequenas e rápidas
+ 10.202 s  q 306  batida  s06.rot — rótulo SONO LEVE
+ 10.699 s  q 321  batida  s06.sino — sininho manteiga toca
+ 11.151 s  q 335  batida  s06.pula — a bolinha pula um degrau para cima
+ 11.501 s  q 345  batida  s06.volta — a bolinha volta ao degrau
+ 11.800 s  q 354  corte   S06→S07
+ 12.049 s  q 361  batida  s07.vinte — rótulo 20 MIN
+ 12.650 s  q 380  batida  s07.trinta — rótulo 30 MIN; a barra depois fica índigo
+ 13.346 s  q 400  batida  s07.inclina — câmera inclina; a escada escura aparece
+ 13.900 s  q 417  corte   S07→S08
+ 14.049 s  q 421  batida  s08.pousa — a bolinha pousa no degrau índigo
+ 14.473 s  q 434  batida  s08.indigo — o índigo toma o quadro
+ 14.900 s  q 447  batida  s08.rot — rótulo SONO PROFUNDO
+ 15.300 s  q 459  batida  s08.ondas — ondas longas e lentas
+ 15.633 s  q 469  corte   S08→S09
+ 15.852 s  q 476  batida  s09.ondas — as ondas ficam longas e lentas
+ 16.545 s  q 496  batida  s09.apaga — as luzinhas apagam uma a uma
+ 17.185 s  q 516  batida  s09.pulso — sobra um pulso fraco
+ 17.485 s  q 525  batida  s09.rot — rótulo QUASE DESLIGA
+ 18.200 s  q 546  corte   S09→S10
+ 18.413 s  q 552  batida  s10.acende — o despertador acende manteiga
+ 19.005 s  q 570  batida  s10.toca — o martelinho bate, o despertador pula
+ 19.645 s  q 589  batida  s10.selo — selo índigo SONO PROFUNDO
+ 20.000 s  q 600  corte   S10→S11
+ 20.445 s  q 613  batida  s11.mao — a mão do Palito agarra o cabo
+ 21.127 s  q 634  batida  s11.puxa — puxão seco; texto PUXAR A TOMADA
+ 21.397 s  q 642  batida  s11.apaga — a bolinha-cérebro apaga
+ 21.733 s  q 652  corte   S11→S12
+ 22.156 s  q 665  batida  s12.senta — em cima: o Palito senta, olhos vazios
+ 22.843 s  q 685  batida  s12.foco — a metade de baixo ganha luz
+ 23.103 s  q 693  batida  s12.tenta1 — a bolinha tenta subir e escorrega
+ 23.596 s  q 708  batida  s12.tenta2 — tenta de novo e escorrega
+ 24.169 s  q 725  batida  s12.etq — etiquetas CORPO SIM / CÉREBRO NÃO
+ 24.933 s  q 748  corte   S12→S13
+ 25.482 s  q 764  batida  s13.nevoa — névoa enche a cabeça
+ 25.844 s  q 775  batida  s13.palp — pálpebras caem até a metade
+ 26.156 s  q 785  batida  s13.tomba — a cabeça tomba; texto CABEÇA PESADA
+ 26.596 s  q 798  batida  s13.pisca — piscada lenta
+ 26.833 s  q 805  corte   S13→S14
+ 26.996 s  q 810  batida  s14.bola — a bola de ferro cai no chão
+ 27.636 s  q 829  batida  s14.rot — rótulo INÉRCIA DO SONO
+ 28.169 s  q 845  batida  s14.passo1 — arrasta um passo
+ 28.596 s  q 858  batida  s14.passo2 — segundo passo
+ 28.933 s  q 868  corte   S14→S15
+ 29.364 s  q 881  batida  s15.interr — ponto de interrogação pérola cai na régua
+ 29.941 s  q 898  batida  s15.estica — a seta estica a barra
+ 30.296 s  q 909  batida  s15.encolhe — a seta encolhe a barra
+ 30.716 s  q 921  batida  s15.texto — texto QUAL O TAMANHO CERTO?
+ 31.433 s  q 943  corte   S15→S16
+ 31.647 s  q 949  batida  s16.cai — PAYOFF: o marcador cai em 20 MIN (zoom-punch)
+ 31.927 s  q 958  batida  s16.rot — rótulo 20 MIN
+ 32.767 s  q 983  batida  s16.desliza — câmera desliza até o Palito pequeno
+ 32.967 s  q 989  batida  s16.pula — o Palito pula de pé
+ 33.333 s  q1000  corte   S16→S17
+ 33.660 s  q1010  batida  s17.visto — visto azul-céu ao lado do rosto
+ 34.087 s  q1023  batida  s17.texto — texto 20 MIN = SONO LEVE
+ 34.712 s  q1041  batida  s17.olha — os olhos viram para a direita
+ 34.967 s  q1049  corte   S17→S18
+ 35.351 s  q1061  batida  s18.monta — o lado que sobe se monta
+ 36.049 s  q1081  batida  s18.corre — o marcador corre até o fim
+ 36.220 s  q1087  batida  s18.rot — rótulo 90 MIN
+ 36.600 s  q1098  batida  s18.brilha — a curva inteira brilha
+ 36.933 s  q1108  corte   S18→S19
+ 37.127 s  q1114  batida  s19.pula — primeiro pulinho para cima
+ 37.580 s  q1127  batida  s19.luzes — as luzinhas acendem
+ 37.767 s  q1133  batida  s19.topo — chega ao degrau manteiga
+ 38.314 s  q1149  batida  s19.sino — sininho no topo; o Palito se espreguiça; texto CICLO INTEIRO
+ 38.900 s  q1167  corte   S19→S20
+ 39.137 s  q1174  batida  s20.anda — o marcador começa a andar
+ 39.767 s  q1193  batida  s20.para — o marcador para no meio do índigo
+ 40.284 s  q1209  batida  s20.x — X coral carimba
+ 40.604 s  q1218  batida  s20.texto — texto NO MEIO = PIOR
+ 40.867 s  q1226  corte   S20→S21
+ 41.098 s  q1233  batida  s21.toca — o despertador coral toca no alto
+ 41.367 s  q1241  batida  s21.estica — o elástico estica
+ 41.751 s  q1253  batida  s21.arranca — a bolinha é arrancada para cima
+ 42.101 s  q1263  batida  s21.assenta — o elástico balança e assenta
+ 42.400 s  q1272  corte   S21→S22
+ 42.631 s  q1279  batida  s22.abre — olhos pesados abrem pela metade
+ 42.927 s  q1288  batida  s22.olheira — olheiras escurecem, tufo arrepia
+ 43.180 s  q1295  batida  s22.gancho — o texto-gancho entra
+ 43.597 s  q1308  batida  s22.converge — pose converge na do frame 0

@@ -60,3 +60,22 @@ Referências: `Referencias.tsx` (ids `kit-*`), stills em `estudio/kit-stills/`. 
   `camOrbita()` e `projetar(cam, ponto)` (ancora sprite 2D em ponto 3D). `lib/tinta.ts` + `Traco`/`SetaTinta`: traço de pena. Um `remotion still` por vez.
   `TunelNanquim camadas/neblina`: túnel por camadas. Mascote v3 (astronauta): `scripts/nanquim/astronauta.py`,
   peças em `public/astronauta/` + `astronauta-sprites.json` (o rig React dele ainda não existe).
+
+## Palito (boneco-palito 2D, a partir do soneca v3)
+
+Personagem vetorial 2D (`src/kit/Palito.tsx`) para ficar por cima das cenas, sem 3D: cabeça círculo creme `#F3E6CF`
+com contorno marrom-escuro `#2A1C12`, tufo de 3 fios curvos no topo (a assinatura da silhueta), corpo de traço único
+com cotovelos e joelhos, mãos e pés em bolinha, sem roupa, sem orelha e sem nariz.
+
+- `<Palito x y D expr pose />` (svg de quadro inteiro) ou `<PalitoG ... />` (um `<g>` para usar dentro do svg da cena).
+  `D` = diâmetro da cabeça em px; a altura em pé é `alturaPalito(D)` = 2,5 D (a cabeça é 40%). `ancora="quadril"`
+  (padrão) ou `"cabeca"`; `rot` gira o boneco inteiro (−90 = deitado com a cabeça para a esquerda).
+- Expressões travadas em `EXPR_PALITO`: `E1` destruído, `E2` dormindo, `E3` susto vazio, `E4` cabeça pesada (névoa
+  cinza-azulada dentro da cabeça), `E5` descansado, `E6` pensativo, `neutro`. Toda troca é interpolada com
+  `mixExprPalito(a, b, troca(t, em))` (6–8 quadros, cubic-bezier(0.16, 1, 0.3, 1)); nunca troca seca.
+- Poses em `POSE_PALITO` (`emPe`, `sentado`, `sentadoLado`, `deitado`, `desabado`, `bracosCima`, `passo`, `passo2`),
+  misturadas com `mixPosePalito`. Ângulos em graus a partir de "para baixo" (+ = direita), dois segmentos por membro.
+- Vivo em todo plano: respiração (2% de escala vertical, ciclo de 1,6 s) e piscada automática; `pisca` (0–1) dirige
+  uma piscada; `piscaAuto={false}`/`respira={false}` nos closes em que a cena dirige isso. Função fechada de `t`.
+- `<SombraPalito x y w />` = sombra de contato (elipse escura a 30%) no chão. Tamanho: close de rosto com cabeça
+  ≥ 1100 px; plano aberto com o Palito inteiro ≥ 520 px.

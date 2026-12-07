@@ -1,0 +1,73 @@
+[OK]    duração do vídeo: 50.633333 s (faixa 50.5-50.7 s)
+[OK]    áudio x vídeo: 50.645000 s x 50.633333 s (diferença 0.012 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 17.2% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 7.4/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/farpa/checagem/phone.jpg
+---
+RESULTADO: APROVADO
+[OK]    imagem parada (freezedetect n=0.003 d=1.5): 0 ocorrência(s)
+[OK]    s01: quadros 7 e 17 → diferença média 11.95/255 (quadro inteiro), 11.19/255 só no fundo 3D; PSNR 20.7 dB; 34% dos pixels do fundo mudaram
+[OK]    s02: quadros 31 e 41 → diferença média 5.50/255 (quadro inteiro), 5.11/255 só no fundo 3D; PSNR 23.8 dB; 12% dos pixels do fundo mudaram
+[OK]    s03: quadros 54 e 64 → diferença média 14.80/255 (quadro inteiro), 14.65/255 só no fundo 3D; PSNR 20.4 dB; 45% dos pixels do fundo mudaram
+[OK]    s04: quadros 78 e 88 → diferença média 5.86/255 (quadro inteiro), 5.54/255 só no fundo 3D; PSNR 24.3 dB; 16% dos pixels do fundo mudaram
+[OK]    s05: quadros 99 e 109 → diferença média 27.50/255 (quadro inteiro), 26.10/255 só no fundo 3D; PSNR 14.8 dB; 56% dos pixels do fundo mudaram
+[OK]    s06: quadros 119 e 129 → diferença média 19.30/255 (quadro inteiro), 18.33/255 só no fundo 3D; PSNR 18.7 dB; 60% dos pixels do fundo mudaram
+[OK]    s07: quadros 138 e 148 → diferença média 23.54/255 (quadro inteiro), 23.65/255 só no fundo 3D; PSNR 16.4 dB; 56% dos pixels do fundo mudaram
+[OK]    s08: quadros 158 e 168 → diferença média 20.26/255 (quadro inteiro), 19.30/255 só no fundo 3D; PSNR 18.7 dB; 65% dos pixels do fundo mudaram
+[OK]    s09: quadros 180 e 190 → diferença média 54.88/255 (quadro inteiro), 53.84/255 só no fundo 3D; PSNR 10.8 dB; 84% dos pixels do fundo mudaram
+[OK]    s10: quadros 201 e 211 → diferença média 24.53/255 (quadro inteiro), 23.26/255 só no fundo 3D; PSNR 16.6 dB; 62% dos pixels do fundo mudaram
+[OK]    s11: quadros 222 e 232 → diferença média 16.96/255 (quadro inteiro), 17.31/255 só no fundo 3D; PSNR 19.1 dB; 54% dos pixels do fundo mudaram
+[OK]    s12: quadros 243 e 253 → diferença média 15.84/255 (quadro inteiro), 14.81/255 só no fundo 3D; PSNR 19.3 dB; 51% dos pixels do fundo mudaram
+[OK]    s13: quadros 266 e 276 → diferença média 9.50/255 (quadro inteiro), 8.60/255 só no fundo 3D; PSNR 21.3 dB; 29% dos pixels do fundo mudaram
+[OK]    s14: quadros 288 e 298 → diferença média 16.71/255 (quadro inteiro), 16.51/255 só no fundo 3D; PSNR 19.5 dB; 50% dos pixels do fundo mudaram
+[OK]    s15: quadros 312 e 322 → diferença média 33.05/255 (quadro inteiro), 32.90/255 só no fundo 3D; PSNR 14.0 dB; 73% dos pixels do fundo mudaram
+[OK]    s16: quadros 336 e 346 → diferença média 18.01/255 (quadro inteiro), 17.03/255 só no fundo 3D; PSNR 18.5 dB; 51% dos pixels do fundo mudaram
+[OK]    s17: quadros 361 e 371 → diferença média 23.62/255 (quadro inteiro), 22.29/255 só no fundo 3D; PSNR 17.1 dB; 66% dos pixels do fundo mudaram
+[OK]    s18: quadros 385 e 395 → diferença média 24.97/255 (quadro inteiro), 24.03/255 só no fundo 3D; PSNR 16.5 dB; 67% dos pixels do fundo mudaram
+[OK]    s19: quadros 408 e 418 → diferença média 12.35/255 (quadro inteiro), 11.98/255 só no fundo 3D; PSNR 21.1 dB; 42% dos pixels do fundo mudaram
+[OK]    s20: quadros 431 e 441 → diferença média 8.52/255 (quadro inteiro), 9.29/255 só no fundo 3D; PSNR 23.5 dB; 29% dos pixels do fundo mudaram
+[OK]    s21: quadros 453 e 463 → diferença média 10.97/255 (quadro inteiro), 10.19/255 só no fundo 3D; PSNR 20.3 dB; 28% dos pixels do fundo mudaram
+[OK]    s22: quadros 475 e 485 → diferença média 22.52/255 (quadro inteiro), 22.51/255 só no fundo 3D; PSNR 17.3 dB; 62% dos pixels do fundo mudaram
+[OK]    s23: quadros 498 e 508 → diferença média 21.60/255 (quadro inteiro), 19.37/255 só no fundo 3D; PSNR 17.4 dB; 59% dos pixels do fundo mudaram
+[OK]    s24: quadros 524 e 534 → diferença média 22.15/255 (quadro inteiro), 19.83/255 só no fundo 3D; PSNR 16.0 dB; 51% dos pixels do fundo mudaram
+[OK]    s25: quadros 548 e 558 → diferença média 15.41/255 (quadro inteiro), 14.98/255 só no fundo 3D; PSNR 18.2 dB; 42% dos pixels do fundo mudaram
+[OK]    s26: quadros 573 e 583 → diferença média 6.55/255 (quadro inteiro), 5.75/255 só no fundo 3D; PSNR 22.4 dB; 13% dos pixels do fundo mudaram
+[OK]    s27: quadros 599 e 609 → diferença média 17.65/255 (quadro inteiro), 16.25/255 só no fundo 3D; PSNR 17.1 dB; 40% dos pixels do fundo mudaram
+[OK]    s28: quadros 628 e 638 → diferença média 19.71/255 (quadro inteiro), 20.21/255 só no fundo 3D; PSNR 16.4 dB; 46% dos pixels do fundo mudaram
+[OK]    s29: quadros 656 e 666 → diferença média 39.82/255 (quadro inteiro), 40.26/255 só no fundo 3D; PSNR 11.8 dB; 65% dos pixels do fundo mudaram
+[OK]    s30: quadros 684 e 694 → diferença média 24.07/255 (quadro inteiro), 23.07/255 só no fundo 3D; PSNR 13.8 dB; 38% dos pixels do fundo mudaram
+[OK]    s31: quadros 709 e 719 → diferença média 17.01/255 (quadro inteiro), 15.87/255 só no fundo 3D; PSNR 18.1 dB; 44% dos pixels do fundo mudaram
+[OK]    s32: quadros 731 e 741 → diferença média 26.15/255 (quadro inteiro), 26.34/255 só no fundo 3D; PSNR 16.3 dB; 67% dos pixels do fundo mudaram
+[OK]    s33: quadros 753 e 763 → diferença média 22.57/255 (quadro inteiro), 23.66/255 só no fundo 3D; PSNR 17.2 dB; 61% dos pixels do fundo mudaram
+[OK]    s34: quadros 775 e 785 → diferença média 16.44/255 (quadro inteiro), 15.83/255 só no fundo 3D; PSNR 18.8 dB; 41% dos pixels do fundo mudaram
+[OK]    s35: quadros 799 e 809 → diferença média 46.19/255 (quadro inteiro), 45.75/255 só no fundo 3D; PSNR 11.7 dB; 76% dos pixels do fundo mudaram
+[OK]    s36: quadros 825 e 835 → diferença média 19.88/255 (quadro inteiro), 18.81/255 só no fundo 3D; PSNR 16.3 dB; 44% dos pixels do fundo mudaram
+[OK]    s37: quadros 850 e 860 → diferença média 23.04/255 (quadro inteiro), 23.01/255 só no fundo 3D; PSNR 17.0 dB; 59% dos pixels do fundo mudaram
+[OK]    s38: quadros 877 e 887 → diferença média 19.83/255 (quadro inteiro), 18.78/255 só no fundo 3D; PSNR 17.3 dB; 50% dos pixels do fundo mudaram
+[OK]    s39: quadros 905 e 915 → diferença média 22.95/255 (quadro inteiro), 22.54/255 só no fundo 3D; PSNR 16.7 dB; 55% dos pixels do fundo mudaram
+[OK]    s40: quadros 933 e 943 → diferença média 18.40/255 (quadro inteiro), 17.25/255 só no fundo 3D; PSNR 18.2 dB; 49% dos pixels do fundo mudaram
+[OK]    s41: quadros 960 e 970 → diferença média 16.90/255 (quadro inteiro), 16.43/255 só no fundo 3D; PSNR 19.0 dB; 51% dos pixels do fundo mudaram
+[OK]    s42: quadros 985 e 995 → diferença média 25.77/255 (quadro inteiro), 26.01/255 só no fundo 3D; PSNR 15.4 dB; 58% dos pixels do fundo mudaram
+[OK]    s43: quadros 1009 e 1019 → diferença média 18.98/255 (quadro inteiro), 17.98/255 só no fundo 3D; PSNR 16.5 dB; 43% dos pixels do fundo mudaram
+[OK]    s44: quadros 1035 e 1045 → diferença média 18.62/255 (quadro inteiro), 18.12/255 só no fundo 3D; PSNR 18.4 dB; 49% dos pixels do fundo mudaram
+[OK]    s45: quadros 1061 e 1071 → diferença média 13.26/255 (quadro inteiro), 11.96/255 só no fundo 3D; PSNR 19.8 dB; 37% dos pixels do fundo mudaram
+[OK]    s46: quadros 1088 e 1098 → diferença média 21.67/255 (quadro inteiro), 20.60/255 só no fundo 3D; PSNR 16.8 dB; 49% dos pixels do fundo mudaram
+[OK]    s47: quadros 1114 e 1124 → diferença média 16.69/255 (quadro inteiro), 15.03/255 só no fundo 3D; PSNR 18.5 dB; 40% dos pixels do fundo mudaram
+[OK]    s48: quadros 1141 e 1151 → diferença média 5.75/255 (quadro inteiro), 4.83/255 só no fundo 3D; PSNR 22.9 dB; 10% dos pixels do fundo mudaram
+[OK]    s49: quadros 1164 e 1174 → diferença média 31.89/255 (quadro inteiro), 32.01/255 só no fundo 3D; PSNR 14.2 dB; 69% dos pixels do fundo mudaram
+[OK]    s50: quadros 1185 e 1195 → diferença média 19.84/255 (quadro inteiro), 18.89/255 só no fundo 3D; PSNR 18.2 dB; 59% dos pixels do fundo mudaram
+[OK]    s51: quadros 1205 e 1215 → diferença média 16.76/255 (quadro inteiro), 16.83/255 só no fundo 3D; PSNR 18.8 dB; 48% dos pixels do fundo mudaram
+[OK]    s52: quadros 1228 e 1238 → diferença média 22.90/255 (quadro inteiro), 21.96/255 só no fundo 3D; PSNR 16.9 dB; 60% dos pixels do fundo mudaram
+[OK]    s53: quadros 1254 e 1264 → diferença média 31.57/255 (quadro inteiro), 31.00/255 só no fundo 3D; PSNR 14.3 dB; 71% dos pixels do fundo mudaram
+[OK]    s54: quadros 1280 e 1290 → diferença média 14.18/255 (quadro inteiro), 13.70/255 só no fundo 3D; PSNR 19.5 dB; 42% dos pixels do fundo mudaram
+[OK]    s55: quadros 1305 e 1315 → diferença média 5.27/255 (quadro inteiro), 4.90/255 só no fundo 3D; PSNR 24.3 dB; 11% dos pixels do fundo mudaram
+[OK]    s56: quadros 1332 e 1342 → diferença média 21.36/255 (quadro inteiro), 20.56/255 só no fundo 3D; PSNR 18.3 dB; 69% dos pixels do fundo mudaram
+[OK]    s57: quadros 1360 e 1370 → diferença média 18.78/255 (quadro inteiro), 17.75/255 só no fundo 3D; PSNR 17.5 dB; 49% dos pixels do fundo mudaram
+[OK]    s58: quadros 1388 e 1398 → diferença média 19.84/255 (quadro inteiro), 19.83/255 só no fundo 3D; PSNR 16.9 dB; 50% dos pixels do fundo mudaram
+[OK]    s59: quadros 1416 e 1426 → diferença média 28.76/255 (quadro inteiro), 28.96/255 só no fundo 3D; PSNR 14.0 dB; 58% dos pixels do fundo mudaram
+[OK]    s60: quadros 1444 e 1454 → diferença média 15.99/255 (quadro inteiro), 14.21/255 só no fundo 3D; PSNR 18.4 dB; 38% dos pixels do fundo mudaram
+[OK]    s61: quadros 1472 e 1482 → diferença média 20.48/255 (quadro inteiro), 19.05/255 só no fundo 3D; PSNR 16.6 dB; 44% dos pixels do fundo mudaram
+[OK]    s62: quadros 1500 e 1510 → diferença média 12.43/255 (quadro inteiro), 11.23/255 só no fundo 3D; PSNR 19.9 dB; 34% dos pixels do fundo mudaram

@@ -341,8 +341,8 @@ export const PLANO: Record<IdPlano, React.FC> = { p01: P01, p02: P02, p03: P03, 
 // ---------- capas ----------
 export const CenaCapa1: React.FC = () => <Zero tl={0} />;
 /** capa 2: a régua ocupando o quadro, 20 MIN e 90 MIN com visto bege, o meio índigo; o boneco descansado pequeno embaixo à esquerda */
-export const CenaCapa2: React.FC = () => { const pov = orb([4.7, -0.6, 0], 30, 0.14, 0.16, 0), w = (x: number) => proj(pov, [x, 2.0, 0]);
-  return <ReguaM t={0.4} pov={pov} x={2} tamR={52} rot={[20, 90]} indigo={0.35} sobre={<><Visto x={w(2)[0]} y={w(2)[1]} tam={210} em={-1} t={1} /><Visto x={w(9)[0] - 30} y={w(9)[1]} tam={210} em={-1} t={1} /></>}><Boneco p={[1.6, -4.6, 2]} s={1.25} rosto={ROSTO.desperto} pose={POSE.espreguica} t={0.4} rot={[0, 0.2, 0]} /></ReguaM>; };
+export const CenaCapa2: React.FC = () => { const pov = orb([4.7, -0.6, 0], 30, 0.14, 0.16, 0), w = (x: number) => proj(pov, [x, 1.0, 0]);
+  return <ReguaM t={0.4} pov={pov} x={3.2} sDesp={0} tamR={52} rot={[20, 90]} indigo={0.35} sobre={<><Visto x={w(2)[0]} y={w(2)[1]} tam={150} em={-1} t={1} /><Visto x={w(9)[0] - 40} y={w(9)[1]} tam={150} em={-1} t={1} /></>}><Boneco p={[1.6, -4.6, 2]} s={1.25} rosto={ROSTO.desperto} pose={POSE.espreguica} t={0.4} rot={[0, 0.2, 0]} /></ReguaM>; };
 /** capa 3: a zona índigo pulsando, X coral gigante sobre o marcador no meio; o rosto destruído no terço de cima */
-export const CenaCapa3: React.FC = () => { const pov = orb([4.7, 2.2, 0], 30, 0.1, 0.12, 0), w = proj(pov, [XM, 0.85, 0.2]);
-  return <ReguaM t={0.3} pov={pov} x={XM} tamR={50} rot={[]} indigo={0.9} pulso={1} sobre={<Xis x={w[0]} y={w[1]} tam={460} em={-1} t={1} />}><Boneco p={[4.7, 6.3, -0.5]} s={3.1} rosto={ROSTO.destruido} corpo={false} cab={[0.05, 0, 0.07]} t={0.3} /></ReguaM>; };
+export const CenaCapa3: React.FC = () => { const pov = orb([4.7, 0, 0], 30, 0.1, 0.12, -400), w = proj(pov, [XM, 0.6, 0.2]);
+  return <ReguaM t={0.3} pov={pov} x={XM} tamR={50} rot={[]} indigo={0.9} pulso={1} sobre={<Xis x={w[0]} y={w[1]} tam={430} em={-1} t={1} />}><Boneco p={[4.75, 5.15, -0.5]} s={3.7} rosto={ROSTO.destruido} corpo={false} cab={[0.05, 0, 0.07]} t={0.3} /></ReguaM>; };

@@ -39,7 +39,7 @@ const Papel: React.FC = () => <Img src={staticFile("quesito/papel.jpg")} style={
 /** vinheta escura-quente nos cantos (o fundo é escuro; a fatia bege fica no centro) */
 const Noite: React.FC = () => <AbsoluteFill style={{ background: "radial-gradient(120% 90% at 50% 46%, rgba(255,236,196,0) 55%, rgba(30,18,10,0.42) 100%)" }} />;
 /** o texto-gancho ENORME: tamanho cheio já no frame 0 (o componente do kit não tem animação de entrada) */
-const Gancho: React.FC<{ texto: string; de?: number; ate?: number }> = ({ texto, de, ate }) => <GanchoFrame0 texto={texto} y={Y_GANCHO} de={de} ate={ate} tamanhoMax={G_MAX} tamanhoMin={G_MIN} {...CAIXA} />;
+const Gancho: React.FC<{ texto: string; de?: number; ate?: number; max?: number }> = ({ texto, de, ate, max = G_MAX }) => <GanchoFrame0 texto={texto} y={Y_GANCHO} de={de} ate={ate} tamanhoMax={max} tamanhoMin={G_MIN} {...CAIXA} />;
 
 /** regra 11: gaps da voz ≤ 0,3 s e TODO texto medido antes de qualquer quadro (lança erro no frame 0) */
 const useValidacao = () => {
@@ -78,12 +78,12 @@ export const VideoSoneca: React.FC = () => {
   );
 };
 
-const Capa: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => (
+const Capa: React.FC<{ i: number; max?: number; children: React.ReactNode }> = ({ i, max, children }) => (
   <AbsoluteFill style={{ backgroundColor: N.papel }}>
     {children}
     <Noite />
     <Papel />
-    <Gancho texto={CAPAS[i]} />
+    <Gancho texto={CAPAS[i]} max={max} />
   </AbsoluteFill>
 );
 /** capa 1 (principal): o frame 0 — o rosto destruído em close extremo */
@@ -91,4 +91,4 @@ export const CapaSoneca1: React.FC = () => <Capa i={0}><CenaCapa1 /></Capa>;
 /** capa 2: a régua com 20 MIN e 90 MIN marcados com visto bege, o meio índigo; o boneco descansado embaixo à esquerda */
 export const CapaSoneca2: React.FC = () => <Capa i={1}><CenaCapa2 /></Capa>;
 /** capa 3: a zona índigo com o X coral gigante no meio; o rosto destruído no terço de cima */
-export const CapaSoneca3: React.FC = () => <Capa i={2}><CenaCapa3 /></Capa>;
+export const CapaSoneca3: React.FC = () => <Capa i={2} max={124}><CenaCapa3 /></Capa>;

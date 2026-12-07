@@ -14,7 +14,7 @@ import { c01, mix, mola, useT } from "../papel/base";
 import { olha, proj } from "../cachorro/geo";
 import { CenaC, Fumaca } from "../chiclete/pecas";
 import { Luz, Poeira } from "../pontos/pecas";
-import { CEU, CORAL, Cabo, Cerebro, Despertador, Escada, INDIGO, INDIGO_L, INDIGO_S, MANT, MANT_L, Ondas, PEROLA, RBOL, R_FIM, Regua, Tomada, corBola, degrau, posBola } from "../soneca/pecas";
+import { CEU, CORAL, Cabo, Cerebro, Despertador, Escada, INDIGO, INDIGO_L, INDIGO_S, MANT, MANT_L, Ondas, PEROLA, RBOL, R_FIM, Regua, Tomada, corBola, posBola } from "../soneca/pecas";
 import { B, DURACAO, FPS, PULO, TS } from "./tempo";
 import { Almofada, Bateria, BolaFerro, Cama, Camada, Cobertor, FundoClose, Janela, K, Mesinha, Palco, Parede, Relogio, Seta, Sino, Sofa, Visto, Xis, Ze, Zzz, type Cam } from "./desenho";
 
@@ -33,6 +33,10 @@ const orb = (alvo: Vec3, dist: number, yaw: number, el: number, dy = 70, dx = 40
   const k = (2 * dist * Math.tan((fov * PI) / 360)) / 1920, a: Vec3 = [alvo[0] + r[0] * dx * k - u[0] * dy * k, alvo[1] + r[1] * dx * k - u[1] * dy * k, alvo[2] + r[2] * dx * k - u[2] * dy * k];
   return olha([a[0] - f[0] * dist, a[1] - f[1] * dist, a[2] - f[2] * dist], a, fov, 0);
 };
+/** mola que parte do repouso (velocidade zero no início), passa ~10% de 1 e assenta: movimento grande sem estalo */
+const molaS = (t: number, em: number, dur = 0.6) => { const x = (t - em) / dur; return x <= 0 ? 0 : 1 - Math.exp(-5 * x) * (Math.cos(7 * x) + (5 / 7) * Math.sin(7 * x)); };
+/** smoothstep (câmera): velocidade zero nas pontas, pico de 1,5× a média */
+const sst = (t: number, a: number, b: number) => { const k = lin(t, a, b); return k * k * (3 - 2 * k); };
 const m3 = (a: Vec3, b: Vec3, k: number): Vec3 => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
 
 // ---------- textos por cima ----------
@@ -118,7 +122,7 @@ export const CenaCapa1: React.FC = () => <Close expr={EXPR.E1} esc={1} t={0} />;
 const espelha = (p: PosePalito): PosePalito => ({ tr: -p.tr, cab: -p.cab, bE: [-p.bD[0], -p.bD[1]], bD: [-p.bE[0], -p.bE[1]], pE: [-p.pD[0], -p.pD[1]], pD: [-p.pE[0], -p.pE[1]] });
 const GROGUE: ExprPalito = { ...EXPR.E1, palE: 0.36, palD: 0.42, olh: 0.5, tuf: 0.75, ba: 0.25, bs: -0.15 };
 export const S02: React.FC = () => {
-  const { t, u } = useP(2), km = t < B.s02.senta ? 0 : mola(t, B.s02.senta, 0.5), kc = c01(km), kd = troca(t, B.s02.desaba, 8 / FPS), D = 300;
+  const { t, u } = useP(2), km = molaS(t, B.s02.senta, 0.85), kc = c01(km), kd = troca(t, B.s02.desaba, 8 / FPS), D = 300;
   const cam: Cam = { s: 1 + 0.04 * u, cx: 560, cy: 900 };
   const pose = mixPose(mixPose(POSE.deitado, POSE.sentadoLado, kc), POSE.desabado, kd), expr = mixExpr(mixExpr(EXPR.E2, GROGUE, troca(t, B.s02.senta + 0.1)), EXPR.E1, kd);
   const n = t < B.s02.esvazia ? 3 : Math.max(0, 2 - Math.floor((t - B.s02.esvazia) / 0.075)), hx = 600, hy = mix(1000, 1040, kc) + 14 * kd;
@@ -168,7 +172,7 @@ const Quarto: React.FC<{ t: number; cam: Cam; expr: ExprPalito; zzz?: number; re
 </Palco>);
 const SONOLENTO: ExprPalito = { ...EXPR.neutro, palE: 0.5, palD: 0.55, bs: 0, bw: 0.12, sobE: 6, sobD: 6 };
 export const S04: React.FC = () => {
-  const { t, u } = useP(4), kr = sua(t, B.s04.recua, B.s04.recua + 0.82), cam: Cam = { s: mix(1.54, 1, kr) * (1 + 0.03 * u * (1 - kr)), cx: mix(RX, 540, kr), cy: mix(RY, 960, kr), px: 540, py: mix(880, 960, kr) };
+  const { t } = useP(4), kr = sst(t, B.s04.recua, B.s04.recua + 0.9), cam: Cam = { s: mix(mix(1.42, 1.34, lin(t, TS(4), B.s04.recua)), 1, kr), cx: mix(RX, 540, kr), cy: mix(RY, 960, kr), px: 540, py: mix(880, 960, kr) };
   const kg = sua(t, B.s04.gira, B.s04.gira + 0.78), ks = ent(t, B.s04.seta, 7), kf = troca(t, B.s04.fecha, 8 / FPS);
   return (<><Quarto t={t} cam={cam} expr={mixExpr(SONOLENTO, EXPR.E2, kf)} zzz={vis(t, B.s04.fecha + 0.1, 6)} relogio={<Relogio x={RX} y={RY} R={RR} h={305 + 150 * kg} m={62 + 1440 * kg} />}>
     {t >= B.s04.seta ? <Seta x0={RX + 228 + 150 * (1 - ks)} y0={RY - 356 - 190 * (1 - ks)} x1={RX + 108} y1={RY - 172} e={38} o={vis(t, B.s04.seta)} /> : null}
@@ -204,11 +208,11 @@ export const S06: React.FC = () => {
 };
 // S07 — a régua do cochilo: 20 MIN, 30 MIN, e a escada escura embaixo
 export const S07: React.FC = () => {
-  const { t, a } = useP(7), ki = sua(t, B.s07.inclina, B.s07.inclina + 0.5), x = mix(0.5, 2, sua(t, a - 0.1, B.s07.vinte + 0.02)) + sua(t, B.s07.vinte + 0.2, B.s07.trinta + 0.02) + 0.15 * lin(t, B.s07.trinta, TS(8));
-  const pov = orb(m3([1.6, 0.1, 0], [2.5, -2.0, 0], ki), mix(11.5, 15.5, ki) - 0.3 * lin(t, a, TS(8)), 0.26, mix(0.14, 0.3, ki), mix(250, 60, ki)), ate = mix(3.02, R_FIM, ent(t, B.s07.trinta, 9));
+  const { t, a } = useP(7), ki = sst(t, B.s07.inclina, B.s07.inclina + 0.55), x = mix(0.5, 2, sua(t, a - 0.1, B.s07.vinte + 0.02)) + sua(t, B.s07.vinte + 0.2, B.s07.trinta + 0.02) + 0.15 * lin(t, B.s07.trinta, TS(8));
+  const pov = orb(m3([1.6, 0.1, 0], [1.9, -0.9, 0], ki), mix(11.5, 13, ki) - 0.3 * lin(t, a, TS(8)), 0.26, mix(0.14, 0.22, ki), mix(250, 150, ki)), ate = mix(3.02, R_FIM, ent(t, B.s07.trinta, 9));
   const r = (m: number) => proj(pov, [m / 10, -1.08, 0.45]);
   return (<Mundo t={t} pov={pov} area={15} alvo={[2.6, -2, 0]} indigo={mix(0.15, 0.6, ki)} dia={0.3 * (1 - ki)} sobre={<>
-    <Rot x={r(20)[0] - mix(48, 26, ki)} y={r(20)[1]} texto="20 MIN" tam={mix(62, 52, ki)} em={B.s07.vinte} t={t} /><Rot x={r(30)[0] + mix(40, 66, ki)} y={r(30)[1]} texto="30 MIN" tam={mix(62, 52, ki)} em={B.s07.trinta} t={t} /></>}>
+    <Rot x={r(20)[0] - mix(48, 26, ki)} y={r(20)[1]} texto="20 MIN" tam={mix(62, 56, ki)} em={B.s07.vinte} t={t} /><Rot x={r(30)[0] + mix(40, 66, ki)} y={r(30)[1]} texto="30 MIN" tam={mix(62, 56, ki)} em={B.s07.trinta} t={t} /></>}>
     <Regua ate={ate} /><Despertador p={[x, 0.31, 0]} t={t} />
     <group position={[-0.5, -3.3, -0.4]}><Escada brilho={0.3} aceso={-1} /></group>
   </Mundo>);
@@ -240,7 +244,7 @@ export const S09: React.FC = () => {
 // S11 — puxar a tomada
 // ====================================================================================================================
 export const S11: React.FC = () => {
-  const { t, u } = useP(11), kp = ent(t, B.s11.puxa, 5), fora = 1.1 * kp, pov = orb([0.6, 0.1, 1.0], 12 - 0.4 * u, 0.85, 0.12, 0, -90), km = ent(t, B.s11.mao, 8), ka = 1 - lin(t, B.s11.apaga, B.s11.apaga + 5 / FPS);
+  const { t, u } = useP(11), kp = sua(t, B.s11.puxa, B.s11.puxa + 8 / FPS), fora = 0.9 * kp, pov = orb([0.6, 0.1, 1.0], 12 - 0.4 * u, 0.85, 0.12, 0, -90), km = ent(t, B.s11.mao, 8), ka = 1 - lin(t, B.s11.apaga, B.s11.apaga + 5 / FPS);
   const g = proj(pov, [0, 0.05, 1.15 + fora]), mx = mix(1240, g[0] + 26, km), my = mix(1420, g[1] + 6, km), cx = mx + 250, cy = my + 250, pb: Vec3 = [-0.9, 1.55, 0.9];
   return (<><Mundo t={t} pov={pov} area={9} alvo={[0, 0, 1]} indigo={0.3} sobre={<Svg>
     <polyline points={`1180,${cy + 420} ${cx},${cy} ${mx},${my}`} fill="none" stroke={PALITO.traco} strokeWidth={44} strokeLinecap="round" strokeLinejoin="round" /><circle cx={mx} cy={my} r={50} fill={PALITO.traco} /></Svg>}>
@@ -267,7 +271,7 @@ const EscadaBaixo: React.FC<{ t: number; k: number; dist: number; sobre?: React.
   <Mundo t={t} pov={orb([5.7, -2.9, 0], dist, 0.3, 0.1, -440, 0)} area={13} alvo={CE} indigo={0.9} sobre={sobre}><Escada aceso={3} brilho={0.6} /><Bola p={posBola(k, 0.5)} cor={corBola(3)} t={t} aceso={0.3} /></Mundo>
 );
 export const S12: React.FC = () => {
-  const { t, u } = useP(12), km = t < B.s12.senta ? 0 : mola(t, B.s12.senta, 0.5), kf = sua(t, B.s12.foco, B.s12.foco + 0.4);
+  const { t, u } = useP(12), km = molaS(t, B.s12.senta, 0.7), kf = sua(t, B.s12.foco, B.s12.foco + 0.4);
   const tenta = (em: number) => troca(t, em, 0.22) - sua(t, em + 0.22, em + 0.5), k = 3 - 0.42 * (tenta(B.s12.tenta1) + tenta(B.s12.tenta2));
   return (<AbsoluteFill>
     <Metade cima><QuartoCima t={t} s={1 + 0.03 * u} km={km} expr={mixExpr(EXPR.E2, EXPR.E3, troca(t, B.s12.senta + 0.06))} /><AbsoluteFill style={{ backgroundColor: "#140C06", opacity: 0.16 * kf }} /></Metade>
@@ -287,7 +291,7 @@ export const CenaCapa3: React.FC = () => (<AbsoluteFill>
 // ====================================================================================================================
 const TONTO: ExprPalito = { ...EXPR.E3, abre: 1, pup: 0.7, palE: 0.2, palD: 0.24, sobE: 5, sobD: 5, syE: -0.01, syD: -0.01, bs: -0.12, olh: 0.3 };
 export const S13: React.FC = () => {
-  const { t, tl, u } = useP(13), kn = troca(t, B.s13.nevoa, 0.42), kp = troca(t, B.s13.palp, 8 / FPS), kt = troca(t, B.s13.tomba, 9 / FPS), a = B.s13.pisca;
+  const { t, tl, u } = useP(13), kn = troca(t, B.s13.nevoa, 0.42), kp = troca(t, B.s13.palp, 8 / FPS), kt = sua(t, B.s13.tomba, B.s13.tomba + 0.5), a = B.s13.pisca;
   const com: ExprPalito = { ...mixExpr(TONTO, EXPR.E4, kp), nev: 0.7 * kn }, pis = t < a ? 0 : t < a + 0.22 ? troca(t, a, 0.22) : 1 - sua(t, a + 0.22, a + 0.6);
   return (<><Close expr={com} esc={(1 + 0.04 * u) * (1120 / D0)} dy={-5 * Math.sin((2 * PI * tl) / 1.6)} pisca={pis} t={t} luz={0.45} cab={20 * kt} cx={CX0 - 150 * kt} /><Topo texto="CABEÇA PESADA" em={B.s13.tomba} t={t} /></>);
 };
@@ -334,14 +338,14 @@ export const S15: React.FC = () => {
 };
 const ACORDOU: ExprPalito = { ...EXPR.E5, bs: 0.85 };
 export const S16: React.FC = () => {
-  const { t, u } = useP(16), c = B.s16.cai, kd = sua(t, B.s16.desliza, B.s16.desliza + 0.62), z = 1 + 0.12 * lin(t, c, c + 4 / FPS) - 0.08 * sua(t, c + 4 / FPS, c + 0.7), pxu = mix(380, 520, kd) * z * (1 + 0.02 * u);
-  const pov = orb([mix(1.05, 2.6, kd), 0.35, 0], 3140 / pxu, 0.16, 0.12, 110, 40), q = lin(t, c - 0.23, c), yM = 0.31 + 1.7 * (1 - q * q) - 0.06 * eco(t, c, 0.2), r = proj(pov, [2, 0, 0.5]);
+  const { t, u } = useP(16), c = B.s16.cai, kd = sst(t, B.s16.desliza, B.s16.desliza + 0.56), z = 1 + 0.12 * lin(t, c, c + 4 / FPS) - 0.08 * sua(t, c + 4 / FPS, c + 0.8), pxu = mix(420, 500, kd) * z * (1 + 0.02 * u);
+  const pov = orb([mix(1.7, 2.35, kd), 0.35, 0], 3140 / pxu, 0.16, 0.12, 110, 40), q = lin(t, c - 0.23, c), yM = 0.31 + 1.7 * (1 - q * q) - 0.06 * eco(t, c, 0.2), r = proj(pov, [2, 0, 0.5]);
   // o Palito pequeno deitado na zona azul-céu (entre 20 e 30 MIN), que pula de pé acordado
-  const kp = t < B.s16.pula ? 0 : mola(t, B.s16.pula, 0.42), kc = c01(kp), D = 200 * (pxu / 520), h = proj(pov, [3.15, 0.31, 0.3]), salto = 70 * eco(t, B.s16.pula, 0.3) * (pxu / 520);
-  return (<Mundo t={t} pov={pov} area={10} alvo={[2, 0, 0]} indigo={0.12} dia={0.5 + 0.4 * lin(t, c, c + 0.2)} sobre={<>
+  const kp = t < B.s16.pula ? 0 : mola(t, B.s16.pula, 0.42), kc = c01(kp), D = 200 * (pxu / 500), h = proj(pov, [3.0, 0.31, 0.3]), salto = 70 * eco(t, B.s16.pula, 0.3) * (pxu / 500);
+  return (<Mundo t={t} pov={pov} area={10} alvo={[2, 0, 0]} indigo={0.12} dia={0.5 + 0.4 * lin(t, c, c + 0.5)} sobre={<>
     <Svg><PalitoG x={h[0]} y={h[1] - 6 - D * 0.8 * kc - salto} D={D} rot={mix(-78, 0, kp)} pose={mixPose({ ...POSE.deitado, pE: [-40, 46], pD: [-30, 52] }, mixPose(POSE.bracosCima, POSE.emPe, lin(t, B.s16.pula + 0.5, B.s16.pula + 0.7) * 0), kc)} expr={mixExpr(EXPR.E2, ACORDOU, troca(t, B.s16.pula))} t={t} piscaAuto={false} respira={false} /></Svg>
     <Rot x={r[0]} y={r[1] + 104} texto="20 MIN" tam={80} em={B.s16.rot} t={t} /></>}>
-    <Regua /><Despertador p={[2, yM, 0]} t={t} s={0.72} toca={t >= c ? 1 - lin(t, c + 0.9, c + 1.3) : 0} />
+    <Regua /><Despertador p={[2, yM, 0]} t={t} s={0.72} toca={lin(t, c, c + 5 / FPS) * (1 - lin(t, c + 0.9, c + 1.3))} />
   </Mundo>);
 };
 export const S20: React.FC = () => {
@@ -373,12 +377,13 @@ export const S18: React.FC = () => {
   </Mundo>);
 };
 export const S19: React.FC = () => {
-  const { t, u } = useP(19), k = 3 + pul(t, B.s19.pula) + pul(t, B.s19.pula + 0.32) + pul(t, B.s19.topo), kc = 3 + 3 * sua(t, B.s19.pula - 0.1, B.s19.topo + PULO + 0.15), a = degrau(Math.floor(kc)), b = degrau(Math.min(6, Math.floor(kc) + 1)), f = kc - Math.floor(kc);
-  const pov = orb([mix(a[0], b[0], f) + 0.4, mix(a[1], b[1], f) + 0.9, 0], 12.6 - 0.4 * u, 0.16, 0.12, 150, 120), pb = posBola(k), dia = c01((k - 4.4) / 1.6), ds = t - B.s19.sino, ks = ent(t, B.s19.sino, 8);
-  const h = proj(pov, [12.62, 0.24, 0.4]), sn = proj(pov, [11.4, 1.85, 0]), D = 196;
-  const luz = (i: number) => (i % 3 ? 0 : mix(0.2, 1, lin(t, B.s19.luzes + ((i / 3) * 3) / FPS / 3, B.s19.luzes + ((i / 3) * 3) / FPS / 3 + 0.12)));
+  const { t } = useP(19), k = 3 + pul(t, B.s19.pula) + pul(t, B.s19.pula + 0.32) + pul(t, B.s19.topo), kc = sua(t, TS(19), TS(20));
+  // câmera firme e lenta (um empurrão suave em direção ao topo); quem se move é a bolinha
+  const pov = orb(m3([9.0, -1.7, 0], [9.5, -1.25, 0], kc), mix(28.5, 26, kc), 0.16, 0.12, 110, 40), pb = posBola(k), dia = c01((k - 4.4) / 1.6), ds = t - B.s19.sino, ks = ent(t, B.s19.sino, 8);
+  const h = proj(pov, [12.62, 0.24, 0.4]), sn = proj(pov, [10.6, 2.5, 0]), D = 136;
+  const luz = (i: number) => (i % 3 ? 0 : mix(0.2, 1, lin(t, B.s19.luzes + (i / 3) * (1 / FPS), B.s19.luzes + (i / 3) * (1 / FPS) + 0.12)));
   return (<><Mundo t={t} pov={pov} area={16} alvo={[8.5, -1.5, 0]} indigo={mix(0.7, 0, c01((k - 3) / 2.4))} dia={0.75 * dia} sobre={<Svg>
-    <PalitoG x={h[0]} y={h[1] - 10 - 14 * ks} D={D} pose={mixPose({ ...POSE.sentado, cab: 8, tr: 4 }, { ...POSE.sentado, bE: POSE.bracosCima.bE, bD: POSE.bracosCima.bD }, ks)} expr={mixExpr(EXPR.E2, EXPR.E5, ks)} t={t} piscaAuto={false} />
+    <PalitoG x={h[0]} y={h[1] - 6 - 10 * ks} D={D} pose={mixPose({ ...POSE.sentado, cab: 8, tr: 4 }, { ...POSE.sentado, bE: POSE.bracosCima.bE, bD: POSE.bracosCima.bD }, ks)} expr={mixExpr(EXPR.E2, EXPR.E5, ks)} t={t} piscaAuto={false} />
     <Sino x={sn[0]} y={sn[1]} s={104} k={ent(t, B.s19.sino)} bal={ds > 0 ? 20 * Math.sin(ds * 30) * Math.exp(-ds * 3) : 0} toca={ds > 0 ? Math.exp(-ds * 2.4) : 0} /></Svg>}>
     <Escada curva aceso={Math.round(k)} brilho={0.55} />
     <Bola p={pb} cor={corBola(k)} t={t} aceso={mix(0.3, 1, lin(t, B.s19.luzes, B.s19.luzes + 0.4))} luz={luz} />

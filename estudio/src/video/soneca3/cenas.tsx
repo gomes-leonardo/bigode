@@ -197,7 +197,7 @@ export const S05: React.FC = () => {
 // S06 — close do degrau azul-céu: sono leve, fácil de acordar
 export const S06: React.FC = () => {
   const { t, u } = useP(6), k = 1 - sst(t, B.s06.pula, B.s06.pula + PULO) + sst(t, B.s06.volta, B.s06.volta + PULO), pov = orb([1.0, -0.2, 0], 14.5 - 0.4 * u, 0.25, 0.14, 200), pb = posBola(k), p1 = posBola(1), ko = ent(t, B.s06.ondas, 6);
-  const r = proj(pov, [1.9, -1.44, 1.25]), s = proj(pov, [3.3, 0.55, 0]), ds = t - B.s06.sino;
+  const r = proj(pov, [1.9, -1.44, 1.25]), s = proj(pov, [3.3, 1.35, 0]), ds = t - B.s06.sino;
   return (<Mundo t={t} pov={pov} area={10} alvo={[1.2, -0.6, 0]} indigo={0.08} dia={0.5} sobre={<>
     <Svg><Sino x={Math.min(880, s[0])} y={s[1]} s={120} k={ent(t, B.s06.sino)} bal={ds > 0 ? 20 * Math.sin(ds * 30) * Math.exp(-ds * 3.2) : 0} toca={ds > 0 ? Math.exp(-ds * 2.6) : 0} /></Svg>
     <Rot x={r[0]} y={r[1]} texto="SONO LEVE" tam={78} em={B.s06.rot} t={t} tom="ceu" rot={-3} /></>}>

@@ -1,0 +1,10 @@
+[OK]    duração do vídeo: 57.033333 s (faixa 56.9-57.2 s)
+[OK]    áudio x vídeo: 57.045000 s x 57.033333 s (diferença 0.012 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 29.1% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 1.6/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: entregas/soneca/checagem/phone.jpg
+---
+RESULTADO: APROVADO

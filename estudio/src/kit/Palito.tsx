@@ -21,8 +21,14 @@ export type ExprPalito = {
   /** névoa cinza-azulada dentro da cabeça 0–1 (enche de cima para baixo) */ nev: number;
   /** tufo arrepiado 0–1 */ tuf: number;
   /** abertura do olho (1 normal; 1,18 arregalado) */ abre: number;
+  /** olho ESPREMIDO 0–1 (o olho vira uma linha curva grossa), esquerdo/direito */ espE: number; espD: number;
+  /** OLHO VERMELHO 0–1: o branco tinge de coral pálido com veinhas finas */ verE: number; verD: number;
+  /** boca de DENTES CERRADOS 0–1 */ den: number;
+  /** bochecha esquerda repuxada 0–1 (dobra sob o olho esquerdo) */ boch: number;
+  /** giro do tufo (graus; balanço) */ tufG: number;
+  /** curvatura do olho em arco: 1 = ∪ (dormindo), −1 = ∩ (prazer) */ arcC: number;
 };
-const N0: ExprPalito = { palE: 0.12, palD: 0.12, pup: 1, oxE: 0, oyE: 0, oxD: 0, oyD: 0, sobE: 0, sobD: 0, syE: 0, syD: 0, bw: 0.2, ba: 0, bs: 0.15, bt: 0, bk: 0, olh: 0, arc: 0, bri: 0, nev: 0, tuf: 0, abre: 1 };
+const N0: ExprPalito = { palE: 0.12, palD: 0.12, pup: 1, oxE: 0, oyE: 0, oxD: 0, oyD: 0, sobE: 0, sobD: 0, syE: 0, syD: 0, bw: 0.2, ba: 0, bs: 0.15, bt: 0, bk: 0, olh: 0, arc: 0, bri: 0, nev: 0, tuf: 0, abre: 1, espE: 0, espD: 0, verE: 0, verD: 0, den: 0, boch: 0, tufG: 0, arcC: 1 };
 /** expressões travadas da ficha do personagem */
 export const EXPR = {
   neutro: N0,
@@ -63,6 +69,18 @@ const m2 = (a: [number, number], b: [number, number], k: number): [number, numbe
 export const mixPose = (a: PosePalito, b: PosePalito, k: number): PosePalito => ({ tr: a.tr + (b.tr - a.tr) * k, cab: a.cab + (b.cab - a.cab) * k, bE: m2(a.bE, b.bE, k), bD: m2(a.bD, b.bD, k), pE: m2(a.pE, b.pE, k), pD: m2(a.pD, b.pD, k) });
 
 const c01 = (x: number) => Math.min(1, Math.max(0, x));
+const mixCor = (a: string, b: string, k: number) => { const h = (c: string, i: number) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return "#" + [0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * k).toString(16).padStart(2, "0")).join(""); };
+/** contorno da cabeça (raio 0,5) com um trecho puxado: `ang` em graus no sentido do SVG (0 = direita, 90 = baixo) */
+const contornoPuxado = (p: { ang: number; d: [number, number]; larg?: number }) => { const n = 96, w = ((p.larg ?? 45) * Math.PI) / 180, a0 = (p.ang * Math.PI) / 180;
+  const pts = Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * i) / n; let da = Math.atan2(Math.sin(a - a0), Math.cos(a - a0)); const k = Math.exp(-((da / w) ** 2)); return [0.5 * Math.cos(a) + p.d[0] * k, 0.5 * Math.sin(a) + p.d[1] * k]; });
+  return "M" + pts.map((q) => `${q[0].toFixed(4)} ${q[1].toFixed(4)}`).join("L") + "Z"; };
+/** o PUNHO do Palito: bolinha marrom com 3 riscos curtos de dedos (creme). `ang` = direção do antebraço (rad, sistema da pose) */
+export const PunhoPalito: React.FC<{ x: number; y: number; r: number; ang?: number; cor?: string }> = ({ x, y, r, ang = 0, cor = PALITO.traco }) => (
+  <g transform={`translate(${x} ${y}) rotate(${(-ang * 180) / Math.PI})`}>
+    <circle cx={0} cy={0} r={r} fill={cor} />
+    {[-0.42, 0, 0.42].map((q) => <line key={q} x1={q * r} y1={r * 0.38} x2={q * r} y2={r * 0.82} stroke={PALITO.creme} strokeWidth={r * 0.13} strokeLinecap="round" opacity={0.8} />)}
+  </g>
+);
 /** a curva de toda troca de expressão/pose do Palito */
 export const suavePalito = Easing.bezier(0.16, 1, 0.3, 1);
 /** 0→1 a partir de `em` (s) em `dur` s (padrão 7 quadros a 30 fps), nunca troca seca */
@@ -83,31 +101,46 @@ export type PalitoProps = {
   /** tempo (s): respiração e piscadas automáticas */ t?: number;
   /** piscada dirigida 0–1 (soma com a automática) */ pisca?: number; piscaAuto?: boolean; respira?: boolean;
   /** desenha o corpo (padrão sim) */ corpo?: boolean; semente?: number; opacidade?: number;
+  /** a mão esquerda/direita vai até este ponto (em D, relativo ao centro da cabeça; o braço resolve o cotovelo sozinho) */ alvoE?: [number, number]; alvoD?: [number, number];
+  /** lado do cotovelo no alcance (1 = para fora, −1 = para dentro) */ cotE?: number; cotD?: number;
+  /** a mão vira PUNHO (bolinha 2,1× maior com 3 riscos de dedo): "E", "D" ou "ED" */ punho?: "" | "E" | "D" | "ED";
+  /** deformação leve do contorno da cabeça (bochecha puxada): ângulo (graus, 0 = para baixo, + = sentido horário... ver código), deslocamento [dx, dy] em D */ puxa?: { ang: number; d: [number, number]; larg?: number };
 };
 /** o Palito como <g> (para usar dentro de um <svg> de cena) */
-export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1 }) => {
+/** dois segmentos (l1, l2) do ponto o até o alvo a: ângulos absolutos [ombro, cotovelo] no sistema da POSE */
+export const alcance = (o: [number, number], a: [number, number], l1: number = PROP.b1, l2: number = PROP.b2, lado = 1): [number, number] => {
+  let dx = a[0] - o[0], dy = a[1] - o[1]; const d0 = Math.hypot(dx, dy) || 1e-6, d = Math.min(d0, (l1 + l2) * 0.999); dx *= d / d0; dy *= d / d0;
+  const base = Math.atan2(dx, dy) / RAD, al = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))) / RAD, g1 = base + lado * al;
+  const j = [o[0] + l1 * Math.sin(g1 * RAD), o[1] + l1 * Math.cos(g1 * RAD)]; return [g1, Math.atan2(o[0] + dx - j[0], o[1] + dy - j[1]) / RAD];
+};
+export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa }) => {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const e = expr, C = PALITO;
   const resp = respira ? 0.02 * Math.sin((2 * Math.PI * t) / 1.6) : 0;
   const TR = PROP.tronco * (1 + resp);
   const up = (g: number): [number, number] => [Math.sin(g * RAD), -Math.cos(g * RAD)];
-  const uT = up(pose.tr), N: [number, number] = [TR * uT[0], TR * uT[1]], uC = up(pose.tr + pose.cab), CB: [number, number] = [N[0] + 0.5 * uC[0], N[1] + 0.5 * uC[1]];
+  const uT = up(pose0.tr), N: [number, number] = [TR * uT[0], TR * uT[1]], uC = up(pose0.tr + pose0.cab), CB: [number, number] = [N[0] + 0.5 * uC[0], N[1] + 0.5 * uC[1]];
   const OM: [number, number] = [N[0] - PROP.ombro * uT[0], N[1] - PROP.ombro * uT[1]];
+  // com alvo o braço estica 1,3× (a mão alcança o rosto com o cotovelo para fora) e é desenhado por cima da cabeça
+  const LA = 1.3, lE1 = alvoE ? PROP.b1 * LA : PROP.b1, lE2 = alvoE ? PROP.b2 * LA : PROP.b2, lD1 = alvoD ? PROP.b1 * LA : PROP.b1, lD2 = alvoD ? PROP.b2 * LA : PROP.b2;
+  const pose: PosePalito = { ...pose0, bE: alvoE ? alcance(OM, [CB[0] + alvoE[0], CB[1] + alvoE[1]], lE1, lE2, cotE) : pose0.bE, bD: alvoD ? alcance(OM, [CB[0] + alvoD[0], CB[1] + alvoD[1]], lD1, lD2, -cotD) : pose0.bD };
   const membro = (o: [number, number], a: [number, number], l1: number, l2: number) => { const d1 = dir(a[0]), d2 = dir(a[1]), j: [number, number] = [o[0] + l1 * d1[0], o[1] + l1 * d1[1]], f: [number, number] = [j[0] + l2 * d2[0], j[1] + l2 * d2[1]]; return { j, f }; };
-  const bE = membro(OM, pose.bE, PROP.b1, PROP.b2), bD = membro(OM, pose.bD, PROP.b1, PROP.b2), pE = membro([0, 0], pose.pE, PROP.p1, PROP.p2), pD = membro([0, 0], pose.pD, PROP.p1, PROP.p2);
+  const bE = membro(OM, pose.bE, lE1, lE2), bD = membro(OM, pose.bD, lD1, lD2), pE = membro([0, 0], pose.pE, PROP.p1, PROP.p2), pD = membro([0, 0], pose.pD, PROP.p1, PROP.p2);
   const o = ancora === "cabeca" ? CB : [0, 0];
   const sw = PROP.traco, ow = Math.max(0.011, 6 / D), el = Math.max(0.0052, 3 / D);
   const ph = (((t + semente * 1.37) % 3.1) + 3.1) % 3.1, auto = piscaAuto && ph < 0.22 ? Math.sin((Math.PI * ph) / 0.22) ** 2 : 0, pk = Math.max(pisca, auto);
+  const braco = (b: { j: [number, number]; f: [number, number] }, q: "E" | "D", mostra: boolean) => mostra ? <g key={q}>{linha(OM, b.j, b.f)}{punho.includes(q) ? <PunhoPalito x={b.f[0]} y={b.f[1]} r={PROP.mao * 2.1} ang={Math.atan2(b.f[0] - b.j[0], b.f[1] - b.j[1])} /> : <circle cx={b.f[0]} cy={b.f[1]} r={PROP.mao} fill={C.traco} />}</g> : null;
   const linha = (a: [number, number], b: [number, number], c: [number, number]) => <polyline points={`${a[0]},${a[1]} ${b[0]},${b[1]} ${c[0]},${c[1]}`} fill="none" stroke={C.traco} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />;
   // tufo: 3 fios curvos; arrepiado = mais altos, abertos e retos
   const fio = (i: number) => { const k = e.tuf, bx = i * 0.05, tx = i * (0.12 + 0.1 * k) + 0.04 * (1 - k), ty = -0.5 - (0.15 + 0.11 * k) - (i === 0 ? 0.035 : 0), cx = bx + (i === 0 ? 0.07 : i * 0.02) * (1 - 0.7 * k) + 0.05 * (1 - k), cy = (-0.5 + ty) / 2 - 0.02;
     return <path key={i} d={`M ${bx} -0.47 Q ${cx} ${cy} ${tx} ${ty}`} fill="none" stroke={C.traco} strokeWidth={sw * 0.82} strokeLinecap="round" />; };
   const olho = (s: -1 | 1) => { const ex = s * 0.155, ey = -0.03, rx = 0.11, ry = 0.118 * e.abre, pal = Math.max(s < 0 ? e.palE : e.palD, pk), ox = s < 0 ? e.oxE : e.oxD, oy = s < 0 ? e.oyE : e.oyD, pr = 0.064 * e.pup, px = ex + ox * 0.045, py = ey + oy * 0.05, yl = ey - ry + pal * 2 * ry;
-    const sob = s < 0 ? e.sobE : e.sobD, sy = s < 0 ? e.syE : e.syD, olhK = c01(e.olh);
+    const sob = s < 0 ? e.sobE : e.sobD, sy = s < 0 ? e.syE : e.syD, olhK = c01(e.olh), esp = c01(s < 0 ? e.espE : e.espD), ver = c01(s < 0 ? e.verE : e.verD);
     return (<g key={s}>
       {olhK > 0.02 ? <path d={`M ${ex - 0.1} ${ey + 0.118 + 0.022} Q ${ex} ${ey + 0.118 + 0.085} ${ex + 0.1} ${ey + 0.118 + 0.022}`} fill="none" stroke={olhK > 0.85 ? C.ocreS : C.ocre} strokeWidth={0.016 + 0.014 * olhK} strokeLinecap="round" opacity={Math.min(1, 0.25 + olhK)} /> : null}
-      <g opacity={1 - c01(e.arc)}>
-        <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill={C.branco} />
+      <g opacity={1 - Math.max(c01(e.arc), esp)}>
+        <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill={ver > 0.01 ? mixCor(C.branco, "#FFC2B4", ver) : C.branco} />
+        {ver > 0.01 ? <g opacity={ver} fill="none" stroke="#E2563F" strokeWidth={0.006} strokeLinecap="round">{[[-1, -0.3], [-1, 0.35], [1, 0.1], [1, -0.45]].map(([lx, ly], i) => <path key={i} d={`M ${ex + lx * rx * 0.98} ${ey + ly * ry} q ${-lx * 0.03} ${0.012 * (i % 2 ? 1 : -1)} ${-lx * 0.05} ${0.004} m ${lx * 0.025} ${-0.002} l ${-lx * 0.012} ${0.018 * (i % 2 ? -1 : 1)}`} />)}</g> : null}
         <g clipPath={`url(#${id}o${s < 0 ? "e" : "d"})`}>
           <circle cx={px} cy={py} r={pr} fill={C.pupila} />
           {e.bri > 0.02 ? <circle cx={px - pr * 0.36} cy={py - pr * 0.4} r={pr * 0.3} fill={C.branco} opacity={c01(e.bri)} /> : null}
@@ -115,7 +148,9 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
         </g>
         <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill="none" stroke={C.traco} strokeWidth={el} />
       </g>
-      {e.arc > 0.02 ? <path d={`M ${ex - rx * 0.85} ${ey + 0.01} Q ${ex} ${ey + 0.1} ${ex + rx * 0.85} ${ey + 0.01}`} fill="none" stroke={C.traco} strokeWidth={0.02} strokeLinecap="round" opacity={c01(e.arc)} /> : null}
+      {e.arc > 0.02 ? <path d={`M ${ex - rx * 0.85} ${ey + 0.01 + (1 - e.arcC) * 0.03} Q ${ex} ${ey + 0.01 + 0.09 * e.arcC + (1 - e.arcC) * 0.03} ${ex + rx * 0.85} ${ey + 0.01 + (1 - e.arcC) * 0.03}`} fill="none" stroke={C.traco} strokeWidth={0.02} strokeLinecap="round" opacity={c01(e.arc)} /> : null}
+      {esp > 0.02 ? <path d={`M ${ex - rx * 1.02} ${ey + 0.012} Q ${ex} ${ey - 0.07} ${ex + rx * 1.02} ${ey + 0.012}`} fill="none" stroke={C.traco} strokeWidth={0.03} strokeLinecap="round" opacity={esp} /> : null}
+      {s < 0 && e.boch > 0.02 ? <path d={`M ${ex - 0.09} ${ey + 0.165} Q ${ex + 0.01} ${ey + 0.215} ${ex + 0.085} ${ey + 0.155}`} fill="none" stroke={C.traco} strokeWidth={0.012} strokeLinecap="round" opacity={c01(e.boch) * 0.85} /> : null}
       <g transform={`translate(${s * 0.16} ${ey - ry - 0.05 + sy}) rotate(${s * sob})`}><line x1={-0.1} y1={0} x2={0.1} y2={0} stroke={C.traco} strokeWidth={0.036} strokeLinecap="round" /></g>
     </g>); };
   // boca: duas curvas entre os cantos; abertura 0 = as duas coincidem (um traço)
@@ -132,16 +167,18 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
       {corpo ? (<>
         {linha([0, 0], pE.j, pE.f)}{linha([0, 0], pD.j, pD.f)}
         <line x1={0} y1={0} x2={N[0]} y2={N[1]} stroke={C.traco} strokeWidth={sw} strokeLinecap="round" />
-        {linha(OM, bE.j, bE.f)}{linha(OM, bD.j, bD.f)}
-        {[bE.f, bD.f, pE.f, pD.f].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={PROP.mao} fill={C.traco} />)}
+        {[pE.f, pD.f].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={PROP.mao} fill={C.traco} />)}
+        {braco(bE, "E", !alvoE)}{braco(bD, "D", !alvoD)}
       </>) : null}
       <g transform={`translate(${CB[0]} ${CB[1]}) rotate(${pose.tr + pose.cab})`}>
-        {[-1, 0, 1].map(fio)}
-        <circle cx={0} cy={0} r={0.5} fill={C.creme} stroke={C.traco} strokeWidth={ow} />
+        <g transform={`rotate(${e.tufG} 0 -0.47)`}>{[-1, 0, 1].map(fio)}</g>
+        {puxa ? <path d={contornoPuxado(puxa)} fill={C.creme} stroke={C.traco} strokeWidth={ow} strokeLinejoin="round" /> : <circle cx={0} cy={0} r={0.5} fill={C.creme} stroke={C.traco} strokeWidth={ow} />}
         {e.nev > 0.02 ? <g clipPath={`url(#${id}c)`}><path d={`M -0.6 -0.6 H 0.6 V ${yN} Q 0.45 ${yN + 0.05 + 0.012 * Math.sin(t * 1.7)} 0.3 ${yN} T 0 ${yN} T -0.3 ${yN} T -0.6 ${yN} Z`} fill={C.nevoa} opacity={0.62} /><path d={`M -0.6 -0.6 H 0.6 V ${yN - 0.2} Q 0.4 ${yN - 0.13 + 0.012 * Math.cos(t * 1.3)} 0.2 ${yN - 0.2} T -0.2 ${yN - 0.2} T -0.6 ${yN - 0.2} Z`} fill={C.nevoa} opacity={0.4} /></g> : null}
         {olho(-1)}{olho(1)}
-        <g transform={`translate(0 0.225) rotate(${e.bt})`}><path d={boca} fill={C.traco} stroke={C.traco} strokeWidth={0.016} strokeLinejoin="round" strokeLinecap="round" /></g>
+        <g transform={`translate(0 0.225) rotate(${e.bt})`}><path d={boca} fill={C.traco} stroke={C.traco} strokeWidth={0.016} strokeLinejoin="round" strokeLinecap="round" opacity={1 - c01(e.den)} />
+          {e.den > 0.02 ? <g opacity={c01(e.den)}><rect x={-0.12} y={-0.045} width={0.24} height={0.09} rx={0.035} fill={C.branco} stroke={C.traco} strokeWidth={0.014} /><line x1={-0.115} y1={0} x2={0.115} y2={0} stroke={C.traco} strokeWidth={0.009} />{[-0.06, 0, 0.06].map((q) => <line key={q} x1={q} y1={-0.043} x2={q} y2={0.043} stroke={C.traco} strokeWidth={0.008} />)}</g> : null}</g>
       </g>
+      {corpo ? <>{braco(bE, "E", !!alvoE)}{braco(bD, "D", !!alvoD)}</> : null}
     </g>
   );
 };

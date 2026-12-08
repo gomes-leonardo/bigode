@@ -1,0 +1,163 @@
+Eventos por janela de 10 s do Short 'coçar o olho', na timeline do código (cortes + batidas dentro do plano; src/video/olho/tempo.ts)
+total: 123 eventos = 21 cortes + 102 batidas em 42.433 s
+mínimo por janela: 27 · máximo: 33 (exigido pela QA: ≥ 13) · maior intervalo sem evento: 0.72 s (de 27.75 a 28.47 s; limite da QA: 1,6 s)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           28        5       23
+ 1,0–11,0 s           28        5       23
+ 2,0–12,0 s           29        5       24
+ 3,0–13,0 s           28        5       23
+ 4,0–14,0 s           27        5       22
+ 5,0–15,0 s           28        6       22
+ 6,0–16,0 s           27        5       22
+ 7,0–17,0 s           28        5       23
+ 8,0–18,0 s           29        5       24
+ 9,0–19,0 s           30        5       25
+10,0–20,0 s           29        5       24
+11,0–21,0 s           29        5       24
+12,0–22,0 s           30        5       25
+13,0–23,0 s           30        6       24
+14,0–24,0 s           30        5       25
+15,0–25,0 s           29        5       24
+16,0–26,0 s           29        5       24
+17,0–27,0 s           31        6       25
+18,0–28,0 s           29        5       24
+19,0–29,0 s           30        6       24
+20,0–30,0 s           29        5       24
+21,0–31,0 s           31        6       25
+22,0–32,0 s           29        6       23
+23,0–33,0 s           30        5       25
+24,0–34,0 s           31        6       25
+25,0–35,0 s           30        5       25
+26,0–36,0 s           33        6       27
+27,0–37,0 s           30        5       25
+28,0–38,0 s           31        6       25
+29,0–39,0 s           31        5       26
+30,0–40,0 s           31        6       25
+31,0–41,0 s           29        5       24
+32,0–42,0 s           29        4       25
+
+LISTA DE EVENTOS
+  0.450 s  q  14  batida  s01.inverte — o punho inverte o círculo; o olho espremido treme
+  0.840 s  q  25  batida  s01.lagrima — lágrima azul-céu escorre e estoura em 3 gotinhas
+  1.250 s  q  38  batida  s01.boca — a boca abre mais, sobrancelhas sobem, tufo balança
+  1.700 s  q  51  corte   S01→S02
+  1.780 s  q  53  batida  s02.riscos — pisca forte; 3 riscos de coceira coral estalam
+  2.120 s  q  64  batida  s02.esfrega — o punho vai ao olho e esfrega
+  2.300 s  q  69  batida  s02.texto — texto ALÍVIO ENORME
+  2.660 s  q  80  batida  s02.aneis — anéis pérola saem do olho; ombros caem
+  3.050 s  q  92  batida  s02.recosta — recosta; olhos em arco de prazer
+  3.433 s  q 103  corte   S02→S03
+  3.434 s  q 103  batida  s03.vira — vira o rosto para a câmera, sobrancelha sobe
+  3.720 s  q 112  batida  s03.interr — interrogação manteiga gigante cai
+  4.080 s  q 122  batida  s03.texto — texto FAZ MAL? em coral
+  4.450 s  q 134  batida  s03.pisca — piscada lenta; interrogação pequena orbita
+  4.900 s  q 147  batida  s03.coca — risco de coceira coral; a mão hesita no ar
+  5.400 s  q 162  corte   S03→S04
+  5.520 s  q 166  batida  s04.surge — o olho de vidro surge (mola)
+  5.760 s  q 173  batida  s04.gotas — três gotas azul-céu se formam; texto LÁGRIMAS
+  6.200 s  q 186  batida  s04.escorre — as gotas escorrem uma a uma
+  6.790 s  q 204  batida  s04.aperta — o punho de vidro entra e aperta (squash)
+  7.100 s  q 213  batida  s04.espirra — duas gotas novas espirram
+  7.800 s  q 234  corte   S04→S05
+  7.920 s  q 238  batida  s05.gira — o olho gira 25° e mostra a frente
+  8.570 s  q 257  batida  s05.faixa — faixa de luz pérola varre a frente
+  9.030 s  q 271  batida  s05.anel — anel pérola desenha a cúpula
+  9.360 s  q 281  batida  s05.texto — texto CÚPULA
+  9.567 s  q 287  corte   S05→S06
+  9.700 s  q 291  batida  s06.raios — raios manteiga atravessam a cúpula
+ 10.200 s  q 306  batida  s06.borda — luz de borda pérola corre pela curva
+ 10.780 s  q 323  batida  s06.rotulo — rótulo CÓRNEA
+ 11.050 s  q 332  batida  s06.inclina — a câmera inclina e mostra a parede fina
+ 11.333 s  q 340  corte   S06→S07
+ 11.450 s  q 344  batida  s07.entra — a ponta de dedo com unha entra (mola)
+ 11.970 s  q 359  batida  s07.arrasta — a unha arrasta pela cúpula
+ 12.200 s  q 366  batida  s07.risco — risco coral brilha no caminho da unha
+ 12.450 s  q 374  batida  s07.etiqueta — etiqueta ARRANHÃO
+ 13.000 s  q 390  corte   S07→S08
+ 13.150 s  q 394  batida  s08.mao — a mão entra com poeira marrom
+ 13.500 s  q 405  batida  s08.manchas — três manchas de sujeira estalam no punho
+ 14.080 s  q 422  batida  s08.germes — quatro germes coral saltam da mão
+ 14.350 s  q 430  batida  s08.etiqueta — etiqueta GERMES
+ 14.570 s  q 437  batida  s08.voa — os germes voam em arco até o olho, que fecha
+ 14.967 s  q 449  corte   S08→S09
+ 15.100 s  q 453  batida  s09.afunda — o punho afunda no olho; o rosto deforma
+ 15.710 s  q 471  batida  s09.forca — linhas de força coral no punho
+ 16.100 s  q 483  batida  s09.pagina — uma página do calendário vira
+ 16.490 s  q 495  batida  s09.texto — texto TODO DIA
+ 16.750 s  q 502  batida  s09.voam — três páginas voam em sequência
+ 17.000 s  q 510  corte   S09→S10
+ 17.100 s  q 513  batida  s10.pulso1 — o punho aperta; a cúpula cede e volta (1)
+ 17.450 s  q 524  batida  s10.pulso2 — pulso 2, cede mais
+ 17.810 s  q 534  batida  s10.afina — a parede afina; pérola → coral pálido
+ 18.440 s  q 553  batida  s10.texto — texto MAIS FRACA
+ 18.700 s  q 561  batida  s10.treme — a cúpula treme e fica fina
+ 19.000 s  q 570  corte   S10→S11
+ 19.150 s  q 575  batida  s11.sai — o punho de vidro sai de cena
+ 19.530 s  q 586  batida  s11.cede — a cúpula começa a ceder para a frente
+ 20.210 s  q 606  batida  s11.pico — a curva vira um pico
+ 20.800 s  q 624  batida  s11.brilho — a ponta ganha brilho coral e pulsa
+ 21.050 s  q 632  batida  s11.desliza — a câmera desliza e mostra o perfil em cone
+ 21.300 s  q 639  corte   S11→S12
+ 21.420 s  q 643  batida  s12.empurra — a câmera empurra para o cone
+ 21.600 s  q 648  batida  s12.fantasma — contorno fantasma da cúpula normal
+ 21.910 s  q 657  batida  s12.rotulo — rótulo CERATOCONE
+ 22.350 s  q 670  batida  s12.pulso — o cone pulsa em coral
+ 22.967 s  q 689  corte   S12→S13
+ 23.050 s  q 691  batida  s13.entram — os 10 Palitos entram em stagger
+ 23.600 s  q 708  batida  s13.vistos — nove ganham visto menta
+ 23.950 s  q 718  batida  s13.texto — texto NÃO É COM TODO MUNDO
+ 24.250 s  q 728  batida  s13.decimo — o décimo ganha contorno coral pulsando
+ 24.567 s  q 737  corte   S13→S14
+ 24.700 s  q 741  batida  s14.entram — os dois domos entram (mola)
+ 25.120 s  q 754  batida  s14.rotulo — rótulo TENDÊNCIA
+ 25.750 s  q 772  batida  s14.apertam — dois punhos apertam: um segura, outro cede
+ 26.130 s  q 784  batida  s14.seta — seta coral sobe
+ 26.450 s  q 794  batida  s14.recua — a câmera recua
+ 26.700 s  q 801  corte   S14→S15
+ 26.780 s  q 803  batida  s15.volta — PAYOFF: zoom-punch, o Palito sorri
+ 26.960 s  q 809  batida  s15.texto — texto COÇADA LEVE; a ponta do dedo no canto do olho
+ 27.310 s  q 819  batida  s15.pena — pena pérola flutua
+ 27.750 s  q 832  batida  s15.calendario — calendário com 2 dias menta
+ 28.467 s  q 854  corte   S15→S16
+ 28.550 s  q 856  batida  s16.entra — a cúpula entra girando
+ 28.930 s  q 868  batida  s16.texto — texto QUASE NUNCA FAZ NADA
+ 29.440 s  q 883  batida  s16.visto — visto menta sobre a cúpula
+ 29.750 s  q 892  batida  s16.acena — o Palito acena
+ 30.000 s  q 900  corte   S16→S17
+ 30.100 s  q 903  batida  s17.alerta — triângulo de alerta coral
+ 30.450 s  q 914  batida  s17.rastros — o punho esfrega com dois rastros
+ 30.790 s  q 924  batida  s17.texto — texto O HÁBITO
+ 31.150 s  q 935  batida  s17.acelera — mais um rastro, o ritmo acelera
+ 31.450 s  q 944  batida  s17.aperta — aperta forte; linhas coral; olho vermelho
+ 31.967 s  q 959  corte   S17→S18
+ 32.050 s  q 962  batida  s18.entra — o punho sujo entra com poeira
+ 32.410 s  q 972  batida  s18.manchas — três manchas pulam; texto FORTE · SUJA · TODO DIA
+ 32.800 s  q 984  batida  s18.escurece — as manchas escurecem
+ 33.000 s  q 990  batida  s18.paginas — o calendário vira páginas
+ 33.350 s  q1000  batida  s18.xis — X coral carimba no calendário
+ 33.767 s  q1013  corte   S18→S19
+ 33.900 s  q1017  batida  s19.riscos — três riscos de coceira coral
+ 34.310 s  q1029  batida  s19.polen — pólen entra flutuando
+ 34.700 s  q1041  batida  s19.pisca — pisca forte e coça
+ 35.160 s  q1055  batida  s19.rotulo — rótulo ALERGIA; o pólen vai ao olho
+ 35.500 s  q1065  batida  s19.vermelho — o olho fica vermelho e lacrimeja
+ 35.767 s  q1073  corte   S19→S20
+ 35.800 s  q1074  batida  s20.medidor — o medidor de coceira surge
+ 35.910 s  q1077  batida  s20.sobe1 — esfrega; o medidor sobe um degrau
+ 36.490 s  q1095  batida  s20.sobe2 — sobe mais um degrau
+ 36.690 s  q1101  batida  s20.topo — chega ao topo; texto SÓ PIORA
+ 37.050 s  q1112  batida  s20.careta — careta, olho vermelho
+ 37.367 s  q1121  corte   S20→S21
+ 37.480 s  q1124  batida  s21.hesita — pisca com o olho vermelho e hesita
+ 38.160 s  q1145  batida  s21.pano — o pano azul-céu pousa no olho; texto PANO FRIO E LIMPO
+ 38.490 s  q1155  batida  s21.gelo — cristais de gelo; a vermelhidão some
+ 38.950 s  q1168  batida  s21.brilhos — brilhos pérola de limpo
+ 39.370 s  q1181  batida  s21.visto — visto menta; o Palito relaxa
+ 39.967 s  q1199  corte   S21→S22
+ 40.100 s  q1203  batida  s22.pisca — piscadas fortes
+ 40.530 s  q1216  batida  s22.franze — as sobrancelhas franzem
+ 41.000 s  q1230  batida  s22.sobe — o punho sobe rumo ao olho
+ 41.590 s  q1248  batida  s22.encosta — o punho encosta no olho
+ 41.940 s  q1258  batida  s22.gancho — o texto-gancho entra
+ 42.250 s  q1268  batida  s22.converge — a pose converge na do frame 0

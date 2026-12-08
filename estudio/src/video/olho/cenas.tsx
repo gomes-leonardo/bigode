@@ -548,15 +548,15 @@ export const S21: React.FC = () => {
 // capas 2 e 3
 // ====================================================================================================================
 /** capa 2: os dois domos — o intacto com visto menta e o de ponta com brilho coral; o Palito pequeno embaixo à esquerda */
-export const CenaCapa2: React.FC = () => { const pov = orb([0, 0.7, 0], 8.4, 0, 0.16, -60, 0), p1 = proj(pov, [-1.25, 1.55, 0]), D = 170;
-  return (<Mundo t={0} pov={pov} area={6} alvo={[0, 0.6, 0]} sobre={<Svg><Visto x={p1[0]} y={p1[1] - 50} s={130} /><SombraPalito x={190} y={1490} w={150} /><PalitoG x={190} y={1490 - 0.8 * D} D={D} expr={{ ...EXPR.E3, verE: 0.6, verD: 0.6 }} t={0} piscaAuto={false} /></Svg>}>
+export const CenaCapa2: React.FC = () => { const pov = orb([0, 1.0, 0], 12.0, 0, 0.16, -40, 0), p1 = proj(pov, [-1.25, 1.55, 0]), D = 150;
+  return (<Mundo t={0} pov={pov} area={8} alvo={[0, 1.0, 0]} sobre={<Svg><Visto x={p1[0]} y={p1[1] - 50} s={130} /><SombraPalito x={175} y={1700} w={130} /><PalitoG x={175} y={1700 - 0.8 * D} D={D} expr={{ ...EXPR.E3, verE: 0.6, verD: 0.6 }} t={0} piscaAuto={false} /></Svg>}>
     <group position={[-1.25, 0.1, 0]}><group rotation={[-PI / 2, 0, 0]}><group rotation={[0, 0, PI / 2]}><Olho domo={{ th: 0.11, corte: true, brilho: 0.4 }} /></group></group></group>
     <group position={[1.25, 0.1, 0]}><group rotation={[-PI / 2, 0, 0]}><group rotation={[0, 0, PI / 2]}><Olho domo={{ th: 0.07, corte: true, k: 1, cede: 0.28, cor: 0.9 }}><Brilho p={[0, 0, zDomo(0, { k: 1, cede: 0.28 }) + 0.02]} s={0.7} a={0.85} c={CORAL} /></Olho></group></group></group>
   </Mundo>); };
 /** capa 3: o olho de vidro com a unha riscando em coral e o Palito de olhos arregalados */
 export const CenaCapa3: React.FC = () => { const pov = orb([0.05, 0.05, Z0 + 0.12], 4.4, -0.38, 0.24, -40, 0), dom: Domo = { th: 0.06 };
-  const caminho = (q: number): Vec3 => { const x = mix(0.44, -0.3, q), y = mix(0.26, -0.06, q) + 0.05 * Math.sin(PI * q), r = Math.hypot(x, y); return [x, y, zDomo(r, dom) + 0.014]; }, p = caminho(0.75), D = 230;
-  return (<Mundo t={0} pov={pov} area={3} alvo={[0, 0, Z0]} sobre={<Svg><PalitoG x={830} y={1500 - 0.8 * D} D={D} expr={{ ...EXPR.E3, abre: 1.22 }} t={0} piscaAuto={false} pose={{ ...POSE.emPe, bE: [-150, -170], bD: [150, 170] }} /></Svg>}>
+  const caminho = (q: number): Vec3 => { const x = mix(0.44, -0.3, q), y = mix(0.26, -0.06, q) + 0.05 * Math.sin(PI * q), r = Math.hypot(x, y); return [x, y, zDomo(r, dom) + 0.014]; }, p = caminho(0.75), D = 190;
+  return (<Mundo t={0} pov={pov} area={3} alvo={[0, 0, Z0]} sobre={<Svg><SombraPalito x={880} y={1740} w={140} /><PalitoG x={880} y={1740 - 0.8 * D} D={D} expr={{ ...EXPR.E3, abre: 1.22 }} t={0} piscaAuto={false} pose={{ ...POSE.emPe, bE: [-150, -170], bD: [150, 170] }} /></Svg>}>
     <Olho domo={{ ...dom, a: 0.9 }}><Fita pts={caminho} ate={0.75} r={0.016} c={CORAL} /><DedoUnha p={[p[0] + 0.02, p[1] + 0.02, p[2] + 0.18]} rot={[0.2, -0.75, 0.42]} s={0.55} /></Olho>
   </Mundo>); };
 

@@ -1,0 +1,10 @@
+1. Renders: UM render final do vídeo (Olho, --gl=angle, CRF 12 → transcodificação CRF 18 com quadro-chave no 1272, sem re-render). Prévias só em stills; as capas 2 e 3 foram re-tiradas como still (enquadramento), sem tocar no vídeo.
+2. QA local (emulação de qa-pos-render-v3): loop MAE 0,215 ≤ mediana 0,694; freezedetect 0; 21 cortes detectados = lista exata; densidade mín. 16/janela (limiar 25), maior intervalo 1,10 s; flash 0 → APROVADO. checar.sh (SEM_VOZ=1): APROVADO.
+3. Não cumprido à risca: quadros 578–580 (S11, câmera deslizando) passam MAE 10 sem mudança de histograma (não contam como corte pela regra; maior MAE fora dos cortes 15,0).
+4. Legenda: blocos de até 3 palavras (4 palavras passavam da largura a 76 px); closes S01/S09/S22 com centro em y 1440 (o kit não aceita centro > ~1449), S13 em 1300, S16 em 1350, demais 1250.
+5. Música: a faixa A some no corte de 26,70 s e a B entra com o hit em 26,78 s; sem o silêncio de 0,3 s das regras antigas (o pedido manda o tempo da trilha). Stem −18,0 LUFS, TP −1,9 dBTP, impact-movie é o pico mais alto.
+6. S22: a expressão converge para a E1 nos últimos quadros e o punho encosta em 41,59 s com a fase do giro chegando a 0 no 1272; legenda congelada no estado do frame 0 nos quadros 1270–1272.
+7. S13: os 10 Palitos já estão na tela no primeiro quadro do plano (entram de opacidade 0,35 → 1 com subida), para não haver tela vazia.
+8. Kit Palito: com alvo de mão o braço estica 1,3× e é desenhado por cima da cabeça (senão o punho ficava escondido atrás do rosto nos planos abertos); sem alvo o desenho antigo não muda.
+9. Fumaça e poeira 3D com tempo desacelerado: no original a posição dá a volta (módulo) e o salto virava falso corte.
+10. Sem números na tela, sem conselho médico, fala intacta; SFX só gravados, sem ambiência (lista em sfx-usados.txt).

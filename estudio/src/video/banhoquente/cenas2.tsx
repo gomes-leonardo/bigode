@@ -9,7 +9,7 @@ import { COR, CenaB, G, Inst, bola, c01, lente, m3, mat, mix, mixCor, orbita, pi
 import { Escorre, Jato, Vapor } from "../../kit/banho/agua";
 import { Box, CHUV, Chuveiro, Mostrador, ParedeAzulejo, REGISTRO, Registro } from "../../kit/banho/box";
 import { CORTE, PeleCorte, PeleMacro } from "../../kit/banho/pele";
-import { Banheiro, CALEND, Calendario, ESPELHO, Espelho, Pote, Relogio, diaCal } from "../../kit/banho/props";
+import { Banheiro, CALEND, Calendario, ESPELHO, Espelho, Pote, Relogio, VOA_D, diaCal } from "../../kit/banho/props";
 import { AnelTimer, Aneis, Cadeado, GotaCoral, GotaRosto, Interrog, Mao, Rotulos, Svg, Visto, ent, vis, type Tom } from "./desenho";
 import { E4, P_ABRE, P_RELAX, PalMundo, eco, lin, mixPoseB, mola, pulso, sst, sua, tr, useP } from "./comum";
 import { ROSTO, S01Cena } from "./cenas";
@@ -54,8 +54,13 @@ export const S10: React.FC = () => {
 // S11 — PAYOFF: a luz sobe (8 quadros), zoom-punch 1,12→1, Palito E4 longe (≥ 420 px) no jato morno → T4: guindaste +
 // órbita 60° até o calendário de parede
 // =====================================================================================================================
-const cam11 = (f: number): Cam => { const k = kTrans("T4", f), t = f / FPS; const a: Cam = orbita([0, 1.05, 0.05], 4.6, -0.04 * lin(t, 27.38, 28.6), 0.06, lente(50)), c: Cam = orbita(CALEND, 1.35, 1.047, 0.3, lente(50));
-  return { pos: m3(a.pos, c.pos, k), alvo: m3(a.alvo, c.alvo, k), fov: lente(50) }; };
+// T4 (≤ 3 m/s e ≤ 90°/s no pico; ease-in-out smoothstep, o Palito sai do quadro em ~0,5 s): guindaste curto (1,4 m para cima e para a frente) + panorâmica de ~13° + zoom
+// (lente de 50 para ~150 mm). O Palito e o calendário dividem o quadro no meio do movimento: sem parede vazia.
+const T4_D: Vec3 = [0.42, 0.32, -1.27];
+const cam11 = (f: number): Cam => { const u = c01((f - TRANS.T4.a) / (TRANS.T4.b - TRANS.T4.a)), k = u * u * (3 - 2 * u), t = f / FPS; /* ease-in-out suave (pico 1,5× a média) */ const a: Cam = orbita([0, 1.05, 0.05], 4.6, -0.04 * lin(t, 27.38, 28.6), 0.06, lente(50));
+  const pos: Vec3 = [a.pos[0] + T4_D[0] * k, a.pos[1] + T4_D[1] * k, a.pos[2] + T4_D[2] * k], dist = Math.hypot(CALEND[0] - pos[0], CALEND[1] - pos[1], CALEND[2] - pos[2]);
+  const fovC = (2 * Math.atan(0.485 / Math.hypot(CALEND[0] - a.pos[0] - T4_D[0], CALEND[1] - a.pos[1] - T4_D[1], CALEND[2] - a.pos[2] - T4_D[2])) * 180) / Math.PI;
+  void dist; return { pos, alvo: m3(a.alvo, CALEND, k), fov: Math.exp(mix(Math.log(a.fov!), Math.log(fovC), k)) }; };
 const VISTO11: Vec3 = [-1.05, 1.45, -0.45];
 export const S11: React.FC = () => {
   const { f, t } = useP(11), b = B.s11, cam = cam11(f), luz = lin(f, 1643, 1651), punch = 1 + 0.12 * (1 - c01((f - 1643) / 12));
@@ -108,22 +113,22 @@ export const S12: React.FC = () => {
 // =====================================================================================================================
 const cam13 = (f: number): Cam => { const k = kTrans("T5", f), t = f / FPS;
   // dolly puro (sem girar): recua para fora do box (z 1,45), anda para a esquerda pela frente do box e entra no espelho
-  const x0 = CALEND[0] - 0.02 * lin(t, 32.1, 33.6), z0 = CALEND[2] + 1.3, x1 = ESPELHO[0], z1 = ESPELHO[2] + 0.3;
+  const x0 = CALEND[0] - 0.02 * lin(t, 32.1, 33.6), z0 = CALEND[2] + 1.3, x1 = ESPELHO[0] - 0.26, z1 = ESPELHO[2] + 0.42; // termina com a moldura e a parede à esquerda: o quadro nunca fica todo branco
   const kx = sst(k, 0.12, 0.74), zFora = sst(k, 0, 0.32), zDentro = sst(k, 0.62, 1);
   const x = mix(x0, x1, kx), z = mix(mix(z0, 1.45, zFora), z1, zDentro), y = mix(1.93, ESPELHO[1] + 0.02, sst(k, 0.3, 0.9));
   return { pos: [x, y, z], alvo: [x, y, z - 1], fov: lente(50) }; };
 export const S13: React.FC = () => {
   const { f, t } = useP(13), b = B.s13, cam = cam13(f);
-  const vira = c01((t - b.folhas) / 0.15), viraT = Math.min(7, Math.max(0, (t - b.folhas) / 0.15));
+  const vira = c01((t - b.folhas) / 0.15), viraT = Math.min(7 + VOA_D, Math.max(0, (t - b.folhas) / 0.15)); // cada folha leva VOA_D × 0,15 s = 0,6 s (se sobrepõem)
   const giro = t < b.relogio ? 0.3 : 0.3 + (t - b.relogio) * 9;
   return (<AbsoluteFill>
     <CenaB cam={cam} alvo={[0, 1.6, -0.5]} area={2} near={0.01}>
       <Banheiro />
       <Box cam={cam} laterais={false} />
       <Chuveiro quente={1} />
-      <Calendario vira={viraT + 0 * vira} marca="quente" />
+      <Calendario vira={viraT + 0 * vira} marca="quente" voa />
       <Relogio giro={giro} />
-      <Espelho embaca={sua(t, b.embaca - 0.9, b.embaca + 0.45)} />
+      <Espelho embaca={sua(t, b.embaca - 0.9, b.embaca + 0.45)} suave />
       <Escorre t={t} o={[ESPELHO[0] - 0.3, ESPELHO[1] + 0.38, ESPELHO[2] + 0.021]} u={[1, 0, 0]} d={[0, -1, 0]} n={[0, 0, 1]} w={0.6} h={0.75} q={12} r={0.006} a={lin(t, b.embaca + 0.1, b.embaca + 0.3)} semente={4} />
       <Vapor f={f} cam={cam} c={[0, 1.65, -0.1]} tam={[2.8, 1.4, 0.9]} n={30} dens={0.55 + 0.45 * lin(t, b.t5, b.t5 + 0.5)} esc={0.8} />
     </CenaB>
@@ -143,7 +148,7 @@ export const S14: React.FC = () => {
       <Box cam={cam} />
       <Registro agulha={ag} anel={0.8 * (1 - lin(t, b.agulha, b.agulha + 0.5))} giro={-1.2 * (1 - ag)} />
       <Chuveiro quente={1 - claro} />
-      <Jato f={f} cab={CHUV.cab} dir={CHUV.dir} quente={1 - claro} />
+      <Jato f={f} cab={CHUV.cab} dir={CHUV.dir} quente={1 - claro} escFio={0.5} herois={40} />
       <Vapor f={f} cam={cam} c={[0.05, 1.45, -0.2]} tam={[1.0, 1.1, 0.7]} n={24} dens={0.9 * (1 - claro)} />
     </CenaB>
     <Svg><AnelTimer x={c.x} y={c.y} r={rr} k={(1 / 3) * sua(t, b.timer, b.timer + 0.4)} o={vis(t, b.timer, 4)} /></Svg>

@@ -34,11 +34,19 @@ const texFolha = (tipo: MarcaDia) => pinta(`folha${tipo}`, 512, 640, (g) => {
   }
 });
 /** folhas: `vira` = quantas já viraram (0–7, contínuo); `marca` = o tipo da folha de baixo */
-export const Calendario: React.FC<{ p?: Vec3; vira?: number; marca?: MarcaDia; escala?: number }> = ({ p = CALEND, vira = 0, marca = "nada", escala = 1 }) => (
+/** folha arrancada (`voa`): u 0→1 em `VOA_D` unidades de `vira`; vira 0→110° na argola, solta e cai em arco girando até sair do quadro */
+export const VOA_D = 4;
+export const folhaVoa = (i: number, u: number) => {
+  const fl = Math.min(1, u / 0.42), a = fl * fl * (3 - 2 * fl) * 1.9, s = Math.max(0, u - 0.3), lado = i % 2 ? -1 : 1, lx = lado > 0 ? 1 : 0.75;
+  return { pos: [lado * lx * 1.15 * s * (1 + 0.6 * s), 0.45 * s - 2.4 * s * s, 0.45 * s] as Vec3, rot: [-a - 2.2 * s, lado * 1.6 * s, lado * 2.4 * s * s] as Vec3 };
+};
+export const Calendario: React.FC<{ p?: Vec3; vira?: number; marca?: MarcaDia; escala?: number; voa?: boolean }> = ({ p = CALEND, vira = 0, marca = "nada", escala = 1, voa = false }) => (
   <group position={p} scale={escala}>
     <mesh position={[0, 0.0, 0.004]} castShadow geometry={G("calBase", () => new RoundedBoxGeometry(0.38, 0.5, 0.008, 2, 0.004))} material={std("#7A5434", 0.7)} />
     <mesh position={[0, -0.01, 0.0095]} geometry={G("calFolha", () => new THREE.PlaneGeometry(0.34, 0.425))} material={mat(`calM${marca}`, () => new THREE.MeshStandardMaterial({ map: texFolha(marca), roughness: 0.85 }))} />
-    {Array.from({ length: 7 }, (_, i) => { const k = c01(vira - i), a = k * k * (3 - 2 * k) * Math.PI * 0.94; if (k >= 1) return null;
+    {voa ? Array.from({ length: 7 }, (_, i) => { const u = c01((vira - i) / VOA_D); if (u >= 1) return null; const m = folhaVoa(i, u);
+      return <group key={i} position={[m.pos[0], 0.2025 + m.pos[1], 0.0105 + (7 - i) * 0.0006 + m.pos[2]]} rotation={m.rot}><mesh position={[0, -0.2125, 0]} geometry={G("calFolhaV", () => new THREE.PlaneGeometry(0.34, 0.425, 1, 6))} material={mat("calMv", () => new THREE.MeshStandardMaterial({ map: texFolha("quente"), roughness: 0.85, side: THREE.DoubleSide }))} castShadow /></group>; }) : null}
+    {voa ? null : Array.from({ length: 7 }, (_, i) => { const k = c01(vira - i), a = k * k * (3 - 2 * k) * Math.PI * 0.94; if (k >= 1) return null;
       return <group key={i} position={[0, 0.2025, 0.0105 + (7 - i) * 0.0006]} rotation={[-a, 0, 0]}><mesh position={[0, -0.2125, 0]} geometry={G("calFolhaV", () => new THREE.PlaneGeometry(0.34, 0.425, 1, 6))} material={mat("calMv", () => new THREE.MeshStandardMaterial({ map: texFolha("quente"), roughness: 0.85, side: THREE.DoubleSide }))} castShadow /></group>; })}
     <mesh position={[0, 0.255, 0.012]} geometry={G("calArg", () => new THREE.CylinderGeometry(0.006, 0.006, 0.36, 10))} rotation={[0, 0, Math.PI / 2]} material={std("#2A1C12", 0.4, 0.4)} />
   </group>
@@ -76,9 +84,21 @@ const texFog = () => pinta("fogT", 512, 640, (g, r) => { g.fillStyle = "#FFFFFF"
 const texOrdemFog = () => pinta("fogOrdem", 256, 320, (g, r) => { const im = g.createImageData(256, 320); for (let y = 0; y < 320; y++) for (let x = 0; x < 256; x++) { const dx = Math.min(x, 255 - x) / 128, dy = Math.min(y, 319 - y) / 160, o = Math.min(dx, dy) * 0.9 + 0.08 * Math.sin(x * 0.11 + y * 0.07) * Math.sin(y * 0.05), k = (y * 256 + x) * 4; im.data[k] = Math.round(c01(o) * 255); im.data[k + 3] = 255; } g.putImageData(im, 0, 0); void r; }, { cor: false });
 const texOrdemCirculo = () => pinta("fogCirc", 256, 320, (g) => { const im = g.createImageData(256, 320); for (let y = 0; y < 320; y++) for (let x = 0; x < 256; x++) { const dx = (x - 128) / 128, dy = ((y - 150) / 160) * 1.25, o = Math.hypot(dx, dy) * 0.95, k = (y * 256 + x) * 4; im.data[k] = Math.round(c01(o) * 255); im.data[k + 3] = 255; } g.putImageData(im, 0, 0); }, { cor: false });
 export const ESPELHO_TAM: [number, number] = [0.62, 0.78];
+/** vidro com reflexo suave (gradiente frio + faixa diagonal clara), sem depender da luz quente da cena */
+const texVidroSuave = () => pinta("vidroSuave", 256, 320, (g) => { const lg = g.createLinearGradient(0, 0, 0, 320); lg.addColorStop(0, "#C9D2D9"); lg.addColorStop(1, "#AEB9C2"); g.fillStyle = lg; g.fillRect(0, 0, 256, 320);
+  g.save(); g.translate(128, 160); g.rotate(-0.55); const fx = g.createLinearGradient(-90, 0, 90, 0); fx.addColorStop(0, "rgba(255,255,255,0)"); fx.addColorStop(0.5, "rgba(255,255,255,0.55)"); fx.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = fx; g.fillRect(-90, -260, 180, 520); g.restore(); });
+/** vapor uniforme (cinza-claro quase branco) com nuvens grandes e macias: some/aparece só pela opacidade, sem recorte */
+const texVaporSuave = () => pinta("vaporSuave", 256, 320, (g, r) => { g.fillStyle = "#EDF1F3"; g.fillRect(0, 0, 256, 320);
+  for (let i = 0; i < 14; i++) { const x = r() * 256, y = r() * 320, q = 50 + r() * 70, rg = g.createRadialGradient(x, y, 0, x, y, q); rg.addColorStop(0, `rgba(${r() > 0.5 ? "255,255,255" : "214,222,228"},0.5)`); rg.addColorStop(1, "rgba(230,236,240,0)"); g.fillStyle = rg; g.fillRect(x - q, y - q, 2 * q, 2 * q); } });
 /** espelho: `embaca` 0–1 (das bordas para o meio), `limpa` 0–1 (círculo limpo abrindo do centro) */
-export const Espelho: React.FC<{ p?: Vec3; embaca: number; limpa?: number; reflexo?: string }> = ({ p = ESPELHO, embaca, limpa = 0, reflexo = "#A7B4BE" }) => {
+export const Espelho: React.FC<{ p?: Vec3; embaca: number; limpa?: number; reflexo?: string; suave?: boolean }> = ({ p = ESPELHO, embaca, limpa = 0, reflexo = "#A7B4BE", suave = false }) => {
   const [w, h] = ESPELHO_TAM;
+  if (suave) { const mV = mat("vaporSuaveM", () => new THREE.MeshBasicMaterial({ map: texVaporSuave(), transparent: true, depthWrite: false, opacity: 0 })); mV.opacity = 0.86 * c01(embaca);
+    return (<group position={p}>
+      <mesh position={[0, 0, 0.006]} castShadow geometry={G("espMold", () => new RoundedBoxGeometry(w + 0.07, h + 0.07, 0.024, 3, 0.012))} material={std(COR.ocreM, 0.35, 0.5)} />
+      <mesh position={[0, 0, 0.019]} geometry={G("espVidro", () => new THREE.PlaneGeometry(w, h))} material={mat("vidroSuaveM", () => new THREE.MeshBasicMaterial({ map: texVidroSuave() }))} />
+      {embaca > 0.002 ? <mesh position={[0, 0, 0.0205]} geometry={G("espFog", () => new THREE.PlaneGeometry(w, h))} material={mV} renderOrder={2} /> : null}
+    </group>); }
   const mF = mat("fogM", () => comCorte(new THREE.MeshBasicMaterial({ map: texFog(), transparent: true, depthWrite: false }), texOrdemFog(), 1));
   const mC = mat("fogC", () => comCorte(new THREE.MeshBasicMaterial({ map: texFog(), transparent: true, depthWrite: false }), texOrdemCirculo(), -1));
   mF.userData.k.value = embaca * 1.05; mC.userData.k.value = limpa * 0.62;

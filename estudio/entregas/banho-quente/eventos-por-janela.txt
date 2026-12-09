@@ -1,0 +1,164 @@
+Eventos por janela de 10 s do Short 'banho quente', na timeline do código (cortes + batidas dentro do plano; src/video/banhoquente/tempo.ts)
+total: 122 eventos = 16 cortes + 106 batidas em 43.500 s
+mínimo por janela: 25 · máximo: 29 (QA: ≥ 13) · maior intervalo sem evento: 0.68 s (de 26.70 a 27.38 s; QA: ≤ 1,6 s)
+(a medição no vídeo renderizado, com quadros a 2 de distância, está em qa.txt / movimento-por-segundo.csv)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           26        3       23
+ 1,0–11,0 s           27        4       23
+ 2,0–12,0 s           27        3       24
+ 3,0–13,0 s           27        3       24
+ 4,0–14,0 s           29        4       25
+ 5,0–15,0 s           28        4       24
+ 6,0–16,0 s           26        3       23
+ 7,0–17,0 s           26        3       23
+ 8,0–18,0 s           26        3       23
+ 9,0–19,0 s           28        4       24
+10,0–20,0 s           29        4       25
+11,0–21,0 s           29        3       26
+12,0–22,0 s           29        4       25
+13,0–23,0 s           29        4       25
+14,0–24,0 s           28        3       25
+15,0–25,0 s           29        4       25
+16,0–26,0 s           29        4       25
+17,0–27,0 s           27        3       24
+18,0–28,0 s           28        4       24
+19,0–29,0 s           26        3       23
+20,0–30,0 s           25        3       22
+21,0–31,0 s           26        4       22
+22,0–32,0 s           26        3       23
+23,0–33,0 s           27        4       23
+24,0–34,0 s           26        4       22
+25,0–35,0 s           25        3       22
+26,0–36,0 s           27        4       23
+27,0–37,0 s           27        4       23
+28,0–38,0 s           28        4       24
+29,0–39,0 s           28        4       24
+30,0–40,0 s           29        4       25
+31,0–41,0 s           28        4       24
+32,0–42,0 s           29        5       24
+33,0–43,0 s           29        4       25
+
+LISTA DE EVENTOS
+  0.400 s  q  24  batida  s01.gota — uma gota azul-céu escorre da testa pela bochecha
+  0.800 s  q  48  batida  s01.vermelha — a bochecha fica mais vermelha e os olhos apertam
+  1.250 s  q  75  batida  s01.riscos — 3 riscos de coceira coral estalam acima do antebraço
+  1.700 s  q 102  corte   S01→S02
+  1.780 s  q 107  batida  s02.registro — o registro gira para o vermelho: mostrador e anel coral acendem
+  2.150 s  q 129  batida  s02.engrossa — o jato engrossa e o vapor sobe mais forte
+  2.550 s  q 153  batida  s02.texto — texto QUASE PELANDO
+  3.000 s  q 180  batida  s02.t1 — T1 começa: órbita e recuo, o vapor passa na lente
+  3.600 s  q 216  batida  s02.palito — o Palito pequeno entra em quadro lá longe
+  4.050 s  q 243  batida  s02.texto2 — texto PARECE ÓTIMO
+  4.400 s  q 264  batida  s02.fimT1 — T1 termina: o box inteiro
+  4.700 s  q 282  batida  s02.duvida — o Palito abre um olho e franze a testa
+  5.000 s  q 300  corte   S02→S03
+  5.050 s  q 303  batida  s03.gotas — as primeiras gotas quentes batem e escorrem
+  5.450 s  q 327  batida  s03.esquenta — a pele esquenta: de creme para rosa
+  5.800 s  q 348  batida  s03.texto — texto ESTRAGA SUA PELE?
+  6.100 s  q 366  batida  s03.interr — a interrogação gigante cai
+  6.400 s  q 384  batida  s03.mergulho — a câmera mergulha dentro de uma gota
+  6.733 s  q 404  corte   S03→S04
+  6.800 s  q 408  batida  s04.abre — a gota se abre e o corte da pele aparece
+  7.200 s  q 432  batida  s04.brilho — o brilho corre pela capinha de óleo
+  7.650 s  q 459  batida  s04.texto — texto CAPINHA DE ÓLEO
+  8.100 s  q 486  batida  s04.seta — uma seta ocre aponta e a capinha pulsa
+  8.650 s  q 519  batida  s04.cadeado — as esferinhas se juntam: cadeado menta
+  9.150 s  q 549  batida  s04.texto2 — texto SEGURA A ÁGUA
+  9.600 s  q 576  batida  s04.gota — uma gota quente cai e a capinha treme
+ 10.083 s  q 605  corte   S04→S05
+ 10.150 s  q 609  batida  s05.chuva — chuva quente: 10 gotas batem no tapete de óleo
+ 10.550 s  q 633  batida  s05.buracos — buracos se abrem e bolinhas de óleo rolam
+ 11.000 s  q 660  batida  s05.texto — texto ÁGUA MUITO QUENTE
+ 11.450 s  q 687  batida  s05.encolhe — os buracos se juntam: o tapete encolhe
+ 11.900 s  q 714  batida  s05.escorrem — bolinhas de óleo escorrem em fila
+ 12.350 s  q 741  batida  s05.renda — o tapete vira renda e o vapor sobe dos buracos
+ 12.800 s  q 768  batida  s05.texto2 — texto TIRA O ÓLEO
+ 13.200 s  q 792  batida  s05.anel — anel coral em volta do tapete
+ 13.450 s  q 807  corte   S05→S06
+ 13.500 s  q 810  batida  s06.falhas — 3 falhas se abrem na capinha fina
+ 13.900 s  q 834  batida  s06.sobem — as esferinhas começam a subir
+ 14.300 s  q 858  batida  s06.texto — texto SEM A CAPINHA
+ 14.750 s  q 885  batida  s06.fila — fila de esferinhas escapando pelas 3 falhas
+ 15.200 s  q 912  batida  s06.perde — o bloco de pele perde altura e fica fosco
+ 15.650 s  q 939  batida  s06.setas — setas coral para cima
+ 16.100 s  q 966  corte   S06→S07
+ 16.150 s  q 969  batida  s07.fosco — o brilho da pele some
+ 16.550 s  q 993  batida  s07.rachaduras — rachaduras coral crescem
+ 16.800 s  q1008  batida  s07.texto — texto SECA
+ 17.200 s  q1032  batida  s07.repuxa — a pele repuxa: as rachaduras se afastam
+ 17.600 s  q1056  batida  s07.texto2 — texto REPUXANDO
+ 18.000 s  q1080  batida  s07.mao — a mão entra e coça: riscos coral
+ 18.200 s  q1092  batida  s07.texto3 — texto COÇANDO
+ 18.700 s  q1122  corte   S07→S08
+ 18.750 s  q1125  batida  s08.manchas — manchas coral surgem em 3 pontos
+ 19.200 s  q1152  batida  s08.juntam — as manchas viram uma placa vermelha
+ 19.500 s  q1170  batida  s08.texto — texto VERMELHA
+ 19.950 s  q1197  batida  s08.bordas — as bordas da placa levantam
+ 20.250 s  q1215  batida  s08.flocos — flocos de pele soltam e caem
+ 20.550 s  q1233  batida  s08.texto2 — texto DESCAMA
+ 20.950 s  q1257  batida  s08.mais — mais flocos caem; a câmera acompanha um
+ 21.200 s  q1272  corte   S08→S09
+ 21.300 s  q1278  batida  s09.manchas — manchas coral nas costas
+ 21.750 s  q1305  batida  s09.t3 — T3 começa: órbita por fora do box
+ 22.150 s  q1329  batida  s09.texto — texto PELE SENSÍVEL
+ 22.650 s  q1359  batida  s09.bracos — manchas nos braços
+ 23.100 s  q1386  batida  s09.frente — de frente, coçando o braço
+ 23.450 s  q1407  batida  s09.texto2 — texto PIORA
+ 23.850 s  q1431  batida  s09.onda — uma onda coral percorre o corpo
+ 24.367 s  q1462  corte   S09→S10
+ 24.450 s  q1467  batida  s10.entram — os dois mostradores entram deslizando
+ 24.900 s  q1494  batida  s10.halo — o halo muda de coral para manteiga
+ 25.300 s  q1518  batida  s10.texto — texto O CALOR NÃO AGE SOZINHO
+ 25.800 s  q1548  batida  s10.tampa — a tampa pisca e a interrogação pulsa
+ 26.250 s  q1575  batida  s10.shh — a mão sobe: shh
+ 26.700 s  q1602  batida  s10.cadeado — o cadeado coral fecha a tampa
+ 27.383 s  q1643  corte   S10→S11
+ 27.450 s  q1647  batida  s11.volta — TUDO VOLTA: a luz sobe, anéis de vapor
+ 27.900 s  q1674  batida  s11.bracos — o Palito abre os braços e solta o ar
+ 28.300 s  q1698  batida  s11.texto — texto BOA NOTÍCIA
+ 28.600 s  q1716  batida  s11.t4 — T4 começa: guindaste e órbita
+ 29.000 s  q1740  batida  s11.visto — o visto menta gigante cai atrás do box
+ 29.500 s  q1770  batida  s11.joinha — joinha de longe
+ 30.050 s  q1803  batida  s11.calendario — o calendário entra em foco
+ 30.400 s  q1824  corte   S11→S12
+ 30.450 s  q1827  batida  s12.entra — o calendário entra com mola
+ 30.850 s  q1851  batida  s12.dia1 — 1º dia: gota quente + visto menta
+ 31.200 s  q1872  batida  s12.texto — texto DE VEZ EM QUANDO
+ 31.550 s  q1893  batida  s12.dia2 — 2º dia, bem longe: gota + visto
+ 31.900 s  q1914  batida  s12.gotinha — uma gotinha cai e some
+ 32.100 s  q1926  corte   S12→S13
+ 32.150 s  q1929  batida  s13.folhas — o calendário folheia 7 folhas
+ 32.600 s  q1956  batida  s13.texto — texto BEM QUENTE
+ 33.050 s  q1983  batida  s13.relogio — o relógio entra e o ponteiro gira: texto DEMORADO
+ 33.600 s  q2016  batida  s13.t5 — T5 começa: dolly pelo vapor
+ 34.100 s  q2046  batida  s13.texto2 — texto TODO DIA
+ 34.600 s  q2076  batida  s13.embaca — o espelho embaça; gotas escorrem
+ 35.050 s  q2103  batida  s13.branco — T5 termina: espelho branco
+ 35.383 s  q2123  corte   S13→S14
+ 35.450 s  q2127  batida  s14.entra — o mostrador em close, agulha no vermelho
+ 35.850 s  q2151  batida  s14.agulha — a agulha desce até o morno
+ 36.250 s  q2175  batida  s14.texto — texto ÁGUA MORNA
+ 36.700 s  q2202  batida  s14.claro — o vapor some e o jato fica claro
+ 37.100 s  q2226  batida  s14.timer — o anel menta do timer fecha 1/3
+ 37.500 s  q2250  batida  s14.texto2 — texto BANHO CURTO
+ 37.800 s  q2268  corte   S14→S15
+ 37.850 s  q2271  batida  s15.sai — o antebraço sai do chuveiro com gotas
+ 38.300 s  q2298  batida  s15.texto — texto HIDRATANTE
+ 38.600 s  q2316  batida  s15.t6 — T6 começa: dolly até o pote
+ 39.100 s  q2346  batida  s15.tampa — a tampa do pote abre
+ 39.550 s  q2373  batida  s15.dedo — o dedo passa o creme: risco manteiga
+ 39.950 s  q2397  batida  s15.saudavel — a pele vira creme saudável
+ 40.200 s  q2412  corte   S15→S16
+ 40.250 s  q2415  batida  s16.aparece — o corte da pele com gotas na superfície
+ 40.650 s  q2439  batida  s16.creme — o creme cai como lâmina dourada e sela
+ 41.100 s  q2466  batida  s16.selo — visto menta + cadeado menta
+ 41.500 s  q2490  batida  s16.texto — texto PELE ÚMIDA
+ 41.800 s  q2508  corte   S16→S17
+ 41.850 s  q2511  batida  s17.gotas — o espelho branco: gotas escorrem
+ 42.200 s  q2532  batida  s17.limpa — a mão limpa um círculo no vapor
+ 42.600 s  q2556  batida  s17.reflexo — no círculo aparece o Palito
+ 42.950 s  q2577  batida  s17.t7 — T7 começa: push-in para o reflexo
+ 43.100 s  q2586  batida  s17.abre — o Palito abre os olhos: E1 se forma
+ 43.300 s  q2598  batida  s17.gancho — o texto-gancho entra
+ 43.450 s  q2607  batida  s17.converge — a pose converge na do quadro 0

@@ -1,0 +1,23 @@
+Cortes secos do Short 'banho quente' na timeline do código (src/video/banhoquente/tempo.ts → CORTES): primeiro quadro do plano novo, 60 fps
+total: 16 cortes · pedidos: 16 · iguais aos pedidos: SIM · 2610 quadros (43.500 s)
+plano mais curto: 96 quadros (1.60 s) · mais longo: 202 quadros (3.37 s) · menor intervalo entre cortes: 1.60 s (≥ 1,5 s)
+a cena é escolhida só por planoEm(quadro); dentro do plano só há movimento contínuo e as 7 transições de câmera (transicoes.txt); sem crossfade, wipe, flash, tremida, whip-pan ou glitch
+
+quadro  tempo      corte       plano que começa
+    0    0.000 s  (quadro 0)  S01 102 quadros (1.70 s)
+  102    1.700 s  S01→S02   S02 198 quadros (3.30 s)
+  300    5.000 s  S02→S03   S03 104 quadros (1.73 s)
+  404    6.733 s  S03→S04   S04 201 quadros (3.35 s)
+  605   10.083 s  S04→S05   S05 202 quadros (3.37 s)
+  807   13.450 s  S05→S06   S06 159 quadros (2.65 s)
+  966   16.100 s  S06→S07   S07 156 quadros (2.60 s)
+ 1122   18.700 s  S07→S08   S08 150 quadros (2.50 s)
+ 1272   21.200 s  S08→S09   S09 190 quadros (3.17 s)
+ 1462   24.367 s  S09→S10   S10 181 quadros (3.02 s)
+ 1643   27.383 s  S10→S11   S11 181 quadros (3.02 s)
+ 1824   30.400 s  S11→S12   S12 102 quadros (1.70 s)
+ 1926   32.100 s  S12→S13   S13 197 quadros (3.28 s)
+ 2123   35.383 s  S13→S14   S14 145 quadros (2.42 s)
+ 2268   37.800 s  S14→S15   S15 144 quadros (2.40 s)
+ 2412   40.200 s  S15→S16   S16 96 quadros (1.60 s)
+ 2508   41.800 s  S16→S17   S17 102 quadros (1.70 s)

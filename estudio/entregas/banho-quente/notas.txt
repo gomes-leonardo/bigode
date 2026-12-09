@@ -1,0 +1,10 @@
+Render: 1 tentativa só (Remotion, 2610 quadros a 60 fps, 1808 s no total = 0,69 s por quadro), sem segundo render; depois x264 CRF 18 → banho-quente-stem.mp4 (35,4 MB, 60/1, 2610 quadros).
+Loop: o quadro 2609 é renderizado como o próprio quadro 0 (S01 em f − 2609); MAE no vídeo 0,73 ≤ mediana 1,32. Freeze, flash, densidade (mín. 21 eventos por 10 s, maior intervalo 0,98 s) e ffprobe: OK (qa.txt).
+NÃO ATENDIDO (QA local item 3): falsos cortes na S13 (1932–1992, folhas do calendário virando a cada 0,15 s, perto da câmera) e na S14 (2126–2254, fios do jato quente passando na frente do mostrador): MAE de quadro inteiro ≥ 10. Cortes da lista: todos detectados (±6).
+NÃO ATENDIDO (velocidade): com o easing pedido o pico é ~3× a média; T1 (208°/s, 11 m/s), T3 (331°/s, 32 m/s), T4 (10 m/s) e T5 (12,8 m/s) passam dos limites de 90°/s e 3 m/s. As janelas de quadros e o easing pedidos foram mantidos (transicoes.txt).
+NÃO ATENDIDO (áudio): o stem ficou em −34,3 LUFS (alvo ≈ −32). Não foi normalizado, como pedido; os demais níveis passam (niveis.txt).
+Decisão: o gancho em Oswald 700 não cabe em 2 linhas a 110 px em caixa alta. Ficou em caixa normal ("Seu banho quente está / estragando sua pele?"), a 110–120 px e com aperto horizontal de 7%, y 272–549.
+Decisão: o punho do close da S01 tem 124 px (traço 62), na escala do rosto de 1150 px; os 46/22/14 px valem para o Palito de corpo inteiro (S02, S09, S11, S17). O Palito é um recorte 2D projetado na cena 3D, e os símbolos (setas, cadeado, visto, interrogação) são sobreposição 2D.
+Decisão: a câmera da T1 sai de cima do chuveiro para não atravessar a cabeça do Palito. A T5 recua para fora do box, passa pela frente dele e entra no espelho, que já está embaçando (sem girar).
+Correções antes do render (stills, sem contar como render): as camadas de mancha e de rachadura da pele estavam escondidas por falta de precisão de profundidade, e a laje da S05 estava estourada.
+Outros: avisos de "legenda > 3,5 palavras/s" vêm do ritmo fixo da voz. Os efeitos são Mixkit Sound Effects Free License (não republicar os arquivos isolados). Nada foi publicado nem agendado.

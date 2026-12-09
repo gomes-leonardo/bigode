@@ -1,0 +1,10 @@
+[OK]    duração do vídeo: 43.500000 s (faixa 43.4-43.6 s)
+[OK]    áudio x vídeo: 43.520000 s x 43.500000 s (diferença 0.02 s, limite 0,1 s)
+[PULADO] voz (silencedetect): vídeo sem narração (SEM_VOZ=1)
+[OK]    imagem parada (freezedetect n=0.003 d=2): 0 ocorrência(s)
+[PULADO] loudness integrado: mix final com a voz é feito fora (SEM_VOZ=1)
+[OK]    frame 0 com o texto do gancho (f000.png): 19.2% de pixels de letra na faixa do título
+[OK]    último quadro no enquadramento do frame 0 (fim.png): diferença média 0.8/255 fora das faixas de texto (limite 25)
+[OK]    folha de celular: /tmp/claude-0/-workspace-bigode/4ca65b79-acb3-59cc-b086-7333420a85d7/scratchpad/bq/checagem/phone.jpg
+---
+RESULTADO: APROVADO

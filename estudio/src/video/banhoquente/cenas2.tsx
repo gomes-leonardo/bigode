@@ -11,7 +11,7 @@ import { Box, CHUV, Chuveiro, Mostrador, ParedeAzulejo, REGISTRO, Registro } fro
 import { CORTE, PeleCorte, PeleMacro } from "../../kit/banho/pele";
 import { Banheiro, CALEND, Calendario, ESPELHO, Espelho, Pote, Relogio, diaCal } from "../../kit/banho/props";
 import { AnelTimer, Aneis, Cadeado, GotaCoral, GotaRosto, Interrog, Mao, Rotulos, Svg, Visto, ent, vis, type Tom } from "./desenho";
-import { E4, P_ABRE, P_RELAX, PalMundo, eco, lin, mixPoseB, mola, pulso, sua, tr, useP } from "./comum";
+import { E4, P_ABRE, P_RELAX, PalMundo, eco, lin, mixPoseB, mola, pulso, sst, sua, tr, useP } from "./comum";
 import { ROSTO, S01Cena } from "./cenas";
 import { B, DURACAO, FPS, TRANS, bez, kTrans } from "./tempo";
 
@@ -107,9 +107,11 @@ export const S12: React.FC = () => {
 // S13 — 7 folhas viram (uma a cada 0,15 s), relógio gira → T5: dolly pelo vapor até o espelho que embaça (fica branco)
 // =====================================================================================================================
 const cam13 = (f: number): Cam => { const k = kTrans("T5", f), t = f / FPS;
-  const a: Cam = { pos: [CALEND[0] - 0.02 * lin(t, 32.1, 33.6), 1.93, CALEND[2] + 1.3], alvo: [CALEND[0], 1.93, CALEND[2]], fov: lente(50) };
-  const c: Cam = { pos: [ESPELHO[0], ESPELHO[1] + 0.02, ESPELHO[2] + 0.075], alvo: [ESPELHO[0], ESPELHO[1] + 0.02, ESPELHO[2]], fov: lente(50) };
-  return { pos: m3(a.pos, c.pos, k), alvo: m3(a.alvo, c.alvo, k), fov: lente(50) }; }; // alvo anda junto: dolly puro, sem girar
+  // dolly puro (sem girar): recua para fora do box (z 1,45), anda para a esquerda pela frente do box e entra no espelho
+  const x0 = CALEND[0] - 0.02 * lin(t, 32.1, 33.6), z0 = CALEND[2] + 1.3, x1 = ESPELHO[0], z1 = ESPELHO[2] + 0.3;
+  const kx = sst(k, 0.12, 0.74), zFora = sst(k, 0, 0.32), zDentro = sst(k, 0.62, 1);
+  const x = mix(x0, x1, kx), z = mix(mix(z0, 1.45, zFora), z1, zDentro), y = mix(1.93, ESPELHO[1] + 0.02, sst(k, 0.3, 0.9));
+  return { pos: [x, y, z], alvo: [x, y, z - 1], fov: lente(50) }; };
 export const S13: React.FC = () => {
   const { f, t } = useP(13), b = B.s13, cam = cam13(f);
   const vira = c01((t - b.folhas) / 0.15), viraT = Math.min(7, Math.max(0, (t - b.folhas) / 0.15));
@@ -121,7 +123,7 @@ export const S13: React.FC = () => {
       <Chuveiro quente={1} />
       <Calendario vira={viraT + 0 * vira} marca="quente" />
       <Relogio giro={giro} />
-      <Espelho embaca={sua(t, b.embaca, b.embaca + 0.45)} />
+      <Espelho embaca={sua(t, b.embaca - 0.9, b.embaca + 0.45)} />
       <Escorre t={t} o={[ESPELHO[0] - 0.3, ESPELHO[1] + 0.38, ESPELHO[2] + 0.021]} u={[1, 0, 0]} d={[0, -1, 0]} n={[0, 0, 1]} w={0.6} h={0.75} q={12} r={0.006} a={lin(t, b.embaca + 0.1, b.embaca + 0.3)} semente={4} />
       <Vapor f={f} cam={cam} c={[0, 1.65, -0.1]} tam={[2.8, 1.4, 0.9]} n={30} dens={0.55 + 0.45 * lin(t, b.t5, b.t5 + 0.5)} esc={0.8} />
     </CenaB>

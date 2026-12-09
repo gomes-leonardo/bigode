@@ -77,7 +77,7 @@ const texOrdemFog = () => pinta("fogOrdem", 256, 320, (g, r) => { const im = g.c
 const texOrdemCirculo = () => pinta("fogCirc", 256, 320, (g) => { const im = g.createImageData(256, 320); for (let y = 0; y < 320; y++) for (let x = 0; x < 256; x++) { const dx = (x - 128) / 128, dy = ((y - 150) / 160) * 1.25, o = Math.hypot(dx, dy) * 0.95, k = (y * 256 + x) * 4; im.data[k] = Math.round(c01(o) * 255); im.data[k + 3] = 255; } g.putImageData(im, 0, 0); }, { cor: false });
 export const ESPELHO_TAM: [number, number] = [0.62, 0.78];
 /** espelho: `embaca` 0–1 (das bordas para o meio), `limpa` 0–1 (círculo limpo abrindo do centro) */
-export const Espelho: React.FC<{ p?: Vec3; embaca: number; limpa?: number; reflexo?: string }> = ({ p = ESPELHO, embaca, limpa = 0, reflexo = "#3A4652" }) => {
+export const Espelho: React.FC<{ p?: Vec3; embaca: number; limpa?: number; reflexo?: string }> = ({ p = ESPELHO, embaca, limpa = 0, reflexo = "#A7B4BE" }) => {
   const [w, h] = ESPELHO_TAM;
   const mF = mat("fogM", () => comCorte(new THREE.MeshBasicMaterial({ map: texFog(), transparent: true, depthWrite: false }), texOrdemFog(), 1));
   const mC = mat("fogC", () => comCorte(new THREE.MeshBasicMaterial({ map: texFog(), transparent: true, depthWrite: false }), texOrdemCirculo(), -1));
@@ -85,7 +85,7 @@ export const Espelho: React.FC<{ p?: Vec3; embaca: number; limpa?: number; refle
   return (
     <group position={p}>
       <mesh position={[0, 0, 0.006]} castShadow geometry={G("espMold", () => new RoundedBoxGeometry(w + 0.07, h + 0.07, 0.024, 3, 0.012))} material={std(COR.ocreM, 0.35, 0.5)} />
-      <mesh position={[0, 0, 0.019]} geometry={G("espVidro", () => new THREE.PlaneGeometry(w, h))} material={mat("espVidroM", () => new THREE.MeshPhysicalMaterial({ color: reflexo, roughness: 0.05, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.02 }))} />
+      <mesh position={[0, 0, 0.019]} geometry={G("espVidro", () => new THREE.PlaneGeometry(w, h))} material={mat(`espVidroM${reflexo}`, () => new THREE.MeshPhysicalMaterial({ color: reflexo, roughness: 0.08, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.02 }))} />
       {embaca < 0.999 ? <mesh position={[0, 0, 0.0205]} geometry={G("espFog", () => new THREE.PlaneGeometry(w, h))} material={mF} renderOrder={2} /> : null}
       {embaca >= 0.999 ? <mesh position={[0, 0, 0.0205]} geometry={G("espFog", () => new THREE.PlaneGeometry(w, h))} material={mC} renderOrder={2} /> : null}
     </group>

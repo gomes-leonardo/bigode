@@ -1,0 +1,132 @@
+Sons usados no stem do Short 'segurar espirro' — só arquivos gravados (estudio/sfx + 2 faixas CC0); nada sintetizado; SEM cama de ambiência
+stem 43.267 s · -34.4 LUFS integrado · true peak -18.2 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -36.3 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:06.60 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz · ganho +0 dB · nível medido -39.8 dBFS RMS
+música @ 0:06.60–0:09.97 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 → 4500 Hz (varredura até o fim de S11) · ganho +0 dB · nível medido -39.6 dBFS RMS
+música @ 0:09.97–0:11.53 — faixa A (musicbox1_spooky_waltz) · 1,04× (rampa 0,3 s) · passa-baixa varrendo 6000 → 4500 Hz · ganho +0 dB · nível medido -40.0 dBFS RMS
+música @ 0:11.53–0:13.30 — faixa A (musicbox1_spooky_waltz) · 1,07× (rampa 0,3 s) · passa-baixa varrendo 6000 → 4500 Hz · ganho +0 dB · nível medido -41.1 dBFS RMS
+música @ 0:13.30–0:18.07 — faixa A (musicbox1_spooky_waltz) · 1,10× (rampa 0,3 s) · passa-baixa chega a 4500 Hz no fim de S11 · ganho +0 dB · nível medido -39.6 dBFS RMS
+música @ 0:18.07–0:22.80 — faixa A (musicbox1_spooky_waltz) · 1,10× · OUVIDO TAPADO: passa-baixa 900 Hz (cruzamento 0,15 s) · ganho -5 dB · nível medido -47.1 dBFS RMS
+música @ 0:22.80–0:27.05 — faixa A (musicbox1_spooky_waltz) · 1,10× · re-gancho: CAI À METADE a partir de 22.86 s, passa-baixa 1200 Hz · ganho -6 dB · nível medido -47.3 dBFS RMS
+música @ 0:27.05–0:31.20 — faixa B (musicbox2_cute_tune) · 1,00× · sem filtro: TUDO VOLTA em 27,05 s (com shimmer-whoosh + sopro) · ganho +2 dB · nível medido -39.6 dBFS RMS
+música @ 0:31.20–0:34.80 — faixa A (musicbox1_spooky_waltz) · 0,92× · passa-baixa 2500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -40.4 dBFS RMS
+música @ 0:34.80–0:41.55 — faixa B (musicbox2_cute_tune) · 1,00× · sem filtro, cruzamento 0,2 s (o espirro gravado em 40,30 s é o pico de SFX) · ganho +0 dB · nível medido -40.7 dBFS RMS
+música @ 0:41.55–0:43.27 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do frame 0; o trecho termina onde o frame 0 começa (loop) · ganho +0 dB · nível medido -41.3 dBFS RMS
+ducking: −3 dB (rampa de 5 quadros) antes de cada SFX forte: 0:07.33, 0:08.38, 0:10.03, 0:19.33, 0:26.18, 0:27.05, 0:32.88, 0:40.30
+
+EFEITOS (114 entradas; pico = pico do recorte em dBFS)
+heartbeat-single @ 0:00.03 pico -24.0 dBFS (0.45 s) — S01: batida abafada no frame 0 (1 quadro depois do ataque) (abafado, passa-baixa 400 Hz)
+shimmer-touch @ 0:00.40 pico -28.0 dBFS (0.45 s) — S01: as gotas de suor (baixo)
+camera-click @ 0:01.28 pico -31.5 dBFS (0.14 s) — S01: riscos de coceira (baixo)
+whoosh-air @ 0:01.60 pico -31.0 dBFS (0.42 s) — transição S01→S02 (começa 3 quadros antes do corte, 0.42 s)
+camera-click @ 0:01.81 pico -32.0 dBFS (0.14 s) — S02: anel de pressão (baixo)
+camera-click @ 0:02.18 pico -30.5 dBFS (0.14 s) — S02: riscos de coceira (baixo)
+glass-hit @ 0:02.53 pico -26.0 dBFS (0.40 s) — S02: texto SEGURA (baixo)
+heartbeat-single @ 0:02.88 pico -25.0 dBFS (0.45 s) — S02: batida abafada (abafado, passa-baixa 400 Hz)
+whoosh-transition @ 0:03.23 pico -32.0 dBFS (0.36 s) — transição S02→S03 (começa 3 quadros antes do corte, 0.36 s)
+glass-hit @ 0:03.66 pico -26.5 dBFS (0.40 s) — S03: texto NINGUÉM PERCEBE (baixo)
+shimmer-touch @ 0:03.95 pico -28.0 dBFS (0.45 s) — S03: joinha (baixo)
+heartbeat-single @ 0:04.33 pico -25.5 dBFS (0.45 s) — S03: batida abafada (abafado, passa-baixa 400 Hz)
+whoosh-arrow @ 0:04.90 pico -30.5 dBFS (0.40 s) — transição S03→S04 (começa 3 quadros antes do corte, 0.4 s)
+camera-click @ 0:05.20 pico -30.0 dBFS (0.14 s) — S04: a interrogação cai e pousa
+glass-hit @ 0:05.40 pico -26.0 dBFS (0.40 s) — S04: texto FAZ MAL? (baixo)
+heartbeat-single @ 0:06.28 pico -24.5 dBFS (0.45 s) — S04: batida abafada (abafado, passa-baixa 400 Hz)
+whoosh-swoosh @ 0:06.50 pico -31.5 dBFS (0.38 s) — transição S04→S05 (começa 3 quadros antes do corte, 0.38 s)
+shimmer-touch @ 0:06.98 pico -28.0 dBFS (0.45 s) — S05: o pó entra (baixo)
+explosion-short @ 0:07.33 pico -22.0 dBFS (0.60 s) — S05: explosão de ar (baixo)
+riser-short @ 0:07.62 pico -27.0 dBFS (0.63 s) — S05: o sopro cresce (riser curto 7,62–8,25 s)
+whoosh-fast @ 0:08.20 pico -32.0 dBFS (0.32 s) — transição S05→S06 (começa 3 quadros antes do corte, 0.32 s)
+explosion-short @ 0:08.38 pico -21.0 dBFS (0.70 s) — S06: o jorro sai pela narina (1 quadro depois)
+glass-hit @ 0:09.13 pico -26.5 dBFS (0.40 s) — S06: texto PRA FORA (baixo)
+shimmer-touch @ 0:09.45 pico -27.5 dBFS (0.45 s) — S06: anéis pérola (baixo)
+whoosh-windy @ 0:09.87 pico -31.0 dBFS (0.50 s) — transição S06→S07 (começa 3 quadros antes do corte, 0.5 s)
+glass-hit @ 0:10.03 pico -23.5 dBFS (0.45 s) — S07: o dedo de vidro fecha a narina
+heartbeat-single @ 0:10.33 pico -24.5 dBFS (0.45 s) — S07: o ar bate (abafado) (abafado, passa-baixa 400 Hz)
+glass-hit @ 0:10.65 pico -27.0 dBFS (0.40 s) — S07: texto O AR NÃO SAI (baixo)
+heartbeat-single @ 0:10.98 pico -23.5 dBFS (0.45 s) — S07: o ar bate de novo (abafado) (abafado, passa-baixa 400 Hz)
+whoosh-air @ 0:11.43 pico -30.5 dBFS (0.45 s) — transição S07→S08 (começa 3 quadros antes do corte, 0.45 s)
+riser-short @ 0:11.90 pico -28.0 dBFS (1.30 s) — S08: riser baixo de 11,9 a 13,2 s
+glass-hit @ 0:12.17 pico -27.5 dBFS (0.40 s) — S08: texto FICA PRESO (baixo)
+camera-click @ 0:12.48 pico -31.0 dBFS (0.14 s) — S08: setas coral (1)
+rumble-bass @ 0:12.75 pico -24.0 dBFS (0.55 s) — S08: a parede vibra (baixo)
+camera-click @ 0:13.08 pico -30.0 dBFS (0.14 s) — S08: setas coral (2)
+whoosh-transition @ 0:13.20 pico -32.0 dBFS (0.34 s) — transição S08→S09 (começa 3 quadros antes do corte, 0.34 s)
+heartbeat-single @ 0:13.65 pico -24.5 dBFS (0.45 s) — S09: a cabeça pulsa (abafado) (abafado, passa-baixa 400 Hz)
+glass-hit @ 0:13.98 pico -26.5 dBFS (0.40 s) — S09: texto APERTA POR DENTRO (baixo)
+heartbeat-single @ 0:14.31 pico -27.0 dBFS (0.45 s) — S09: segunda onda (abafado) (abafado, passa-baixa 400 Hz)
+rumble-bass @ 0:14.33 pico -26.0 dBFS (0.60 s) — S09: segunda onda (baixo)
+whoosh-arrow @ 0:14.83 pico -31.0 dBFS (0.40 s) — transição S09→S10 (começa 3 quadros antes do corte, 0.4 s)
+shimmer-touch @ 0:15.30 pico -27.5 dBFS (0.45 s) — S10: o ar entra no tubinho (baixo)
+glass-hit @ 0:15.63 pico -26.5 dBFS (0.40 s) — S10: texto OUVIDO (baixo)
+camera-click @ 0:16.28 pico -30.5 dBFS (0.14 s) — S10: o tímpano aparece e vibra
+whoosh-swoosh @ 0:16.40 pico -31.5 dBFS (0.36 s) — transição S10→S11 (começa 3 quadros antes do corte, 0.36 s)
+shimmer-touch @ 0:16.85 pico -27.5 dBFS (0.45 s) — S11: rótulo TUBINHO (baixo)
+footstep-grass @ 0:17.53 pico -27.0 dBFS (0.30 s) — S11: o Palito pequeno entra (baixo)
+camera-click @ 0:17.85 pico -31.5 dBFS (0.14 s) — S11: o tubo brilha (baixo)
+whoosh-fast @ 0:17.97 pico -32.0 dBFS (0.30 s) — transição S11→S12 (começa 3 quadros antes do corte, 0.3 s)
+camera-click @ 0:18.15 pico -30.0 dBFS (0.14 s) — S12: o carimbo CASO REAL
+riser-short @ 0:18.50 pico -27.5 dBFS (0.80 s) — S12: riser baixo de 18,5 a 19,3 s
+glass-break @ 0:19.33 pico -21.0 dBFS (0.60 s) — S12: a rachadura (1 quadro depois)
+glass-hit @ 0:19.65 pico -26.5 dBFS (0.40 s) — S12: texto TÍMPANO (baixo)
+whoosh-windy @ 0:20.17 pico -31.0 dBFS (0.55 s) — transição S12→S13 (começa 3 quadros antes do corte, 0.55 s)
+shimmer-touch @ 0:20.75 pico -28.0 dBFS (0.45 s) — S13: anel na garganta (baixo)
+glass-hit @ 0:21.48 pico -26.5 dBFS (0.40 s) — S13: texto GARGANTA (baixo)
+heartbeat-single @ 0:21.83 pico -24.0 dBFS (0.45 s) — S13: a mancha coral (abafado) (abafado, passa-baixa 400 Hz)
+camera-click @ 0:22.18 pico -31.0 dBFS (0.14 s) — S13: o cortezinho coral (baixo)
+whoosh-tunnel @ 0:22.70 pico -32.5 dBFS (0.80 s) — transição S13→S14 (começa 3 quadros antes do corte, 0.8 s)
+footstep-grass @ 0:22.88 pico -27.0 dBFS (0.30 s) — S14: as palmas sobem (baixo)
+shimmer-touch @ 0:23.15 pico -27.5 dBFS (0.45 s) — S14: texto CALMA em menta (baixo)
+whoosh-transition @ 0:24.40 pico -31.0 dBFS (0.38 s) — transição S14→S15 (começa 3 quadros antes do corte, 0.38 s)
+glass-hit @ 0:25.03 pico -26.5 dBFS (0.40 s) — S15: texto UM JEITO (baixo)
+camera-click @ 0:25.43 pico -30.5 dBFS (0.14 s) — S15: a carta da esquerda vira
+camera-click @ 0:25.83 pico -29.5 dBFS (0.14 s) — S15: a carta da direita vira
+glass-hit @ 0:26.18 pico -24.5 dBFS (0.50 s) — S15: a tampa de vidro desce
+riser-short @ 0:26.20 pico -28.0 dBFS (0.80 s) — S15: riser baixo de 26,2 a 27,0 s
+footstep-grass @ 0:26.53 pico -27.5 dBFS (0.30 s) — S15: o Palito sobe (baixo)
+camera-click @ 0:26.88 pico -30.0 dBFS (0.14 s) — S15: o cadeado fecha (baixo)
+whoosh-arrow @ 0:26.97 pico -30.5 dBFS (0.40 s) — transição S15→S16 (começa 3 quadros antes do corte, 0.4 s)
+shimmer-whoosh @ 0:27.05 pico -22.0 dBFS (1.10 s) — PAYOFF: tudo volta (shimmer-whoosh claro)
+whoosh-windy @ 0:27.13 pico -24.0 dBFS (0.80 s) — PAYOFF: o sopro de alívio (recorte de 0,8 s do whoosh-windy)
+glass-hit @ 0:27.53 pico -27.0 dBFS (0.40 s) — S16: texto BOA NOTÍCIA (baixo)
+camera-click @ 0:27.88 pico -30.0 dBFS (0.14 s) — S16: o visto menta cai
+shimmer-touch @ 0:28.20 pico -27.5 dBFS (0.45 s) — S16: joinha (baixo)
+whoosh-swoosh @ 0:28.57 pico -31.5 dBFS (0.36 s) — transição S16→S17 (começa 3 quadros antes do corte, 0.36 s)
+glass-hit @ 0:29.08 pico -26.5 dBFS (0.40 s) — S17: texto É RARO (baixo)
+camera-click @ 0:29.43 pico -31.5 dBFS (0.14 s) — S17: vistos menta (1)
+camera-click @ 0:29.54 pico -30.5 dBFS (0.14 s) — S17: vistos menta (2)
+heartbeat-single @ 0:30.18 pico -24.5 dBFS (0.45 s) — S17: o do centro sente o incômodo (abafado) (abafado, passa-baixa 400 Hz)
+shimmer-touch @ 0:30.85 pico -27.5 dBFS (0.45 s) — S17: anéis pérola (baixo)
+whoosh-fast @ 0:31.10 pico -32.0 dBFS (0.33 s) — transição S17→S18 (começa 3 quadros antes do corte, 0.33 s)
+glass-hit @ 0:31.53 pico -26.5 dBFS (0.40 s) — S18: texto PERIGOSO (baixo)
+heartbeat-single @ 0:31.88 pico -24.5 dBFS (0.45 s) — S18: a mão tapa a boca (abafado) (abafado, passa-baixa 400 Hz)
+rumble-bass @ 0:32.20 pico -23.5 dBFS (0.60 s) — S18: pressão (baixo, 32,2–32,8 s)
+camera-click @ 0:32.23 pico -30.5 dBFS (0.14 s) — S18: a pinça aperta (baixo)
+whoosh-windy @ 0:32.70 pico -31.0 dBFS (0.50 s) — transição S18→S19 (começa 3 quadros antes do corte, 0.5 s)
+glass-hit @ 0:32.88 pico -23.5 dBFS (0.45 s) — S19: a mão de vidro fecha narina e boca
+camera-click @ 0:33.23 pico -30.5 dBFS (0.14 s) — S19: X coral (1)
+camera-click @ 0:33.32 pico -31.5 dBFS (0.14 s) — S19: X coral (2)
+glass-hit @ 0:33.58 pico -27.0 dBFS (0.40 s) — S19: texto SEM SAÍDA (baixo)
+rumble-bass @ 0:34.20 pico -23.0 dBFS (0.60 s) — S19: setas por todos os lados (baixo)
+heartbeat-single @ 0:34.58 pico -24.0 dBFS (0.45 s) — S19: anel no tímpano (abafado) (abafado, passa-baixa 400 Hz)
+whoosh-air @ 0:34.70 pico -30.5 dBFS (0.44 s) — transição S19→S20 (começa 3 quadros antes do corte, 0.44 s)
+shimmer-touch @ 0:35.15 pico -27.5 dBFS (0.45 s) — S20: texto DE LEVE (baixo)
+camera-click @ 0:35.88 pico -30.5 dBFS (0.14 s) — S20: vistos menta
+footstep-grass @ 0:36.23 pico -27.0 dBFS (0.30 s) — S20: dá de ombros (baixo)
+whoosh-transition @ 0:36.40 pico -32.0 dBFS (0.35 s) — transição S20→S21 (começa 3 quadros antes do corte, 0.35 s)
+camera-click @ 0:36.93 pico -30.5 dBFS (0.14 s) — S21: o visto menta enorme
+glass-hit @ 0:37.15 pico -27.0 dBFS (0.40 s) — S21: texto QUASE NUNCA MACHUCA (baixo)
+shimmer-touch @ 0:37.50 pico -27.5 dBFS (0.45 s) — S21: o tímpano mini intacto (baixo)
+whoosh-arrow @ 0:38.10 pico -31.0 dBFS (0.40 s) — transição S21→S22 (começa 3 quadros antes do corte, 0.4 s)
+riser-short @ 0:38.60 pico -27.5 dBFS (1.35 s) — S22: riser baixo de 38,6 a 39,95 s
+footstep-grass @ 0:38.63 pico -27.0 dBFS (0.30 s) — S22: dobra o braço (baixo)
+glass-hit @ 0:38.98 pico -27.0 dBFS (0.40 s) — S22: texto DEIXA SAIR (baixo)
+shimmer-touch @ 0:39.30 pico -28.0 dBFS (0.45 s) — S22: setas pérola (baixo)
+whoosh-swoosh @ 0:39.83 pico -31.5 dBFS (0.37 s) — transição S22→S23 (começa 3 quadros antes do corte, 0.37 s)
+sneeze-adult @ 0:39.87 pico -19.8 dBFS (1.13 s) — S23: O ESPIRRO gravado (Mixkit Adult sneeze; o pico cai 1 quadro depois da imagem)
+whoosh-windy @ 0:40.30 pico -29.0 dBFS (0.50 s) — S23: o jorro no cotovelo (recorte de 0,5 s, baixo)
+glass-hit @ 0:40.58 pico -27.0 dBFS (0.40 s) — S23: texto NO COTOVELO (baixo)
+shimmer-touch @ 0:40.95 pico -27.5 dBFS (0.45 s) — S23: anéis pérola (baixo)
+whoosh-fast @ 0:41.43 pico -32.0 dBFS (0.31 s) — transição S23→S24 (começa 3 quadros antes do corte, 0.31 s)
+camera-click @ 0:41.93 pico -31.5 dBFS (0.14 s) — S24: riscos de coceira (baixo)
+heartbeat-single @ 0:42.58 pico -25.0 dBFS (0.45 s) — S24: batida abafada (abafado, passa-baixa 400 Hz)

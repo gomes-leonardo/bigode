@@ -1,0 +1,14 @@
+Níveis do Short 'segurar espirro' (medidos no código: ffmpeg ebur128 nos wavs entregues; 48 kHz estéreo, 2 076 800 amostras = 1298 quadros)
+
+stem (música + SFX, sem voz): -34.4 LUFS integrado · true peak -18.2 dBTP (limite −3 dBTP) · limitador do stem inativo: o pico do stem (-18.2 dBFS) não chega no limiar de −3,5 dBFS
+música sozinha (espirro-musica.wav): -38.0 LUFS integrado (faixa −40…−36) · pico de amostra -31.0 dBFS · true peak -30.8 dBTP (limite −30)
+SFX sozinhos (espirro-sfx.wav): -36.3 LUFS integrado · true peak -18.6 dBTP · pico mais alto: o espirro gravado e o sopro do payoff (alvo ≤ −18)
+stem = música + SFX amostra a amostra: SIM (int16, mesmo ganho nos três)
+
+RAZÃO VOZ/MÚSICA estimada nas 144 janelas de 250 ms com fala (≥ 50% da janela com palavra no voice.json), com a régua da voz de -14.4 dBFS RMS:
+  música: mediana 25.9 dB abaixo da voz (exigido ≥ 22) · pior décimo 24.5 dB (exigido ≥ 18) · mínimo 23.9 dB
+  SFX: mediana 27.4 dB abaixo da voz (exigido ≥ 14) · pior décimo 19.5 dB
+  música RMS nas janelas com fala: mediana -40.3 dBFS · máximo -38.3 dBFS
+  (a régua da voz é a mediana informada no pedido; a razão janela a janela real depende do wav da voz, que fica na box)
+
+picos dos SFX somados (amostra): payoff 27.05–28.25 s -19.5 dBFS · espirro 39,8–41,2 s -18.6 dBFS · resto do vídeo -20.1 dBFS

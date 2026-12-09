@@ -1,0 +1,192 @@
+Eventos por janela de 10 s do Short 'segurar espirro', na timeline do código (cortes + batidas dentro do plano; src/video/espirro/tempo.ts)
+total: 151 eventos = 23 cortes + 128 batidas em 43.267 s
+mínimo por janela: 32 · máximo: 38 (exigido pela QA: ≥ 13) · maior intervalo sem evento: 0.47 s (de 28.20 a 28.67 s; limite da QA: 1,6 s)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           34        6       28
+ 1,0–11,0 s           36        6       30
+ 2,0–12,0 s           37        6       31
+ 3,0–13,0 s           37        6       31
+ 4,0–14,0 s           37        6       31
+ 5,0–15,0 s           38        7       31
+ 6,0–16,0 s           37        6       31
+ 7,0–17,0 s           37        6       31
+ 8,0–18,0 s           37        6       31
+ 9,0–19,0 s           38        6       32
+10,0–20,0 s           37        5       32
+11,0–21,0 s           36        6       30
+12,0–22,0 s           35        5       30
+13,0–23,0 s           36        6       30
+14,0–24,0 s           34        5       29
+15,0–25,0 s           34        5       29
+16,0–26,0 s           33        5       28
+17,0–27,0 s           32        4       28
+18,0–28,0 s           33        5       28
+19,0–29,0 s           32        5       27
+20,0–30,0 s           32        5       27
+21,0–31,0 s           32        4       28
+22,0–32,0 s           34        5       29
+23,0–33,0 s           34        5       29
+24,0–34,0 s           34        5       29
+25,0–35,0 s           35        5       30
+26,0–36,0 s           35        5       30
+27,0–37,0 s           36        6       30
+28,0–38,0 s           35        5       30
+29,0–39,0 s           36        5       31
+30,0–40,0 s           37        6       31
+31,0–41,0 s           37        6       31
+32,0–42,0 s           36        6       30
+33,0–43,0 s           35        5       30
+
+LISTA DE EVENTOS
+  0.400 s  q  12  batida  s01.suor — duas gotas de suor azul-céu escorrem da testa
+  0.800 s  q  24  batida  s01.incha — as bochechas incham mais e os olhos arregalam
+  1.250 s  q  38  batida  s01.riscos — 3 riscos de coceira coral estalam acima da pinça
+  1.700 s  q  51  corte   S01→S02
+  1.780 s  q  53  batida  s02.aperta — a pinça aperta o nariz: anel pérola de pressão
+  2.150 s  q  64  batida  s02.riscos — 3 riscos de coceira coral pulam acima da cabeça
+  2.500 s  q  75  batida  s02.texto — texto SEGURA
+  2.850 s  q  86  batida  s02.gota — a bochecha incha e uma gota cai na mesa
+  3.100 s  q  93  batida  s02.olha — ele olha de lado; o colega vira a página
+  3.333 s  q 100  corte   S02→S03
+  3.380 s  q 101  batida  s03.forca — piscada e sorriso forçado tremendo
+  3.630 s  q 109  batida  s03.texto — texto NINGUÉM PERCEBE
+  3.950 s  q 118  batida  s03.joinha — joinha tremendo e uma gota escorre
+  4.300 s  q 129  batida  s03.anel — o anel pérola pulsa duas vezes na pinça
+  4.620 s  q 139  batida  s03.duvida — a sobrancelha esquerda sobe: dúvida
+  5.000 s  q 150  corte   S03→S04
+  5.050 s  q 152  batida  s04.interr — a interrogação gigante cai (mola)
+  5.370 s  q 161  batida  s04.texto — texto FAZ MAL?
+  5.680 s  q 170  batida  s04.orbita — uma interrogação pequena orbita a cabeça
+  5.930 s  q 178  batida  s04.coca — ele coça o lugar do nariz e franze
+  6.250 s  q 188  batida  s04.hesita — risco coral estala e a mão hesita
+  6.600 s  q 198  corte   S04→S05
+  6.650 s  q 199  batida  s05.gira — a cabeça de vidro gira até o perfil e a cavidade acende
+  6.980 s  q 209  batida  s05.po — o pó ocre entra pela narina e assenta
+  7.300 s  q 219  batida  s05.texto — texto EXPLOSÃO DE AR
+  7.620 s  q 229  batida  s05.sopro — o sopro pérola vira nuvem na cavidade
+  7.950 s  q 238  batida  s05.pulsa — a cavidade pulsa coral pálido 3 vezes
+  8.300 s  q 249  corte   S05→S06
+  8.350 s  q 250  batida  s06.jorro — a rajada pérola sai pela narina empurrando o pó
+  8.800 s  q 264  batida  s06.voam — as partículas ocre voam e giram
+  9.100 s  q 273  batida  s06.texto — texto PRA FORA
+  9.450 s  q 284  batida  s06.aneis — anéis pérola saem da narina
+  9.750 s  q 292  batida  s06.somem — o pó vira pontinhos que somem
+  9.967 s  q 299  corte   S06→S07
+ 10.000 s  q 300  batida  s07.dedo — o dedo de vidro cai e fecha a narina (mola)
+ 10.300 s  q 309  batida  s07.corre — o ar pérola corre e bate no dedo
+ 10.620 s  q 319  batida  s07.texto — texto O AR NÃO SAI
+ 10.950 s  q 329  batida  s07.volta — o ar volta e bate: anel coral
+ 11.280 s  q 338  batida  s07.terceira — terceira batida: o dedo treme
+ 11.533 s  q 346  corte   S07→S08
+ 11.580 s  q 347  batida  s08.entra — a câmera entra na cavidade: a bolha colada na parede
+ 11.900 s  q 357  batida  s08.incha — a bolha incha
+ 12.140 s  q 364  batida  s08.texto — texto FICA PRESO
+ 12.450 s  q 374  batida  s08.setas — setas coral surgem nas paredes
+ 12.750 s  q 382  batida  s08.vibra — a bolha incha mais e a parede vibra
+ 13.050 s  q 391  batida  s08.setas2 — mais duas setas coral estalam
+ 13.300 s  q 399  corte   S08→S09
+ 13.350 s  q 400  batida  s09.cabeca — a cabeça inteira com setas coral por dentro
+ 13.620 s  q 409  batida  s09.pulsa — a cabeça incha 2% e pulsa
+ 13.950 s  q 419  batida  s09.texto — texto APERTA POR DENTRO
+ 14.280 s  q 428  batida  s09.onda — segunda onda de setas coral
+ 14.620 s  q 439  batida  s09.seta — seta grande coral aponta para o ouvido
+ 14.933 s  q 448  corte   S09→S10
+ 15.000 s  q 450  batida  s10.dolly — câmera desliza: a cavidade sai, o ouvido entra
+ 15.300 s  q 459  batida  s10.tubo — o ar pérola entra no tubinho
+ 15.600 s  q 468  batida  s10.texto — texto OUVIDO
+ 15.950 s  q 479  batida  s10.viaja — o fluxo viaja até a câmara do ouvido
+ 16.250 s  q 488  batida  s10.timpano — o tímpano aparece e vibra
+ 16.500 s  q 495  corte   S10→S11
+ 16.550 s  q 496  batida  s11.anel — plano aberto: o anel pérola contorna o tubinho
+ 16.850 s  q 506  batida  s11.texto — texto TUBINHO com linha apontando
+ 17.180 s  q 515  batida  s11.pontos — pontos pérola correm pelo tubo
+ 17.500 s  q 525  batida  s11.palito — o Palito pequeno entra apontando e pisca
+ 17.820 s  q 535  batida  s11.brilha — o tubo brilha e os pontos aceleram
+ 18.067 s  q 542  corte   S11→S12
+ 18.120 s  q 544  batida  s12.selo — selo CASO REAL cai no canto
+ 18.500 s  q 555  batida  s12.setas — close do tímpano com setas coral empurrando
+ 18.950 s  q 568  batida  s12.estufa — o disco estufa
+ 19.300 s  q 579  batida  s12.racha — a rachadura coral se abre
+ 19.620 s  q 589  batida  s12.texto — texto TÍMPANO
+ 19.950 s  q 598  batida  s12.pop — pop: anéis coral e fragmentos de vidro
+ 20.267 s  q 608  corte   S12→S13
+ 20.300 s  q 609  batida  s13.palito — o Palito pequeno entra ao lado da cabeça
+ 20.750 s  q 622  batida  s13.anel — um anel pérola circula a garganta
+ 21.100 s  q 633  batida  s13.desce — câmera desce pelo tubo da garganta
+ 21.450 s  q 644  batida  s13.texto — texto GARGANTA
+ 21.800 s  q 654  batida  s13.mancha — uma mancha coral aparece na parede
+ 22.150 s  q 664  batida  s13.corte — a mancha vira um cortezinho coral com brilho
+ 22.500 s  q 675  batida  s13.pescoco — o Palito leva a mão ao pescoço e faz careta
+ 22.800 s  q 684  corte   S13→S14
+ 22.850 s  q 686  batida  s14.palmas — as duas palmas sobem: calma
+ 23.150 s  q 694  batida  s14.texto — texto CALMA
+ 23.500 s  q 705  batida  s14.halo — o halo muda de coral para manteiga
+ 23.850 s  q 715  batida  s14.pisca — a sobrancelha sobe e ele pisca devagar
+ 24.150 s  q 725  batida  s14.dedo — um dedo sobe: um detalhe
+ 24.500 s  q 735  corte   S14→S15
+ 24.550 s  q 736  batida  s15.cartas — duas cartas de vidro entram deslizando
+ 25.000 s  q 750  batida  s15.texto — texto UM JEITO
+ 25.400 s  q 762  batida  s15.vira1 — a carta da esquerda vira: mão em pinça
+ 25.800 s  q 774  batida  s15.vira2 — a carta da direita vira: sem mão
+ 26.150 s  q 784  batida  s15.tampa — as cartas viram de volta e a tampa desce
+ 26.500 s  q 795  batida  s15.shh — o Palito sobe com o dedo nos lábios
+ 26.850 s  q 805  batida  s15.cadeado — o cadeado coral fecha a tampa
+ 27.067 s  q 812  corte   S15→S16
+ 27.100 s  q 813  batida  s16.volta — TUDO VOLTA: a luz sobe, braços abertos, anéis pérola
+ 27.500 s  q 825  batida  s16.texto — texto BOA NOTÍCIA
+ 27.850 s  q 836  batida  s16.visto — o visto menta gigante cai atrás
+ 28.200 s  q 846  batida  s16.joinha — joinha e olhos em arco
+ 28.667 s  q 860  corte   S16→S17
+ 28.700 s  q 861  batida  s17.grade — a grade de 9 Palitos de pinça no nariz
+ 29.050 s  q 872  batida  s17.texto — texto É RARO
+ 29.400 s  q 882  batida  s17.vistos — 8 viram carinhas tranquilas com visto menta
+ 29.800 s  q 894  batida  s17.push — câmera em push-in no do centro
+ 30.150 s  q 905  batida  s17.careta — o do centro faz careta e leva a mão ao ouvido
+ 30.500 s  q 915  batida  s17.onda — uma onda coral vira dois riscos acima da orelha
+ 30.850 s  q 926  batida  s17.aneis — os outros soltam o ar: anéis pérola
+ 31.050 s  q 932  batida  s17.alivio — o do centro respira aliviado
+ 31.200 s  q 936  corte   S17→S18
+ 31.250 s  q 938  batida  s18.halo — o halo volta a coral pálido
+ 31.500 s  q 945  batida  s18.texto — texto PERIGOSO
+ 31.850 s  q 955  batida  s18.boca — a mão esquerda tapa a boca
+ 32.200 s  q 966  batida  s18.pinca — a outra mão pinça o nariz: bochechas incham
+ 32.550 s  q 976  batida  s18.tufo — o tufo vibra e uma gota de suor cai
+ 32.800 s  q 984  corte   S18→S19
+ 32.850 s  q 986  batida  s19.mao — a mão de vidro fecha narina e boca
+ 33.200 s  q 996  batida  s19.bate — o ar bate nas duas saídas: dois X coral
+ 33.550 s  q1006  batida  s19.texto — texto SEM SAÍDA
+ 33.900 s  q1017  batida  s19.volta — o ar volta pelo tubinho para o ouvido
+ 34.200 s  q1026  batida  s19.setas — setas coral por todos os lados; a cabeça treme
+ 34.550 s  q1036  batida  s19.anel — anel coral no tímpano
+ 34.800 s  q1044  corte   S19→S20
+ 34.850 s  q1045  batida  s20.luz — a luz volta à manteiga; o dedo encosta no nariz
+ 35.150 s  q1054  batida  s20.texto — texto DE LEVE
+ 35.500 s  q1065  batida  s20.calendario — o calendário entra com 3 dias riscados em menta
+ 35.850 s  q1076  batida  s20.vistos — dois vistos menta estalam
+ 36.200 s  q1086  batida  s20.ombros — ele dá de ombros
+ 36.500 s  q1095  corte   S20→S21
+ 36.550 s  q1097  batida  s21.close — close: olhos com brilho, sorriso largo
+ 36.900 s  q1107  batida  s21.visto — visto menta enorme atrás da cabeça
+ 37.120 s  q1114  batida  s21.texto — texto QUASE NUNCA MACHUCA
+ 37.500 s  q1125  batida  s21.timpano — o tímpano mini intacto com visto menta
+ 37.850 s  q1136  batida  s21.ok — ele pisca e faz sinal de ok
+ 38.200 s  q1146  corte   S21→S22
+ 38.250 s  q1148  batida  s22.inspira — de perfil, ele inspira: o peito sobe
+ 38.600 s  q1158  batida  s22.braco — ele dobra o braço e leva o cotovelo à frente do rosto
+ 38.950 s  q1168  batida  s22.texto — texto DEIXA SAIR
+ 39.300 s  q1179  batida  s22.setas — setas pérola curvas mostram o caminho livre
+ 39.600 s  q1188  batida  s22.inclina — ele inclina a cabeça para trás: vai espirrar
+ 39.933 s  q1198  corte   S22→S23
+ 39.980 s  q1199  batida  s23.close — close: o rosto entra no cotovelo
+ 40.270 s  q1208  batida  s23.espirro — O ESPIRRO: rajada pérola no cotovelo; a cabeça recua
+ 40.550 s  q1216  batida  s23.texto — texto NO COTOVELO
+ 40.950 s  q1228  batida  s23.aneis — a nuvem vira anéis; olhos em arco
+ 41.250 s  q1238  batida  s23.ombros — os ombros caem e o tufo balança
+ 41.533 s  q1246  corte   S23→S24
+ 41.600 s  q1248  batida  s24.franze — o nariz coça: ele franze o rosto
+ 41.900 s  q1257  batida  s24.riscos — 3 riscos de coceira coral estalam
+ 42.250 s  q1268  batida  s24.pinca — a pinça sobe devagar até o nariz
+ 42.550 s  q1276  batida  s24.incha — as bochechas incham e os olhos arregalam
+ 42.800 s  q1284  batida  s24.gancho — o texto-gancho entra
+ 43.050 s  q1292  batida  s24.converge — a pose converge na do frame 0

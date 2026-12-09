@@ -1,0 +1,14 @@
+Níveis do Short 'banho quente' (medidos no código: ffmpeg ebur128 nos wavs entregues; 48 kHz estéreo, 2088000 amostras = 2610 quadros a 60 fps = 43.500 s)
+
+stem (música + SFX, sem voz): -34.3 LUFS integrado (alvo ≈ −32, sem normalizar) · true peak -17.9 dBTP (limite −3) · limitador do stem no fim da cadeia, inativo: o pico do stem (-18.0 dBFS) não chega no limiar de −3,5 dBFS
+música sozinha (banho-quente-musica.wav): -38.0 LUFS integrado (faixa −40…−36) · pico de amostra -31.0 dBFS (limite −30) · true peak -30.8 dBTP
+SFX sozinhos (banho-quente-sfx.wav): -36.0 LUFS integrado · true peak -18.8 dBTP
+stem = música + SFX amostra a amostra: SIM (int16, mesmo ganho nos três)
+
+RAZÃO VOZ/MÚSICA estimada nas 134 janelas de 250 ms com fala (≥ 50% da janela com palavra no voice.json), régua da voz -14.6 dBFS RMS (mediana informada):
+  música: mediana 26.3 dB abaixo da voz (exigido ≥ 22) · pior décimo 24.4 dB (exigido ≥ 18) · mínimo 22.3 dB
+  SFX: mediana 29.4 dB abaixo da voz (exigido ≥ 14) · pior décimo 19.9 dB
+  música RMS nas janelas com fala: mediana -40.9 dBFS · máximo -36.9 dBFS
+
+picos dos SFX somados (amostra): payoff 27.38–28.58 s -18.9 dBFS (limite −18) · resto do vídeo -21.2 dBFS · maior pico de recorte whoosh/clique/água fora do payoff -28.2 dBFS (limite −28)
+água gravada: 18 recortes, soma 7.93 s (limite 9 s), nenhum sobreposto

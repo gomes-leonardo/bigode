@@ -128,6 +128,9 @@ export type PalitoProps = {
   /** deformação leve do contorno da cabeça (bochecha puxada): ângulo (graus, 0 = para baixo, + = sentido horário... ver código), deslocamento [dx, dy] em D */ puxa?: { ang: number; d: [number, number]; larg?: number };
   /** forma das mãos (pinça no nariz, palma aberta, joinha, dedo apontando); sem isso, a bolinha/punho de sempre */ forma?: { E?: FormaMao; D?: FormaMao };
   /** de COSTAS: a cabeça sem rosto (só contorno e tufo) */ costas?: boolean;
+  /** espessuras fixas em px (sem isso, proporcionais a D): traço do corpo, diâmetro da bolinha da mão e do punho */ tracoPx?: number; maoPx?: number; punhoPx?: number;
+  /** PELE VERMELHA 0–1: manchas macias coral-pálido sobre o creme da cabeça (e o traço do corpo puxa para coral) */ pele?: number;
+  /** TUFO MOLHADO 0–1: os 3 fios caem e grudam na testa */ tufoMolhado?: number;
 };
 /** o Palito como <g> (para usar dentro de um <svg> de cena) */
 /** dois segmentos (l1, l2) do ponto o até o alvo a: ângulos absolutos [ombro, cotovelo] no sistema da POSE */
@@ -136,7 +139,7 @@ export const alcance = (o: [number, number], a: [number, number], l1: number = P
   const base = Math.atan2(dx, dy) / RAD, al = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))) / RAD, g1 = base + lado * al;
   const j = [o[0] + l1 * Math.sin(g1 * RAD), o[1] + l1 * Math.cos(g1 * RAD)]; return [g1, Math.atan2(o[0] + dx - j[0], o[1] + dy - j[1]) / RAD];
 };
-export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false }) => {
+export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0 }) => {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const e = expr, C = PALITO;
   const resp = respira ? 0.02 * Math.sin((2 * Math.PI * t) / 1.6) : 0;
@@ -150,12 +153,13 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
   const membro = (o: [number, number], a: [number, number], l1: number, l2: number) => { const d1 = dir(a[0]), d2 = dir(a[1]), j: [number, number] = [o[0] + l1 * d1[0], o[1] + l1 * d1[1]], f: [number, number] = [j[0] + l2 * d2[0], j[1] + l2 * d2[1]]; return { j, f }; };
   const bE = membro(OM, pose.bE, lE1, lE2), bD = membro(OM, pose.bD, lD1, lD2), pE = membro([0, 0], pose.pE, PROP.p1, PROP.p2), pD = membro([0, 0], pose.pD, PROP.p1, PROP.p2);
   const o = ancora === "cabeca" ? CB : [0, 0];
-  const sw = PROP.traco, ow = Math.max(0.011, 6 / D), el = Math.max(0.0052, 3 / D);
+  const sw = tracoPx ? tracoPx / D : PROP.traco, rM = maoPx ? maoPx / 2 / D : PROP.mao, rP = punhoPx ? punhoPx / 2 / D : PROP.mao * 2.1, ow = Math.max(0.011, 6 / D), el = Math.max(0.0052, 3 / D);
   const ph = (((t + semente * 1.37) % 3.1) + 3.1) % 3.1, auto = piscaAuto && ph < 0.22 ? Math.sin((Math.PI * ph) / 0.22) ** 2 : 0, pk = Math.max(pisca, auto);
-  const braco = (b: { j: [number, number]; f: [number, number] }, q: "E" | "D", mostra: boolean) => mostra ? <g key={q}>{linha(OM, b.j, b.f)}{forma?.[q] ? <MaoForma f={b.f} j={b.j} forma={forma[q]!} cor={C.traco} t={t} /> : punho.includes(q) ? <PunhoPalito x={b.f[0]} y={b.f[1]} r={PROP.mao * 2.1} ang={Math.atan2(b.f[0] - b.j[0], b.f[1] - b.j[1])} /> : <circle cx={b.f[0]} cy={b.f[1]} r={PROP.mao} fill={C.traco} />}</g> : null;
+  const braco = (b: { j: [number, number]; f: [number, number] }, q: "E" | "D", mostra: boolean) => mostra ? <g key={q}>{linha(OM, b.j, b.f)}{forma?.[q] ? <MaoForma f={b.f} j={b.j} forma={forma[q]!} cor={C.traco} t={t} /> : punho.includes(q) ? <PunhoPalito x={b.f[0]} y={b.f[1]} r={rP} ang={Math.atan2(b.f[0] - b.j[0], b.f[1] - b.j[1])} /> : <circle cx={b.f[0]} cy={b.f[1]} r={rM} fill={C.traco} />}</g> : null;
   const linha = (a: [number, number], b: [number, number], c: [number, number]) => <polyline points={`${a[0]},${a[1]} ${b[0]},${b[1]} ${c[0]},${c[1]}`} fill="none" stroke={C.traco} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />;
   // tufo: 3 fios curvos; arrepiado = mais altos, abertos e retos
-  const fio = (i: number) => { const k = e.tuf, bx = i * 0.05, tx = i * (0.12 + 0.1 * k) + 0.04 * (1 - k), ty = -0.5 - (0.15 + 0.11 * k) - (i === 0 ? 0.035 : 0), cx = bx + (i === 0 ? 0.07 : i * 0.02) * (1 - 0.7 * k) + 0.05 * (1 - k), cy = (-0.5 + ty) / 2 - 0.02;
+  const fio = (i: number) => { const k = e.tuf, bx = i * 0.05, w = c01(tufoMolhado), tx0 = i * (0.12 + 0.1 * k) + 0.04 * (1 - k), ty0 = -0.5 - (0.15 + 0.11 * k) - (i === 0 ? 0.035 : 0), cx0 = bx + (i === 0 ? 0.07 : i * 0.02) * (1 - 0.7 * k) + 0.05 * (1 - k), cy0 = (-0.5 + ty0) / 2 - 0.02;
+    const tx = tx0 + (0.13 + i * 0.075 - tx0) * w, ty = ty0 + (-0.355 + i * 0.022 - ty0) * w, cx = cx0 + (bx + 0.1 - cx0) * w, cy = cy0 + (-0.545 - cy0) * w;
     return <path key={i} d={`M ${bx} -0.47 Q ${cx} ${cy} ${tx} ${ty}`} fill="none" stroke={C.traco} strokeWidth={sw * 0.82} strokeLinecap="round" />; };
   const fx = 0.17 * e.perf, ap = 1 - 0.42 * Math.abs(e.perf), exOf = (s: number) => s * 0.155 * ap + fx, ryOf = (s: number) => 0.118 * e.abre * (1 - 0.3 * c01(-s * e.perf)), rxOf = (s: number) => 0.11 * (1 - 0.38 * c01(-s * e.perf));
   const olho = (s: -1 | 1) => { const ex = exOf(s), ey = -0.03, rx = rxOf(s), ry = ryOf(s), pal = Math.max(s < 0 ? e.palE : e.palD, pk), ox = s < 0 ? e.oxE : e.oxD, oy = s < 0 ? e.oyE : e.oyD, pr = 0.064 * e.pup, px = ex + ox * 0.045, py = ey + oy * 0.05, yl = ey - ry + pal * 2 * ry;
@@ -187,16 +191,18 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
         <clipPath id={`${id}oe`}><ellipse cx={exOf(-1)} cy={-0.03} rx={rxOf(-1)} ry={ryOf(-1)} /></clipPath>
         <clipPath id={`${id}od`}><ellipse cx={exOf(1)} cy={-0.03} rx={rxOf(1)} ry={ryOf(1)} /></clipPath>
         <clipPath id={`${id}c`}><circle cx={0} cy={0} r={0.5 - ow / 2} /></clipPath>
+        {pele > 0.01 ? <radialGradient id={`${id}pl`}><stop offset="0" stopColor="#FFA492" stopOpacity={0.85} /><stop offset="0.55" stopColor="#FFC2B4" stopOpacity={0.6} /><stop offset="1" stopColor="#FFC2B4" stopOpacity={0} /></radialGradient> : null}
       </defs>
       {corpo ? (<>
         {linha([0, 0], pE.j, pE.f)}{linha([0, 0], pD.j, pD.f)}
         <line x1={0} y1={0} x2={N[0]} y2={N[1]} stroke={C.traco} strokeWidth={sw} strokeLinecap="round" />
-        {[pE.f, pD.f].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={PROP.mao} fill={C.traco} />)}
+        {[pE.f, pD.f].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={rM} fill={C.traco} />)}
         {braco(bE, "E", !alvoE)}{braco(bD, "D", !alvoD)}
       </>) : null}
       <g transform={`translate(${CB[0]} ${CB[1]}) rotate(${pose.tr + pose.cab})`}>
         <g transform={`rotate(${e.tufG} 0 -0.47)`}>{[-1, 0, 1].map(fio)}</g>
         {e.inch > 0.002 ? <path d={contornoGeral(e.inch, puxa)} fill={C.creme} stroke={C.traco} strokeWidth={ow} strokeLinejoin="round" /> : puxa ? <path d={contornoPuxado(puxa)} fill={C.creme} stroke={C.traco} strokeWidth={ow} strokeLinejoin="round" /> : <circle cx={0} cy={0} r={0.5} fill={C.creme} stroke={C.traco} strokeWidth={ow} />}
+        {pele > 0.01 ? <g clipPath={`url(#${id}c)`} opacity={c01(pele)}>{[[-0.25, 0.12, 0.2], [0.26, 0.13, 0.19], [0.02, -0.3, 0.24], [-0.1, 0.36, 0.16], [0.17, 0.33, 0.14], [-0.33, -0.16, 0.13], [0.34, -0.2, 0.12]].map(([px, py, pr], i) => <circle key={i} cx={px} cy={py} r={pr} fill={`url(#${id}pl)`} />)}</g> : null}
         {e.nev > 0.02 ? <g clipPath={`url(#${id}c)`}><path d={`M -0.6 -0.6 H 0.6 V ${yN} Q 0.45 ${yN + 0.05 + 0.012 * Math.sin(t * 1.7)} 0.3 ${yN} T 0 ${yN} T -0.3 ${yN} T -0.6 ${yN} Z`} fill={C.nevoa} opacity={0.62} /><path d={`M -0.6 -0.6 H 0.6 V ${yN - 0.2} Q 0.4 ${yN - 0.13 + 0.012 * Math.cos(t * 1.3)} 0.2 ${yN - 0.2} T -0.2 ${yN - 0.2} T -0.6 ${yN - 0.2} Z`} fill={C.nevoa} opacity={0.4} /></g> : null}
         {costas ? null : (<>
         {olho(-1)}{olho(1)}

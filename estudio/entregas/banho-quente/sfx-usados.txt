@@ -1,0 +1,147 @@
+Sons usados no stem do Short 'banho quente' — só arquivos gravados (estudio/sfx + 2 faixas CC0); nada sintetizado; SEM cama de ambiência; shower-indoor não usado
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 43.500 s · -34.3 LUFS integrado · true peak -17.9 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -36.0 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:01.70 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz · ganho +0 dB · nível medido -39.8 dBFS RMS
+música @ 0:01.70–0:05.00 — faixa B (musicbox2_cute_tune) · 1,00× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -41.0 dBFS RMS
+música @ 0:05.00–0:10.08 — faixa A (musicbox1_spooky_waltz) · 0,94× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.3 dBFS RMS
+música @ 0:10.08–0:13.45 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa varrendo 6000 → 4500 Hz (até o fim de S07) · ganho +0 dB · nível medido -41.4 dBFS RMS
+música @ 0:13.45–0:16.10 — faixa A (musicbox1_spooky_waltz) · 1,05× (rampa 0,3 s) · passa-baixa varrendo 6000 → 4500 Hz · ganho +0 dB · nível medido -39.6 dBFS RMS
+música @ 0:16.10–0:18.70 — faixa A (musicbox1_spooky_waltz) · 1,10× (rampa 0,3 s) · passa-baixa chega a 4500 Hz no fim de S07 · ganho +0 dB · nível medido -40.4 dBFS RMS
+música @ 0:18.70–0:24.37 — faixa A (musicbox1_spooky_waltz) · 1,10× · passa-baixa 2500 Hz, cruzamento 0,15 s · ganho -2 dB · nível medido -42.1 dBFS RMS
+música @ 0:24.37–0:27.38 — faixa A (musicbox1_spooky_waltz) · 1,10× · re-gancho: passa-baixa 1200 Hz, cai à metade · ganho -6 dB · nível medido -48.0 dBFS RMS
+música @ 0:27.38–0:32.10 — faixa B (musicbox2_cute_tune) · 1,00× · sem filtro: payoff com shimmer-whoosh + whoosh-windy · ganho +2 dB · nível medido -40.3 dBFS RMS
+música @ 0:32.10–0:35.38 — faixa A (musicbox1_spooky_waltz) · 1,00 → 1,08× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -40.3 dBFS RMS
+música @ 0:35.38–0:41.80 — faixa B (musicbox2_cute_tune) · 1,00× · sem filtro, cruzamento 0,2 s · ganho +0 dB · nível medido -40.8 dBFS RMS
+música @ 0:41.80–0:43.50 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop) · ganho +0 dB · nível medido -42.5 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:01.80, 0:10.57, 0:27.38
+
+RECORTES DE ÁGUA (18; 0,3–0,9 s cada, fades de 0,05 s, nunca dois ao mesmo tempo)
+  shower-water @ 0:00.00 — 0.90 s
+  shower-short @ 0:01.80 — 0.34 s
+  shower-water @ 0:02.17 — 0.70 s
+  water-splash @ 0:05.07 — 0.38 s
+  water-bubble @ 0:08.79 — 0.30 s
+  bathroom-drip @ 0:09.62 — 0.40 s
+  water-splash @ 0:10.17 — 0.36 s
+  shower-water @ 0:10.57 — 0.60 s
+  liquid-bubble @ 0:11.47 — 0.40 s
+  water-bubble @ 0:13.92 — 0.30 s
+  water-bubble @ 0:14.77 — 0.30 s
+  shower-water @ 0:21.32 — 0.60 s
+  water-drop-cave @ 0:31.92 — 0.45 s
+  water-bubble @ 0:34.62 — 0.30 s
+  shower-short @ 0:36.72 — 0.50 s
+  filling-sink @ 0:39.57 — 0.50 s
+  water-bubble @ 0:40.27 — 0.30 s
+  water-bubble @ 0:41.87 — 0.30 s
+  SOMA: 7.93 s (limite 9 s)
+
+EFEITOS (106 entradas; pico = pico do recorte em dBFS)
+shower-water @ 0:00.00 pico -28.2 dBFS (0.90 s) — S01: o jorro (recorte de 0,9 s, baixo, começa no quadro 0)
+shimmer-touch @ 0:00.40 pico -25.5 dBFS (0.45 s) — S01: a gota (baixo)
+camera-click @ 0:01.27 pico -29.5 dBFS (0.14 s) — S01: riscos de coceira (baixo)
+whoosh-air @ 0:01.60 pico -29.0 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shower-short @ 0:01.80 pico -28.2 dBFS (0.34 s) — S02: o registro abre a água (começo do shower-short)
+camera-click @ 0:01.87 pico -30.0 dBFS (0.14 s) — S02: o mostrador gira (baixo)
+shower-water @ 0:02.17 pico -28.2 dBFS (0.70 s) — S02: o jato engrossa (recorte de 0,7 s)
+glass-hit @ 0:02.57 pico -23.5 dBFS (0.40 s) — S02: texto QUASE PELANDO (baixo)
+whoosh-swoosh @ 0:03.00 pico -30.5 dBFS (0.40 s) — S02: início de T1 (baixo)
+shimmer-touch @ 0:03.60 pico -25.5 dBFS (0.45 s) — S02: o Palito longe (baixo)
+shimmer-touch @ 0:04.05 pico -26.0 dBFS (0.45 s) — S02: texto PARECE ÓTIMO (baixo)
+whoosh-transition @ 0:04.90 pico -30.0 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+water-splash @ 0:05.07 pico -28.2 dBFS (0.38 s) — S03: as primeiras gotas batem (recorte)
+shimmer-touch @ 0:05.45 pico -25.5 dBFS (0.45 s) — S03: a pele esquenta (baixo)
+glass-hit @ 0:05.82 pico -24.0 dBFS (0.40 s) — S03: texto ESTRAGA SUA PELE? (baixo)
+camera-click @ 0:06.30 pico -28.5 dBFS (0.14 s) — S03: a interrogação pousa (baixo)
+whoosh-air @ 0:06.40 pico -30.0 dBFS (0.30 s) — S03: o mergulho na gota (curto, baixo)
+whoosh-arrow @ 0:06.63 pico -28.5 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+whoosh-transition @ 0:06.74 pico -31.0 dBFS (0.30 s) — S04: match cut (baixo)
+shimmer-touch @ 0:07.20 pico -25.0 dBFS (0.45 s) — S04: o brilho corre (baixo)
+glass-hit @ 0:07.67 pico -24.0 dBFS (0.40 s) — S04: texto CAPINHA DE ÓLEO (baixo)
+camera-click @ 0:08.67 pico -28.5 dBFS (0.14 s) — S04: o cadeado menta (baixo)
+water-bubble @ 0:08.79 pico -29.0 dBFS (0.30 s) — S04: as esferinhas (baixo)
+glass-hit @ 0:09.17 pico -25.0 dBFS (0.40 s) — S04: texto SEGURA A ÁGUA (baixo)
+bathroom-drip @ 0:09.62 pico -28.2 dBFS (0.40 s) — S04: a gota quente cai (1 pingo)
+whoosh-swoosh @ 0:09.98 pico -29.5 dBFS (0.40 s) — corte S04→S05 (começa 6 quadros antes, 0.4 s)
+water-splash @ 0:10.17 pico -28.2 dBFS (0.36 s) — S05: a chuva quente bate (recorte)
+shower-water @ 0:10.57 pico -28.5 dBFS (0.60 s) — S05: buracos no óleo (recorte de 0,6 s)
+glass-hit @ 0:11.02 pico -24.0 dBFS (0.40 s) — S05: texto ÁGUA MUITO QUENTE (baixo)
+liquid-bubble @ 0:11.47 pico -29.0 dBFS (0.40 s) — S05: bolinhas de óleo (baixo)
+riser-short @ 0:11.90 pico -25.5 dBFS (1.40 s) — S05: riser baixo de 11,9 a 13,3 s
+glass-hit @ 0:12.82 pico -24.5 dBFS (0.40 s) — S05: texto TIRA O ÓLEO (baixo)
+camera-click @ 0:13.22 pico -28.5 dBFS (0.14 s) — S05: o anel coral (baixo)
+whoosh-fast @ 0:13.35 pico -30.0 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+water-bubble @ 0:13.92 pico -29.0 dBFS (0.30 s) — S06: as esferinhas sobem (1)
+glass-hit @ 0:14.32 pico -24.0 dBFS (0.40 s) — S06: texto SEM A CAPINHA (baixo)
+water-bubble @ 0:14.77 pico -29.5 dBFS (0.30 s) — S06: fila escapando (2)
+shimmer-touch @ 0:15.20 pico -25.5 dBFS (0.45 s) — S06: a pele perde altura (baixo)
+camera-click @ 0:15.67 pico -29.0 dBFS (0.14 s) — S06: setas coral (baixo)
+whoosh-windy @ 0:16.00 pico -29.0 dBFS (0.50 s) — corte S06→S07 (começa 6 quadros antes, 0.5 s)
+shimmer-touch @ 0:16.15 pico -26.0 dBFS (0.45 s) — S07: o brilho some (baixo)
+camera-click @ 0:16.57 pico -29.5 dBFS (0.14 s) — S07: rachaduras (baixo)
+glass-hit @ 0:16.82 pico -24.0 dBFS (0.40 s) — S07: texto SECA (baixo)
+glass-hit @ 0:17.62 pico -25.0 dBFS (0.40 s) — S07: texto REPUXANDO (baixo)
+footstep-grass @ 0:18.02 pico -24.5 dBFS (0.30 s) — S07: a mão entra (baixo)
+glass-hit @ 0:18.22 pico -23.5 dBFS (0.40 s) — S07: texto COÇANDO (baixo)
+whoosh-air @ 0:18.60 pico -28.5 dBFS (0.44 s) — corte S07→S08 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:18.75 pico -25.5 dBFS (0.45 s) — S08: as manchas surgem (baixo)
+glass-hit @ 0:19.52 pico -24.0 dBFS (0.40 s) — S08: texto VERMELHA (baixo)
+camera-click @ 0:20.27 pico -29.0 dBFS (0.14 s) — S08: flocos (1)
+glass-hit @ 0:20.57 pico -25.0 dBFS (0.40 s) — S08: texto DESCAMA (baixo)
+camera-click @ 0:20.97 pico -28.5 dBFS (0.14 s) — S08: flocos (2)
+whoosh-transition @ 0:21.10 pico -30.0 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shower-water @ 0:21.32 pico -29.5 dBFS (0.60 s) — S09: o jato quente (recorte de 0,6 s, baixo)
+whoosh-swoosh @ 0:21.75 pico -30.5 dBFS (0.40 s) — S09: início de T3 (baixo)
+glass-hit @ 0:22.17 pico -24.0 dBFS (0.40 s) — S09: texto PELE SENSÍVEL (baixo)
+heartbeat-single @ 0:22.67 pico -23.0 dBFS (0.45 s) — S09: as manchas nos braços (abafado, passa-baixa 400 Hz)
+camera-click @ 0:23.12 pico -29.0 dBFS (0.14 s) — S09: a coceira (baixo)
+glass-hit @ 0:23.47 pico -23.5 dBFS (0.40 s) — S09: texto PIORA (baixo)
+whoosh-arrow @ 0:24.27 pico -29.0 dBFS (0.40 s) — corte S09→S10 (começa 6 quadros antes, 0.4 s)
+camera-click @ 0:24.57 pico -28.5 dBFS (0.14 s) — S10: os mostradores entram
+glass-hit @ 0:25.32 pico -24.0 dBFS (0.40 s) — S10: texto O CALOR NÃO AGE SOZINHO (baixo)
+riser-short @ 0:26.20 pico -25.5 dBFS (1.10 s) — S10: riser baixo de 26,2 a 27,3 s
+footstep-grass @ 0:26.27 pico -25.0 dBFS (0.30 s) — S10: a mão sobe (baixo)
+camera-click @ 0:26.72 pico -28.5 dBFS (0.14 s) — S10: o cadeado fecha (baixo)
+whoosh-swoosh @ 0:27.28 pico -29.5 dBFS (0.38 s) — corte S10→S11 (começa 6 quadros antes, 0.38 s)
+shimmer-whoosh @ 0:27.38 pico -19.5 dBFS (1.10 s) — PAYOFF: tudo volta (shimmer-whoosh claro)
+whoosh-windy @ 0:27.46 pico -22.5 dBFS (0.80 s) — PAYOFF: o sopro de alívio (recorte de 0,8 s do whoosh-windy)
+glass-hit @ 0:28.32 pico -24.5 dBFS (0.40 s) — S11: texto BOA NOTÍCIA (baixo)
+whoosh-swoosh @ 0:28.60 pico -31.0 dBFS (0.40 s) — S11: início de T4 (baixo)
+camera-click @ 0:29.02 pico -28.5 dBFS (0.14 s) — S11: o visto menta cai
+shimmer-touch @ 0:29.50 pico -25.0 dBFS (0.45 s) — S11: joinha (baixo)
+whoosh-fast @ 0:30.30 pico -30.0 dBFS (0.32 s) — corte S11→S12 (começa 6 quadros antes, 0.32 s)
+camera-click @ 0:30.87 pico -29.0 dBFS (0.14 s) — S12: visto do 1º dia
+shimmer-touch @ 0:31.20 pico -25.0 dBFS (0.45 s) — S12: texto DE VEZ EM QUANDO (baixo)
+camera-click @ 0:31.57 pico -28.5 dBFS (0.14 s) — S12: visto do 2º dia
+water-drop-cave @ 0:31.92 pico -28.5 dBFS (0.45 s) — S12: a gotinha cai (recorte)
+whoosh-windy @ 0:32.00 pico -29.0 dBFS (0.50 s) — corte S12→S13 (começa 6 quadros antes, 0.5 s)
+camera-click @ 0:32.17 pico -29.0 dBFS (0.14 s) — S13: as folhas (baixo)
+glass-hit @ 0:32.62 pico -24.0 dBFS (0.40 s) — S13: texto BEM QUENTE (baixo)
+shimmer-touch @ 0:33.05 pico -25.0 dBFS (0.45 s) — S13: o relógio (baixo)
+whoosh-windy @ 0:33.60 pico -30.5 dBFS (0.40 s) — S13: o dolly pelo vapor (curto, baixo)
+glass-hit @ 0:34.12 pico -24.5 dBFS (0.40 s) — S13: texto TODO DIA (baixo)
+water-bubble @ 0:34.62 pico -29.5 dBFS (0.30 s) — S13: gotas no espelho (baixo)
+whoosh-air @ 0:35.28 pico -28.5 dBFS (0.42 s) — corte S13→S14 (começa 6 quadros antes, 0.42 s)
+camera-click @ 0:35.47 pico -29.5 dBFS (0.14 s) — S14: o mostrador entra (baixo)
+camera-click @ 0:35.87 pico -28.5 dBFS (0.14 s) — S14: a agulha gira (baixo)
+shimmer-touch @ 0:36.25 pico -25.0 dBFS (0.45 s) — S14: texto ÁGUA MORNA (baixo)
+shower-short @ 0:36.72 pico -29.5 dBFS (0.50 s) — S14: a água mais leve (recorte de 0,5 s, baixo)
+glass-hit @ 0:37.52 pico -24.5 dBFS (0.40 s) — S14: texto BANHO CURTO (baixo)
+whoosh-transition @ 0:37.70 pico -30.0 dBFS (0.40 s) — corte S14→S15 (começa 6 quadros antes, 0.4 s)
+glass-hit @ 0:38.32 pico -24.5 dBFS (0.40 s) — S15: texto HIDRATANTE (baixo)
+whoosh-swoosh @ 0:38.60 pico -31.0 dBFS (0.40 s) — S15: início de T6 (baixo)
+camera-click @ 0:39.12 pico -28.5 dBFS (0.14 s) — S15: a tampa abre (baixo)
+filling-sink @ 0:39.57 pico -31.5 dBFS (0.50 s) — S15: o creme se espalha (recorte de 0,5 s, bem baixo)
+shimmer-touch @ 0:39.95 pico -25.0 dBFS (0.45 s) — S15: a pele saudável (baixo)
+whoosh-arrow @ 0:40.10 pico -29.0 dBFS (0.36 s) — corte S15→S16 (começa 6 quadros antes, 0.36 s)
+water-bubble @ 0:40.27 pico -29.5 dBFS (0.30 s) — S16: as gotas na superfície (baixo)
+glass-hit @ 0:40.67 pico -24.0 dBFS (0.40 s) — S16: o creme sela (baixo)
+camera-click @ 0:41.12 pico -28.5 dBFS (0.14 s) — S16: o cadeado menta (baixo)
+shimmer-touch @ 0:41.50 pico -25.0 dBFS (0.45 s) — S16: texto PELE ÚMIDA (baixo)
+whoosh-tunnel @ 0:41.70 pico -31.0 dBFS (0.80 s) — corte S16→S17 (começa 6 quadros antes, 0.8 s)
+water-bubble @ 0:41.87 pico -30.0 dBFS (0.30 s) — S17: gotas no espelho (baixo)
+shower-door-slide @ 0:42.20 pico -29.0 dBFS (0.60 s) — S17: a mão limpa o vapor (baixo)
+shimmer-touch @ 0:42.60 pico -25.5 dBFS (0.45 s) — S17: o reflexo (baixo)
+whoosh-tunnel @ 0:42.95 pico -31.0 dBFS (0.50 s) — S17: push-in para o reflexo (só 0,5 s, baixo; termina antes do loop)

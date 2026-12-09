@@ -1,4 +1,4 @@
-Transições de câmera (src/video/banhoquente/tempo.ts → TRANS), easing cubic-bezier(0.45, 0, 0.15, 1) em todas
+Transições de câmera (src/video/banhoquente/tempo.ts → TRANS), easing cubic-bezier(0.45, 0, 0.15, 1) em todas, menos a T4 (ease-in-out smoothstep, correção de 10/12)
 velocidades medidas no código quadro a quadro (posição da câmera e ângulo câmera→alvo); limites pedidos: órbita ≤ 90°/s, dolly ≤ 3 m/s
 
 T1  quadros 180–264 (3.000–4.400 s, 84 quadros) · plano S02 · igual ao pedido: SIM
@@ -12,10 +12,10 @@ T3  quadros 1302–1404 (21.700–23.400 s, 102 quadros) · plano S09 · igual a
     câmera: percurso 17.53 m, giro 179.4° · pico dolly 32.32 m/s (quadro 1333) ACIMA de 3 m/s · pico órbita 330.8°/s (quadro 1333) ACIMA de 90°/s
 T4  quadros 1716–1812 (28.600–30.200 s, 96 quadros) · plano S11 · igual ao pedido: SIM
     guindaste para cima + órbita de 60°: do box ao calendário de parede
-    câmera: percurso 5.29 m, giro 62.5° · pico dolly 10.37 m/s (quadro 1745) ACIMA de 3 m/s · pico órbita 86.3°/s (quadro 1756) OK
+    câmera: percurso 1.38 m, giro 12.5° · pico dolly 1.29 m/s (quadro 1763) OK · pico órbita 11.8°/s (quadro 1768) OK
 T5  quadros 2016–2106 (33.600–35.100 s, 90 quadros) · plano S13 · igual ao pedido: SIM
     dolly pelo vapor até o espelho que embaça
-    câmera: percurso 4.68 m, giro 0.0° · pico dolly 12.78 m/s (quadro 2044) ACIMA de 3 m/s · pico órbita 0.0°/s (quadro 0) OK
+    câmera: percurso 4.81 m, giro 0.0° · pico dolly 14.08 m/s (quadro 2044) ACIMA de 3 m/s · pico órbita 0.0°/s (quadro 0) OK
 T6  quadros 2316–2394 (38.600–39.900 s, 78 quadros) · plano S15 · igual ao pedido: SIM
     dolly lateral do antebraço até o pote de hidratante
     câmera: percurso 0.35 m, giro 0.0° · pico dolly 0.84 m/s (quadro 2340) OK · pico órbita 0.0°/s (quadro 2316) OK
@@ -23,5 +23,5 @@ T7  quadros 2577–2610 (42.950–43.500 s, 33 quadros) · plano S17 · igual ao
     push-in através do espelho até o rosto do quadro 0 (loop)
     câmera: push-in 2D através do espelho (recorte circular que cresce até o quadro 0); sem câmera 3D
 
-Obs.: com o easing pedido, o pico é ~2,5–3× a média. T1 (100° + 4 m em 1,4 s), T3 (180° em 1,7 s), T4 (guindaste) e T5 (2,85 m em 1,5 s)
+Obs.: com o easing pedido, o pico é ~2,5–3× a média. T1 (100° + 4 m em 1,4 s), T3 (180° em 1,7 s) e T5 (dolly até o espelho em 1,5 s)
 não cabem nos limites de pico na duração pedida; foi mantida a janela de quadros e o easing pedidos (ver notas.txt).

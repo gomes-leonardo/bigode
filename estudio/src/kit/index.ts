@@ -19,4 +19,4 @@ export { Traco, SetaTinta } from "./Traco";
 export * from "./longo3d";
 export * from "./mundos3d";
 export * from "./papel3d";
-export { Palito, PalitoG, PunhoPalito, alcance, SombraPalito, PALITO, EXPR as EXPR_PALITO, POSE as POSE_PALITO, mixExpr as mixExprPalito, mixPose as mixPosePalito, alturaPalito, type PalitoProps, type ExprPalito, type PosePalito } from "./Palito";
+export { Palito, PalitoG, PunhoPalito, alcance, SombraPalito, PALITO, EXPR as EXPR_PALITO, POSE as POSE_PALITO, mixExpr as mixExprPalito, mixPose as mixPosePalito, alturaPalito, type FormaMao, type PalitoProps, type ExprPalito, type PosePalito } from "./Palito";

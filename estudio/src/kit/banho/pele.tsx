@@ -39,7 +39,7 @@ const texPorosB = () => pinta("porosB", 512, 512, (g, r) => { g.fillStyle = "#C0
 const texManchas = (tipo: "tres" | "placa" | "suave") => pinta(`manchas${tipo}`, 512, 1024, (g, r) => {
   g.clearRect(0, 0, 512, 1024);
   const pts: [number, number, number][] = tipo === "tres" ? [[180, 430, 110], [330, 560, 95], [220, 650, 85]] : tipo === "placa" ? [[256, 540, 190]] : Array.from({ length: 9 }, () => [60 + r() * 392, 200 + r() * 620, 70 + r() * 80] as [number, number, number]);
-  for (const [x, y, q] of pts) for (let k = 0; k < (tipo === "placa" ? 22 : 7); k++) { const xx = x + (r() - 0.5) * q * 0.8, yy = y + (r() - 0.5) * q * 1.1, qq = q * (0.45 + r() * 0.55), rg = g.createRadialGradient(xx, yy, 0, xx, yy, qq); rg.addColorStop(0, `rgba(255,122,102,${tipo === "suave" ? 0.32 : 0.42})`); rg.addColorStop(0.6, "rgba(255,150,130,0.2)"); rg.addColorStop(1, "rgba(255,170,150,0)"); g.fillStyle = rg; g.fillRect(xx - qq, yy - qq, 2 * qq, 2 * qq); }
+  for (const [x, y, q] of pts) for (let k = 0; k < (tipo === "placa" ? 22 : 7); k++) { const xx = x + (r() - 0.5) * q * 0.8, yy = y + (r() - 0.5) * q * 1.1, qq = q * (0.45 + r() * 0.55), rg = g.createRadialGradient(xx, yy, 0, xx, yy, qq); rg.addColorStop(0, tipo === "placa" ? "rgba(226,72,58,0.62)" : `rgba(255,122,102,${tipo === "suave" ? 0.32 : 0.55})`); rg.addColorStop(0.6, tipo === "placa" ? "rgba(236,92,74,0.38)" : "rgba(255,150,130,0.26)"); rg.addColorStop(1, "rgba(255,170,150,0)"); g.fillStyle = rg; g.fillRect(xx - qq, yy - qq, 2 * qq, 2 * qq); }
 });
 /** rachaduras: R = ordem de crescimento ao longo de cada traço */
 const texRachas = (grossa: boolean) => pinta(`rachas${grossa}`, 512, 1024, (g, r) => {
@@ -59,25 +59,25 @@ export type PeleMacroP = {
 export const PeleMacro: React.FC<PeleMacroP> = ({ rosa = 0, m3 = 0, placa = 0, suave = 0, rachas = 0, repuxa = 0, fosco = 0, creme = 0, p = [0, 0, 0], rot = [0, 0, 0], comp = 0.5 }) => {
   const base = mat("peleBase", () => { const m = texPoros().clone(), b = texPorosB().clone(); m.repeat.set(5, 6); b.repeat.set(5, 6); m.needsUpdate = b.needsUpdate = true; return new THREE.MeshPhysicalMaterial({ map: m, bumpMap: b, bumpScale: 0.6, roughness: 0.55, sheen: 0.4, sheenColor: new THREE.Color("#FFE9D6"), clearcoat: 0.3, clearcoatRoughness: 0.35 }); });
   base.color.set(mixCor(mixCor(COR.creme, COR.rosa, rosa), "#D9C3A3", fosco * 0.7)); base.roughness = mix(0.55, 0.92, fosco); base.clearcoat = mix(0.3, 0, fosco) + 0.5 * creme; base.sheen = mix(0.4, 0.05, fosco);
-  const camada = (k: string, tex: THREE.Texture, a: number, dr: number, cor = "#FFFFFF") => a > 0.005 ? <mesh geometry={patchG(PELE_R + dr)} material={mat(`pm${k}`, () => new THREE.MeshBasicMaterial({ map: tex, color: cor, transparent: true, depthWrite: false, opacity: 0 }))} material-opacity={c01(a)} renderOrder={1} /> : null;
-  const racha = (k: string, grossa: boolean, kk: number, dr: number) => { if (kk <= 0.005) return null; const m = mat(`rc${k}`, () => comCorte(new THREE.MeshBasicMaterial({ color: COR.coralF, map: texBranco(), transparent: true, depthWrite: false }), texRachas(grossa), 1)); m.userData.k.value = kk; return <mesh geometry={patchG(PELE_R + dr)} material={m} renderOrder={2} />; };
+  const camada = (k: string, tex: THREE.Texture, a: number, dr: number, cor = "#FFFFFF") => a > 0.005 ? <mesh geometry={patchG(PELE_R + dr)} material={mat(`pm${k}`, () => new THREE.MeshBasicMaterial({ map: tex, color: cor, transparent: true, depthWrite: false, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }))} material-opacity={c01(a)} renderOrder={1} /> : null;
+  const racha = (k: string, grossa: boolean, kk: number, dr: number) => { if (kk <= 0.005) return null; const m = mat(`rc${k}`, () => comCorte(new THREE.MeshBasicMaterial({ color: COR.coralF, map: texBranco(), transparent: true, opacity: 0.72, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -12 }), texRachas(grossa), 1)); m.userData.k.value = kk; return <mesh geometry={patchG(PELE_R + dr)} material={m} renderOrder={2} />; };
   return (
     <group position={p} rotation={rot}>
       <mesh geometry={G(`braco${comp}`, () => new THREE.CylinderGeometry(PELE_R, PELE_R * 1.03, comp, 96, 1, false))} material={base} castShadow receiveShadow />
-      {camada("s", texManchas("suave"), suave, 0.00008)}
-      {camada("3", texManchas("tres"), m3, 0.00012)}
-      {camada("p", texManchas("placa"), placa, 0.00016)}
-      {racha("f", false, rachas, 0.0002)}
-      {racha("g", true, repuxa, 0.00024)}
+      {camada("s", texManchas("suave"), suave, 0.0004)}
+      {camada("3", texManchas("tres"), m3, 0.0006)}
+      {camada("p", texManchas("placa"), placa, 0.0008)}
+      {racha("f", false, rachas, 0.001)}
+      {racha("g", true, repuxa, 0.0012)}
     </group>
   );
 };
 /** flocos de pele translúcidos: presos na borda da placa (levanta 0–1) e depois soltos caindo (cai: tempo em s desde que soltam) */
-export const Flocos: React.FC<{ n?: number; levanta: number; cai: number; centro?: Vec3; raio?: number; q?: number }> = ({ n = 46, levanta, cai, centro = [0, 0, PELE_R], raio = 0.012, q = 1 }) => (
+export const Flocos: React.FC<{ n?: number; levanta: number; cai: number; centro?: Vec3; raio?: number; q?: number; esc?: number }> = ({ n = 46, levanta, cai, centro = [0, 0, PELE_R], raio = 0.012, q = 1, esc = 1 }) => (
   <Inst g={G("floco", () => new RoundedBoxGeometry(1, 0.12, 0.8, 1, 0.05))} m={mat("flocoM", () => new THREE.MeshPhysicalMaterial({ color: "#FBF1E2", roughness: 0.5, transmission: 0.35, thickness: 0.001, transparent: true, opacity: 0.92, side: THREE.DoubleSide }))} n={n} sombra
     f={(i, o) => {
       const a = (i / n) * 6.283 + hash(i, 3) * 0.4, rr = raio * (0.85 + 0.3 * hash(i, 4)), solta = hash(i, 5) < 0.55 * q, dt = Math.max(0, cai - hash(i, 6) * 0.6);
-      const x = centro[0] + Math.cos(a) * rr, y = centro[1] + Math.sin(a) * rr * 1.3, lev = c01(levanta * 1.3 - hash(i, 7) * 0.3), s = 0.0022 + 0.0016 * hash(i, 8);
+      const x = centro[0] + Math.cos(a) * rr, y = centro[1] + Math.sin(a) * rr * 1.3, lev = c01(levanta * 1.3 - hash(i, 7) * 0.3), s = esc * (0.0022 + 0.0016 * hash(i, 8));
       const g = solta && dt > 0 ? dt : 0, cx = x + Math.cos(a) * 0.004 * g + 0.0015 * Math.sin(g * 5 + i) * g, cy = y - 0.03 * g * g - 0.004 * g, cz = centro[2] + 0.0006 + lev * 0.0012 + 0.006 * g;
       o.position.set(cx, cy, cz); o.rotation.set(Math.PI / 2 - lev * 0.9 * Math.sin(a) - g * 2.2, lev * 0.9 * Math.cos(a) + g * 1.3, a); o.scale.set(s, s, s);
     }} />

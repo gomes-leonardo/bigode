@@ -73,7 +73,7 @@ const H = CHUV.cab, ALVO_BOX: Vec3 = [0, 1.05, 0.05];
 const DIAL02: Vec3 = [0.0, H[1] + 0.12, H[2] - 0.115];
 const cam02 = (f: number): Cam => {
   const t = f / FPS, k = kTrans("T1", f), d0 = 0.05 * lin(t, B.s02.registro - 0.1, B.s02.t1), d1 = 0.03 * lin(t, B.s02.fimT1, B.s03.gotas);
-  const yaw = mix(0.05 + d0, 0.1 + 1.745, k) + d1, dist = mix(0.55, 4.55, k), el = mix(-0.62, 0.1, k);
+  const yaw = mix(0.05 + d0, 0.1 + 1.745, k) + d1, dist = mix(0.55, 4.55, k), el = mix(0.2, 0.1, k) + 0.25 * Math.sin(Math.PI * k); // começa por cima do chuveiro: a câmera não atravessa a cabeça do Palito
   return orbita(m3(H, ALVO_BOX, k), dist, yaw, el, lente(50));
 };
 export const S02: React.FC = () => {
@@ -164,7 +164,7 @@ export const S05: React.FC = () => {
   return (<AbsoluteFill>
     <CenaB cam={cam} alvo={[0, 0.15, 0]} area={1.5} near={0.05} fundo="#24180F">
       <ParedeAzulejo p={[0, -0.32, 0]} w={7} h={7} rot={[-Math.PI / 2, 0, 0]} />
-      <mesh position={[0, 0, 0]} geometry={G("laje", () => new RoundedBoxGeometry(2.6, 0.3, 2.6, 4, 0.06))} material={mat("lajeM", () => new THREE.MeshPhysicalMaterial({ color: "#F4E2C6", roughness: 0.55, sheen: 0.5 }))} receiveShadow castShadow />
+      <mesh position={[0, 0, 0]} geometry={G("laje", () => new RoundedBoxGeometry(2.6, 0.3, 2.6, 4, 0.06))} material={mat("lajeM2", () => new THREE.MeshStandardMaterial({ color: "#A9805C", roughness: 0.8 }))} receiveShadow castShadow />
       <Tapete t={t} buracos={bur} escala={esc} brilho={lin(t, b.chuva, b.chuva + 1.2)} p={[0, 0.157, 0]} />
       <Inst g={bola(18)} m={mat("bolaOleo", () => new THREE.MeshPhysicalMaterial({ color: COR.oleo, roughness: 0.1, clearcoat: 1 }))} n={14} sombra f={(i, o) => {
         const nasce = ent(t, b.buracos + i * 0.03, 10), [bx, bz] = BOLAS[i], rola = t < b.escorrem ? 0 : (t - b.escorrem - (i % 5) * 0.05) * 1.1, rr = Math.max(0, rola), d = Math.hypot(bx, bz) || 1;
@@ -223,12 +223,12 @@ const PLACA: Vec3 = [0, -0.0027, PELE_R];
 export const S08: React.FC = () => {
   const { t, u } = useP(8), b = B.s08, segue = sua(t, b.mais, b.mais + 0.5), cai = Math.max(0, t - b.flocos);
   const fy = -0.03 * Math.max(0, t - b.mais) ** 2 * 1.6;
-  const cam: Cam = { pos: [0.003 - 0.004 * u, 0.004 + fy * segue, PELE_R + 0.14 + 0.012 * segue], alvo: [0, -0.002 + fy * segue, PELE_R], fov: lente(85) };
+  const cam: Cam = { pos: [0.007 - 0.014 * u, 0.004 + fy * segue, PELE_R + 0.15 - 0.012 * u + 0.012 * segue], alvo: [0.002 - 0.004 * u, -0.002 + fy * segue, PELE_R], fov: lente(85) }; // dolly lateral contínuo: nunca parado
   return (<AbsoluteFill>
     <CenaB cam={cam} alvo={[0, 0, PELE_R]} area={0.12} near={0.003} far={3} fundo="#2B1D14">
       <ParedeAzulejo p={[0, 0, -0.25]} w={0.9} h={1.2} />
       <PeleMacro rot={[0, 0, 0]} rosa={0.6} fosco={0.7} rachas={0.5} m3={sua(t, b.manchas, b.manchas + 0.3) * (1 - 0.5 * sua(t, b.juntam, b.juntam + 0.4))} placa={sua(t, b.juntam, b.juntam + 0.45)} />
-      <Flocos levanta={sua(t, b.bordas, b.bordas + 0.4)} cai={cai} centro={PLACA} raio={0.017} q={t < b.mais ? 1 : 1.6} />
+      <Flocos levanta={sua(t, b.bordas, b.bordas + 0.4)} cai={cai} centro={PLACA} raio={0.012} q={(t < b.mais ? 1 : 1.6) * 0.6} esc={0.55} n={40} />
     </CenaB>
     <Rotulos t={t} lista={[[b.texto, "VERMELHA", "coral", 330], [b.texto2, "DESCAMA", "claro", 330]] as L} />
   </AbsoluteFill>);
@@ -254,12 +254,13 @@ export const S09: React.FC = () => {
     <PalMundo cam={cam} t={t} costas={!troca} expr={troca ? mixE(E3, E3, 1) : E3} pele={0.35 + 0.4 * manchas} minAlt={420} nome="S09" semente={5}
       alvoD={coca ? [-0.42 + 0.04 * Math.sin(t * 30), 1.05] : undefined} punho={coca ? "D" : ""} cotD={1}
       filhos={(x, y, D) => (<g>
-        {[0.3, 0.55, 0.8].map((q, i) => <circle key={i} cx={x + (i - 1) * 0.04 * D} cy={y - q * 0.7 * D * 0.6 - 0.25 * D} r={0.07 * D} fill={COR.coral} opacity={0.55 * manchas} />)}
-        {[-1, 1].map((s) => <circle key={s} cx={x + s * 0.28 * D} cy={y - 0.62 * D} r={0.07 * D} fill={COR.coral} opacity={0.6 * bracos} />)}
-        {onda > 0 && onda < 1 ? <ellipse cx={x} cy={y - 1.6 * D + onda * 2.3 * D} rx={0.62 * D} ry={0.13 * D} fill="none" stroke={COR.coral} strokeWidth={0.06 * D} opacity={Math.sin(Math.PI * onda) * 0.9} /> : null}
+        {[0.3, 0.55, 0.8].map((q, i) => <circle key={i} cx={x + (i - 1) * 0.04 * D} cy={y - q * 0.7 * D} r={0.07 * D} fill={COR.coral} opacity={0.55 * manchas} />)}
+        {[-1, 1].map((s) => <circle key={s} cx={x + s * 0.2 * D} cy={y - 0.45 * D} r={0.07 * D} fill={COR.coral} opacity={0.6 * bracos} />)}
+        {onda > 0 && onda < 1 ? <ellipse cx={x} cy={y - 1.7 * D + onda * 2.5 * D} rx={0.62 * D} ry={0.13 * D} fill="none" stroke={COR.coral} strokeWidth={0.06 * D} opacity={Math.sin(Math.PI * onda) * 0.9} /> : null}
       </g>)} />
     <VaporLente k={vk} x={mix(760, 380, lin(t, 22.3, 22.85))} y={900} s={0.95} />
     <Rotulos t={t} lista={[[b.texto, "PELE SENSÍVEL", "coral", 320], [b.texto2, "PIORA", "coral", 320]] as L} />
   </AbsoluteFill>);
 };
 export { CABECA, HIP, PRAZER, Visto };
+export const CAMS_TRANS = { T1: cam02, T2: cam03, T3: cam09 };

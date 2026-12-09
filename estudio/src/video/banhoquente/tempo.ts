@@ -92,7 +92,7 @@ BATIDAS.forEach((b) => { if (!b.nome) throw new Error(`[banho] batida ${b.id} se
 export const EVENTOS: Evento[] = [...CORTES.map((c, i): Evento => ({ t: c / FPS, tipo: "corte", nome: `S${String(i + 1).padStart(2, "0")}→S${String(i + 2).padStart(2, "0")}` })), ...BATIDAS.map((b): Evento => ({ t: b.t, tipo: /texto/.test(b.nome) ? "numero" : /entra|cai|sobe/.test(b.nome) ? "entra" : "estado", nome: b.id }))].sort((a, b) => a.t - b.t);
 
 // ---------- o gancho e a legenda ----------
-export const GANCHO = "SEU BANHO QUENTE ESTÁ ESTRAGANDO SUA PELE?";
+export const GANCHO = "Seu banho quente está estragando sua pele?";
 /** no close de rosto (S01 e o fim da S17) a legenda desce para baixo da boca */
 export const yLegenda = (f: number) => { const n = planoEm(f); return n === 1 || (n === 17 && f >= TRANS.T7.a) ? 1440 : 1250; };
 

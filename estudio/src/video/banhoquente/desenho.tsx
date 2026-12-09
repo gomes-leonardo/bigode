@@ -3,7 +3,7 @@
 // vapor que cruza a lente (2D, sobe e desce em ≥ 12 quadros: nunca um flash). Ícones prontos vêm de ../olho/desenho.
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { GanchoFrame0, useFontesProntas } from "../../kit";
+import { useFontesProntas } from "../../kit";
 import { PALITO, PunhoPalito, troca } from "../../kit/Palito";
 import { larguraTexto } from "../../kit/lib/texto";
 import { FONTE_NANQUIM } from "../../fontes";
@@ -41,12 +41,32 @@ export const Rotulos: React.FC<{ t: number; lista: [number, string, Tom, number]
   const [em, texto, tom, y] = lista[i];
   return <Rot texto={texto} em={em} t={t} tom={tom} y={y} tam={tam} />;
 };
-/** o texto-gancho (caixa #2A1C12 a 85%, branco, bold condensada), 2 linhas em y 260–620 */
-export const Topo: React.FC<{ texto: string; em: number; t: number; q?: number }> = ({ texto, em, t, q = 10 }) => t < em ? null : (
-  <AbsoluteFill style={{ transform: `scale(${0.9 + 0.1 * ent(t, em, q)})`, transformOrigin: "540px 440px", opacity: vis(t, em, 4) }}>
-    <GanchoFrame0 texto={texto} y={272} tamanhoMax={118} tamanhoMin={110} cor="#FFFFFF" corBase="#FFFFFF" fundoCaixa="rgba(42,28,18,0.85)" corContorno="nenhum" fonte={FONTE_NANQUIM} peso={700} raio={16} xCentro={540} />
-  </AbsoluteFill>
-);
+/** escolhe o tamanho do gancho (120 → 110 px; abaixo disso só se não couber) e a quebra em 2 linhas mais equilibrada */
+/** largura de linha do gancho: Oswald 700 já condensada + aperto horizontal leve (SX) para caber 2 linhas a ≥110 px */
+export const GANCHO_SX = 0.93;
+export const medeGancho = (texto: string, maxW = 960) => {
+  const p = texto.split(/\s+/), med = (s: string, tam: number) => larguraTexto(s, { fontSize: tam, fontWeight: 700, fontFamily: FONTE_NANQUIM }) * (1 - 0.01 * 0.6) * GANCHO_SX;
+  for (let tam = 120; tam >= 110; tam -= 2) {
+    let melhor: { l: [string, string]; w: number } | null = null;
+    for (let i = 1; i < p.length; i++) { const l: [string, string] = [p.slice(0, i).join(" "), p.slice(i).join(" ")], w = Math.max(med(l[0], tam), med(l[1], tam)); if (w <= maxW && (!melhor || w < melhor.w)) melhor = { l, w }; }
+    if (melhor) return { tam, ...melhor };
+  }
+  throw new Error(`[banho] gancho "${texto}" não cabe em 2 linhas a 110–120 px`);
+};
+/** o texto-gancho: caixa #2A1C12 a 85%, branco, bold condensada, 2 linhas 110–120 px, y 260–620 */
+export const Topo: React.FC<{ texto: string; em: number; t: number; q?: number }> = ({ texto, em, t, q = 10 }) => {
+  const pronto = useFontesProntas();
+  if (!pronto || t < em) return null;
+  const g = medeGancho(texto), padX = 26, padY = 20, h = 2 * g.tam * 1.06 + 2 * padY, w = g.w + 2 * padX, y0 = 272;
+  if (y0 < 260 || y0 + h > 620) throw new Error(`[banho] gancho fora de y 260–620 (${y0}–${Math.round(y0 + h)})`);
+  if (w > 1010) throw new Error(`[banho] caixa do gancho com ${Math.round(w)} px`);
+  return (<AbsoluteFill style={{ transform: `scale(${0.9 + 0.1 * ent(t, em, q)})`, transformOrigin: `540px ${y0 + h / 2}px`, opacity: vis(t, em, 4) }}>
+    <div style={{ position: "absolute", left: 540 - w / 2, top: y0, width: w, height: h, borderRadius: 18, background: "rgba(42,28,18,0.85)" }} />
+    <div style={{ position: "absolute", left: 0, width: 1080, top: y0 + padY, fontFamily: FONTE_NANQUIM, fontWeight: 700, fontSize: g.tam, lineHeight: 1.06, letterSpacing: "-0.01em", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap", transform: `scaleX(${GANCHO_SX})`, transformOrigin: "540px 0" }}>
+      {g.l.map((l, i) => <div key={i}>{l}</div>)}
+    </div>
+  </AbsoluteFill>);
+};
 export const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", ...style }}>{children}</svg>;
 
 // ---------- ícones ----------

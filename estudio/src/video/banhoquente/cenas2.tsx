@@ -1,5 +1,5 @@
 // Cenas S10–S17 do Short "banho quente" (60 fps) + capas. S17 termina com T7: push-in pelo espelho até o rosto do
-// quadro 0 — os últimos quadros SÃO a S01 em f − 2610 (o loop emenda sem salto).
+// quadro 0 — os últimos quadros SÃO a S01 em f − 2610 (o loop emenda sem salto; o quadro 2609 É o quadro 0).
 import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill } from "remotion";
@@ -46,7 +46,7 @@ export const S10: React.FC = () => {
       {t >= b.shh ? <Mao de={[1010, 1500]} a={[mix(1060, tampa.x + 230, ent(t, b.shh, 12)), mix(1500, tampa.y + 10, ent(t, b.shh, 12))]} forma="dedo" /> : null}
       {t >= b.cadeado ? <Cadeado x={tampa.x} y={tampa.y + 150} s={120 * (0.85 + 0.15 * mola(t, b.cadeado, 0.5))} k={ent(t, b.cadeado + 0.08, 10)} o={vis(t, b.cadeado, 4)} cor={COR.coral} /> : null}
     </Svg>
-    <Rotulos t={t} lista={[[b.texto, "O CALOR NÃO AGE SOZINHO", "escuro", 360]] as L} tam={78} />
+    <Rotulos t={t} lista={[[b.texto, "O CALOR NÃO AGE SOZINHO", "escuro", 360]] as L} tam={68} />
   </AbsoluteFill>);
 };
 
@@ -99,7 +99,7 @@ export const S12: React.FC = () => {
       <Visto x={d2.x + 20} y={d2.y + 26} s={70} k={t < b.dia2 + 0.12 ? 0 : ent(t, b.dia2 + 0.12, 8)} />
       {t >= b.gotinha && gq < 1 ? <GotaRosto x={gp.x} y={gp.y} s={30} o={1 - lin(t, b.gotinha + 0.25, b.gotinha + 0.35)} /> : null}
     </Svg>
-    <Rotulos t={t} lista={[[b.texto, "DE VEZ EM QUANDO", "menta", 300]] as L} />
+    <Rotulos t={t} lista={[[b.texto, "DE VEZ EM QUANDO", "menta", 330]] as L} />
   </AbsoluteFill>);
 };
 
@@ -109,7 +109,7 @@ export const S12: React.FC = () => {
 const cam13 = (f: number): Cam => { const k = kTrans("T5", f), t = f / FPS;
   const a: Cam = { pos: [CALEND[0] - 0.02 * lin(t, 32.1, 33.6), 1.93, CALEND[2] + 1.3], alvo: [CALEND[0], 1.93, CALEND[2]], fov: lente(50) };
   const c: Cam = { pos: [ESPELHO[0], ESPELHO[1] + 0.02, ESPELHO[2] + 0.075], alvo: [ESPELHO[0], ESPELHO[1] + 0.02, ESPELHO[2]], fov: lente(50) };
-  return { pos: m3(a.pos, c.pos, k), alvo: m3(a.alvo, c.alvo, Math.min(1, k * 1.25)), fov: lente(50) }; };
+  return { pos: m3(a.pos, c.pos, k), alvo: m3(a.alvo, c.alvo, k), fov: lente(50) }; }; // alvo anda junto: dolly puro, sem girar
 export const S13: React.FC = () => {
   const { f, t } = useP(13), b = B.s13, cam = cam13(f);
   const vira = c01((t - b.folhas) / 0.15), viraT = Math.min(7, Math.max(0, (t - b.folhas) / 0.15));
@@ -198,13 +198,13 @@ export const S16: React.FC = () => {
 
 // =====================================================================================================================
 // S17 — espelho branco + gotas; a mão limpa um círculo; o reflexo (Palito de olhos fechados, vermelho); T7: push-in pelo
-// espelho até o rosto do quadro 0 (o conteúdo do círculo É a S01 em f − 2610)
+// espelho até o rosto do quadro 0 (o conteúdo do círculo É a S01 em f − 2609: o último quadro é idêntico ao quadro 0)
 // =====================================================================================================================
 const CAM17: Cam = { pos: [ESPELHO[0], ESPELHO[1] + 0.01, ESPELHO[2] + 1.05], alvo: [ESPELHO[0], ESPELHO[1] + 0.01, ESPELHO[2]], fov: lente(50) };
 const LIMPA_MAX = 0.75, F_CONV = 2607;
 export const S17: React.FC = () => {
   const { f, t } = useP(17), b = B.s17;
-  if (f >= F_CONV) return <S01Cena f={f - DURACAO} />;
+  if (f >= F_CONV) return <S01Cena f={f - (DURACAO - 1)} />;
   const limpa = LIMPA_MAX * sua(t, b.limpa, b.limpa + 0.35), cc = projetar(CAM17, [ESPELHO[0], ESPELHO[1] + 0.023, ESPELHO[2] + 0.02]), R0 = 0.326 * limpa * 0.62 * cc.ppu;
   const e = f < TRANS.T7.a ? 0 : bez(0.45, 0, 0.15, 1, c01((f - TRANS.T7.a) / (F_CONV - TRANS.T7.a)));
   const s0 = (R0 * 2 * 0.86) / ROSTO.D, s = Math.pow(Math.max(s0, 0.05), 1 - e), Z = s / Math.max(s0, 0.05);
@@ -224,7 +224,7 @@ export const S17: React.FC = () => {
     {ref > 0.001 ? (
       <AbsoluteFill style={{ clipPath: `circle(${R}px at ${C[0]}px ${C[1]}px)`, opacity: ref }}>
         <AbsoluteFill style={{ transform: `translate(${C[0] - ROSTO.x}px, ${C[1] - ROSTO.y}px) scale(${s})`, transformOrigin: `${ROSTO.x}px ${ROSTO.y}px` }}>
-          <S01Cena f={f - DURACAO} />
+          <S01Cena f={f - (DURACAO - 1)} />
         </AbsoluteFill>
       </AbsoluteFill>) : null}
   </AbsoluteFill>);
@@ -258,3 +258,4 @@ export const Capa3Cena: React.FC = () => {
   </AbsoluteFill>);
 };
 export { PeleMacro, GotaRosto, eco };
+export const CAMS_TRANS2 = { T4: cam11, T5: cam13, T6: cam15 };

@@ -1,0 +1,10 @@
+1. Render: 1 render final (Espirro, CRF 12 → transcodificado CRF 18, quadro-chave no 1297). A 1ª tentativa morreu no meio com o reinício do container (sem arquivo); a mesma timeline foi renderizada de novo do zero. Stills de conferência e capas não contam.
+2. QA local (emulação qa-pos-render-v3): APROVADO — loop 0,226 ≤ mediana 0,733; freeze 0; 22 cortes detectados, nenhum fora da lista nem a < 1,5 s; janela mínima 19 eventos, maior buraco 1,07 s; flash 0.
+3. Corte 150 (S03→S04) não aparece no detector: os dois planos médios são parecidos (MAE < 10). Não reprova (a regra reprova corte extra, não corte suave).
+4. RISCO: 16 quadros com MAE global ≥ 10 sem ser corte (pior: q1229–1231, MAE ~20, a cabeça sobe no S23; também 738, 838, 640–645, 1277, 463). A emulação só os aprovou porque o histograma mudou < 0,08; se a box usar limiar menor, podem virar "corte extra". Correção pronta (movimentos mais lentos, MAE ≤ ~7 nos stills), não renderizada para não fazer um 2º render.
+5. Stem −34,4 LUFS (alvo ~−32): música −38 LUFS e tetos de pico dos SFX venceram; subir o stem estouraria os limites de música/SFX.
+6. Legenda do S17 (grade de 9) em y 1440 em vez de 1150–1350: a grade ocupa a faixa do meio.
+7. O kit avisa ritmo de legenda > 3,5 palavras/s nas linhas 3, 6, 7, 10 e 13: é o ritmo da voz pronta, não foi mexido.
+8. S15: o Palito do "shh" sobe de baixo e só mostra cabeça e tronco (ele entra pela borda), por isso não tem 520 px visíveis.
+9. Voz fora do repositório: stem sem voz; espirro-musica.wav + espirro-sfx.wav = stem amostra a amostra.
+10. Sons gravados (Mixkit + caixinhas CC0), nada sintetizado, sem ambiência; não republicar os arquivos isolados.

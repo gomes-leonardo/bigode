@@ -1,0 +1,151 @@
+Sons usados no stem do Short 'roer unha' — só arquivos gravados (estudio/sfx + 2 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 44.500 s · -33.9 LUFS integrado · true peak -18.7 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -35.2 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:01.70 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.2 dBFS RMS
+música @ 0:01.70–0:05.00 — faixa A (musicbox1_spooky_waltz) · 0,94× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -39.9 dBFS RMS
+música @ 0:05.00–0:11.45 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz · ganho +0 dB · nível medido -40.2 dBFS RMS
+música @ 0:11.45–0:14.70 — faixa A (musicbox1_spooky_waltz) · 1,05× (rampa 0,3 s) · passa-baixa 6000 Hz · ganho +0 dB · nível medido -41.2 dBFS RMS
+música @ 0:14.70–0:17.10 — faixa A (musicbox1_spooky_waltz) · 1,05× · passa-baixa varrendo 6000 → 4500 Hz · ganho +0 dB · nível medido -39.3 dBFS RMS
+música @ 0:17.10–0:19.30 — faixa A (musicbox1_spooky_waltz) · 1,10× (rampa 0,3 s) · passa-baixa chega a 4500 Hz no fim de S08 · ganho +0 dB · nível medido -40.9 dBFS RMS
+música @ 0:19.30–0:22.80 — faixa A (musicbox1_spooky_waltz) · 1,10× · passa-baixa 3500 Hz, cruzamento 0,15 s · ganho -2 dB · nível medido -42.3 dBFS RMS
+música @ 0:22.80–0:25.50 — faixa A (musicbox1_spooky_waltz) · 1,10× · a VIRADA: cai à metade, passa-baixa 1200 Hz · ganho -6 dB · nível medido -48.3 dBFS RMS
+música @ 0:25.50–0:27.80 — faixa A (musicbox1_spooky_waltz) · 0,94× (rampa 0,3 s) · passa-baixa 2500 Hz · ganho -2 dB · nível medido -43.2 dBFS RMS
+música @ 0:27.80–0:29.95 — faixa A (musicbox1_spooky_waltz) · 0,90× (rampa 0,3 s) · passa-baixa 2500 Hz · ganho -2 dB · nível medido -39.9 dBFS RMS
+música @ 0:29.95–0:32.25 — faixa B (musicbox2_cute_tune) · 1,00× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -41.3 dBFS RMS
+música @ 0:32.25–0:36.55 — faixa A (musicbox1_spooky_waltz) · 1,00 → 1,08× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -40.4 dBFS RMS
+música @ 0:36.55–0:40.55 — faixa B (musicbox2_cute_tune) · 1,00× · sem filtro: TUDO VOLTA JUNTO com o shimmer-whoosh · ganho +2 dB · nível medido -39.9 dBFS RMS
+música @ 0:40.55–0:44.50 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop), cruzamento 0,2 s · ganho +0 dB · nível medido -40.9 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:00.37, 0:11.82, 0:19.82, 0:20.17, 0:36.55
+
+RECORTES DE CRUNCH / VIDRO QUEBRANDO (6; 0,2–0,4 s cada, fades de 0,03 s, nunca dois ao mesmo tempo)
+  crunch-chew @ 0:00.37 — 0.30 s a partir de 0.08 s do arquivo
+  crunch-bite @ 0:11.82 — 0.30 s a partir de 5.42 s do arquivo
+  crunch-bite @ 0:19.82 — 0.30 s a partir de 12.55 s do arquivo
+  glass-break @ 0:20.17 — 0.30 s a partir de 0.00 s do arquivo
+  crunch-bite @ 0:30.72 — 0.25 s a partir de 6.42 s do arquivo
+  crunch-chew @ 0:33.42 — 0.20 s a partir de 0.13 s do arquivo
+  SOMA: 1.65 s (limite 3 s)
+
+EFEITOS (120 entradas; pico = pico do recorte em dBFS)
+crunch-chew @ 0:00.37 pico -30.0 dBFS (0.30 s) — S01: a mordida estala (crunch-chew, recorte de 0,3 s a partir de 0,08 s, baixo)
+shimmer-touch @ 0:01.10 pico -25.5 dBFS (0.45 s) — S01: a gota de suor (baixo)
+camera-click @ 0:01.42 pico -29.5 dBFS (0.14 s) — S01: o pedaço de unha voando (baixo)
+whoosh-air @ 0:01.60 pico -29.0 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:01.78 pico -25.5 dBFS (0.45 s) — S02: o dedo entra (baixo)
+glass-hit @ 0:02.17 pico -23.5 dBFS (0.40 s) — S02: texto NA SUA BOCA? (baixo)
+whoosh-swoosh @ 0:02.30 pico -30.5 dBFS (0.40 s) — S02: início de T1 (baixo)
+water-bubble @ 0:03.64 pico -29.0 dBFS (0.35 s) — S02: micróbios passam na lente (1)
+glass-hit @ 0:03.66 pico -25.0 dBFS (0.40 s) — S02: texto ESTUDO COM CRIANÇAS (baixo)
+water-bubble @ 0:04.72 pico -29.5 dBFS (0.32 s) — S02: o micróbio se divide (2)
+whoosh-transition @ 0:04.90 pico -30.0 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+glass-hit @ 0:05.07 pico -24.0 dBFS (0.40 s) — S03: os potes entram (baixo)
+glass-hit @ 0:05.47 pico -23.5 dBFS (0.40 s) — S03: texto 2 DE CADA 3 (baixo)
+liquid-bubble @ 0:05.87 pico -28.5 dBFS (0.40 s) — S03: o 1º pote enche
+liquid-bubble @ 0:06.27 pico -29.0 dBFS (0.36 s) — S03: o 2º pote enche
+camera-click @ 0:06.62 pico -29.0 dBFS (0.14 s) — S03: o pote limpo (baixo)
+whoosh-arrow @ 0:06.85 pico -28.5 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:07.00 pico -25.5 dBFS (0.45 s) — S04: a boca de vidro entra (baixo)
+glass-hit @ 0:07.37 pico -24.0 dBFS (0.40 s) — S04: texto BACTÉRIA DE INTESTINO (baixo)
+water-bubble @ 0:07.82 pico -29.0 dBFS (0.35 s) — S04: a chuva de micróbios
+water-bubble @ 0:08.22 pico -29.5 dBFS (0.30 s) — S04: a divisão
+camera-click @ 0:08.57 pico -29.0 dBFS (0.14 s) — S04: micróbios entre os dentes (baixo)
+whoosh-swoosh @ 0:08.65 pico -29.5 dBFS (0.40 s) — corte S04→S05 (começa 6 quadros antes, 0.4 s)
+glass-hit @ 0:08.82 pico -24.0 dBFS (0.40 s) — S05: os 10 potes entram (baixo)
+glass-hit @ 0:09.32 pico -24.5 dBFS (0.40 s) — S05: texto SE NÃO ROEM (baixo)
+liquid-bubble @ 0:10.32 pico -28.5 dBFS (0.40 s) — S05: o pote que acende
+glass-hit @ 0:10.92 pico -24.0 dBFS (0.40 s) — S05: texto MENOS DE 1 EM 10 (baixo)
+shimmer-touch @ 0:11.25 pico -25.0 dBFS (0.45 s) — S05: a lupa (baixo)
+whoosh-fast @ 0:11.35 pico -30.0 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+crunch-bite @ 0:11.82 pico -28.5 dBFS (0.30 s) — S06: os dentes fecham na unha (crunch-bite, crack seco de 0,3 s a partir de 5,42 s, médio-baixo)
+glass-hit @ 0:12.12 pico -26.5 dBFS (0.40 s) — S06: a lasca (bem baixo)
+glass-hit @ 0:12.47 pico -24.0 dBFS (0.40 s) — S06: texto RACHADINHAS (baixo)
+camera-click @ 0:12.87 pico -29.0 dBFS (0.14 s) — S06: as rachadinhas (baixo)
+whoosh-tunnel @ 0:13.30 pico -30.5 dBFS (0.80 s) — S06: início de T2 (whoosh-tunnel só 0,8 s, baixo)
+glass-hit @ 0:13.77 pico -25.0 dBFS (0.40 s) — S06: texto NA PELE (baixo)
+whoosh-windy @ 0:14.60 pico -29.0 dBFS (0.50 s) — corte S06→S07 (começa 6 quadros antes, 0.5 s)
+whoosh-transition @ 0:14.72 pico -31.0 dBFS (0.30 s) — S07: o match cut (baixo)
+shimmer-touch @ 0:14.75 pico -25.5 dBFS (0.45 s) — S07: a luz entra (baixo)
+water-bubble @ 0:15.17 pico -29.0 dBFS (0.35 s) — S07: micróbios entrando (1)
+glass-hit @ 0:15.57 pico -24.0 dBFS (0.40 s) — S07: texto ENTRAM BACTÉRIAS (baixo)
+water-bubble @ 0:15.97 pico -29.5 dBFS (0.30 s) — S07: micróbios se dividindo (2)
+heartbeat-single @ 0:16.42 pico -23.0 dBFS (0.45 s) — S07: a pele inflamando (abafado, passa-baixa 400 Hz)
+whoosh-air @ 0:17.00 pico -28.5 dBFS (0.44 s) — corte S07→S08 (começa 6 quadros antes, 0.44 s)
+glass-hit @ 0:17.52 pico -24.0 dBFS (0.40 s) — S08: texto VERMELHO (baixo)
+heartbeat-single @ 0:17.97 pico -23.0 dBFS (0.45 s) — S08: a pulsação (abafado, passa-baixa 400 Hz)
+liquid-bubble @ 0:18.32 pico -28.5 dBFS (0.40 s) — S08: a bolha nasce
+glass-hit @ 0:18.72 pico -24.5 dBFS (0.40 s) — S08: texto PODE TER PUS (baixo)
+shimmer-touch @ 0:19.05 pico -25.0 dBFS (0.45 s) — S08: o brilho na bolha (baixo)
+whoosh-transition @ 0:19.20 pico -30.0 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+crunch-bite @ 0:19.82 pico -30.0 dBFS (0.30 s) — S09: os dentes batem (crunch-bite, outro recorte: 0,3 s a partir de 12,55 s, baixo)
+glass-break @ 0:20.17 pico -30.5 dBFS (0.30 s) — S09: a lasca (glass-break, só os primeiros 0,3 s, baixo)
+glass-hit @ 0:20.20 pico -25.5 dBFS (0.40 s) — S09: texto LASCAR (baixo)
+glass-hit @ 0:20.67 pico -24.5 dBFS (0.40 s) — S09: texto ENTORTAR (baixo)
+whoosh-swoosh @ 0:21.00 pico -30.5 dBFS (0.40 s) — S09: início de T3 (baixo)
+glass-hit @ 0:21.57 pico -24.0 dBFS (0.40 s) — S09: texto MANDÍBULA (baixo)
+heartbeat-single @ 0:22.12 pico -23.0 dBFS (0.45 s) — S09: a dor na articulação (abafado, passa-baixa 400 Hz)
+whoosh-arrow @ 0:22.70 pico -29.0 dBFS (0.40 s) — corte S09→S10 (começa 6 quadros antes, 0.4 s)
+footstep-grass @ 0:22.87 pico -24.5 dBFS (0.30 s) — S10: a mão no joelho (baixo)
+glass-hit @ 0:23.17 pico -24.0 dBFS (0.40 s) — S10: texto A VIRADA (baixo)
+whoosh-swoosh @ 0:23.40 pico -31.0 dBFS (0.40 s) — S10: início de T4 (baixo)
+shimmer-touch @ 0:23.90 pico -25.5 dBFS (0.45 s) — S10: a luz de TV (baixo)
+riser-short @ 0:24.00 pico -25.5 dBFS (1.30 s) — S10: riser baixo de 24,0 a 25,3 s
+glass-hit @ 0:24.22 pico -24.5 dBFS (0.40 s) — S10: texto VOCÊ NEM DECIDE (baixo)
+glass-hit @ 0:25.02 pico -24.0 dBFS (0.40 s) — S10: texto ROER (baixo)
+whoosh-swoosh @ 0:25.40 pico -29.5 dBFS (0.36 s) — corte S10→S11 (começa 6 quadros antes, 0.36 s)
+camera-click @ 0:25.97 pico -29.0 dBFS (0.14 s) — S11: o ponteiro dispara (baixo)
+glass-hit @ 0:25.99 pico -25.0 dBFS (0.40 s) — S11: texto A MÃO VAI SOZINHA (baixo)
+water-drop-cave @ 0:26.42 pico -28.5 dBFS (0.40 s) — S11: a gota de suor (recorte de 0,4 s)
+heartbeat-single @ 0:26.87 pico -23.0 dBFS (0.45 s) — S11: a caneta tremendo (abafado, passa-baixa 400 Hz)
+glass-hit @ 0:27.07 pico -24.0 dBFS (0.40 s) — S11: texto NERVOSO (baixo)
+footstep-grass @ 0:27.52 pico -24.5 dBFS (0.30 s) — S11: a mão subindo (baixo)
+whoosh-fast @ 0:27.70 pico -30.0 dBFS (0.32 s) — corte S11→S12 (começa 6 quadros antes, 0.32 s)
+glass-hit @ 0:27.87 pico -24.5 dBFS (0.40 s) — S12: texto ENTEDIADO (baixo)
+camera-click @ 0:28.22 pico -28.5 dBFS (0.14 s) — S12: o passo do ponteiro (baixo)
+whoosh-swoosh @ 0:28.50 pico -31.0 dBFS (0.40 s) — S12: início de T5 (baixo)
+glass-hit @ 0:28.97 pico -24.5 dBFS (0.40 s) — S12: texto ATÉ CONCENTRADO (baixo)
+camera-click @ 0:29.37 pico -31.5 dBFS (0.08 s) — S12: teclado — linha 1 (camera-click bem baixo, recorte curto)
+camera-click @ 0:29.54 pico -31.5 dBFS (0.08 s) — S12: teclado — linha 2 (camera-click bem baixo, recorte curto)
+camera-click @ 0:29.68 pico -31.5 dBFS (0.08 s) — S12: teclado — linha 3 (camera-click bem baixo, recorte curto)
+footstep-grass @ 0:29.80 pico -25.0 dBFS (0.30 s) — S12: a mão entra (baixo)
+whoosh-windy @ 0:29.85 pico -29.0 dBFS (0.48 s) — corte S12→S13 (começa 6 quadros antes, 0.48 s)
+camera-click @ 0:29.87 pico -31.5 dBFS (0.08 s) — S12: teclado — linha 4 (camera-click bem baixo, recorte curto)
+shimmer-touch @ 0:30.00 pico -25.5 dBFS (0.45 s) — S13: o trilho acende (baixo)
+glass-hit @ 0:30.32 pico -24.5 dBFS (0.40 s) — S13: texto POR ISSO VOLTA (baixo)
+crunch-bite @ 0:30.72 pico -31.0 dBFS (0.25 s) — S13: a mordida no trilho (crunch-bite, 0,25 s a partir de 6,42 s, baixo e curto)
+shimmer-touch @ 0:31.15 pico -25.5 dBFS (0.45 s) — S13: a unha nova (baixo)
+glass-hit @ 0:31.32 pico -25.0 dBFS (0.40 s) — S13: texto MESMO SABENDO (baixo)
+whoosh-windy @ 0:31.70 pico -30.5 dBFS (0.35 s) — S13: a volta rápida (curto, baixo)
+whoosh-air @ 0:32.15 pico -28.5 dBFS (0.42 s) — corte S13→S14 (começa 6 quadros antes, 0.42 s)
+camera-click @ 0:32.67 pico -29.0 dBFS (0.14 s) — S14: as folhas (1 recorte, baixo)
+glass-hit @ 0:32.97 pico -24.0 dBFS (0.40 s) — S14: texto SEMPRE (baixo)
+crunch-chew @ 0:33.42 pico -33.0 dBFS (0.20 s) — S14: a unha fica torta (crunch-chew, 0,2 s a partir de 0,13 s, bem baixo)
+glass-hit @ 0:33.77 pico -24.5 dBFS (0.40 s) — S14: texto UNHA TORTA (baixo)
+whoosh-transition @ 0:34.30 pico -30.0 dBFS (0.40 s) — corte S14→S15 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:34.45 pico -25.5 dBFS (0.45 s) — S15: a luz varrendo (baixo)
+glass-hit @ 0:34.67 pico -24.0 dBFS (0.40 s) — S15: texto CHEIA DE ONDAS (baixo)
+whoosh-swoosh @ 0:35.35 pico -31.0 dBFS (0.30 s) — S15: o recuo (curto, baixo)
+glass-hit @ 0:35.62 pico -24.5 dBFS (0.40 s) — S15: texto DEDO MACHUCADO (baixo)
+whoosh-arrow @ 0:36.45 pico -29.0 dBFS (0.36 s) — corte S15→S16 (começa 6 quadros antes, 0.36 s)
+camera-click @ 0:36.47 pico -29.0 dBFS (0.14 s) — S15: o curativo cola (baixo)
+shimmer-whoosh @ 0:36.55 pico -19.5 dBFS (1.10 s) — PAYOFF: tudo volta (shimmer-whoosh, o alívio)
+camera-click @ 0:36.62 pico -29.5 dBFS (0.14 s) — S16: o cortador entra (baixo)
+glass-hit @ 0:37.37 pico -24.5 dBFS (0.40 s) — S16: texto UNHA CURTA (baixo)
+camera-click @ 0:37.57 pico -28.5 dBFS (0.14 s) — S16: o corte da unha (médio-baixo)
+shimmer-touch @ 0:37.90 pico -25.0 dBFS (0.45 s) — S16: o brilho e o visto (baixo)
+whoosh-swoosh @ 0:38.00 pico -29.5 dBFS (0.38 s) — corte S16→S17 (começa 6 quadros antes, 0.38 s)
+camera-click @ 0:38.17 pico -29.0 dBFS (0.14 s) — S17: a tampa (baixo)
+water-bubble @ 0:38.22 pico -30.0 dBFS (0.30 s) — S17: o pincel (baixo)
+glass-hit @ 0:38.57 pico -24.5 dBFS (0.40 s) — S17: texto ESMALTE AMARGO (baixo)
+whoosh-swoosh @ 0:39.20 pico -31.0 dBFS (0.36 s) — S17: início de T6 (baixo)
+glass-hit @ 0:39.57 pico -25.0 dBFS (0.40 s) — S17: texto BOLINHA DE APERTAR (baixo)
+camera-click @ 0:39.97 pico -28.5 dBFS (0.14 s) — S17: o aperto (abafado, passa-baixa 1500 Hz)
+shimmer-touch @ 0:40.45 pico -25.5 dBFS (0.45 s) — S17: o brilho menta (baixo)
+whoosh-fast @ 0:40.45 pico -30.0 dBFS (0.34 s) — corte S17→S18 (começa 6 quadros antes, 0.34 s)
+footstep-grass @ 0:40.62 pico -25.0 dBFS (0.30 s) — S18: a mão subindo (baixo)
+glass-hit @ 0:41.17 pico -24.5 dBFS (0.40 s) — S18: texto DA PRÓXIMA VEZ (baixo)
+shimmer-touch @ 0:42.20 pico -25.0 dBFS (0.45 s) — S18: os olhos abrem (baixo)
+whoosh-windy @ 0:42.25 pico -29.0 dBFS (0.46 s) — corte S18→S19 (começa 6 quadros antes, 0.46 s)
+whoosh-tunnel @ 0:42.60 pico -31.5 dBFS (0.80 s) — S19: push-in (whoosh-tunnel só 0,8 s, baixo; termina antes do loop)
+shimmer-touch @ 0:43.15 pico -26.0 dBFS (0.45 s) — S19: os micróbios aparecem (baixo)

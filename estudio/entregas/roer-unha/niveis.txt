@@ -1,0 +1,14 @@
+Níveis do Short 'roer unha' (medidos no código: ffmpeg ebur128 nos wavs entregues; 48 kHz estéreo, 2136000 amostras = 2670 quadros a 60 fps = 44.500 s)
+
+stem (música + SFX, sem voz): -33.9 LUFS integrado (alvo ≈ −32, sem normalizar) · true peak -18.7 dBTP (limite −3) · limitador do stem no fim da cadeia, inativo: o pico do stem (-18.7 dBFS) não chega no limiar de −3,5 dBFS
+música sozinha (roer-unha-musica.wav): -38.0 LUFS integrado (faixa −40…−36) · pico de amostra -31.0 dBFS (limite −30) · true peak -30.8 dBTP
+SFX sozinhos (roer-unha-sfx.wav): -35.2 LUFS integrado · true peak -19.5 dBTP
+stem = música + SFX amostra a amostra: SIM (int16, mesmo ganho nos três)
+
+RAZÃO VOZ/MÚSICA estimada nas 148 janelas de 250 ms com fala (≥ 50% da janela com palavra no voice.json), régua da voz -14.6 dBFS RMS (mediana informada):
+  música: mediana 25.9 dB abaixo da voz (exigido ≥ 22) · pior décimo 24.5 dB (exigido ≥ 18) · mínimo 22.9 dB
+  SFX: mediana 27.4 dB abaixo da voz (exigido ≥ 14) · pior décimo 19.5 dB
+  música RMS nas janelas com fala: mediana -40.5 dBFS · máximo -37.5 dBFS
+
+picos dos SFX somados (amostra): payoff 36.55–37.75 s -19.5 dBFS (limite −18) · resto do vídeo -20.6 dBFS · maior pico de recorte whoosh/clique/crunch/bolha fora do payoff -28.5 dBFS (limite −28)
+crunch/vidro quebrando: 6 recortes, soma 1.65 s (limite 3 s), nenhum sobreposto

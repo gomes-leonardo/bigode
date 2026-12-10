@@ -1,0 +1,9 @@
+Render: 1 render final completo (2670 quadros em 910 s = 0,34 s/quadro), --gl=angle, CRF 12 → transcodificado CRF 18 (16,8 MB), 60/1 fps.
+Tentativas: o QA reprovou o render completo em 2 itens objetivos (cortes falsos e 1 "flash" em 417) → corrigido no código e re-renderizados SÓ os trechos reprovados (417–479, 687–767, 1530–1600, 1935–2063; 540 quadros, 231 s), emendados no bruto; nenhum ajuste de gosto.
+Causa: objetos entrando 3–8 quadros DEPOIS do corte (S04 boca, S06 dedo, S11 relógio + luz, S14 dedo) → agora começam a entrar 0,2–0,3 s antes e o plano já abre quase completo; as folhas do calendário (S14) eram grandes demais no quadro → calendário a 0,45×.
+QA final: APROVADO (loop MAE 0,346 ≤ mediana 0,985; freeze 0; 18 cortes nos quadros pedidos; ≥ 25 eventos/10 s, maior intervalo 0,95 s; flash 0; 60/1, 2670 quadros). Avisos de corte só dentro de T1, T2 e T5.
+Transições: com cubic-bezier(0.45,0,0.15,1) o pico é ~3,1× a média; para caber em 90°/s e 3 m/s nas janelas pedidas: T1 órbita 58°, T3 órbita 46° + recuo 1,2 m (boca em escala 4×), T4 guindaste ~0,8 m + recuo ~1,5 m com a lente abrindo de 40° para 62°.
+Não deu: o Palito da S10 só fica inteiro no quadro quando o recuo da T4 avança (~24,6 s), não em 23,90 s (o easing pedido começa devagar).
+Áudio: só gravações (estudio/sfx + 2 caixinhas CC0) — stem −33,9 LUFS (alvo ~−32, sem normalizar), TP −18,7 dBTP; música −38,0 LUFS, pico −31,0 dBFS; payoff −19,5 dBFS; crunch 6 recortes, soma 1,65 s.
+Decisões: rosto do loop = mesma cena em τ = f − 2669 (quadro 2669 = quadro 0); legenda congelada no estado do quadro 0 em 2664–2669; stem sem voz (a voz entra na box).
+Efeitos sonoros: Mixkit Sound Effects Free License (não republicar os arquivos isolados).

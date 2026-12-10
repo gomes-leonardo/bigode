@@ -1,0 +1,18 @@
+(7) FFPROBE: r_frame_rate 60/1 · avg 60/1 · 2670 quadros · 1080x1920 → OK
+quadros decodificados 2670 (44.500 s) · mediana do MAE entre vizinhos 0.985
+(1) LOOP: MAE cinza (último quadro 2669 × frame 0) = 0.346 ≤ mediana 0.985 → OK
+(2) FREEZE (freezedetect n=-60dB d=0.5): 0 trecho(s) → OK
+(3) CORTES: limiar 10.00 · detectados 37: [102, 187, 243, 244, 300, 417, 525, 687, 852, 871, 872, 873, 882, 1026, 1158, 1368, 1530, 1668, 1726, 1728, 1730, 1731, 1732, 1735, 1736, 1737, 1738, 1739, 1740, 1777, 1797, 1935, 2064, 2193, 2286, 2433, 2541]
+    fora da lista dos 18 (±6 quadros) e fora das transições: nenhum · pares a menos de 1,5 s: nenhum · da lista não detectados: nenhum · MAE ≥ limiar sem mudança de histograma: [103, 104, 105, 106, 107, 239, 240, 241, 242, 821, 822, 823, 824, 825, 826, 827, 828, 831, 832, 833, 834, 867, 868, 869, 870, 878, 1029, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450, 1452, 1722, 1723, 1724, 1725, 1727, 1729, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 2252, 2359, 2360, 2361, 2362, 2363, 2364, 2585, 2586, 2587, 2590, 2591] → OK
+    AVISO (corte detectado dentro de janela de transição): [(187, ['T1']), (243, ['T1']), (244, ['T1']), (852, ['T2']), (871, ['T2']), (872, ['T2']), (873, ['T2']), (1726, ['T5']), (1728, ['T5']), (1730, ['T5']), (1731, ['T5']), (1732, ['T5']), (1735, ['T5']), (1736, ['T5']), (1737, ['T5']), (1738, ['T5']), (1739, ['T5']), (1740, ['T5']), (1777, ['T5'])]
+    maior MAE global fora dos cortes detectados: 16.99 no quadro 1742
+(4) DENSIDADE (quadros a 2 de distância; cortes + picos locais na grade 6×10; mediana da célula mais ativa 17.55; picos a ≥ 0,3 s):
+    limiar 15: 129 eventos · mínimo por janela de 10 s = 24 (≥ 13) · maior intervalo = 0.97 s (≤ 1,6) → OK
+    limiar 20: 126 eventos · mínimo por janela de 10 s = 23 (≥ 13) · maior intervalo = 0.97 s (≤ 1,6) → OK
+    limiar 25: 126 eventos · mínimo por janela de 10 s = 23 (≥ 13) · maior intervalo = 0.97 s (≤ 1,6) → OK  ← critério
+    limiar 30: 124 eventos · mínimo por janela de 10 s = 23 (≥ 13) · maior intervalo = 0.97 s (≤ 1,6) → OK
+    limiar 35: 113 eventos · mínimo por janela de 10 s = 22 (≥ 13) · maior intervalo = 1.10 s (≤ 1,6) → OK
+    janelas (limiar 25): 0:28 1:29 2:28 3:27 4:26 5:27 6:25 7:25 8:28 9:27 10:28 11:27 12:29 13:29 14:30 15:26 16:27 17:26 18:24 19:32 20:34 21:34 22:34 23:34 24:34 25:35 26:34 27:34 28:34 29:27 30:25 31:24 32:23 33:24 34:25
+(5) FLASH (salto ≥ 25 que volta em ≤ 8 quadros): 0 → OK · maior salto de brilho médio fora dos cortes: 68.97
+MOVIMENTO por segundo → movimento-por-segundo.csv
+RESULTADO: APROVADO

@@ -162,7 +162,7 @@ export const S03: React.FC = () => {
 const POUSO: Vec3[] = Array.from({ length: 20 }, (_, i) => { const a = (hash(i, 41) - 0.5) * 1.5, na = i % 3 === 0; return na ? [ARC.R * 1.0 * Math.sin(a), 0.0055 + 0.0006 * hash(i, 42), ARC.R * Math.cos(a) + 0.0015] : [0.013 * (hash(i, 43) - 0.5) * 1.6, -0.0022 + 0.0015 * hash(i, 44), 0.004 + 0.016 * hash(i, 45)]; });
 export const S04: React.FC = () => {
   const { t } = useP(4), b = B.s04;
-  const entra = mola(t, b.boca - 0.08, 0.6), dl = sua(t, TS(4), TS(5));
+  const entra = mola(t, TS(4) - 0.3, 0.6), dl = sua(t, TS(4), TS(5));
   const cam = orbita([0.004 + mix(-0.004, 0.006, dl), -0.001, 0.012], 0.16 - 0.01 * dl, 0.62 + 0.06 * dl, 0.3, lente(50));
   const verde = sua(t, b.dentes, b.dentes + 20 / 60);
   const micro = (i: number): Micro | null => {
@@ -228,7 +228,7 @@ export const cam06 = (f: number): Cam => {
 };
 const FRAG = 26;
 export const MordidaCena: React.FC<{ f: number; t: number; cam: Cam; capa?: boolean }> = ({ f, t, cam, capa = false }) => {
-  const b = B.s06, entra = mola(t, b.entra - 0.05, 0.6), fecha = sua(t, b.fecha - 0.1, b.fecha), recuo = 0.00025 * pulso(t, b.fecha, 0.3);
+  const b = B.s06, entra = mola(t, TS(6) - 0.3, 0.6), fecha = sua(t, b.fecha - 0.1, b.fecha), recuo = 0.00025 * pulso(t, b.fecha, 0.3);
   const racha = sua(t, b.fecha, b.fecha + 0.18), solta = t >= b.lasca, ul = c01((t - b.lasca) / 3.6); // câmera lenta (0,3×)
   const unha: UnhaP = { ...UNHA06, v: solta ? 1 : 0 };
   const cl = centroLasca(UNHA06), cw = mundo06(cl), voo: Vec3 = [cw[0] + 0.03 * ul, cw[1] + 0.05 * ul + 0.002 * Math.sin(ul * 6), cw[2] + 0.004 * ul];

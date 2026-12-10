@@ -66,7 +66,7 @@ const MaoCanto: React.FC<{ k: number; x: number; y: number }> = ({ k, x, y }) =>
 );
 export const S11: React.FC = () => {
   const { t } = useP(11), b = B.s11;
-  const sRel = mola(t, b.relogio, 0.6), luz = tr(t, b.relogio, 8);
+  const sRel = mola(t, TS(11) - 0.25, 0.6), luz = tr(t, TS(11), 12);
   const seg = 0.08 + t / 60 + 2.2 * Math.max(0, t - b.dispara - 0.08) * sst(t, b.dispara, b.dispara + 0.2);
   const gota = t >= b.gota ? Math.min(1, (t - b.gota) / 0.9) : -1, caneta = t >= b.caneta ? 0.0012 * Math.sin((2 * Math.PI * (t - b.caneta)) / (10 / 60)) * tr(t, b.caneta, 10) : 0;
   const push = sua(t, TS(11), TS(12)), cam: Cam = { ...C11, pos: [C11.pos[0], C11.pos[1], C11.pos[2] - 0.12 * push] };
@@ -124,14 +124,14 @@ export const cam14 = (t: number): Cam => {
 };
 export const S14: React.FC = () => {
   const { t } = useP(14), b = B.s14;
-  const s = mola(t, b.entra, 0.6), vira = viraFolhas(t, b.folhas, 9);
+  const s = 0.55 * mola(t, TS(14) - 0.25, 0.6), vira = viraFolhas(t, b.folhas, 9);
   const livre = 0.6 - 0.17 * sua(t, b.folhas + 0.1, b.folhas + 0.3) - 0.17 * sua(t, b.texto + 0.05, b.texto + 0.25) - 0.12 * sua(t, b.torta, b.torta + 0.2);
   const unha: UnhaP = { livre, roida: 0.2 + 0.7 * sua(t, b.folhas, b.torta + 0.2), torta: sua(t, b.torta, b.torta + 0.2) };
   return (<AbsoluteFill>
     <CenaB cam={cam14(t)} alvo={[0, 0, -0.3]} area={1.0} chave={1.0} amb={0.7} near={0.004} nevoa={[1.6, 4]} fundo="#2A1C12">
       <mesh geometry={G("paredeCal", () => new THREE.PlaneGeometry(4, 3))} material={mat("paredeCalM", () => new THREE.MeshStandardMaterial({ color: "#4A3324", roughness: 0.95 }))} position={[0, 0, -0.77]} receiveShadow />
-      <Calendario p={[-0.14, 0.33, -0.75]} vira={vira} s={s} />
-      <group position={[0.03, -0.004 - 0.03 * (1 - mola(t, b.entra - 0.05, 0.5)), 0]} rotation={[0.12, 0.25, -0.18]}>
+      <Calendario p={[-0.1, 0.25, -0.75]} vira={vira} s={s} />
+      <group position={[0.03, -0.004 - 0.03 * (1 - mola(t, TS(14) - 0.2, 0.5)), 0]} rotation={[0.12, 0.25, -0.18]}>
         <Dedo unha={unha} comp={7} chave="s14" />
       </group>
       <pointLight position={[0.15, 0.2, 0.3]} color="#FFE7A8" intensity={0.25} distance={1.5} decay={2} />

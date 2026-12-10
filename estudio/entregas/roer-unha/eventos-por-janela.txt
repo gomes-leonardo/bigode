@@ -1,0 +1,182 @@
+Eventos por janela de 10 s do Short 'roer unha', na timeline do código (cortes + batidas dentro do plano; src/video/roerunha/tempo.ts)
+total: 139 eventos = 18 cortes + 121 batidas em 44.500 s
+mínimo por janela: 27 · máximo: 36 (QA: ≥ 13) · maior intervalo sem evento: 0.70 s (de 2.30 a 3.00 s; QA: ≤ 1,6 s)
+(a medição no vídeo renderizado, com quadros a 2 de distância, está em qa.txt / movimento-por-segundo.csv)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           29        4       25
+ 1,0–11,0 s           29        4       25
+ 2,0–12,0 s           29        4       25
+ 3,0–13,0 s           30        4       26
+ 4,0–14,0 s           30        4       26
+ 5,0–15,0 s           30        5       25
+ 6,0–16,0 s           29        4       25
+ 7,0–17,0 s           28        3       25
+ 8,0–18,0 s           29        4       25
+ 9,0–19,0 s           27        3       24
+10,0–20,0 s           29        4       25
+11,0–21,0 s           29        4       25
+12,0–22,0 s           27        3       24
+13,0–23,0 s           28        4       24
+14,0–24,0 s           29        4       25
+15,0–25,0 s           28        3       25
+16,0–26,0 s           30        4       26
+17,0–27,0 s           30        4       26
+18,0–28,0 s           30        4       26
+19,0–29,0 s           31        4       27
+20,0–30,0 s           31        4       27
+21,0–31,0 s           32        4       28
+22,0–32,0 s           33        4       29
+23,0–33,0 s           34        4       30
+24,0–34,0 s           33        4       29
+25,0–35,0 s           35        5       30
+26,0–36,0 s           34        4       30
+27,0–37,0 s           36        5       31
+28,0–38,0 s           35        4       31
+29,0–39,0 s           36        5       31
+30,0–40,0 s           35        4       31
+31,0–41,0 s           36        5       31
+32,0–42,0 s           36        5       31
+33,0–43,0 s           35        5       30
+34,0–44,0 s           36        5       31
+
+LISTA DE EVENTOS
+  0.350 s  q  21  batida  s01.morde — a mandíbula aperta: estalo, o fiapo de unha salta
+  0.750 s  q  45  batida  s01.arregala — as sobrancelhas sobem e os olhos arregalam
+  1.100 s  q  66  batida  s01.gota — uma gota de suor escorre da testa pela bochecha
+  1.400 s  q  84  batida  s01.voa — segunda mordida: um pedacinho de unha voa para a câmera
+  1.700 s  q 102  corte   S01→S02
+  1.780 s  q 107  batida  s02.dedo — o dedo entra com mola e a luz manteiga varre a unha
+  2.150 s  q 129  batida  s02.texto — texto NA SUA BOCA?
+  2.300 s  q 138  batida  s02.t1 — T1 começa: órbita e dolly para a borda da unha
+  3.000 s  q 180  batida  s02.fiapo — o fiapo da unha balança e a câmera passa por baixo
+  3.620 s  q 217  batida  s02.dentro — dentro do vão: micróbios passam na lente; texto ESTUDO COM CRIANÇAS
+  4.100 s  q 246  batida  s02.nuvem — a nuvem de micróbios gira em volta da câmera
+  4.400 s  q 264  batida  s02.fimT1 — T1 termina: a caverna cheia
+  4.700 s  q 282  batida  s02.divide — um micróbio grande passa e se divide em dois
+  5.000 s  q 300  corte   S02→S03
+  5.050 s  q 303  batida  s03.potes — os 3 potes entram deslizando em stagger
+  5.450 s  q 327  batida  s03.texto — texto 2 DE CADA 3
+  5.850 s  q 351  batida  s03.enche1 — o pote da esquerda se enche de micróbios
+  6.250 s  q 375  batida  s03.enche2 — o pote do meio se enche; os dois brilham
+  6.600 s  q 396  batida  s03.limpo — o terceiro continua limpo; a câmera avança
+  6.950 s  q 417  corte   S03→S04
+  7.000 s  q 420  batida  s04.boca — a boca de vidro desliza para o quadro
+  7.350 s  q 441  batida  s04.texto — texto BACTÉRIA DE INTESTINO
+  7.800 s  q 468  batida  s04.chuva — chuva de 20 micróbios na língua e nos dentes
+  8.200 s  q 492  batida  s04.divide — um micróbio na língua se divide: 2, depois 4
+  8.550 s  q 513  batida  s04.dentes — micróbios entre os dentes; a boca fica esverdeada
+  8.750 s  q 525  corte   S04→S05
+  8.800 s  q 528  batida  s05.potes — os 10 potes entram em stagger
+  9.300 s  q 558  batida  s05.texto — texto SE NÃO ROEM
+  9.800 s  q 588  batida  s05.limpos — os 10 potes ficam limpos; a câmera avança
+ 10.300 s  q 618  batida  s05.acende — UM pote acende em verde-germe
+ 10.900 s  q 654  batida  s05.texto2 — texto MENOS DE 1 EM 10
+ 11.250 s  q 675  batida  s05.lupa — o pote verde pulsa e a lupa passa
+ 11.450 s  q 687  corte   S05→S06
+ 11.500 s  q 690  batida  s06.entra — o dedo entra entre os dentes
+ 11.800 s  q 708  batida  s06.fecha — os dentes fecham: a unha racha
+ 12.100 s  q 726  batida  s06.lasca — a lasca se solta e gira em câmera lenta
+ 12.450 s  q 747  batida  s06.texto — texto RACHADINHAS
+ 12.850 s  q 771  batida  s06.rachas — 3 rachadinhas coral crescem na pele
+ 13.300 s  q 798  batida  s06.t2 — T2 começa: dolly pela borda da unha
+ 13.750 s  q 825  batida  s06.texto2 — texto NA PELE
+ 14.300 s  q 858  batida  s06.dentro — a câmera entra na rachadinha
+ 14.700 s  q 882  corte   S06→S07
+ 14.750 s  q 885  batida  s07.abre — a rachadinha vira corredor e o corte da pele aparece
+ 15.150 s  q 909  batida  s07.fila — 5 micróbios entram em fila pelo corredor
+ 15.550 s  q 933  batida  s07.texto — texto ENTRAM BACTÉRIAS
+ 15.950 s  q 957  batida  s07.espalha — os micróbios se espalham e se dividem: 2, 4, 8
+ 16.400 s  q 984  batida  s07.inflama — a pele passa de rosa para coral
+ 16.800 s  q1008  batida  s07.recua — a câmera recua: o dedo vermelho nas bordas
+ 17.100 s  q1026  corte   S07→S08
+ 17.150 s  q1029  batida  s08.entra — o dedo entra girando e a pele começa a inchar
+ 17.500 s  q1050  batida  s08.vermelho — a cor vai para coral; texto VERMELHO
+ 17.950 s  q1077  batida  s08.pulsa — a pele pulsa 2 vezes
+ 18.300 s  q1098  batida  s08.bolha — a bolha de pus nasce embaixo da cutícula
+ 18.700 s  q1122  batida  s08.texto2 — texto PODE TER PUS
+ 19.050 s  q1143  batida  s08.cresce — a bolha cresce e ganha brilho
+ 19.300 s  q1158  corte   S08→S09
+ 19.350 s  q1161  batida  s09.entra — os dentes em close, luz de cima
+ 19.800 s  q1188  batida  s09.batem — os dentes batem: rachadura num incisivo
+ 20.150 s  q1209  batida  s09.lasca — a lasca cai girando; texto LASCAR
+ 20.650 s  q1239  batida  s09.entorta — os dentes da frente giram 6°; texto ENTORTAR
+ 21.000 s  q1260  batida  s09.t3 — T3 começa: órbita e recuo
+ 21.550 s  q1293  batida  s09.mandibula — a mandíbula de vidro aparece; texto MANDÍBULA
+ 22.100 s  q1326  batida  s09.dor — o ponto coral da articulação pulsa
+ 22.500 s  q1350  batida  s09.anel — T3 termina: anel coral estala na articulação
+ 22.800 s  q1368  corte   S09→S10
+ 22.850 s  q1371  batida  s10.mao — close baixo da mão parada no joelho
+ 23.150 s  q1389  batida  s10.texto — texto A VIRADA
+ 23.400 s  q1404  batida  s10.t4 — T4 começa: guindaste e recuo
+ 23.900 s  q1434  batida  s10.palito — o Palito inteiro, olhos vidrados, luz de TV
+ 24.200 s  q1452  batida  s10.texto2 — texto VOCÊ NEM DECIDE
+ 24.600 s  q1476  batida  s10.sobe — a mão sobe sozinha até o peito
+ 25.000 s  q1500  batida  s10.roer — a mão passa do peito; texto ROER
+ 25.300 s  q1518  batida  s10.queixo — a mão para no queixo, tremendo
+ 25.500 s  q1530  corte   S10→S11
+ 25.550 s  q1533  batida  s11.relogio — o relógio entra com mola; a luz volta
+ 25.950 s  q1557  batida  s11.dispara — o ponteiro dispara; texto A MÃO VAI SOZINHA
+ 26.400 s  q1584  batida  s11.gota — uma gota de suor escorre pelo vidro do relógio
+ 26.850 s  q1611  batida  s11.caneta — a caneta treme sobre a prova
+ 27.050 s  q1623  batida  s11.texto2 — texto NERVOSO
+ 27.500 s  q1650  batida  s11.mao — a mão sobe até a borda da prova
+ 27.800 s  q1668  corte   S11→S12
+ 27.850 s  q1671  batida  s12.texto — texto ENTEDIADO; o relógio fica lento
+ 28.200 s  q1692  batida  s12.passo — o ponteiro avança 1 passo; poeira no feixe
+ 28.500 s  q1710  batida  s12.t5 — T5 começa: dolly lateral até o laptop
+ 28.950 s  q1737  batida  s12.texto2 — texto ATÉ CONCENTRADO
+ 29.350 s  q1761  batida  s12.linhas — o cursor pisca e 4 linhas aparecem
+ 29.600 s  q1776  batida  s12.fimT5 — T5 termina: a tela aquece a luz
+ 29.780 s  q1787  batida  s12.mao — a mão entra pela borda de baixo
+ 29.950 s  q1797  corte   S12→S13
+ 30.000 s  q1800  batida  s13.trilho — o trilho acende estação por estação; a unha entra
+ 30.300 s  q1818  batida  s13.texto — texto POR ISSO VOLTA
+ 30.700 s  q1842  batida  s13.mordida — a unha chega nos dentes: mordida, a lasca voa
+ 31.150 s  q1869  batida  s13.nova — uma unha nova cresce de volta
+ 31.300 s  q1878  batida  s13.texto2 — texto MESMO SABENDO
+ 31.700 s  q1902  batida  s13.volta — a unha dá a volta de novo, mais rápida
+ 32.000 s  q1920  batida  s13.sobe — a câmera sobe: o anel completo
+ 32.250 s  q1935  corte   S13→S14
+ 32.300 s  q1938  batida  s14.entra — o calendário entra; a unha lisa em primeiro plano
+ 32.650 s  q1959  batida  s14.folhas — 7 folhas viram uma a uma; a unha encurta
+ 32.950 s  q1977  batida  s14.texto — texto SEMPRE
+ 33.400 s  q2004  batida  s14.torta — a borda fica torta com recorte em V
+ 33.750 s  q2025  batida  s14.texto2 — texto UNHA TORTA
+ 34.100 s  q2046  batida  s14.macro — a câmera avança em macro sobre a unha
+ 34.400 s  q2064  corte   S14→S15
+ 34.450 s  q2067  batida  s15.macro — macro da unha ondulada; a luz rasante varre
+ 34.650 s  q2079  batida  s15.texto — texto CHEIA DE ONDAS
+ 35.050 s  q2103  batida  s15.ondas — as ondas ficam mais fundas
+ 35.350 s  q2121  batida  s15.recua — dolly para trás: o dedo inteiro
+ 35.600 s  q2136  batida  s15.texto2 — texto DEDO MACHUCADO
+ 35.950 s  q2157  batida  s15.esfolada — a cutícula esfolada fica coral
+ 36.250 s  q2175  batida  s15.curativo — o curativo entra e cola
+ 36.550 s  q2193  corte   S15→S16
+ 36.600 s  q2196  batida  s16.cortador — o cortador desliza para dentro do quadro
+ 36.950 s  q2217  batida  s16.abre — o cortador abre; a unha comprida
+ 37.350 s  q2241  batida  s16.texto — texto UNHA CURTA
+ 37.550 s  q2253  batida  s16.corta — o cortador fecha: a lasca voa
+ 37.900 s  q2274  batida  s16.brilho — a unha curta brilha; visto menta
+ 38.100 s  q2286  corte   S16→S17
+ 38.150 s  q2289  batida  s17.frasco — o frasco entra, a tampa abre; o pincel pinta
+ 38.550 s  q2313  batida  s17.texto — texto ESMALTE AMARGO
+ 38.950 s  q2337  batida  s17.prova — a boca de vidro prova e faz careta
+ 39.200 s  q2352  batida  s17.t6 — T6 começa: dolly até a bolinha
+ 39.550 s  q2373  batida  s17.texto2 — texto BOLINHA DE APERTAR
+ 39.950 s  q2397  batida  s17.aperta — a mão aperta a bolinha: amassa 35%
+ 40.250 s  q2415  batida  s17.volta — a bolinha volta com mola
+ 40.450 s  q2427  batida  s17.brilho — um brilho menta corre pela bolinha
+ 40.550 s  q2433  corte   S17→S18
+ 40.600 s  q2436  batida  s18.mao — a mão sobe devagar do colo; luz de TV
+ 41.150 s  q2469  batida  s18.texto — texto DA PRÓXIMA VEZ
+ 41.500 s  q2490  batida  s18.cintura — a mão passa da cintura
+ 41.900 s  q2514  batida  s18.para — a mão para perto do queixo, tremendo
+ 42.200 s  q2532  batida  s18.surpresa — os olhos abrem com brilho (E3)
+ 42.350 s  q2541  corte   S18→S19
+ 42.400 s  q2544  batida  s19.cresce — o rosto começa a crescer: push-in
+ 42.750 s  q2565  batida  s19.retoma — a mão retoma o caminho até a boca
+ 43.150 s  q2589  batida  s19.encosta — o polegar encosta nos dentes; micróbios na lente
+ 43.600 s  q2616  batida  s19.gancho — o texto-gancho entra
+ 43.950 s  q2637  batida  s19.e1 — a expressão converge para E1
+ 44.300 s  q2658  batida  s19.converge — a pose converge para a do quadro 0

@@ -1,0 +1,28 @@
+Transições de câmera (src/video/roerunha/tempo.ts → TRANS), easing cubic-bezier(0.45, 0, 0.15, 1) em todas
+velocidades medidas no código quadro a quadro (posição da câmera e ângulo câmera→alvo); limites pedidos: órbita ≤ 90°/s, dolly ≤ 3 m/s
+
+T1  quadros 138–264 (2.300–4.400 s, 126 quadros) · plano S02 · igual ao pedido: SIM
+    órbita em volta da ponta do dedo + dolly até o vão debaixo da unha e mergulho na caverna de micróbios
+    câmera: percurso 0.12 m, giro 58.4° · pico dolly 0.19 m/s (quadro 175) OK · pico órbita 86.4°/s (quadro 177) OK
+T2  quadros 798–882 (13.300–14.700 s, 84 quadros) · plano S06 · igual ao pedido: SIM
+    dolly pela borda da unha e mergulho numa rachadinha da pele (match cut para S07)
+    câmera: percurso 0.07 m, giro 56.0° · pico dolly 0.17 m/s (quadro 822) OK · pico órbita 65.7°/s (quadro 829) OK
+T3  quadros 1260–1362 (21.000–22.700 s, 102 quadros) · plano S09 · igual ao pedido: SIM
+    órbita em volta da cabeça de vidro + recuo: dos dentes à mandíbula de vidro
+    câmera: percurso 1.53 m, giro 46.1° · pico dolly 2.66 m/s (quadro 1292) OK · pico órbita 85.2°/s (quadro 1291) OK
+T4  quadros 1404–1524 (23.400–25.400 s, 120 quadros) · plano S10 · igual ao pedido: SIM
+    guindaste para cima + recuo: da mão no joelho ao Palito inteiro de longe no sofá
+    câmera: percurso 1.74 m, giro 13.1° · pico dolly 2.74 m/s (quadro 1441) OK · pico órbita 23.8°/s (quadro 1434) OK
+T5  quadros 1710–1776 (28.500–29.600 s, 66 quadros) · plano S12 · igual ao pedido: SIM
+    dolly lateral do relógio quase parado até a tela do laptop
+    câmera: percurso 0.56 m, giro 11.5° · pico dolly 1.59 m/s (quadro 1730) OK · pico órbita 25.6°/s (quadro 1733) OK
+T6  quadros 2352–2400 (39.200–40.000 s, 48 quadros) · plano S17 · igual ao pedido: SIM
+    dolly lateral do frasco de esmalte até a bolinha de apertar
+    câmera: percurso 0.41 m, giro 2.8° · pico dolly 1.60 m/s (quadro 2366) OK · pico órbita 10.9°/s (quadro 2367) OK
+T7  quadros 2550–2670 (42.500–44.500 s, 120 quadros) · plano S19 · igual ao pedido: SIM
+    push-in do plano aberto da sala até o rosto do Palito (converge no quadro 0)
+    câmera: percurso 1.66 m, giro 11.4° · pico dolly 2.89 m/s (quadro 2583) OK · pico órbita 15.4°/s (quadro 2587) OK
+
+Obs.: com o easing pedido, o pico de velocidade é ~3,1× a média. Para caber nos limites (órbita ≤ 90°/s, dolly ≤ 3 m/s) nas janelas de quadros pedidas,
+as amplitudes foram reduzidas: T1 órbita 58° (pedido 60°); T3 órbita ~46° + recuo de 1,2 m num mundo da boca em escala 4× (pedido 100°);
+T4 guindaste ~0,8 m + recuo ~1,5 m com a lente abrindo de 40° para 62° (pedido 1,5 m + 2,5 m). Janelas e easing iguais aos pedidos (ver notas.txt).

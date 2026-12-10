@@ -131,6 +131,7 @@ export type PalitoProps = {
   /** espessuras fixas em px (sem isso, proporcionais a D): traço do corpo, diâmetro da bolinha da mão e do punho */ tracoPx?: number; maoPx?: number; punhoPx?: number;
   /** PELE VERMELHA 0–1: manchas macias coral-pálido sobre o creme da cabeça (e o traço do corpo puxa para coral) */ pele?: number;
   /** TUFO MOLHADO 0–1: os 3 fios caem e grudam na testa */ tufoMolhado?: number;
+  /** opacidade da boca desenhada (1 = padrão; 0 = sem boca, para uma boca desenhada por cima, ex.: roendo a unha) */ boca?: number;
 };
 /** o Palito como <g> (para usar dentro de um <svg> de cena) */
 /** dois segmentos (l1, l2) do ponto o até o alvo a: ângulos absolutos [ombro, cotovelo] no sistema da POSE */
@@ -139,7 +140,7 @@ export const alcance = (o: [number, number], a: [number, number], l1: number = P
   const base = Math.atan2(dx, dy) / RAD, al = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))) / RAD, g1 = base + lado * al;
   const j = [o[0] + l1 * Math.sin(g1 * RAD), o[1] + l1 * Math.cos(g1 * RAD)]; return [g1, Math.atan2(o[0] + dx - j[0], o[1] + dy - j[1]) / RAD];
 };
-export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0 }) => {
+export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0, boca: bocaO = 1 }) => {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const e = expr, C = PALITO;
   const resp = respira ? 0.02 * Math.sin((2 * Math.PI * t) / 1.6) : 0;
@@ -208,7 +209,7 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
         {olho(-1)}{olho(1)}
         {e.inch > 0.02 ? <g opacity={c01(e.inch * 1.4)} fill="none" stroke={C.traco} strokeWidth={0.013} strokeLinecap="round">{[-1, 1].map((q) => <path key={q} d={`M ${q * 0.25 + fx} 0.13 Q ${q * (0.33 + 0.03 * e.inch) + fx} 0.2 ${q * 0.26 + fx} 0.29`} />)}</g> : null}
         {e.nar > 0.02 ? <path d={`M ${fx * 1.25 + 0.012} 0.03 Q ${fx * 1.25 + 0.004 + 0.03 * e.perf} 0.1 ${fx * 1.25 - 0.018 + 0.05 * e.perf} 0.13 Q ${fx * 1.25 + 0.0} 0.152 ${fx * 1.25 + 0.042 + 0.03 * e.perf} 0.142`} fill="none" stroke={C.traco} strokeWidth={0.02} strokeLinecap="round" strokeLinejoin="round" opacity={c01(e.nar)} /> : null}
-        <g transform={`translate(${fx * 1.15} 0.225) rotate(${e.bt}) scale(${ap} 1)`}><path d={boca} fill={C.traco} stroke={C.traco} strokeWidth={0.016} strokeLinejoin="round" strokeLinecap="round" opacity={(1 - c01(e.den)) * (1 - c01(e.ond))} />
+        <g transform={`translate(${fx * 1.15} 0.225) rotate(${e.bt}) scale(${ap} 1)`} opacity={bocaO}><path d={boca} fill={C.traco} stroke={C.traco} strokeWidth={0.016} strokeLinejoin="round" strokeLinecap="round" opacity={(1 - c01(e.den)) * (1 - c01(e.ond))} />
           {e.ond > 0.02 ? <polyline points={Array.from({ length: 13 }, (_, i) => { const u = i / 12, xx = (u - 0.5) * e.bw * 1.05, yy = (0.013 + 0.004 * Math.sin(t * 37)) * Math.sin(u * Math.PI * 4 + t * 21) * Math.sin(u * Math.PI) + e.bs * 0.04 * (1 - 4 * (u - 0.5) ** 2); return `${xx.toFixed(4)},${yy.toFixed(4)}`; }).join(" ")} fill="none" stroke={C.traco} strokeWidth={0.02} strokeLinecap="round" strokeLinejoin="round" opacity={c01(e.ond)} /> : null}
           {e.den > 0.02 ? <g opacity={c01(e.den)}><rect x={-0.12} y={-0.045} width={0.24} height={0.09} rx={0.035} fill={C.branco} stroke={C.traco} strokeWidth={0.014} /><line x1={-0.115} y1={0} x2={0.115} y2={0} stroke={C.traco} strokeWidth={0.009} />{[-0.06, 0, 0.06].map((q) => <line key={q} x1={q} y1={-0.043} x2={q} y2={0.043} stroke={C.traco} strokeWidth={0.008} />)}</g> : null}</g>
         </>)}

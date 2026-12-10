@@ -15,6 +15,7 @@ import { CapaSonecaV31, CapaSonecaV32, CapaSonecaV33, FIM as FIM_SONECA3, VideoS
 import { CapaOlho1, CapaOlho2, CapaOlho3, FIM as FIM_OLHO, VideoOlho } from "./video/olho/Video";
 import { CapaEspirro1, CapaEspirro2, CapaEspirro3, FIM as FIM_ESPIRRO, VideoEspirro } from "./video/espirro/Video";
 import { CapaBanhoQuente1, CapaBanhoQuente2, CapaBanhoQuente3, FIM as FIM_BANHOQ, VideoBanhoQuente } from "./video/banhoquente/Video";
+import { CapaRoerUnha1, CapaRoerUnha2, CapaRoerUnha3, FIM as FIM_ROER, VideoRoerUnha } from "./video/roerunha/Video";
 import { CapaMcflurry1, CapaMcflurry2, CapaMcflurry3, FIM as FIM_MCFLURRY, VideoMcflurry } from "./video/mcflurry/Video";
 import { CapaCachorro1, CapaCachorro2, CapaCachorro3, FIM as FIM_CACHORRO, VideoCachorro } from "./video/cachorro/Video";
 import { CapaPapel, FIM as FIM_PAPEL, VideoPapel } from "./video/papel/Video";
@@ -215,6 +216,10 @@ export const RemotionRoot: React.FC = () => (
     <Still id="BanhoQuenteCapa1" component={CapaBanhoQuente1} width={1080} height={1920} />
     <Still id="BanhoQuenteCapa2" component={CapaBanhoQuente2} width={1080} height={1920} />
     <Still id="BanhoQuenteCapa3" component={CapaBanhoQuente3} width={1080} height={1920} />
+    <Composition id="RoerUnha" component={VideoRoerUnha} durationInFrames={FIM_ROER} fps={60} width={1080} height={1920} />
+    <Still id="RoerUnhaCapa1" component={CapaRoerUnha1} width={1080} height={1920} />
+    <Still id="RoerUnhaCapa2" component={CapaRoerUnha2} width={1080} height={1920} />
+    <Still id="RoerUnhaCapa3" component={CapaRoerUnha3} width={1080} height={1920} />
     <Composition id="QiCompleto" component={QiCompleto} durationInFrames={FRAMES_COMPLETO} fps={30} width={1920} height={1080} />
   </>
 );

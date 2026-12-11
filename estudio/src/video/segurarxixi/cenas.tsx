@@ -134,7 +134,7 @@ export const S02: React.FC = () => {
 const BANC = ({ cor = "#4A3121" }: { cor?: string }) => (<group>
   <mesh position={[0, -0.02, 0]} receiveShadow castShadow><boxGeometry args={[2.4, 0.04, 1.2]} /><meshStandardMaterial color={cor} roughness={0.55} /></mesh>
 </group>);
-const BEX03: Vec3 = [-0.17, 0.33, 0], COPO03: Vec3 = [0.12, 0, 0.02];
+const BEX03: Vec3 = [-0.12, 0.33, 0], COPO03: Vec3 = [0.15, 0, 0.02];
 export const S03: React.FC = () => {
   const { t } = useP(3), b = B.s03;
   const entraC = mola(t, b.copo - 0.25, 0.6), xC = 0.28 * (1 - entraC);
@@ -143,7 +143,7 @@ export const S03: React.FC = () => {
   const fio = c01(Math.min(lin(t, b.enche - 0.05, b.enche + 0.08), 1 - lin(t, b.enche + 0.6, b.enche + 0.75)));
   const bolha = t >= b.bolha ? (t - b.bolha) / 0.5 : -1;
   const av = sua(t, b.avanca, b.avanca + 0.5);
-  const cam = camMM([mix(-0.08, -0.02, lin(t, 4.3, 6.9)), 0.3 - 0.01 * av, 1.28 - 0.1 * av], [mix(-0.06, -0.02, lin(t, 4.3, 6.9)), 0.2, 0], 50);
+  const cam = camMM([mix(-0.04, 0.0, lin(t, 4.3, 6.9)), 0.3 - 0.01 * av, 1.3 - 0.1 * av], [mix(-0.03, -0.01, lin(t, 4.3, 6.9)), 0.2, 0], 50);
   // o fio: parábola da ponta do tubo de saída (bexiga inclinada) até a boca do copo
   const sai: Vec3 = [BEX03[0] + 0.075, BEX03[1] - 0.205, 0], cai: Vec3 = [COPO03[0] - xC, COPO03[1] + COPO.h + 0.01, COPO03[2]];
   const curva = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...sai), new THREE.Vector3(sai[0] + 0.12, sai[1] + 0.03, 0.01), new THREE.Vector3(cai[0] - 0.01, cai[1] - 0.04, cai[2]));
@@ -365,7 +365,7 @@ export const S10: React.FC = () => {
 // =====================================================================================================================
 // S11 — A VIRADA: o CÉREBRO de vidro lilás e a bexiga ligados por um FIO de luz manteiga; zoom-punch 1,10 → 1,00
 // =====================================================================================================================
-const FIO11 = new THREE.CatmullRomCurve3([[0.0, 0.71, 0.03], [0.07, 0.64, 0.06], [-0.05, 0.57, 0.07], [0.04, 0.5, 0.06], [0.0, 0.44, 0.03]].map((v) => new THREE.Vector3(...(v as Vec3))));
+const FIO11 = new THREE.CatmullRomCurve3([[0.0, 0.68, 0.03], [0.07, 0.64, 0.06], [-0.05, 0.57, 0.07], [0.04, 0.5, 0.06], [0.0, 0.44, 0.03]].map((v) => new THREE.Vector3(...(v as Vec3))));
 export const S11: React.FC = () => {
   const { t } = useP(11), b = B.s11;
   const punch = 1 + 0.1 * (1 - bezTrans(c01((t - b.punch) * 60 / 12)));
@@ -374,12 +374,12 @@ export const S11: React.FC = () => {
   const cerebro = 0.2 + 0.8 * Math.max(pulso(t, b.texto2, 0.5), 0.5 * pulso(t, b.pulso - 0.1, 0.3)) + 0.12 * onda(t, PER.p96);
   const resp = Math.sin(PI * lin(t, b.responde, b.responde + 0.55));
   const av = sua(t, b.responde, b.responde + 0.5);
-  const cam = camMM([0.0, 0.58, 1.3 - 0.08 * av - 0.03 * lin(t, 23.55, 26.2)], [0, 0.53, 0], 50);
+  const cam = camMM([0.0, 0.66, 1.32 - 0.08 * av - 0.03 * lin(t, 23.55, 26.2)], [0, 0.6, 0], 50);
   const lista: L = [[b.texto, "A VIRADA", "mant", 330], [b.texto2, "SUA BEXIGA APRENDE", "mant", 330]];
   return (<AbsoluteFill style={{ transform: `scale(${punch})`, transformOrigin: "540px 960px" }}>
     <CenaB cam={cam} alvo={[0, 0.45, 0]} area={0.9} chave={0.95} amb={0.75} nevoa={[2, 9]}>
       <Palco raio={2.6} />
-      <Cerebro p={[0, 0.81, 0]} s={0.11} rot={[0.1, 0.5, 0]} pulso={cerebro} />
+      <Cerebro p={[0, 0.77, 0]} s={0.1} rot={[0.1, 0.5, 0]} pulso={cerebro} />
       <Bexiga p={[0, 0.3, 0]} s={0.8} nivel={0.5} t={t} incl={balanco(t, 0.6)} brilho={0.15 + 0.85 * resp} faixa={mix(-0.16, 0.16, lin(t, b.responde, b.responde + 0.55))} corBrilho={CX.mant} chave="s11" />
       <FioLuz curva={FIO11} chave="s11" r={0.0032} forca={0.4 + 0.6 * Math.max(...[p1, p2, p3].map((u) => Math.sin(PI * u)))} pulsos={pulsosFio} />
     </CenaB>

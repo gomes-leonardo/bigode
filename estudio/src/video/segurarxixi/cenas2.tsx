@@ -39,7 +39,7 @@ const DR12 = (t: number) => deriva(t, 26.2, 26.8, 27.2, 0.9);
 const pe12 = (t: number): Vec3 => { const k = anda12(t) / L12; return [mix(P12A[0], P12B[0], k), 0, mix(P12A[2], P12B[2], k)]; };
 export const cam12 = (f: number): Cam => {
   const t = f / FPS, dd = DR12(t) + (DIR12.l - DR12(60)) * kTrans("T4", f), p = pe12(Math.min(t, 27.3)), alvo = m3([p[0] + 0.3, 0.8, p[2]], [CASA.xPorta - 0.1, 0.95, CASA.zFrente], sua(t, 26.9, 28.5));
-  return { pos: [CAM12A[0] + DIR12.d[0] * dd, CAM12A[1] + DIR12.d[1] * dd, CAM12A[2] + DIR12.d[2] * dd], alvo, fov: lente(30) };
+  return { pos: [CAM12A[0] + DIR12.d[0] * dd, CAM12A[1] + DIR12.d[1] * dd, CAM12A[2] + DIR12.d[2] * dd], alvo, fov: lente(33) };
 };
 export const S12: React.FC = () => {
   const { f, t } = useP(12), b = B.s12, cam = cam12(f);
@@ -128,13 +128,13 @@ export const Cena15: React.FC<{ t: number; cam: Cam; luz?: number }> = ({ t, cam
   return (<CenaB cam={cam} alvo={[0, 0, 0]} area={0.2} chave={1.0} amb={0.75} near={0.005} far={8} nevoa={[0.6, 3]}>
     <mesh position={[0, 0, -0.0251]} receiveShadow><boxGeometry args={[1.6, 2.2, 0.05]} /><primitive object={matPorta()} attach="material" /></mesh>
     <Fechadura p={[0, 0, 0.004]} />
-    <Chave p={c.p} rot={[0, PI / 2 + c.ang, 0]} giro={c.giro} s={1.0} />
+    <Chave p={c.p} rot={[0, PI / 2 + c.ang, 0]} giro={c.giro} s={0.8} />
     <pointLight position={[varre, 0.08, 0.15]} color="#FFE7A8" intensity={luz ?? 0.18 + 0.5 * Math.sin(PI * lin(t, b.chave - 0.1, b.chave + 0.7))} distance={0.6} decay={2} />
   </CenaB>);
 };
 export const S15: React.FC = () => {
   const { t } = useP(15), b = B.s15;
-  const cam = camMM([0.2 - 0.025 * lin(t, 32.4, 34), 0.07, 0.2 - 0.02 * lin(t, 32.4, 34)], [0.0, 0.004, 0.035], 50);
+  const cam = camMM([0.22 - 0.025 * lin(t, 32.4, 34), 0.07, 0.24 - 0.02 * lin(t, 32.4, 34)], [0.0, 0.004, 0.03], 50);
   const h = c01((t - b.halo) * 60 / 10) * (0.55 + 0.45 * Math.max(pulso(t, b.halo + 0.05, 0.35), pulso(t, b.halo + 0.4, 0.35)));
   const lista: L = [[b.texto, "CHAVE NA PORTA", "claro", 330]];
   return (<AbsoluteFill>
@@ -159,7 +159,7 @@ export const S16: React.FC = () => {
     const nasce = c01((t - (b.texto - 0.15) - i * 0.03) * 6); if (nasce <= 0) return null;
     return { p: [r * Math.cos(a) * 1.1 - 0.02, r * Math.sin(a) * 0.8, 0.025 + 0.025 * hash(i, 6)], r: 0.022, tipo: i % 3 === 1 ? 1 : 0, dir: [Math.cos(a), Math.sin(a), 0], s: nasce, fase: i };
   };
-  const cam = camMM([0.05 + 0.04 * lin(t, 34, 36.2), 0.36, 0.68 - 0.05 * lin(t, 34, 36.2)], [0.0, 0.32, 0], 50);
+  const cam = camMM([0.05 + 0.05 * lin(t, 34, 36.2), 0.4, 1.15 - 0.07 * lin(t, 34, 36.2)], [0.0, 0.32, 0], 50);
   const lista: L = [[b.texto, "INFECÇÃO", "coral", 330], [b.texto2, "PEDRA NO RIM", "claro", 330]];
   return (<AbsoluteFill>
     <CenaB cam={cam} alvo={RIM16} area={0.6} chave={1.05} amb={0.8} nevoa={[1.5, 7]}>
@@ -196,7 +196,7 @@ export const S17: React.FC = () => {
   };
   const poca = [0, 1, 2].reduce((a, i) => a + (t > chao(i) ? 0.33 * mola(t, chao(i), 0.6, 0.9) : 0), 0);
   const anel = (i: number) => (t > chao(i) ? lin(t, chao(i), chao(i) + 0.6) : 0);
-  const cam = camMM([0.08 + 0.05 * lin(t, 36.2, 38.7), 0.28, 0.62 - 0.05 * lin(t, 36.2, 38.7)], [0, 0.2, 0], 50);
+  const cam = camMM([0.08 + 0.05 * lin(t, 36.2, 38.7), 0.31, 0.66 - 0.05 * lin(t, 36.2, 38.7)], [0, 0.23, 0], 50);
   const lista: L = [[b.texto, "ESCAPA SEM QUERER", "coral", 330]];
   return (<AbsoluteFill>
     <CenaB cam={cam} alvo={[0, 0.2, 0]} area={0.7} chave={1.05} amb={0.7} rim={1.1} nevoa={[1.5, 7]} fundo="#160E09">
@@ -231,7 +231,7 @@ export const S18: React.FC = () => {
       <mesh position={[0.8, 1.2, -0.6]} receiveShadow><planeGeometry args={[4.5, 2.4]} /><meshStandardMaterial color="#3B4A40" roughness={0.9} /></mesh>
       <group position={[0, dy, 0]}>
         <Bexiga p={[0.05, 0.38, 0]} s={1.15} nivel={nivel} t={t} incl={balanco(t, 0.6)} chave="s18" brilho={0.35 * Math.sin(PI * lin(t, b.entra - 0.1, b.entra + 0.6))} faixa={mix(-0.16, 0.16, lin(t, b.entra - 0.1, b.entra + 0.6))} corBrilho={CX.menta} />
-        <RelogioParede p={[0.62, 0.72, -0.58]} s={0.85} min={min} hora={hora} />
+        <RelogioParede p={[0.86, 0.62, -0.58]} s={0.85} min={min} hora={hora} />
       </group>
       <Vaso p={VASO18} s={0.85} rot={[0, -0.35, 0]} />
     </CenaB>
@@ -254,7 +254,7 @@ export const Cena19: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
     <Balanca p={[0, dy, 0]} s={1} ang={ang} menta={menta} esq={<Ampulheta s={0.85} t={t} />} dir={<group position={[0, 0.115, 0]} rotation={[-0.25, 0, 0]}><RelogioParede p={[0, 0, 0]} s={0.42} min={0.55 + 0.4 * lin(t, 41.3, 43.9)} hora={0.3} notas={sst(t, b.texto2 - 0.1, b.texto2 + 0.4)} rot={[0, 0, 0]} /></group>} />
   </CenaB>);
 };
-export const cam19 = (t: number) => camMM([0.03 + 0.06 * lin(t, 41.3, 43.9), 0.6, 2.0 - 0.1 * lin(t, 41.3, 43.9)], [0, 0.38, 0], 45);
+export const cam19 = (t: number) => camMM([0.03 + 0.06 * lin(t, 41.3, 43.9), 0.6, 1.85 - 0.1 * lin(t, 41.3, 43.9)], [0.01, 0.38, 0], 45);
 export const S19: React.FC = () => {
   const { t } = useP(19), b = B.s19, cam = cam19(t);
   const lista: L = [[b.texto, "SEM AGUENTAR DEMAIS", "claro", 330], [b.texto2, "SEM IR SÓ POR GARANTIA", "claro", 330]];

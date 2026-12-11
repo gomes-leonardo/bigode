@@ -1,0 +1,168 @@
+Sons usados no stem do Short 'segurar o xixi' — só arquivos gravados (estudio/sfx + 4 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 48.000 s · -34.1 LUFS integrado · true peak -17.6 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -35.2 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:01.70 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -39.4 dBFS RMS
+música @ 0:01.70–0:04.30 — faixa A (musicbox1_spooky_waltz) · 0,94× (rampa 0,3 s) · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -39.3 dBFS RMS
+música @ 0:04.30–0:09.70 — faixa A (musicbox1_spooky_waltz) · 1,00× (rampa 0,3 s) · passa-baixa 6000 Hz · ganho +0 dB · nível medido -40.3 dBFS RMS
+música @ 0:09.70–0:11.60 — faixa B (musicbox2_cute_tune) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -42.7 dBFS RMS
+música @ 0:11.60–0:13.90 — faixa A (musicbox1_spooky_waltz) · 1,05× (rampa 0,3 s) · passa-baixa 6000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -42.2 dBFS RMS
+música @ 0:13.90–0:18.70 — faixa D (musicbox3_sad_tune) · 1,00× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -41.0 dBFS RMS
+música @ 0:18.70–0:21.00 — faixa A (musicbox1_spooky_waltz) · 1,05× · passa-baixa varrendo 6000 → 4500 Hz · ganho +0 dB · nível medido -40.3 dBFS RMS
+música @ 0:21.00–0:23.55 — faixa A (musicbox1_spooky_waltz) · 1,10× (rampa 0,3 s) · passa-baixa chega a 4500 Hz no fim de S10 · ganho +0 dB · nível medido -40.4 dBFS RMS
+música @ 0:23.55–0:26.20 — faixa A (musicbox1_spooky_waltz) · 1,10× · a VIRADA: cai à metade, passa-baixa 1200 Hz · ganho -6 dB · nível medido -47.9 dBFS RMS
+música @ 0:26.20–0:30.70 — faixa C (musicbox4_happy_polka) · 0,94× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -44.6 dBFS RMS
+música @ 0:30.70–0:34.00 — faixa A (musicbox1_spooky_waltz) · 1,00 → 1,08× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -41.4 dBFS RMS
+música @ 0:34.00–0:38.70 — faixa D (musicbox3_sad_tune) · 1,00× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -40.9 dBFS RMS
+música @ 0:38.70–0:43.90 — faixa B (musicbox2_cute_tune) · 1,00× · sem filtro: TUDO VOLTA JUNTO com o shimmer-whoosh + whoosh-windy · ganho +2 dB · nível medido -39.5 dBFS RMS
+música @ 0:43.90–0:48.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop), cruzamento 0,2 s · ganho +0 dB · nível medido -40.5 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:10.57, 0:12.92, 0:23.57, 0:38.70
+
+RECORTES DE ÁGUA / BOLHA (21; 0,2–0,6 s cada, fades de 0,05 s, nunca dois ao mesmo tempo)
+  liquid-bubble @ 0:00.37 — 0.32 s a partir de 0.00 s do arquivo
+  water-bubble @ 0:01.42 — 0.30 s a partir de 0.00 s do arquivo
+  liquid-bubble @ 0:03.62 — 0.36 s a partir de 0.03 s do arquivo
+  liquid-bubble @ 0:05.32 — 0.40 s a partir de 0.06 s do arquivo
+  water-bubble @ 0:05.87 — 0.30 s a partir de 0.04 s do arquivo
+  liquid-bubble @ 0:07.87 — 0.36 s a partir de 0.00 s do arquivo
+  water-bubble @ 0:13.32 — 0.28 s a partir de 0.00 s do arquivo
+  liquid-bubble @ 0:14.62 — 0.40 s a partir de 0.02 s do arquivo
+  bathroom-drip @ 0:17.12 — 0.30 s a partir de 0.95 s do arquivo
+  water-bubble @ 0:17.72 — 0.30 s a partir de 0.06 s do arquivo
+  water-bubble @ 0:19.62 — 0.30 s a partir de 0.00 s do arquivo
+  water-bubble @ 0:20.09 — 0.28 s a partir de 0.03 s do arquivo
+  water-bubble @ 0:21.07 — 0.30 s a partir de 0.02 s do arquivo
+  water-bubble @ 0:31.87 — 0.30 s a partir de 0.05 s do arquivo
+  water-bubble @ 0:34.92 — 0.30 s a partir de 0.04 s do arquivo
+  bathroom-drip @ 0:38.07 — 0.30 s a partir de 1.35 s do arquivo
+  bathroom-drip @ 0:38.50 — 0.30 s a partir de 2.25 s do arquivo
+  bathroom-drip @ 0:38.91 — 0.28 s a partir de 7.05 s do arquivo
+  liquid-bubble @ 0:40.02 — 0.36 s a partir de 0.04 s do arquivo
+  liquid-bubble @ 0:41.85 — 0.32 s a partir de 0.00 s do arquivo
+  water-bubble @ 0:46.92 — 0.28 s a partir de 0.00 s do arquivo
+  SOMA: 6.64 s (limite 8 s)
+
+EFEITOS (122 entradas; pico = pico do recorte em dBFS)
+liquid-bubble @ 0:00.37 pico -29.0 dBFS (0.32 s) — S01: o líquido subindo (liquid-bubble, baixo)
+shimmer-touch @ 0:01.10 pico -25.5 dBFS (0.45 s) — S01: a gota de suor (baixo)
+water-bubble @ 0:01.42 pico -29.5 dBFS (0.30 s) — S01: o pingo âmbar (water-bubble, baixo)
+whoosh-air @ 0:01.60 pico -29.0 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:01.78 pico -25.5 dBFS (0.45 s) — S02: a bexiga entra (baixo)
+glass-hit @ 0:02.17 pico -23.5 dBFS (0.40 s) — S02: texto AQUI DENTRO (baixo)
+whoosh-swoosh @ 0:02.30 pico -30.5 dBFS (0.40 s) — S02: início de T1 (baixo)
+liquid-bubble @ 0:03.62 pico -29.0 dBFS (0.36 s) — S02: a câmera atravessa a parede (liquid-bubble, baixo)
+glass-hit @ 0:03.66 pico -25.0 dBFS (0.40 s) — S02: texto ATÉ MEIO LITRO (baixo)
+whoosh-transition @ 0:04.20 pico -30.0 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+glass-hit @ 0:04.37 pico -24.0 dBFS (0.40 s) — S03: o copo entra (baixo)
+glass-hit @ 0:04.82 pico -23.5 dBFS (0.40 s) — S03: texto ATÉ MEIO LITRO (baixo)
+liquid-bubble @ 0:05.32 pico -28.5 dBFS (0.40 s) — S03: o líquido sobe no copo
+water-bubble @ 0:05.87 pico -29.0 dBFS (0.30 s) — S03: a bolha estoura
+glass-hit @ 0:06.37 pico -24.5 dBFS (0.40 s) — S03: texto 500 ML OU MAIS (baixo)
+whoosh-arrow @ 0:06.80 pico -28.5 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:06.95 pico -25.5 dBFS (0.45 s) — S04: a bexiga e a escala entram (baixo)
+glass-hit @ 0:07.37 pico -24.0 dBFS (0.40 s) — S04: texto A VONTADE APARECE (baixo)
+liquid-bubble @ 0:07.87 pico -29.0 dBFS (0.36 s) — S04: o líquido subindo
+glass-hit @ 0:08.42 pico -24.0 dBFS (0.40 s) — S04: o sino da vontade — toque 1 (glass-hit, recorte do início, médio-baixo)
+glass-hit @ 0:08.61 pico -25.0 dBFS (0.40 s) — S04: o sino — toque 2 (outro trecho do glass-hit, médio-baixo)
+glass-hit @ 0:08.89 pico -25.5 dBFS (0.40 s) — S04: o sino — toque 3 (outro trecho do glass-hit, médio-baixo)
+camera-click @ 0:08.97 pico -29.5 dBFS (0.14 s) — S04: o espaço vazio pulsa em menta (baixo)
+glass-hit @ 0:09.02 pico -26.0 dBFS (0.40 s) — S04: texto BEM ANTES DE ENCHER (bem baixo)
+whoosh-swoosh @ 0:09.60 pico -29.5 dBFS (0.40 s) — corte S04→S05 (começa 6 quadros antes, 0.4 s)
+glass-hit @ 0:10.17 pico -24.0 dBFS (0.40 s) — S05: texto ESTOURA? (baixo)
+glass-hit @ 0:10.57 pico -23.0 dBFS (0.40 s) — S05: o martelo de borracha bate (glass-hit médio-baixo, 1 quadro depois)
+camera-click @ 0:11.02 pico -29.0 dBFS (0.14 s) — S05: o visto menta (baixo)
+whoosh-fast @ 0:11.50 pico -30.0 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+glass-hit @ 0:12.02 pico -24.0 dBFS (0.40 s) — S06: texto SÓ EM ACIDENTE GRAVE (baixo)
+impact-movie @ 0:12.92 pico -27.0 dBFS (0.60 s) — S06: impacto do bloco (impact-movie, recorte curto e baixo, 1 quadro depois)
+glass-break @ 0:12.92 pico -29.0 dBFS (0.30 s) — S06: as rachaduras (glass-break, só os primeiros 0,3 s, baixo)
+water-bubble @ 0:13.32 pico -29.5 dBFS (0.28 s) — S06: a gota escorre
+glass-hit @ 0:13.37 pico -26.0 dBFS (0.40 s) — S06: texto RARO (bem baixo)
+whoosh-windy @ 0:13.80 pico -29.0 dBFS (0.50 s) — corte S06→S07 (começa 6 quadros antes, 0.5 s)
+shimmer-touch @ 0:13.95 pico -25.5 dBFS (0.45 s) — S07: as fibras entram (baixo)
+glass-hit @ 0:14.32 pico -24.0 dBFS (0.40 s) — S07: texto O MÚSCULO ESTICA (baixo)
+whoosh-tunnel @ 0:14.40 pico -30.5 dBFS (0.80 s) — S07: início de T2 (whoosh-tunnel só 0,8 s, baixo)
+liquid-bubble @ 0:14.62 pico -29.0 dBFS (0.40 s) — S07: a bola âmbar empurra
+camera-click @ 0:15.12 pico -29.5 dBFS (0.14 s) — S07: o elástico velho (baixo)
+whoosh-air @ 0:16.10 pico -28.5 dBFS (0.44 s) — corte S07→S08 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:16.25 pico -25.5 dBFS (0.45 s) — S08: o corte da bexiga entra (baixo)
+glass-hit @ 0:16.62 pico -24.0 dBFS (0.40 s) — S08: texto MAIS DIFÍCIL ESVAZIAR (baixo)
+bathroom-drip @ 0:17.12 pico -28.5 dBFS (0.30 s) — S08: o fio fino (bathroom-drip, um pingo)
+water-bubble @ 0:17.72 pico -29.0 dBFS (0.30 s) — S08: a poça fica
+glass-hit @ 0:17.77 pico -25.0 dBFS (0.40 s) — S08: texto SOBRA XIXI (baixo)
+whoosh-transition @ 0:18.60 pico -30.0 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:18.75 pico -25.5 dBFS (0.45 s) — S09: a poça entra (baixo)
+glass-hit @ 0:19.17 pico -24.0 dBFS (0.40 s) — S09: texto BACTÉRIA (baixo)
+water-bubble @ 0:19.62 pico -29.0 dBFS (0.30 s) — S09: os micróbios pousam
+water-bubble @ 0:20.09 pico -29.5 dBFS (0.28 s) — S09: a divisão (outro intervalo)
+camera-click @ 0:20.52 pico -29.5 dBFS (0.14 s) — S09: a poça esverdeada (baixo)
+glass-hit @ 0:20.57 pico -26.0 dBFS (0.40 s) — S09: texto NA POÇA (bem baixo)
+whoosh-arrow @ 0:20.90 pico -29.0 dBFS (0.40 s) — corte S09→S10 (começa 6 quadros antes, 0.4 s)
+water-bubble @ 0:21.07 pico -29.5 dBFS (0.30 s) — S10: os micróbios entram no tubo
+glass-hit @ 0:21.42 pico -24.0 dBFS (0.40 s) — S10: texto INFECÇÃO URINÁRIA (baixo)
+whoosh-swoosh @ 0:21.60 pico -30.5 dBFS (0.40 s) — S10: início de T3 (baixo)
+heartbeat-single @ 0:23.02 pico -23.0 dBFS (0.45 s) — S10: o pulso do rim (abafado, passa-baixa 400 Hz)
+whoosh-swoosh @ 0:23.45 pico -29.5 dBFS (0.36 s) — corte S10→S11 (começa 6 quadros antes, 0.36 s)
+impact-movie @ 0:23.57 pico -28.0 dBFS (0.50 s) — S11: o zoom-punch da virada (impact-movie, recorte curto e baixo, 1 quadro depois)
+glass-hit @ 0:23.97 pico -24.0 dBFS (0.40 s) — S11: texto A VIRADA (baixo)
+shimmer-touch @ 0:24.40 pico -25.0 dBFS (0.45 s) — S11: o pulso de luz no fio (baixo)
+heartbeat-single @ 0:24.92 pico -23.0 dBFS (0.45 s) — S11: o cérebro pulsa (abafado, passa-baixa 400 Hz)
+glass-hit @ 0:24.97 pico -26.0 dBFS (0.40 s) — S11: texto SUA BEXIGA APRENDE (bem baixo)
+whoosh-fast @ 0:26.10 pico -30.0 dBFS (0.32 s) — corte S11→S12 (começa 6 quadros antes, 0.32 s)
+footsteps-stones @ 0:26.27 pico -30.5 dBFS (0.40 s) — S12: os passos do Palito (footsteps-stones, baixo) (recorte de passos de 0,4 s a partir de 5.2 s)
+glass-hit @ 0:26.62 pico -24.0 dBFS (0.40 s) — S12: texto TODO DIA (baixo)
+whoosh-swoosh @ 0:26.80 pico -31.0 dBFS (0.40 s) — S12: início de T4 (baixo)
+footsteps-stones @ 0:27.52 pico -31.0 dBFS (0.40 s) — S12: os passos acelerando (outro trecho, intervalo diferente) (recorte de passos de 0,4 s a partir de 7 s)
+glass-hit @ 0:27.57 pico -26.0 dBFS (0.40 s) — S12: texto CHEGA E CORRE (bem baixo)
+whoosh-windy @ 0:28.70 pico -29.0 dBFS (0.48 s) — corte S12→S13 (começa 6 quadros antes, 0.48 s)
+shimmer-touch @ 0:28.85 pico -25.5 dBFS (0.45 s) — S13: o corte da casa entra (baixo)
+glass-hit @ 0:29.22 pico -24.0 dBFS (0.40 s) — S13: texto O CÉREBRO DECORA (baixo)
+shimmer-touch @ 0:29.95 pico -25.0 dBFS (0.45 s) — S13: o risco novo no cérebro (baixo)
+shimmer-touch @ 0:30.40 pico -25.0 dBFS (0.45 s) — S13: o segundo risco (intervalo diferente, baixo)
+whoosh-air @ 0:30.60 pico -28.5 dBFS (0.42 s) — corte S13→S14 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:30.75 pico -25.5 dBFS (0.45 s) — S14: a bexiga entra (baixo)
+glass-hit @ 0:31.12 pico -24.0 dBFS (0.40 s) — S14: texto A VONTADE EXPLODE (baixo)
+glass-hit @ 0:31.47 pico -23.0 dBFS (0.40 s) — S14: o sino da vontade (glass-hit, recorte a partir de 1,05 s, médio-baixo)
+water-bubble @ 0:31.87 pico -29.0 dBFS (0.30 s) — S14: as gotas saltam
+glass-hit @ 0:32.22 pico -23.0 dBFS (0.40 s) — S14: o sino vibra forte (glass-hit, recorte a partir de 0,55 s, médio-baixo)
+whoosh-transition @ 0:32.30 pico -30.0 dBFS (0.40 s) — corte S14→S15 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:32.45 pico -25.5 dBFS (0.45 s) — S15: a chave entra (baixo)
+glass-hit @ 0:32.87 pico -24.0 dBFS (0.40 s) — S15: texto CHAVE NA PORTA (baixo)
+camera-click @ 0:33.22 pico -28.5 dBFS (0.14 s) — S15: o encaixe da chave (camera-click, baixo)
+heartbeat-single @ 0:33.62 pico -23.0 dBFS (0.45 s) — S15: o halo da vontade (abafado, passa-baixa 400 Hz)
+whoosh-arrow @ 0:33.90 pico -29.0 dBFS (0.36 s) — corte S15→S16 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:34.05 pico -25.5 dBFS (0.45 s) — S16: o corte do rim entra (baixo)
+glass-hit @ 0:34.42 pico -24.0 dBFS (0.40 s) — S16: texto INFECÇÃO (baixo)
+water-bubble @ 0:34.92 pico -29.5 dBFS (0.30 s) — S16: os micróbios se espalham
+glass-hit @ 0:35.42 pico -24.5 dBFS (0.40 s) — S16: texto PEDRA NO RIM (baixo)
+camera-click @ 0:35.82 pico -29.0 dBFS (0.14 s) — S16: a pedra se forma (baixo)
+whoosh-swoosh @ 0:36.10 pico -29.5 dBFS (0.38 s) — corte S16→S17 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:36.25 pico -25.5 dBFS (0.45 s) — S17: a válvula entra (baixo)
+glass-hit @ 0:36.67 pico -24.0 dBFS (0.40 s) — S17: texto ESCAPA SEM QUERER (baixo)
+bathroom-drip @ 0:38.07 pico -29.0 dBFS (0.30 s) — S17: a 1ª gota toca o chão (um pingo)
+bathroom-drip @ 0:38.50 pico -29.5 dBFS (0.30 s) — S17: a 2ª gota (outro pingo, intervalo diferente)
+whoosh-fast @ 0:38.60 pico -30.0 dBFS (0.34 s) — corte S17→S18 (começa 6 quadros antes, 0.34 s)
+shimmer-whoosh @ 0:38.70 pico -21.0 dBFS (1.10 s) — PAYOFF: tudo volta (shimmer-whoosh, o alívio)
+whoosh-windy @ 0:38.74 pico -28.0 dBFS (0.60 s) — PAYOFF: whoosh-windy junto do shimmer (o alívio)
+shimmer-touch @ 0:38.85 pico -28.5 dBFS (0.45 s) — S18: a bexiga calma e o relógio entram (bem baixo, sob o payoff)
+bathroom-drip @ 0:38.91 pico -30.0 dBFS (0.28 s) — S17: a 3ª gota (outro pingo)
+glass-hit @ 0:39.12 pico -28.0 dBFS (0.40 s) — S18: texto VONTADE APERTOU, VAI (bem baixo, sob o payoff)
+whoosh-swoosh @ 0:39.30 pico -31.0 dBFS (0.40 s) — S18: início de T5 (baixo)
+liquid-bubble @ 0:40.02 pico -29.5 dBFS (0.36 s) — S18: o líquido sobe um pouco
+camera-click @ 0:40.72 pico -29.0 dBFS (0.14 s) — S18: o visto menta (baixo)
+whoosh-windy @ 0:41.20 pico -29.0 dBFS (0.46 s) — corte S18→S19 (começa 6 quadros antes, 0.46 s)
+glass-hit @ 0:41.37 pico -24.0 dBFS (0.40 s) — S19: a balança entra (baixo)
+glass-hit @ 0:41.77 pico -24.5 dBFS (0.40 s) — S19: texto SEM AGUENTAR DEMAIS (baixo)
+liquid-bubble @ 0:41.85 pico -29.5 dBFS (0.32 s) — S19: o prato desce
+glass-hit @ 0:42.32 pico -24.5 dBFS (0.40 s) — S19: texto SEM IR SÓ POR GARANTIA (baixo)
+camera-click @ 0:42.87 pico -29.0 dBFS (0.14 s) — S19: o ponteiro menta (baixo)
+shimmer-touch @ 0:43.35 pico -25.0 dBFS (0.45 s) — S19: o visto menta (baixo)
+whoosh-air @ 0:43.80 pico -29.0 dBFS (0.42 s) — corte S19→S20 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:43.95 pico -25.5 dBFS (0.45 s) — S20: a estrada e a placa entram (baixo)
+glass-hit @ 0:44.37 pico -24.0 dBFS (0.40 s) — S20: texto NO MEIO DO CAMINHO (baixo)
+footsteps-stones @ 0:44.52 pico -31.5 dBFS (0.40 s) — S20: os passos do Palito (recorte de passos de 0,4 s a partir de 8.6 s)
+camera-click @ 0:45.32 pico -29.5 dBFS (0.14 s) — S20: a placa balança (baixo)
+whoosh-transition @ 0:45.90 pico -30.0 dBFS (0.38 s) — corte S20→S21 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:46.05 pico -26.0 dBFS (0.45 s) — S21: a estrada desliza (baixo)
+whoosh-tunnel @ 0:46.40 pico -31.5 dBFS (0.80 s) — S21: início de T6 (whoosh-tunnel só 0,8 s, baixo)
+water-bubble @ 0:46.92 pico -30.0 dBFS (0.28 s) — S21: a bexiga surge

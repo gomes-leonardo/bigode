@@ -41,9 +41,9 @@ export type Micro = {
 const _d = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
 const eixo = (m: Micro): THREE.Vector3 => { const d = m.dir ?? [1, 0.2, 0.1]; return _d.set(d[0], d[1], d[2]).normalize(); };
 /** n micróbios definidos por `m(i)`; `t` (s) faz o pulso (período 89 q) e o batimento dos cílios (período 30 q) */
-export const Microbios: React.FC<{ n: number; m: (i: number) => Micro | null; t: number; cilios?: number; brilho?: number; sombra?: boolean; ordem?: number }> = ({ n, m, t, cilios = 10, brilho = 0.28, sombra = false, ordem = 0 }) => {
+export const Microbios: React.FC<{ n: number; m: (i: number) => Micro | null; t: number; cilios?: number; brilho?: number; sombra?: boolean; ordem?: number; /** períodos (s) do pulso e dos cílios (padrão 89 e 30 quadros) */ perPulso?: number; perCilio?: number }> = ({ n, m, t, cilios = 10, brilho = 0.28, sombra = false, ordem = 0, perPulso = PER.p89, perCilio = PER.p30 }) => {
   const L = Array.from({ length: n }, (_, i) => m(i));
-  const pulso = (q: Micro) => 1 + 0.07 * onda(t, PER.p89, q.fase ?? 0);
+  const pulso = (q: Micro) => 1 + 0.07 * onda(t, perPulso, q.fase ?? 0);
   const metade = (i: number, o: THREE.Object3D) => {
     const q = L[i >> 1]; if (!q || q.tipo !== 0 || (q.s ?? 1) <= 0.001) { o.scale.set(0, 0, 0); return; }
     const dv = Math.min(1, Math.max(0, q.div ?? 0)), sg = i & 1 ? 1 : -1, e = eixo(q), R = q.r * (q.s ?? 1) * pulso(q), sep = 1.05 * R * dv;
@@ -52,11 +52,11 @@ export const Microbios: React.FC<{ n: number; m: (i: number) => Micro | null; t:
   };
   const bast = (i: number, o: THREE.Object3D) => {
     const q = L[i]; if (!q || q.tipo !== 1 || (q.s ?? 1) <= 0.001) { o.scale.set(0, 0, 0); return; }
-    const e = eixo(q), R = q.r * (q.s ?? 1) * pulso(q); o.position.set(...q.p); alinha(o, e.x, e.y, e.z); o.scale.set(R, R * (1 + 0.05 * onda(t, PER.p89, (q.fase ?? 0) + 1)), R);
+    const e = eixo(q), R = q.r * (q.s ?? 1) * pulso(q); o.position.set(...q.p); alinha(o, e.x, e.y, e.z); o.scale.set(R, R * (1 + 0.05 * onda(t, perPulso, (q.fase ?? 0) + 1)), R);
   };
   const cil = (k: number, o: THREE.Object3D) => {
     const i = Math.floor(k / cilios), j = k % cilios, q = L[i]; if (!q || (q.s ?? 1) <= 0.001) { o.scale.set(0, 0, 0); return; }
-    const R = q.r * (q.s ?? 1) * pulso(q), e = eixo(q), bat = 0.35 * onda(t, PER.p30, (q.fase ?? 0) * 3 + j);
+    const R = q.r * (q.s ?? 1) * pulso(q), e = eixo(q), bat = 0.35 * onda(t, perCilio, (q.fase ?? 0) * 3 + j);
     // direção do cílio: espalhada na superfície (esfera) ou ao longo do corpo (bastonete)
     const u = (j + 0.5) / cilios, ang = j * 2.39996 + (q.fase ?? 0);
     let base: THREE.Vector3, dir: THREE.Vector3;

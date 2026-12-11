@@ -131,6 +131,7 @@ export type PalitoProps = {
   /** espessuras fixas em px (sem isso, proporcionais a D): traço do corpo, diâmetro da bolinha da mão e do punho */ tracoPx?: number; maoPx?: number; punhoPx?: number;
   /** PELE VERMELHA 0–1: manchas macias coral-pálido sobre o creme da cabeça (e o traço do corpo puxa para coral) */ pele?: number;
   /** TUFO MOLHADO 0–1: os 3 fios caem e grudam na testa */ tufoMolhado?: number;
+  /** desenha o tufo também POR CIMA da cabeça (fios grudados na testa visíveis no close); padrão false */ tufoPorCima?: boolean;
   /** opacidade da boca desenhada (1 = padrão; 0 = sem boca, para uma boca desenhada por cima, ex.: roendo a unha) */ boca?: number;
 };
 /** o Palito como <g> (para usar dentro de um <svg> de cena) */
@@ -140,7 +141,7 @@ export const alcance = (o: [number, number], a: [number, number], l1: number = P
   const base = Math.atan2(dx, dy) / RAD, al = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))) / RAD, g1 = base + lado * al;
   const j = [o[0] + l1 * Math.sin(g1 * RAD), o[1] + l1 * Math.cos(g1 * RAD)]; return [g1, Math.atan2(o[0] + dx - j[0], o[1] + dy - j[1]) / RAD];
 };
-export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0, boca: bocaO = 1 }) => {
+export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0, tufoPorCima = false, boca: bocaO = 1 }) => {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const e = expr, C = PALITO;
   const resp = respira ? 0.02 * Math.sin((2 * Math.PI * t) / 1.6) : 0;
@@ -203,6 +204,7 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
       <g transform={`translate(${CB[0]} ${CB[1]}) rotate(${pose.tr + pose.cab})`}>
         <g transform={`rotate(${e.tufG} 0 -0.47)`}>{[-1, 0, 1].map(fio)}</g>
         {e.inch > 0.002 ? <path d={contornoGeral(e.inch, puxa)} fill={C.creme} stroke={C.traco} strokeWidth={ow} strokeLinejoin="round" /> : puxa ? <path d={contornoPuxado(puxa)} fill={C.creme} stroke={C.traco} strokeWidth={ow} strokeLinejoin="round" /> : <circle cx={0} cy={0} r={0.5} fill={C.creme} stroke={C.traco} strokeWidth={ow} />}
+        {tufoPorCima ? <g transform={`rotate(${e.tufG} 0 -0.47)`}>{[-1, 0, 1].map(fio)}</g> : null}
         {pele > 0.01 ? <g clipPath={`url(#${id}c)`} opacity={c01(pele)}>{[[-0.25, 0.12, 0.2], [0.26, 0.13, 0.19], [0.02, -0.3, 0.24], [-0.1, 0.36, 0.16], [0.17, 0.33, 0.14], [-0.33, -0.16, 0.13], [0.34, -0.2, 0.12]].map(([px, py, pr], i) => <circle key={i} cx={px} cy={py} r={pr} fill={`url(#${id}pl)`} />)}</g> : null}
         {e.nev > 0.02 ? <g clipPath={`url(#${id}c)`}><path d={`M -0.6 -0.6 H 0.6 V ${yN} Q 0.45 ${yN + 0.05 + 0.012 * Math.sin(t * 1.7)} 0.3 ${yN} T 0 ${yN} T -0.3 ${yN} T -0.6 ${yN} Z`} fill={C.nevoa} opacity={0.62} /><path d={`M -0.6 -0.6 H 0.6 V ${yN - 0.2} Q 0.4 ${yN - 0.13 + 0.012 * Math.cos(t * 1.3)} 0.2 ${yN - 0.2} T -0.2 ${yN - 0.2} T -0.6 ${yN - 0.2} Z`} fill={C.nevoa} opacity={0.4} /></g> : null}
         {costas ? null : (<>

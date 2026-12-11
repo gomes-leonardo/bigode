@@ -81,16 +81,17 @@ export type CenaBP = {
   /** névoa quente: [perto, longe] em m (null = sem) */ nevoa?: [number, number] | null;
   /** canvas transparente (camada da frente) */ transparente?: boolean;
   /** planos de recorte da câmera (m) */ near?: number; far?: number;
+  /** cores da luz de céu/chão (hemisfério), do ambiente e da contraluz (padrão: as quentes de sempre) */ hemi?: [string, string]; corAmb?: string; corRim?: string;
 };
-export const CenaB: React.FC<CenaBP> = ({ cam, children, alvo = [0, 1, 0], area = 2, chave = 1, amb = 1, rim = 1, corChave = "#FFE7A8", fundo = COR.fundo, nevoa = null, transparente = false, near = 0.01, far = 60 }) => (
+export const CenaB: React.FC<CenaBP> = ({ cam, children, alvo = [0, 1, 0], area = 2, chave = 1, amb = 1, rim = 1, corChave = "#FFE7A8", fundo = COR.fundo, nevoa = null, transparente = false, near = 0.01, far = 60, hemi = ["#FFF1D6", "#3A2618"], corAmb = "#FFE9C9", corRim = COR.perola }) => (
   <AbsoluteFill style={{ backgroundColor: transparente || !fundo ? undefined : fundo }}>
     <ThreeCanvas width={1080} height={1920} shadows={!transparente} flat camera={{ position: [0, 0, 5], fov: 30, near, far }} gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }}>
       <CameraLivre3D cam={cam} />
       {nevoa && fundo ? <fog attach="fog" args={[fundo, nevoa[0], nevoa[1]]} /> : null}
-      <hemisphereLight args={["#FFF1D6", "#3A2618", Math.PI * 0.42 * amb]} />
-      <ambientLight intensity={Math.PI * 0.12 * amb} color="#FFE9C9" />
+      <hemisphereLight args={[hemi[0], hemi[1], Math.PI * 0.42 * amb]} />
+      <ambientLight intensity={Math.PI * 0.12 * amb} color={corAmb} />
       {transparente ? <directionalLight position={[-3, 5, 3]} intensity={Math.PI * 0.9 * chave} color={corChave} /> : <LuzChave alvo={alvo} dir={[-0.55, 0.85, 0.45]} forca={0.95 * chave} area={area} cor={corChave} />}
-      <directionalLight position={[alvo[0] + 2.5, alvo[1] + 1.2, alvo[2] - 4]} intensity={Math.PI * 0.55 * rim} color={COR.perola} />
+      <directionalLight position={[alvo[0] + 2.5, alvo[1] + 1.2, alvo[2] - 4]} intensity={Math.PI * 0.55 * rim} color={corRim} />
       <pointLight position={[alvo[0] - 0.4, alvo[1] + 0.8, alvo[2] + 1.6]} intensity={0.7 * amb} distance={0} decay={0} color="#FFD9A0" />
       {children}
     </ThreeCanvas>

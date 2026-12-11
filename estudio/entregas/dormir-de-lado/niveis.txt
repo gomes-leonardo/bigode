@@ -1,0 +1,13 @@
+Níveis do Short 'dormir de lado' (medidos no código: ffmpeg ebur128 nos wavs entregues; 48 kHz estéreo, 2304000 amostras = 2880 quadros a 60 fps = 48.000 s)
+
+stem (música + SFX, sem voz): -32.8 LUFS integrado (alvo ≈ −32, sem normalizar) · true peak -19.1 dBTP (limite −3) · limitador do stem no fim da cadeia, inativo: o pico do stem (-19.1 dBFS) não chega no limiar de −3,5 dBFS
+música sozinha (dormir-de-lado-musica.wav): -38.0 LUFS integrado (faixa −40…−36) · pico de amostra -31.0 dBFS (limite −30) · true peak -30.9 dBTP
+SFX sozinhos (dormir-de-lado-sfx.wav): -33.4 LUFS integrado · true peak -19.1 dBTP
+stem = música + SFX amostra a amostra: SIM (int16, mesmo ganho nos três)
+
+RAZÃO VOZ/MÚSICA estimada nas 160 janelas de 250 ms com fala (≥ 50% da janela com palavra no voice.json), régua da voz -13.9 dBFS RMS (mediana informada):
+  música: mediana 27.1 dB abaixo da voz (exigido ≥ 22) · pior décimo 25.2 dB (exigido ≥ 18) · mínimo 24.1 dB
+  SFX: mediana 23.9 dB abaixo da voz (exigido ≥ 14) · pior décimo 18.8 dB
+  música RMS nas janelas com fala: mediana -41.0 dBFS · máximo -38.0 dBFS
+
+picos dos SFX somados (amostra): payoff 40.80–42.00 s -19.1 dBFS (limite −18) · resto do vídeo -19.7 dBFS · maior pico de recorte whoosh/clique/bolha fora do payoff -28.3 dBFS (limite −28)

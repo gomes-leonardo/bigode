@@ -133,6 +133,7 @@ export type PalitoProps = {
   /** TUFO MOLHADO 0–1: os 3 fios caem e grudam na testa */ tufoMolhado?: number;
   /** desenha o tufo também POR CIMA da cabeça (fios grudados na testa visíveis no close); padrão false */ tufoPorCima?: boolean;
   /** opacidade da boca desenhada (1 = padrão; 0 = sem boca, para uma boca desenhada por cima, ex.: roendo a unha) */ boca?: number;
+  /** cor das olheiras (padrão: ocre da ficha) */ corOlheira?: string;
 };
 /** o Palito como <g> (para usar dentro de um <svg> de cena) */
 /** dois segmentos (l1, l2) do ponto o até o alvo a: ângulos absolutos [ombro, cotovelo] no sistema da POSE */
@@ -141,7 +142,7 @@ export const alcance = (o: [number, number], a: [number, number], l1: number = P
   const base = Math.atan2(dx, dy) / RAD, al = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))) / RAD, g1 = base + lado * al;
   const j = [o[0] + l1 * Math.sin(g1 * RAD), o[1] + l1 * Math.cos(g1 * RAD)]; return [g1, Math.atan2(o[0] + dx - j[0], o[1] + dy - j[1]) / RAD];
 };
-export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0, tufoPorCima = false, boca: bocaO = 1 }) => {
+export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0, tufoPorCima = false, boca: bocaO = 1, corOlheira }) => {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const e = expr, C = PALITO;
   const resp = respira ? 0.02 * Math.sin((2 * Math.PI * t) / 1.6) : 0;
@@ -167,7 +168,7 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
   const olho = (s: -1 | 1) => { const ex = exOf(s), ey = -0.03, rx = rxOf(s), ry = ryOf(s), pal = Math.max(s < 0 ? e.palE : e.palD, pk), ox = s < 0 ? e.oxE : e.oxD, oy = s < 0 ? e.oyE : e.oyD, pr = 0.064 * e.pup, px = ex + ox * 0.045, py = ey + oy * 0.05, yl = ey - ry + pal * 2 * ry;
     const sob = s < 0 ? e.sobE : e.sobD, sy = s < 0 ? e.syE : e.syD, olhK = c01(e.olh), esp = c01(s < 0 ? e.espE : e.espD), ver = c01(s < 0 ? e.verE : e.verD);
     return (<g key={s}>
-      {olhK > 0.02 ? <path d={`M ${ex - 0.1} ${ey + 0.118 + 0.022} Q ${ex} ${ey + 0.118 + 0.085} ${ex + 0.1} ${ey + 0.118 + 0.022}`} fill="none" stroke={olhK > 0.85 ? C.ocreS : C.ocre} strokeWidth={0.016 + 0.014 * olhK} strokeLinecap="round" opacity={Math.min(1, 0.25 + olhK)} /> : null}
+      {olhK > 0.02 ? <path d={`M ${ex - 0.1} ${ey + 0.118 + 0.022} Q ${ex} ${ey + 0.118 + 0.085} ${ex + 0.1} ${ey + 0.118 + 0.022}`} fill="none" stroke={corOlheira ?? (olhK > 0.85 ? C.ocreS : C.ocre)} strokeWidth={0.016 + 0.014 * olhK} strokeLinecap="round" opacity={Math.min(1, 0.25 + olhK)} /> : null}
       <g opacity={1 - Math.max(c01(e.arc), esp)}>
         <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill={ver > 0.01 ? mixCor(C.branco, "#FFC2B4", ver) : C.branco} />
         {ver > 0.01 ? <g opacity={ver} fill="none" stroke="#E2563F" strokeWidth={0.006} strokeLinecap="round">{[[-1, -0.3], [-1, 0.35], [1, 0.1], [1, -0.45]].map(([lx, ly], i) => <path key={i} d={`M ${ex + lx * rx * 0.98} ${ey + ly * ry} q ${-lx * 0.03} ${0.012 * (i % 2 ? 1 : -1)} ${-lx * 0.05} ${0.004} m ${lx * 0.025} ${-0.002} l ${-lx * 0.012} ${0.018 * (i % 2 ? -1 : 1)}`} />)}</g> : null}

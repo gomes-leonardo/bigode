@@ -1,0 +1,10 @@
+Render: 1 render final (Remotion, --gl=angle): 532 s para 1590 quadros = 0,33 s/quadro; reencode crf 18 com quadro-chave em n=1589; mp4 10,4 MB.
+Tentativas: 1 render final. Antes dele só stills de checagem (3 rodadas) e prévias das capas, que não contam como render.
+QA local APROVADA: 60/1, 1590 quadros, 1080x1920; loop 0,312 ≤ mediana 0,544; freeze 0; 14 cortes nos quadros pedidos; densidade mínima de 22/janela; maior intervalo 0,95 s; flash 0.
+Gancho: Oswald bold (já condensada) a 110–120 px com aperto horizontal ≥ 0,68 para caber em 900 px (~83% da largura); caixa em y 268–~560.
+T1 (35°): o enquadramento inicial deixa o Palito à esquerda para ele sair inteiro em 25 quadros (≥ 20) com a órbita pedida; pico de 58°/s e 2,0 m/s.
+T4: 4° de deriva lenta antes da janela e 36° dentro dela (pico de 82°/s). T8 chega exatamente na câmera do quadro 0 no quadro 1589.
+Palito só em S02, S08 e S14 (≥ 420 px, inteiro, checado em código); fora dos quadros 0 e 1589.
+S09: "arrancar" tira o pelo inteiro para cima (atravessa a borda) e deixa o folículo vazio, que a S10 mostra inflamado. S11 recomeça com um pelo encravado para mostrar o jeito certo.
+Capas 2 e 3: quadros fixos da S03 (logo depois do corte) e da S09 (pico do puxão), sem o rótulo do plano, com o texto da capa por cima.
+Não atendido / aviso de gosto: o stem não tem narração (a voz entra no mux depois); em T1 aparece um reflexo claro da luz no piso à direita.

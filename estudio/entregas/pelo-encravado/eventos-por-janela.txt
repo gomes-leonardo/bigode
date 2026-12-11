@@ -1,0 +1,109 @@
+Eventos por janela de 10 s do Short 'pelo encravado', na timeline do código (cortes + batidas dentro do plano; src/video/peloencravado/tempo.ts)
+total: 84 eventos = 14 cortes + 70 batidas em 26.500 s
+mínimo por janela: 30 · máximo: 35 (QA: ≥ 13) · maior intervalo sem evento: 0.60 s (de 24.80 a 25.40 s; QA: ≤ 1,6 s)
+(a medição no vídeo renderizado, com quadros a 2 de distância, está em qa.txt / movimento-por-segundo.csv)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           35        6       29
+ 1,0–11,0 s           34        6       28
+ 2,0–12,0 s           34        6       28
+ 3,0–13,0 s           34        6       28
+ 4,0–14,0 s           33        6       27
+ 5,0–15,0 s           32        5       27
+ 6,0–16,0 s           32        6       26
+ 7,0–17,0 s           30        5       25
+ 8,0–18,0 s           31        6       25
+ 9,0–19,0 s           30        5       25
+10,0–20,0 s           30        5       25
+11,0–21,0 s           30        5       25
+12,0–22,0 s           30        5       25
+13,0–23,0 s           32        6       26
+14,0–24,0 s           31        5       26
+15,0–25,0 s           32        6       26
+16,0–26,0 s           31        5       26
+
+LISTA DE EVENTOS
+  0.000 s  q   0  batida  s01.acao — quadro 0 já em ação: o pelo curvando, o brilho coral pulsando, o gancho cheio
+  0.400 s  q  24  batida  s01.desce — a ponta do pelo desce mais 6% e a pele sob ela afunda
+  0.850 s  q  51  batida  s01.cresce — o brilho coral cresce 10% e uma gotinha de luz percorre o pelo da raiz até a ponta
+  1.300 s  q  78  batida  s01.segundo — o azulejo desfocado se desloca (paralaxe) e um segundo pelo fino nasce ao lado
+  1.700 s  q 102  corte   S01→S02
+  1.780 s  q 107  batida  s02.entra — o banheiro de maquete entra (mola 0,8) e a luz do teto varre o azulejo
+  1.900 s  q 114  batida  s02.t1 — T1 começa: guindaste e órbita descendo para a canela
+  2.100 s  q 126  batida  s02.texto — texto VOCÊ RASPA
+  2.600 s  q 156  batida  s02.lamina — a lâmina desliza na canela e os pelos cortados caem em cachos
+  3.000 s  q 180  batida  s02.fimT1 — T1 termina: macro da lâmina com a pele lisa atrás
+  3.250 s  q 195  corte   S02→S03
+  3.300 s  q 198  batida  s03.entra — a lâmina de vidro entra deslizando pela esquerda (mola 0,8)
+  3.750 s  q 225  batida  s03.corta — a lâmina cruza o pelo na diagonal e o pedaço de cima sai girando
+  4.200 s  q 252  batida  s03.linha — o pelo curto fica com o topo inclinado e a linha manteiga marca o corte
+  4.550 s  q 273  batida  s03.sai — a lâmina sai pela direita e a pele brilha limpa
+  4.800 s  q 288  corte   S03→S04
+  4.850 s  q 291  batida  s04.entra — o pelo em macro entra de baixo (mola 0,8), a ponta em bisel
+  5.000 s  q 300  batida  s04.t2 — T2 começa: dolly ao longo do pelo até a ponta
+  5.400 s  q 324  batida  s04.texto — texto PONTA AFIADA
+  5.800 s  q 348  batida  s04.circulo — o círculo manteiga se desenha em volta da ponta e ela pulsa em coral leve
+  6.150 s  q 369  batida  s04.fimT2 — T2 termina: a ponta enche o quadro
+  6.400 s  q 384  corte   S04→S05
+  6.450 s  q 387  batida  s05.entra — a superfície da pele entra (mola 0,8), o pelo curto no meio
+  6.600 s  q 396  batida  s05.t3 — T3 começa: mergulho da superfície para o corte
+  7.100 s  q 426  batida  s05.texto — texto O PELO CRESCE
+  7.500 s  q 450  batida  s05.raiz — a raiz escura brilha e o pelo sobe pelo tubo
+  7.900 s  q 474  batida  s05.fimT3 — T3 termina: o corte transversal inteiro
+  8.100 s  q 486  corte   S05→S06
+  8.150 s  q 489  batida  s06.entra — o pelo emerge da pele (mola 0,8)
+  8.300 s  q 498  batida  s06.t4 — T4 começa: órbita de 40° em volta do pelo
+  8.750 s  q 525  batida  s06.texto — texto ELE CURVA
+  9.200 s  q 552  batida  s06.curva — a ponta do pelo faz a curva para baixo, apontando para a pele
+  9.600 s  q 576  batida  s06.seta — a seta coral curta aparece no arco da curva
+  9.800 s  q 588  corte   S06→S07
+  9.850 s  q 591  batida  s07.toca — a ponta toca a epiderme e a pele afunda em covinha
+ 10.300 s  q 618  batida  s07.fura — a ponta fura a pele e entra; o pelo fica em arco dentro dela
+ 10.600 s  q 636  batida  s07.texto — texto PELO ENCRAVADO
+ 11.050 s  q 663  batida  s07.brilho — o brilho coral pulsa na entrada e o caroço rosa começa a inchar
+ 11.500 s  q 690  batida  s07.caroco — o caroço cresce 15% e a pele em volta fica rosada
+ 11.900 s  q 714  corte   S07→S08
+ 11.950 s  q 717  batida  s08.entra — o banheiro entra (mola 0,8), o Palito sentado com a perna esticada
+ 12.350 s  q 741  batida  s08.texto — texto É SÓ ARRANCAR?
+ 12.800 s  q 768  batida  s08.pinca — o Palito levanta a pinça e a aproxima da canela (20 quadros)
+ 13.300 s  q 798  batida  s08.destaque — o destaque manteiga circula o caroço com o arco de pelo
+ 13.800 s  q 828  corte   S08→S09
+ 13.850 s  q 831  batida  s09.punch — zoom-punch único 1,10 → 1,00 e a pinça fecha no pelo
+ 14.000 s  q 840  batida  s09.t5 — T5 começa: recuo lento com inclinação
+ 14.450 s  q 867  batida  s09.texto — texto ARRANCAR IRRITA
+ 14.900 s  q 894  batida  s09.puxa — a pinça puxa, a pele estica em cone e fica coral
+ 15.350 s  q 921  batida  s09.sai — o pelo sai e a pele se solta com uma ondulação
+ 15.600 s  q 936  corte   S09→S10
+ 15.650 s  q 939  batida  s10.entra — a pele irritada entra (mola 0,8), o coral se espalha em 14 quadros
+ 16.100 s  q 966  batida  s10.incha — o caroço incha 20% e pulsa
+ 16.550 s  q 993  batida  s10.texto — texto O CAROÇO PIORA
+ 17.000 s  q1020  batida  s10.ondas — as ondas de calor coral saem do caroço (stagger de 6 quadros)
+ 17.450 s  q1047  batida  s10.pulsa — o caroço pulsa de novo, mais vermelho
+ 17.850 s  q1071  corte   S10→S11
+ 17.900 s  q1074  batida  s11.entra — a pele e o pelo em arco entram, menta suave em volta
+ 18.000 s  q1080  batida  s11.t6 — T6 começa: dolly lateral acompanhando o instrumento
+ 18.450 s  q1107  batida  s11.texto — texto GUIE A PONTA
+ 18.900 s  q1134  batida  s11.encosta — o instrumento fino entra e encosta debaixo da ponta
+ 19.300 s  q1158  batida  s11.sobe — a ponta sobe e sai da pele (24 quadros)
+ 19.500 s  q1170  corte   S11→S12
+ 19.550 s  q1173  batida  s12.entra — o pelo reto entra (mola 0,8) e aponta para fora
+ 19.950 s  q1197  batida  s12.texto — texto DIREÇÃO CERTA
+ 20.400 s  q1224  batida  s12.seta — a seta menta sobe ao lado do pelo, em loop suave
+ 20.850 s  q1251  batida  s12.cresce — o pelo cresce 10% para fora e a pele clareia
+ 21.200 s  q1272  corte   S12→S13
+ 21.250 s  q1275  batida  s13.entra — o corte da pele entra (mola 0,8) e o pelo reto sobe pelo folículo
+ 21.400 s  q1284  batida  s13.t7 — T7 começa: órbita e subida até a superfície
+ 21.900 s  q1314  batida  s13.texto — texto CRESCER DIREITO
+ 22.400 s  q1344  batida  s13.cura — o coral some da pele em 16 quadros e entra o pêssego
+ 22.700 s  q1362  batida  s13.fimT7 — T7 termina: a superfície curada com o pelo reto
+ 22.900 s  q1374  corte   S13→S14
+ 22.950 s  q1377  batida  s14.entra — o banheiro entra (mola 0,8), o Palito olha a canela
+ 23.400 s  q1404  batida  s14.texto — texto TEM ALGUM?
+ 23.850 s  q1431  batida  s14.lupa — a lupa entra pela direita e o círculo manteiga pulsa na canela
+ 24.300 s  q1458  batida  s14.sobe — as sobrancelhas do Palito sobem e a câmera sobe 10 cm
+ 24.600 s  q1476  corte   S14→S15
+ 24.650 s  q1479  batida  s15.entra — a superfície da pele entra (mola 0,8) com o azulejo desfocado
+ 24.800 s  q1488  batida  s15.t8 — T8 começa: push-in em direção ao pelo
+ 25.400 s  q1524  batida  s15.curva — o pelo se curva devagar e o brilho coral volta a pulsar
+ 25.900 s  q1554  batida  s15.gancho — o texto-gancho volta cheio
+ 26.350 s  q1581  batida  s15.ultimo — o último quadro é o quadro 0

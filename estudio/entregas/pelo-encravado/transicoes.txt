@@ -1,0 +1,29 @@
+Transições de câmera (src/video/peloencravado/tempo.ts → TRANS), easing cubic-bezier(0.45, 0, 0.15, 1) em todas
+velocidades medidas no código quadro a quadro (posição da câmera e ângulo câmera→alvo); limites pedidos: órbita ≤ 90°/s, dolly ≤ 3 m/s
+
+T1  quadros 114–186 (1.900–3.100 s, 72 quadros) · plano S02 · igual ao pedido: SIM
+    guindaste de 0,8 m + órbita de 35°: do Palito raspando a canela até o macro da lâmina na pele
+    câmera: percurso 0.77 m, giro 36.6° · pico dolly 2.01 m/s (quadro 136) OK · pico órbita 58.2°/s (quadro 148) OK
+T2  quadros 300–378 (5.000–6.300 s, 78 quadros) · plano S04 · igual ao pedido: SIM
+    dolly macro ao longo do pelo cortado até a ponta afiada em bisel
+    câmera: percurso 0.40 m, giro 10.9° · pico dolly 0.97 m/s (quadro 324) OK · pico órbita 15.8°/s (quadro 334) OK
+T3  quadros 396–480 (6.600–8.000 s, 84 quadros) · plano S05 · igual ao pedido: SIM
+    mergulho da superfície da pele até o corte transversal com o folículo
+    câmera: percurso 0.53 m, giro 32.0° · pico dolly 1.20 m/s (quadro 422) OK · pico órbita 70.6°/s (quadro 422) OK
+T4  quadros 498–582 (8.300–9.700 s, 84 quadros) · plano S06 · igual ao pedido: SIM
+    órbita de 40° em volta do pelo que curva
+    câmera: percurso 0.93 m, giro 39.4° · pico dolly 1.93 m/s (quadro 524) OK · pico órbita 82.1°/s (quadro 524) OK
+T5  quadros 840–930 (14.000–15.500 s, 90 quadros) · plano S09 · igual ao pedido: SIM
+    recuo lento com inclinação mostrando a pinça, o pelo saindo e a pele esticada
+    câmera: percurso 0.52 m, giro 12.5° · pico dolly 1.08 m/s (quadro 868) OK · pico órbita 28.1°/s (quadro 866) OK
+T6  quadros 1080–1158 (18.000–19.300 s, 78 quadros) · plano S11 · igual ao pedido: SIM
+    dolly lateral acompanhando o instrumento fino até a ponta do pelo
+    câmera: percurso 0.37 m, giro 10.2° · pico dolly 0.90 m/s (quadro 1104) OK · pico órbita 24.7°/s (quadro 1104) OK
+T7  quadros 1284–1368 (21.400–22.800 s, 84 quadros) · plano S13 · igual ao pedido: SIM
+    órbita de 30° subindo do corte até a superfície da pele curada
+    câmera: percurso 0.60 m, giro 30.6° · pico dolly 1.34 m/s (quadro 1310) OK · pico órbita 68.7°/s (quadro 1310) OK
+T8  quadros 1488–1590 (24.800–26.500 s, 102 quadros) · plano S15 · igual ao pedido: SIM
+    push-in da superfície da pele até o enquadramento do quadro 0 (converge no loop)
+    câmera: percurso 0.94 m, giro 20.0° · pico dolly 1.76 m/s (quadro 1519) OK · pico órbita 34.0°/s (quadro 1521) OK
+
+Obs.: T4 tem 4° de deriva lenta antes da janela (8,10–9,80 s) e 36° dentro dela, para o pico ficar abaixo de 90°/s. T8 chega EXATAMENTE na câmera do quadro 0 no quadro 1589 (loop).

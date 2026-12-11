@@ -300,7 +300,7 @@ export const Capa2Cena: React.FC = () => {
     <CenaB cam={cam} alvo={[0, 0.35, 0]} area={0.8} chave={1.05} amb={0.75} nevoa={[2, 8]}>
       <Palco raio={2.4} />
       <Bexiga p={[0.05, 0.34, 0]} s={1.3} nivel={0.97} estica={0.85} t={0.4} incl={[0.03, 0.01]} amassa={{ d: [-1, 0.05, 0.1], k: 0.02 }} brilho={0.5} faixa={0.05} chave="capa2" />
-      <Martelo p={[-0.335, 0.37, 0.02]} rot={[0, 0, 0]} />
+      <Martelo p={[-0.222, 0.37, 0.02]} rot={[0, 0, -0.15]} />
     </CenaB>
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 300 }}>
       <div style={{ fontFamily: "Oswald", fontWeight: 700, fontSize: 260, color: CX.menta, WebkitTextStroke: "10px #2A1C12", paintOrder: "stroke fill", letterSpacing: 4 }}>NÃO</div>

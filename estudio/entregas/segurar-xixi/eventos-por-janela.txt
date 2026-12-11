@@ -1,0 +1,173 @@
+Eventos por janela de 10 s do Short 'segurar o xixi', na timeline do código (cortes + batidas dentro do plano; src/video/segurarxixi/tempo.ts)
+total: 126 eventos = 20 cortes + 106 batidas em 48.000 s
+mínimo por janela: 24 · máximo: 30 (QA: ≥ 13) · maior intervalo sem evento: 0.80 s (de 21.60 a 22.40 s; QA: ≤ 1,6 s)
+(a medição no vídeo renderizado, com quadros a 2 de distância, está em qa.txt / movimento-por-segundo.csv)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           25        4       21
+ 1,0–11,0 s           25        4       21
+ 2,0–12,0 s           25        4       21
+ 3,0–13,0 s           26        4       22
+ 4,0–14,0 s           27        5       22
+ 5,0–15,0 s           26        4       22
+ 6,0–16,0 s           26        4       22
+ 7,0–17,0 s           26        4       22
+ 8,0–18,0 s           26        4       22
+ 9,0–19,0 s           27        5       22
+10,0–20,0 s           27        4       23
+11,0–21,0 s           27        4       23
+12,0–22,0 s           27        4       23
+13,0–23,0 s           25        4       21
+14,0–24,0 s           26        4       22
+15,0–25,0 s           25        4       21
+16,0–26,0 s           24        4       20
+17,0–27,0 s           25        4       21
+18,0–28,0 s           24        4       20
+19,0–29,0 s           25        4       21
+20,0–30,0 s           26        4       22
+21,0–31,0 s           27        5       22
+22,0–32,0 s           26        4       22
+23,0–33,0 s           29        5       24
+24,0–34,0 s           27        4       23
+25,0–35,0 s           29        5       24
+26,0–36,0 s           30        5       25
+27,0–37,0 s           29        5       24
+28,0–38,0 s           30        5       25
+29,0–39,0 s           29        5       24
+30,0–40,0 s           28        5       23
+31,0–41,0 s           27        4       23
+32,0–42,0 s           28        5       23
+33,0–43,0 s           26        4       22
+34,0–44,0 s           27        5       22
+35,0–45,0 s           25        4       21
+36,0–46,0 s           25        4       21
+37,0–47,0 s           26        4       22
+38,0–48,0 s           25        4       21
+
+LISTA DE EVENTOS
+  0.350 s  q  21  batida  s01.sobe — o líquido da bexiga sobe 6% e ela estica; brilho de borda no vidro
+  0.750 s  q  45  batida  s01.arregala — as sobrancelhas sobem e os olhos arregalam mais
+  1.100 s  q  66  batida  s01.gota — uma gota de suor azul-céu escorre da testa pela bochecha
+  1.400 s  q  84  batida  s01.treme — a bexiga treme (mola 0,5) e um pingo âmbar sobe e cai
+  1.700 s  q 102  corte   S01→S02
+  1.780 s  q 107  batida  s02.entra — a bexiga entra de baixo para cima e a luz manteiga varre o vidro
+  2.150 s  q 129  batida  s02.texto — texto AQUI DENTRO
+  2.300 s  q 138  batida  s02.t1 — T1 começa: órbita e avanço para a parede
+  3.000 s  q 180  batida  s02.balanca — o líquido balança; a câmera passa rente ao tubo de saída
+  3.600 s  q 216  batida  s02.atravessa — a câmera atravessa a parede de vidro; texto ATÉ MEIO LITRO
+  4.050 s  q 243  batida  s02.calma — dentro: a superfície âmbar se acalma
+  4.300 s  q 258  corte   S02→S03
+  4.350 s  q 261  batida  s03.copo — o copo medidor entra deslizando; as marcas acendem em stagger
+  4.800 s  q 288  batida  s03.texto — texto ATÉ MEIO LITRO
+  5.300 s  q 318  batida  s03.enche — o líquido sobe no copo até 500 ml
+  5.850 s  q 351  batida  s03.bolha — uma bolha sobe do fundo do copo e estoura
+  6.350 s  q 381  batida  s03.avanca — a câmera avança 8%; texto 500 ML OU MAIS
+  6.900 s  q 414  corte   S03→S04
+  6.950 s  q 417  batida  s04.entra — a bexiga e a escala deslizam para o quadro
+  7.350 s  q 441  batida  s04.texto — texto A VONTADE APARECE
+  7.850 s  q 471  batida  s04.sobe — o líquido sobe e a escala acompanha
+  8.400 s  q 504  batida  s04.sino — o sino acende em coral e vibra 3 vezes
+  8.950 s  q 537  batida  s04.vazio — o espaço vazio pulsa em menta; texto BEM ANTES DE ENCHER
+  9.700 s  q 582  corte   S04→S05
+  9.750 s  q 585  batida  s05.entra — a bexiga cheia entra; brilho de borda
+ 10.150 s  q 609  batida  s05.texto — texto ESTOURA?
+ 10.550 s  q 633  batida  s05.martelo — o martelo de borracha bate: a parede afunda e volta
+ 11.000 s  q 660  batida  s05.nao — texto NÃO e visto menta
+ 11.350 s  q 681  batida  s05.balanca — o líquido balança; a câmera avança 6%
+ 11.600 s  q 696  corte   S05→S06
+ 11.650 s  q 699  batida  s06.entra — a pelve de vidro com a bexiga entra
+ 12.000 s  q 720  batida  s06.texto — texto SÓ EM ACIDENTE GRAVE
+ 12.500 s  q 750  batida  s06.cai — o bloco de concreto cai do alto
+ 12.900 s  q 774  batida  s06.impacto — impacto: a pelve racha em 3 linhas brancas
+ 13.300 s  q 798  batida  s06.gota — uma gota âmbar escorre pela rachadura; texto RARO
+ 13.900 s  q 834  corte   S06→S07
+ 13.950 s  q 837  batida  s07.fibras — as fibras do músculo entram em stagger, firmes e rosa vivo
+ 14.300 s  q 858  batida  s07.texto — texto O MÚSCULO ESTICA
+ 14.400 s  q 864  batida  s07.t2 — T2 começa: dolly e mergulho
+ 14.600 s  q 876  batida  s07.empurra — a bola âmbar empurra: as fibras esticam e afinam
+ 15.100 s  q 906  batida  s07.palida — as fibras ficam rosa pálido e moles; o elástico velho aparece
+ 15.600 s  q 936  batida  s07.fimT2 — T2 termina: a câmera para entre as fibras moles
+ 16.200 s  q 972  corte   S07→S08
+ 16.250 s  q 975  batida  s08.entra — o corte da bexiga desliza para o quadro
+ 16.600 s  q 996  batida  s08.texto — texto MAIS DIFÍCIL ESVAZIAR
+ 17.100 s  q1026  batida  s08.aperta — a parede aperta 3 vezes; só um fio fino sai
+ 17.700 s  q1062  batida  s08.poca — o fio acaba e a poça fica; texto SOBRA XIXI
+ 18.150 s  q1089  batida  s08.avanca — a poça balança e a câmera avança 8%
+ 18.700 s  q1122  corte   S08→S09
+ 18.750 s  q1125  batida  s09.entra — a poça âmbar desliza para o quadro
+ 19.150 s  q1149  batida  s09.texto — texto BACTÉRIA
+ 19.600 s  q1176  batida  s09.caem — 3 micróbios caem e pousam na poça
+ 20.000 s  q1200  batida  s09.divide — um micróbio se divide em dois, depois em quatro
+ 20.500 s  q1230  batida  s09.verde — mais divisões; a poça fica esverdeada; texto NA POÇA
+ 21.000 s  q1260  corte   S09→S10
+ 21.050 s  q1263  batida  s10.fila — os micróbios entram no tubo em fila
+ 21.400 s  q1284  batida  s10.texto — texto INFECÇÃO URINÁRIA
+ 21.600 s  q1296  batida  s10.t3 — T3 começa: a câmera sobe pelo tubo
+ 22.400 s  q1344  batida  s10.rim — os micróbios chegam ao rim, que acende em coral
+ 23.000 s  q1380  batida  s10.pulsa — o rim pulsa em coral; a câmera para
+ 23.550 s  q1413  batida  s11.punch — corte da virada: zoom-punch 1,10 → 1,00
+ 23.550 s  q1413  corte   S10→S11
+ 23.950 s  q1437  batida  s11.texto — texto A VIRADA
+ 24.400 s  q1464  batida  s11.pulso — um pulso de luz corre do cérebro para a bexiga
+ 24.900 s  q1494  batida  s11.texto2 — texto SUA BEXIGA APRENDE; o cérebro pulsa em lilás
+ 25.450 s  q1527  batida  s11.responde — a bexiga responde com brilho de borda; a câmera avança 6%
+ 26.200 s  q1572  corte   S11→S12
+ 26.250 s  q1575  batida  s12.entra — o Palito entra andando pela borda esquerda
+ 26.600 s  q1596  batida  s12.texto — texto TODO DIA
+ 26.800 s  q1608  batida  s12.t4 — T4 começa: guindaste e recuo
+ 27.500 s  q1650  batida  s12.acelera — o Palito acelera o passo; texto CHEGA E CORRE
+ 28.100 s  q1686  batida  s12.porta — o Palito chega à porta
+ 28.600 s  q1716  batida  s12.fimT4 — T4 termina: plano alto da casa com a porta ao centro
+ 28.800 s  q1728  corte   S12→S13
+ 28.850 s  q1731  batida  s13.entra — o corte da casa desliza para o quadro
+ 29.200 s  q1752  batida  s13.texto — texto O CÉREBRO DECORA
+ 29.550 s  q1773  batida  s13.fio — o fio de luz percorre o corredor da porta até o vaso
+ 29.950 s  q1797  batida  s13.risco — o cérebro ganha um risco novo e pulsa
+ 30.350 s  q1821  batida  s13.fio2 — o fio percorre de novo, mais forte; mais um risco
+ 30.700 s  q1842  corte   S13→S14
+ 30.750 s  q1845  batida  s14.entra — a bexiga entra com o sino em coral
+ 31.100 s  q1866  batida  s14.texto — texto A VONTADE EXPLODE
+ 31.450 s  q1887  batida  s14.treme — a bexiga treme 3 vezes e incha 4%
+ 31.850 s  q1911  batida  s14.gotas — gotas âmbar saltam da superfície
+ 32.200 s  q1932  batida  s14.sino — o sino vibra forte; a câmera avança 6%
+ 32.400 s  q1944  corte   S14→S15
+ 32.450 s  q1947  batida  s15.chave — a chave entra da direita; a luz varre o metal
+ 32.850 s  q1971  batida  s15.texto — texto CHAVE NA PORTA
+ 33.200 s  q1992  batida  s15.encaixa — a chave encaixa e gira 20 graus
+ 33.600 s  q2016  batida  s15.halo — o halo coral acende no canto e pulsa 2 vezes
+ 34.000 s  q2040  corte   S15→S16
+ 34.050 s  q2043  batida  s16.entra — o corte do rim desliza para o quadro
+ 34.400 s  q2064  batida  s16.texto — texto INFECÇÃO; os micróbios aparecem por dentro
+ 34.900 s  q2094  batida  s16.espalha — os micróbios se espalham; o rim pisca em coral
+ 35.400 s  q2124  batida  s16.texto2 — texto PEDRA NO RIM
+ 35.800 s  q2148  batida  s16.pedra — a pedra cinza-pérola cresce em 30 quadros
+ 36.200 s  q2172  corte   S16→S17
+ 36.250 s  q2175  batida  s17.entra — o anel da válvula entra; a luz varre o vidro
+ 36.650 s  q2199  batida  s17.texto — texto ESCAPA SEM QUERER
+ 37.100 s  q2226  batida  s17.abre — o anel treme e abre uma fresta
+ 37.500 s  q2250  batida  s17.gota1 — a primeira gota escapa e cai em câmera lenta
+ 38.100 s  q2286  batida  s17.gotas — mais duas gotas; a poça se abre no chão
+ 38.700 s  q2322  corte   S17→S18
+ 38.750 s  q2325  batida  s18.entra — a bexiga calma e o relógio entram; luz menta
+ 39.100 s  q2346  batida  s18.texto — texto VONTADE APERTOU, VAI
+ 39.300 s  q2358  batida  s18.t5 — T5 começa: dolly lateral até o vaso
+ 40.000 s  q2400  batida  s18.relogio — o ponteiro anda rápido; o líquido sobe um pouco
+ 40.700 s  q2442  batida  s18.visto — o visto menta aparece em cima do vaso
+ 41.100 s  q2466  batida  s18.fimT5 — T5 termina com o vaso em primeiro plano
+ 41.300 s  q2478  corte   S18→S19
+ 41.350 s  q2481  batida  s19.entra — a balança entra
+ 41.750 s  q2505  batida  s19.texto — texto SEM AGUENTAR DEMAIS; o prato da esquerda desce
+ 42.300 s  q2538  batida  s19.texto2 — texto SEM IR SÓ POR GARANTIA; o prato da direita desce
+ 42.850 s  q2571  batida  s19.meio — os pratos voltam ao meio; o ponteiro menta acende
+ 43.350 s  q2601  batida  s19.visto — o visto menta aparece no meio da balança
+ 43.900 s  q2634  corte   S19→S20
+ 43.950 s  q2637  batida  s20.entra — a estrada e a placa entram
+ 44.350 s  q2661  batida  s20.texto — texto NO MEIO DO CAMINHO
+ 44.800 s  q2688  batida  s20.palito — o Palito aparece no acostamento, pernas cruzadas
+ 45.300 s  q2718  batida  s20.placa — a placa balança no vento
+ 45.700 s  q2742  batida  s20.olha — o Palito olha para a câmera em E1
+ 46.000 s  q2760  corte   S20→S21
+ 46.050 s  q2763  batida  s21.anda — o Palito vem andando para a câmera
+ 46.400 s  q2784  batida  s21.t6 — T6 começa: push-in até o rosto
+ 46.900 s  q2814  batida  s21.bexiga — a bexiga surge embaixo desfocada
+ 47.400 s  q2844  batida  s21.rosto — o rosto chega em E1; o gancho já cheio

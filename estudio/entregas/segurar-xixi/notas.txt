@@ -1,0 +1,9 @@
+1. Render: 1 render completo (2880 quadros em 1927 s = 0,67 s/quadro) + 1 re-render parcial só de S15 e S17 (246 quadros, 157 s), emendado nos cortes, depois que a QA de código acusou cortes falsos (tremor da válvula largo demais em S17; chave entrando rápida demais em S15). Total: 2 tentativas, ~35 min.
+2. Não cumprido: stem em −34,1 LUFS (alvo ≈ −32). A música está em −38,0 LUFS e os SFX estão presos nos tetos de pico (whoosh/clique/bolha/pingo/passo ≤ −28; payoff −18,3); sem normalizar, como pedido. Pico da música −31,0 dBFS; true peak do stem −17,6 dBTP.
+3. Narração fora do repositório: o stem sai SEM voz; as razões voz/música/SFX foram estimadas com a mediana informada (−14,3 dBFS RMS) nas janelas com fala do voice.json.
+4. Ambíguo: S19 usa "SEM IR SÓ POR GARANTIA" (bate com a batida e a fala); a linha "Texto na tela" dizia "SEM IR POR GARANTIA".
+5. Números na tela além de ATÉ MEIO LITRO / 500 ML OU MAIS: as marcas 100–500 do copo medidor e a placa "BANHEIRO 20 KM", que são props pedidos.
+6. Ambíguo: horários de texto sem batida própria → S04 "BEM ANTES DE ENCHER" em 8,95 s; S09 "NA POÇA" em 20,50 s (tom âmbar); S12 "CHEGA E CORRE" em 27,50 s.
+7. Transições: para caber em ≤ 90°/s e ≤ 3 m/s com a curva bezier(0.45,0,0.15,1) sem cortar amplitude, parte do movimento começa como deriva lenta antes da janela (T1 19,2° + 50,8° = 70°; T3 0,10 + 1,70 m; T4 0,72 m de deriva; T6 0,50 m). O mergulho de T1 pela parede de vidro aparece como corte nos quadros 217–222 (aviso dentro da janela da transição).
+8. S20: o Palito entra andando pela borda direita (44,05–44,80 s); enquanto entra, fica parcialmente fora do quadro e está inteiro a partir de 44,50 s.
+9. Kit: kit/xixi novo (base, props, mundo); Palito ganhou a prop tufoPorCima e Microbios ganhou perPulso/perCilio (padrões sem mudança). As faixas C e D (musicbox3/4, CC0) foram adicionadas a sfx/musica.

@@ -1,0 +1,25 @@
+Transições de câmera (src/video/segurarxixi/tempo.ts → TRANS), easing cubic-bezier(0.45, 0, 0.15, 1) em todas
+velocidades medidas no código quadro a quadro (posição da câmera e ângulo câmera→alvo); limites pedidos: órbita ≤ 90°/s, dolly ≤ 3 m/s
+
+T1  quadros 138–252 (2.300–4.200 s, 114 quadros) · plano S02 · igual ao pedido: SIM
+    órbita em volta da bexiga de vidro + mergulho através da parede: o mar âmbar por dentro
+    câmera: percurso 1.89 m, giro 80.0° · pico dolly 2.22 m/s (quadro 171) OK · pico órbita 85.6°/s (quadro 171) OK
+T2  quadros 864–954 (14.400–15.900 s, 90 quadros) · plano S07 · igual ao pedido: SIM
+    dolly e mergulho entre as fibras esticadas do músculo da bexiga
+    câmera: percurso 0.61 m, giro 20.5° · pico dolly 1.16 m/s (quadro 892) OK · pico órbita 28.8°/s (quadro 895) OK
+T3  quadros 1296–1404 (21.600–23.400 s, 108 quadros) · plano S10 · igual ao pedido: SIM
+    dolly vertical seguindo os micróbios pelo tubo até o rim
+    câmera: percurso 1.77 m, giro 3.9° · pico dolly 2.95 m/s (quadro 1329) OK · pico órbita 5.6°/s (quadro 1329) OK
+T4  quadros 1608–1722 (26.800–28.700 s, 114 quadros) · plano S12 · igual ao pedido: SIM
+    guindaste + recuo: do Palito na calçada ao plano alto da casa com a porta
+    câmera: percurso 2.32 m, giro 52.6° · pico dolly 2.79 m/s (quadro 1643) OK · pico órbita 41.4°/s (quadro 1637) OK
+T5  quadros 2358–2472 (39.300–41.200 s, 114 quadros) · plano S18 · igual ao pedido: SIM
+    dolly lateral da bexiga calma até o vaso sanitário
+    câmera: percurso 1.59 m, giro 0.0° · pico dolly 2.58 m/s (quadro 2393) OK · pico órbita 0.0°/s (quadro 2328) OK
+T6  quadros 2784–2880 (46.400–48.000 s, 96 quadros) · plano S21 · igual ao pedido: SIM
+    push-in do plano aberto da estrada até o rosto do Palito (converge no quadro 0)
+    câmera: percurso 1.53 m, giro 6.0° · pico dolly 2.31 m/s (quadro 2810) OK · pico órbita 9.1°/s (quadro 2813) OK
+
+Obs.: com o easing pedido, o pico de velocidade é ~3,14× a média. Para caber nos limites nas janelas pedidas sem reduzir a amplitude,
+parte do movimento começa como deriva lenta antes da janela: T1 19,2° de deriva (1,70–2,70 s) + 50,8° com a curva = 70°; T3 0,10 m de deriva + 1,70 m;
+T4 0,72 m de deriva + o resto do guindaste/recuo; T6 0,50 m de deriva + o push-in. T2 e T5 inteiros com a curva pedida.

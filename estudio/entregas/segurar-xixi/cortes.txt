@@ -1,0 +1,27 @@
+Cortes secos do Short 'segurar o xixi' na timeline do código (src/video/segurarxixi/tempo.ts → CORTES): primeiro quadro do plano novo, 60 fps
+total: 20 cortes · pedidos: 20 · iguais aos pedidos: SIM · 2880 quadros (48.000 s)
+plano mais curto: 96 quadros (1.60 s) · mais longo: 168 quadros (2.80 s) · menor intervalo entre cortes: 1.60 s (≥ 1,5 s)
+a cena é escolhida só por planoEm(quadro); dentro do plano só há movimento contínuo e as 6 transições de câmera (transicoes.txt); sem crossfade, wipe, flash, tremida, whip-pan ou glitch
+
+quadro  tempo      corte       plano que começa
+    0    0.000 s  (quadro 0)  S01 102 quadros (1.70 s)
+  102    1.700 s  S01→S02   S02 156 quadros (2.60 s)
+  258    4.300 s  S02→S03   S03 156 quadros (2.60 s)
+  414    6.900 s  S03→S04   S04 168 quadros (2.80 s)
+  582    9.700 s  S04→S05   S05 114 quadros (1.90 s)
+  696   11.600 s  S05→S06   S06 138 quadros (2.30 s)
+  834   13.900 s  S06→S07   S07 138 quadros (2.30 s)
+  972   16.200 s  S07→S08   S08 150 quadros (2.50 s)
+ 1122   18.700 s  S08→S09   S09 138 quadros (2.30 s)
+ 1260   21.000 s  S09→S10   S10 153 quadros (2.55 s)
+ 1413   23.550 s  S10→S11   S11 159 quadros (2.65 s)
+ 1572   26.200 s  S11→S12   S12 156 quadros (2.60 s)
+ 1728   28.800 s  S12→S13   S13 114 quadros (1.90 s)
+ 1842   30.700 s  S13→S14   S14 102 quadros (1.70 s)
+ 1944   32.400 s  S14→S15   S15 96 quadros (1.60 s)
+ 2040   34.000 s  S15→S16   S16 132 quadros (2.20 s)
+ 2172   36.200 s  S16→S17   S17 150 quadros (2.50 s)
+ 2322   38.700 s  S17→S18   S18 156 quadros (2.60 s)
+ 2478   41.300 s  S18→S19   S19 156 quadros (2.60 s)
+ 2634   43.900 s  S19→S20   S20 126 quadros (2.10 s)
+ 2760   46.000 s  S20→S21   S21 120 quadros (2.00 s)

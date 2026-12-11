@@ -1,0 +1,28 @@
+Cortes secos do Short 'dormir de lado' na timeline do código (src/video/dormirdelado/tempo.ts → CORTES): primeiro quadro do plano novo, 60 fps
+total: 21 cortes · pedidos: 21 · iguais aos pedidos: SIM · 2880 quadros (48.000 s)
+plano mais curto: 102 quadros (1.70 s) · mais longo: 168 quadros (2.80 s) · menor intervalo entre cortes: 1.75 s (≥ 1,5 s)
+a cena é escolhida só por planoEm(quadro); dentro do plano só há movimento contínuo e as 6 transições de câmera (transicoes.txt); sem crossfade, wipe, flash, tremida, whip-pan ou glitch
+
+quadro  tempo      corte       plano que começa
+    0    0.000 s  (quadro 0)  S01 102 quadros (1.70 s)
+  102    1.700 s  S01→S02   S02 144 quadros (2.40 s)
+  246    4.100 s  S02→S03   S03 168 quadros (2.80 s)
+  414    6.900 s  S03→S04   S04 156 quadros (2.60 s)
+  570    9.500 s  S04→S05   S05 126 quadros (2.10 s)
+  696   11.600 s  S05→S06   S06 156 quadros (2.60 s)
+  852   14.200 s  S06→S07   S07 168 quadros (2.80 s)
+ 1020   17.000 s  S07→S08   S08 120 quadros (2.00 s)
+ 1140   19.000 s  S08→S09   S09 120 quadros (2.00 s)
+ 1260   21.000 s  S09→S10   S10 132 quadros (2.20 s)
+ 1392   23.200 s  S10→S11   S11 138 quadros (2.30 s)
+ 1530   25.500 s  S11→S12   S12 126 quadros (2.10 s)
+ 1656   27.600 s  S12→S13   S13 126 quadros (2.10 s)
+ 1782   29.700 s  S13→S14   S14 135 quadros (2.25 s)
+ 1917   31.950 s  S14→S15   S15 129 quadros (2.15 s)
+ 2046   34.100 s  S15→S16   S16 144 quadros (2.40 s)
+ 2190   36.500 s  S16→S17   S17 126 quadros (2.10 s)
+ 2316   38.600 s  S17→S18   S18 132 quadros (2.20 s)
+ 2448   40.800 s  S18→S19   S19 108 quadros (1.80 s)
+ 2556   42.600 s  S19→S20   S20 111 quadros (1.85 s)
+ 2667   44.450 s  S20→S21   S21 105 quadros (1.75 s)
+ 2772   46.200 s  S21→S22   S22 108 quadros (1.80 s)

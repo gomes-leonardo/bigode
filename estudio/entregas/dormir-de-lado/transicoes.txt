@@ -1,0 +1,25 @@
+Transições de câmera (src/video/dormirdelado/tempo.ts → TRANS), easing cubic-bezier(0.45, 0, 0.15, 1) em todas
+velocidades medidas no código quadro a quadro (posição da câmera e ângulo câmera→alvo); limites pedidos: órbita ≤ 90°/s, dolly ≤ 3 m/s
+
+T1  quadros 144–240 (2.400–4.000 s, 96 quadros) · plano S02 · igual ao pedido: SIM
+    guindaste de 1,4 m + órbita de 40°: da cama com o Palito até a vista de cima com o calendário
+    câmera: percurso 2.51 m, giro 35.2° · pico dolly 2.67 m/s (quadro 174) OK · pico órbita 36.3°/s (quadro 173) OK
+T2  quadros 732–840 (12.200–14.000 s, 108 quadros) · plano S06 · igual ao pedido: SIM
+    órbita de 45° em volta do rato de vidro + mergulho na cabeça até o cérebro lilás
+    câmera: percurso 1.33 m, giro 49.0° · pico dolly 2.09 m/s (quadro 766) OK · pico órbita 81.2°/s (quadro 765) OK
+T3  quadros 1278–1386 (21.300–23.100 s, 108 quadros) · plano S10 · igual ao pedido: SIM
+    dolly lateral ao longo do tronco de vidro: ombro → quadril → pescoço
+    câmera: percurso 1.11 m, giro 3.7° · pico dolly 2.35 m/s (quadro 1352) OK · pico órbita 15.4°/s (quadro 1352) OK
+T4  quadros 1812–1908 (30.200–31.800 s, 96 quadros) · plano S14 · igual ao pedido: SIM
+    dolly lateral ao longo da fita de horas da noite
+    câmera: percurso 1.28 m, giro 0.0° · pico dolly 2.41 m/s (quadro 1841) OK · pico órbita 0.0°/s (quadro 0) OK
+T5  quadros 2352–2436 (39.200–40.600 s, 84 quadros) · plano S18 · igual ao pedido: SIM
+    inclina 12° + órbita de 30° acompanhando a pendência da gangorra
+    câmera: percurso 1.34 m, giro 31.3° · pico dolly 2.82 m/s (quadro 2378) OK · pico órbita 65.8°/s (quadro 2378) OK
+T6  quadros 2784–2880 (46.400–48.000 s, 96 quadros) · plano S22 · igual ao pedido: SIM
+    push-in do plano aberto do quarto até o rosto do Palito deitado (converge no quadro 0)
+    câmera: percurso 1.74 m, giro 21.6° · pico dolly 2.82 m/s (quadro 2810) OK · pico órbita 34.0°/s (quadro 2813) OK
+
+Obs.: com o easing pedido, o pico de velocidade fica ~4× a média. Para caber nos limites nas janelas pedidas sem reduzir a amplitude,
+parte do movimento começa como deriva antes da janela: T1 deriva de 1,70 a 2,75 s (guindaste + órbita, ~1,3 m) e o resto com a curva;
+T6 deriva de 46,20 a 46,80 s (0,45 m) + o push-in até o quadro 2870; T3 em dois trechos com a curva (ombro→quadril, quadril→pescoço). T2, T4 e T5 inteiros com a curva pedida.

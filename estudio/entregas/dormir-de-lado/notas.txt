@@ -1,0 +1,9 @@
+Render: 1 tentativa só (sem prévia de vídeo). 2880 quadros em 1772 s = 0,62 s por quadro (crf 12 + recodificação crf 18 com quadro-chave no 2879: ~40 s).
+QA no vídeo renderizado: APROVADO em todos os itens (loop MAE 0,33 ≤ mediana 0,50; freeze 0; 21 cortes sem extra; densidade mín. 19/janela, intervalo máx. 1,00 s; flash 0; 60/1, 2880 quadros).
+Avisos: em T2 (S06, mergulho no cérebro) o detector marca 19 "cortes" entre 777 e 810: é a câmera atravessando a membrana, dentro da janela de T2 (só aviso pela regra).
+Ambíguo 1: com o easing pedido o pico de velocidade fica ~4× a média; para T1 e T6 caberem em ≤ 3 m/s parte do movimento começa como deriva lenta antes da janela (detalhe em transicoes.txt).
+Ambíguo 2: a entrada de cada plano (objeto que sobe/desliza) foi reduzida a 25% do deslocamento para a cena já estar completa no quadro do corte.
+Ambíguo 3: o payoff (40,80 s) ficou com pico -19,1 dBFS, o mais alto dos SFX, mas só 0,6 dB acima do resto (-19,7); limite -18 respeitado.
+Não cumprido / gosto: a linha 1 do gancho (DORMIR DO MESMO LADO) fica com pouca margem à direita da caixa no frame 0 e na capa 1; não re-renderizei por ser item de gosto.
+Stem -32,8 LUFS (alvo ≈ -32, sem normalizar), TP -19,1 dBTP; música -38,0 LUFS, pico -31,0 dBFS; SFX -33,4 LUFS.
+Nada publicado nem agendado; o nome do canal não aparece em nenhum quadro.

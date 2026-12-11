@@ -1,0 +1,182 @@
+Eventos por janela de 10 s do Short 'dormir de lado', na timeline do código (cortes + batidas dentro do plano; src/video/dormirdelado/tempo.ts)
+total: 135 eventos = 21 cortes + 114 batidas em 48.000 s
+mínimo por janela: 24 · máximo: 32 (QA: ≥ 13) · maior intervalo sem evento: 0.70 s (de 12.20 a 12.90 s; QA: ≤ 1,6 s)
+(a medição no vídeo renderizado, com quadros a 2 de distância, está em qa.txt / movimento-por-segundo.csv)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           26        4       22
+ 1,0–11,0 s           26        4       22
+ 2,0–12,0 s           25        4       21
+ 3,0–13,0 s           26        4       22
+ 4,0–14,0 s           25        4       21
+ 5,0–15,0 s           25        4       21
+ 6,0–16,0 s           25        4       21
+ 7,0–17,0 s           24        3       21
+ 8,0–18,0 s           26        4       22
+ 9,0–19,0 s           26        4       22
+10,0–20,0 s           27        4       23
+11,0–21,0 s           27        4       23
+12,0–22,0 s           27        4       23
+13,0–23,0 s           26        4       22
+14,0–24,0 s           28        5       23
+15,0–25,0 s           27        4       23
+16,0–26,0 s           29        5       24
+17,0–27,0 s           29        5       24
+18,0–28,0 s           28        5       23
+19,0–29,0 s           28        5       23
+20,0–30,0 s           28        5       23
+21,0–31,0 s           29        5       24
+22,0–32,0 s           29        5       24
+23,0–33,0 s           30        5       25
+24,0–34,0 s           28        4       24
+25,0–35,0 s           29        5       24
+26,0–36,0 s           27        4       23
+27,0–37,0 s           29        5       24
+28,0–38,0 s           28        4       24
+29,0–39,0 s           29        5       24
+30,0–40,0 s           28        4       24
+31,0–41,0 s           29        5       24
+32,0–42,0 s           28        4       24
+33,0–43,0 s           29        5       24
+34,0–44,0 s           30        5       25
+35,0–45,0 s           31        5       26
+36,0–46,0 s           31        5       26
+37,0–47,0 s           31        5       26
+38,0–48,0 s           32        5       27
+
+LISTA DE EVENTOS
+  0.350 s  q  21  batida  s01.aperta — a mão aperta o ombro e o brilho coral cresce 10%
+  0.750 s  q  45  batida  s01.arregala — as sobrancelhas tortas sobem e os olhos arregalam mais
+  1.100 s  q  66  batida  s01.gota — uma gota de suor azul-céu escorre da testa pela bochecha
+  1.400 s  q  84  batida  s01.relogio — o relógio de cabeceira troca o minuto e um ZZ de vidro sobe e some
+  1.700 s  q 102  corte   S01→S02
+  1.780 s  q 107  batida  s02.entra — a cama de maquete entra (mola 0,8) e a luz da lua varre o lençol
+  2.150 s  q 129  batida  s02.texto — texto SEMPRE O MESMO LADO
+  2.400 s  q 144  batida  s02.t1 — T1 começa: guindaste e órbita para a vista de cima
+  3.000 s  q 180  batida  s02.calendario — o calendário entra pela borda; as 7 folhas viram uma de cada vez
+  3.600 s  q 216  batida  s02.vinco — o vinco acende em coral em cada folha
+  3.900 s  q 234  batida  s02.fimT1 — T1 termina: vista de cima com o vinco do mesmo lado
+  4.100 s  q 246  corte   S02→S03
+  4.150 s  q 249  batida  s03.camas — as 10 camas entram em stagger de 4 quadros
+  4.650 s  q 279  batida  s03.texto — texto MAIS DE 6 EM 10
+  5.200 s  q 312  batida  s03.acendem — os 6 bonecos de lado acendem em manteiga (stagger de 5 quadros)
+  5.800 s  q 348  batida  s03.avanca — os outros 4 ficam apagados; a câmera avança 8%
+  6.400 s  q 384  batida  s03.seis — um 6 de vidro gira sobre as camas e para
+  6.900 s  q 414  corte   S03→S04
+  6.950 s  q 417  batida  s04.entra — o tronco de vidro entra (mola 0,8), luz de lua
+  7.350 s  q 441  batida  s04.texto — texto LADO DIREITO
+  7.800 s  q 468  batida  s04.balanca — o estômago balança e o ácido chega à boca do tubo
+  8.300 s  q 498  batida  s04.sobe — o ácido sobe pelo esôfago em 30 quadros, coral nas bordas
+  8.900 s  q 534  batida  s04.gota — a câmera avança 8% e uma gota de ácido salta até a garganta
+  9.500 s  q 570  corte   S04→S05
+  9.550 s  q 573  batida  s05.gira — o tronco gira 180° e para (mola 0,8), luz menta
+  9.900 s  q 594  batida  s05.texto — texto LADO ESQUERDO
+ 10.300 s  q 618  batida  s05.desce — o ácido desce e fica no fundo do estômago
+ 10.800 s  q 648  batida  s05.texto2 — texto O ÁCIDO VOLTA MENOS + visto menta
+ 11.200 s  q 672  batida  s05.seca — a boca do esôfago fica seca e brilha em menta
+ 11.600 s  q 696  corte   S05→S06
+ 11.650 s  q 699  batida  s06.entra — o rato de vidro entra deslizando (mola 0,8), luz de lua
+ 12.000 s  q 720  batida  s06.texto — texto ESTUDO COM RATOS
+ 12.200 s  q 732  batida  s06.t2 — T2 começa: órbita e avanço para a cabeça
+ 12.900 s  q 774  batida  s06.atravessa — a câmera atravessa o vidro da cabeça; o cérebro lilás grande
+ 13.400 s  q 804  batida  s06.pontos — os pontos cinza-marrom flutuam em volta do cérebro
+ 13.850 s  q 831  batida  s06.fimT2 — T2 termina: a câmera flutua em frente ao cérebro
+ 14.200 s  q 852  corte   S06→S07
+ 14.250 s  q 855  batida  s07.entram — os dois cérebros entram em stagger de 6 quadros
+ 14.600 s  q 876  batida  s07.texto — texto DE LADO: LIMPA MAIS
+ 15.000 s  q 900  batida  s07.corre — o líquido azul-céu corre pelos canais e arrasta os pontos pela base
+ 15.500 s  q 930  batida  s07.texto2 — texto DE BRUÇOS: MENOS (os pontos parados à direita)
+ 16.000 s  q 960  batida  s07.limpo — o cérebro da esquerda fica limpo e brilha em menta
+ 16.450 s  q 987  batida  s07.texto3 — a interrogação de vidro surge; texto EM GENTE?
+ 17.000 s  q1020  corte   S07→S08
+ 17.050 s  q1023  batida  s08.entra — o ombro de vidro entra (mola 0,8)
+ 17.450 s  q1047  batida  s08.texto — texto O OMBRO NÃO CONCORDA
+ 17.950 s  q1077  batida  s08.desce — o osso desce e a cartilagem brilha em coral
+ 18.400 s  q1104  batida  s08.xis — o prato com o X coral entra
+ 18.800 s  q1128  batida  s08.avanca — a câmera avança 8% sobre a cartilagem
+ 19.000 s  q1140  corte   S08→S09
+ 19.050 s  q1143  batida  s09.entra — o tronco deitado entra; o colchão afunda
+ 19.450 s  q1167  batida  s09.texto — texto O PESO TODO
+ 19.900 s  q1194  batida  s09.setas — as setas coral descem uma a uma (stagger de 5 quadros)
+ 20.400 s  q1224  batida  s09.afunda — o osso do ombro afunda e a cartilagem afina
+ 20.850 s  q1251  batida  s09.deforma — o colchão se deforma em volta do ombro; a câmera avança 6%
+ 21.000 s  q1260  corte   S09→S10
+ 21.050 s  q1263  batida  s10.ombro — o ponto coral do ombro acende e pulsa
+ 21.350 s  q1281  batida  s10.texto — texto OMBRO; T3 começa
+ 22.000 s  q1320  batida  s10.quadril — o ponto do quadril acende; texto QUADRIL
+ 22.600 s  q1356  batida  s10.pescoco — o ponto do pescoço acende; texto PESCOÇO
+ 23.000 s  q1380  batida  s10.fimT3 — T3 termina: os 3 pontos coral acesos
+ 23.200 s  q1392  corte   S10→S11
+ 23.250 s  q1395  batida  s11.entra — o quarto entra (mola 0,8); a luz manteiga cresce em 10 quadros
+ 23.650 s  q1419  batida  s11.texto — texto ACORDA DOLORIDO
+ 24.100 s  q1446  batida  s11.senta — o Palito se senta na beira da cama (20 quadros)
+ 24.600 s  q1476  batida  s11.mao — a mão vai ao ombro e o brilho coral acende
+ 25.100 s  q1506  batida  s11.relogio — o ponteiro do relógio passa um minuto
+ 25.500 s  q1530  corte   S11→S12
+ 25.550 s  q1533  batida  s12.entra — o braço entra deslizando (mola 0,8)
+ 25.950 s  q1557  batida  s12.texto — texto BRAÇO DORMENTE
+ 26.400 s  q1584  batida  s12.palido — o braço fica pálido em 20 quadros
+ 26.800 s  q1608  batida  s12.faiscas — as 12 faíscas manteiga faíscam pela mão
+ 27.200 s  q1632  batida  s12.dedos — os dedos tremem uma vez; a câmera avança 6%
+ 27.600 s  q1656  batida  s13.punch — corte da virada: zoom-punch 1,10 → 1,00
+ 27.600 s  q1656  corte   S12→S13
+ 28.000 s  q1680  batida  s13.texto — texto A VIRADA
+ 28.500 s  q1710  batida  s13.vira — o Palito gira 180° deitado para o outro lado (40 quadros)
+ 29.000 s  q1740  batida  s13.fantasma — o fantasma azul-céu fica no lado antigo
+ 29.400 s  q1764  batida  s13.texto2 — a câmera sobe 6%; texto VOCÊ NEM FICA NO MESMO LADO
+ 29.700 s  q1782  corte   S13→S14
+ 29.750 s  q1785  batida  s14.entra — a fita de horas entra de baixo (mola 0,8)
+ 30.100 s  q1806  batida  s14.texto — texto A NOITE TODA?
+ 30.200 s  q1812  batida  s14.t4 — T4 começa: dolly lateral ao longo da fita
+ 30.700 s  q1842  batida  s14.m1 — o boneco muda de lado no 1º marcador; um pino acende
+ 31.200 s  q1872  batida  s14.m2 — muda de novo no 2º marcador; outro pino
+ 31.650 s  q1899  batida  s14.m3 — muda no 3º marcador; T4 termina
+ 31.950 s  q1917  corte   S14→S15
+ 32.000 s  q1920  batida  s15.entra — o relógio de vidro entra (mola 0,8), anel aceso
+ 32.400 s  q1944  batida  s15.texto — texto A CADA 90 MINUTOS
+ 32.900 s  q1974  batida  s15.anel — o anel completa uma volta em 40 quadros; a onda sobe
+ 33.400 s  q2004  batida  s15.sino — o sino de vidro toca; o anel recomeça
+ 33.850 s  q2031  batida  s15.onda2 — a segunda onda sobe; a câmera avança 6%
+ 34.100 s  q2046  corte   S15→S16
+ 34.150 s  q2049  batida  s16.entra — a cama entra (mola 0,8); o Palito dorme
+ 34.550 s  q2073  batida  s16.texto — texto VIRA SOZINHO
+ 35.000 s  q2100  batida  s16.vira — o Palito gira 180° para o outro lado (40 quadros)
+ 35.500 s  q2130  batida  s16.zz — um ZZ de vidro sobe e some; um check menta no lençol
+ 36.000 s  q2160  batida  s16.avanca — a câmera avança 6%
+ 36.500 s  q2190  corte   S16→S17
+ 36.550 s  q2193  batida  s17.entra — o colchão entra (mola 0,8)
+ 36.950 s  q2217  batida  s17.texto — texto SEMPRE VOLTA PRO MESMO LADO
+ 37.400 s  q2244  batida  s17.volta — o boneco sai do vinco, gira e volta (30 quadros)
+ 37.900 s  q2274  batida  s17.afunda — o vinco afunda 15% e acende em coral
+ 38.300 s  q2298  batida  s17.volta2 — o boneco gira e volta de novo; o vinco afunda mais
+ 38.600 s  q2316  corte   S17→S18
+ 38.650 s  q2319  batida  s18.entra — a gangorra entra (mola 0,8)
+ 39.050 s  q2343  batida  s18.texto — texto DESEQUILÍBRIO
+ 39.200 s  q2352  batida  s18.t5 — T5 começa: a câmera inclina e orbita
+ 39.700 s  q2382  batida  s18.pende — a gangorra pende para o bloco grosso (mola 0,5)
+ 40.200 s  q2412  batida  s18.bloco — um 3º bloco menor aparece no lado fino e pisca em coral
+ 40.550 s  q2433  batida  s18.fimT5 — T5 termina com a gangorra inclinada
+ 40.800 s  q2448  corte   S18→S19
+ 40.850 s  q2451  batida  s19.entra — as pernas entram (mola 0,8), linha coral acesa
+ 41.200 s  q2472  batida  s19.texto — texto TRAVESSEIRO ENTRE AS PERNAS
+ 41.600 s  q2496  batida  s19.travesseiro — o travesseiro bege entra entre os joelhos (20 quadros)
+ 42.000 s  q2520  batida  s19.alinha — a linha do quadril se alinha: coral → menta
+ 42.400 s  q2544  batida  s19.visto — o visto menta aparece; a câmera avança 6%
+ 42.600 s  q2556  corte   S19→S20
+ 42.650 s  q2559  batida  s20.entra — a cama entra (mola 0,8), o boneco à esquerda
+ 43.050 s  q2583  batida  s20.texto — texto ALTERNAR OS LADOS
+ 43.450 s  q2607  batida  s20.setas — as duas setas menta acendem (stagger de 6 quadros)
+ 43.850 s  q2631  batida  s20.passa — o boneco passa para a direita (40 quadros)
+ 44.300 s  q2658  batida  s20.visto — o visto menta aparece em cima das setas
+ 44.450 s  q2667  corte   S20→S21
+ 44.500 s  q2670  batida  s21.entra — o quarto entra (mola 0,8), abajur aceso
+ 44.900 s  q2694  batida  s21.texto — texto HOJE À NOITE
+ 45.300 s  q2718  batida  s21.cordinha — o Palito puxa a cordinha do abajur
+ 45.700 s  q2742  batida  s21.apaga — a luz do abajur baixa em 10 quadros; a lua domina
+ 46.100 s  q2766  batida  s21.deita — o Palito deita de lado
+ 46.200 s  q2772  corte   S21→S22
+ 46.250 s  q2775  batida  s22.afasta — o quarto se afasta do abajur; a lua cresce desfocada
+ 46.600 s  q2796  batida  s22.t6 — T6 começa: push-in até o rosto
+ 47.000 s  q2820  batida  s22.coral — o brilho coral volta a pulsar no ombro
+ 47.400 s  q2844  batida  s22.rosto — o rosto chega em E1; o gancho já cheio
+ 47.800 s  q2868  batida  s22.ultimo — o último quadro é o quadro 0

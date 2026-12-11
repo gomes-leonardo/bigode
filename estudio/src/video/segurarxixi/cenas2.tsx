@@ -118,10 +118,10 @@ export const S14: React.FC = () => {
 // S15 — macro da FECHADURA na porta marrom: a chave de latão entra da direita, encaixa e gira 20°; halo coral no canto
 // =====================================================================================================================
 const chaveEm = (t: number) => {
-  const b = B.s15, entra = sua(t, b.chave - 0.2, b.chave + 0.5), enfia = sua(t, b.encaixa - 0.25, b.encaixa), giro = ((20 * PI) / 180) * sua(t, b.encaixa, b.encaixa + 0.25);
+  const b = B.s15, entra = sua(t, b.chave - 0.35, b.chave + 0.5), enfia = sua(t, b.encaixa - 0.25, b.encaixa), giro = ((20 * PI) / 180) * sua(t, b.encaixa, b.encaixa + 0.25);
   // a chave chega da direita (rotacionada para apontar para −z) e depois entra no buraco
-  const p: Vec3 = [mix(0.16, 0, entra), 0.012, mix(0.07, 0.042, entra) - 0.034 * enfia];
-  return { p, giro, ang: mix(0.9, 0, entra) };
+  const p: Vec3 = [mix(0.09, 0, entra), 0.012, mix(0.06, 0.042, entra) - 0.034 * enfia];
+  return { p, giro, ang: mix(0.45, 0, entra) };
 };
 export const Cena15: React.FC<{ t: number; cam: Cam; luz?: number }> = ({ t, cam, luz }) => {
   const b = B.s15, c = chaveEm(t), varre = mix(0.25, -0.2, lin(t, b.chave - 0.1, b.chave + 0.7));
@@ -186,7 +186,7 @@ export const S17: React.FC = () => {
   const { t } = useP(17), b = B.s17;
   const entra = mola(t, b.entra - 0.25, 0.6), dy = -0.1 * (1 - entra);
   const abre = 0.25 * sst(t, b.abre, b.abre + 0.35) + 0.1 * Math.max(pulso(t, b.gota1 - 0.05, 0.3), pulso(t, b.gotas - 0.05, 0.3), pulso(t, b.gotas + 0.2, 0.3));
-  const treme = 0.6 * tremor(t, b.abre - 0.05, 0.4, 4);
+  const treme = 0.0025 * tremor(t, b.abre - 0.05, 0.45, 3);
   const T = [b.gota1, b.gotas, b.gotas + 0.25];
   const chao = (i: number) => { const t0 = T[i]; return t0 + Math.sqrt((2 * (V17[1] - 0.05)) / 9.8) / 0.5; };
   const g = (i: number): Gota | null => {
@@ -295,12 +295,12 @@ export const S21: React.FC = () => { const { f } = useP(21); return <RostoCena f
 // =====================================================================================================================
 /** capa 2: a bexiga cheia, o martelo batendo e o NÃO menta grande */
 export const Capa2Cena: React.FC = () => {
-  const cam = camMM([0.02, 0.36, 0.9], [0, 0.34, 0], 50);
+  const cam = camMM([-0.12, 0.4, 1.3], [-0.12, 0.36, 0], 35);
   return (<AbsoluteFill>
     <CenaB cam={cam} alvo={[0, 0.35, 0]} area={0.8} chave={1.05} amb={0.75} nevoa={[2, 8]}>
       <Palco raio={2.4} />
       <Bexiga p={[0.05, 0.34, 0]} s={1.3} nivel={0.97} estica={0.85} t={0.4} incl={[0.03, 0.01]} amassa={{ d: [-1, 0.05, 0.1], k: 0.02 }} brilho={0.5} faixa={0.05} chave="capa2" />
-      <Martelo p={[-0.34, 0.37, 0.02]} rot={[0, 0, 0]} />
+      <Martelo p={[-0.335, 0.37, 0.02]} rot={[0, 0, 0]} />
     </CenaB>
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 300 }}>
       <div style={{ fontFamily: "Oswald", fontWeight: 700, fontSize: 260, color: CX.menta, WebkitTextStroke: "10px #2A1C12", paintOrder: "stroke fill", letterSpacing: 4 }}>NÃO</div>
@@ -312,7 +312,7 @@ export const Capa3Cena: React.FC = () => {
   const cam = camMM([0.17, 0.06, 0.17], [0.0, 0.004, 0.03], 50);
   return (<AbsoluteFill>
     <Cena15 t={B.s15.encaixa + 0.3} cam={cam} luz={0.55} />
-    <Svg><Halo x={790} y={1180} r={300} cor={CX.coral} a={0.5} /></Svg>
+    <Svg><Halo x={900} y={640} r={260} cor={CX.coral} a={0.8} /></Svg>
   </AbsoluteFill>);
 };
 export { ESTRADA, Microbios };

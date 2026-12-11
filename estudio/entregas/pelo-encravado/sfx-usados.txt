@@ -1,0 +1,84 @@
+Sons usados no stem do Short 'pelo encravado' — só arquivos gravados (estudio/sfx + 3 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 26.500 s · -32.4 LUFS integrado · true peak -18.4 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -33.1 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:01.70 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.3 dBFS RMS
+música @ 0:01.70–0:06.40 — faixa B (musicbox2_cute_tune) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.9 dBFS RMS
+música @ 0:06.40–0:09.80 — faixa B (musicbox2_cute_tune) · 1,04× (rampa 0,3 s) · passa-baixa 4500 Hz · ganho +0 dB · nível medido -42.1 dBFS RMS
+música @ 0:09.80–0:11.90 — faixa A (musicbox1_spooky_waltz) · 1,00 → 1,06× · passa-baixa 3500 Hz, cruzamento 0,2 s (o pelo fura a pele) · ganho -2 dB · nível medido -42.6 dBFS RMS
+música @ 0:11.90–0:13.80 — faixa B (musicbox2_cute_tune) · 0,94× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.3 dBFS RMS
+música @ 0:13.80–0:17.85 — faixa D (musicbox3_sad_tune) · 1,00× · passa-baixa 4500 Hz, cruzamento 0,2 s (arrancar irrita) · ganho -2 dB · nível medido -42.4 dBFS RMS
+música @ 0:17.85–0:22.90 — faixa B (musicbox2_cute_tune) · 1,00× · sem filtro: o ALÍVIO com o shimmer-whoosh · ganho +2 dB · nível medido -40.1 dBFS RMS
+música @ 0:22.90–0:26.50 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop), cruzamento 0,2 s · ganho +0 dB · nível medido -42.0 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:09.87, 0:13.87, 0:17.90
+
+RECORTES DE ÁGUA / BOLHA (3; fades de 0,05 s, nunca dois ao mesmo tempo)
+  liquid-bubble @ 0:07.52 — 0.40 s a partir de 0.02 s do arquivo
+  water-drop-cave @ 0:10.32 — 0.40 s a partir de 0.05 s do arquivo
+  water-bubble @ 0:14.92 — 0.34 s a partir de 0.03 s do arquivo
+  SOMA: 1.14 s
+
+EFEITOS (62 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 33.65 s)
+heartbeat-single @ 0:00.87 pico -22.0 dBFS (0.45 s) — S01: o brilho coral no ponto de contato (heartbeat-single, baixo) (abafado, passa-baixa 400 Hz, recorte a partir de 0.000 s)
+shimmer-touch @ 0:01.30 pico -23.5 dBFS (0.70 s) — S01: o segundo pelo nasce (baixo)
+whoosh-air @ 0:01.60 pico -28.6 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:01.78 pico -23.5 dBFS (0.70 s) — S02: o banheiro entra (baixo)
+whoosh-swoosh @ 0:01.90 pico -30.5 dBFS (0.40 s) — S02: início de T1 (baixo)
+glass-hit @ 0:02.12 pico -22.0 dBFS (0.70 s) — S02: texto VOCÊ RASPA (baixo)
+whoosh-air @ 0:02.60 pico -30.0 dBFS (0.36 s) — S02: a lâmina desliza na canela (recorte curto de whoosh-air, bem baixo)
+whoosh-transition @ 0:03.15 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+glass-hit @ 0:03.77 pico -22.0 dBFS (0.70 s) — S03: a lâmina corta o pelo (glass-hit, baixo, 1 quadro depois)
+shimmer-touch @ 0:04.20 pico -23.0 dBFS (0.70 s) — S03: a linha manteiga do corte (baixo)
+whoosh-arrow @ 0:04.70 pico -28.3 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+whoosh-tunnel @ 0:05.00 pico -31.0 dBFS (0.80 s) — S04: início de T2 (whoosh-tunnel só 0,8 s, baixo)
+glass-hit @ 0:05.42 pico -22.0 dBFS (0.70 s) — S04: texto PONTA AFIADA (baixo)
+shimmer-touch @ 0:05.80 pico -23.0 dBFS (0.70 s) — S04: o círculo manteiga (baixo)
+whoosh-swoosh @ 0:06.30 pico -28.9 dBFS (0.40 s) — corte S04→S05 (começa 6 quadros antes, 0.4 s)
+whoosh-tunnel @ 0:06.60 pico -31.5 dBFS (0.80 s) — S05: início de T3 (whoosh-tunnel só 0,8 s, baixo)
+glass-hit @ 0:07.12 pico -22.0 dBFS (0.70 s) — S05: texto O PELO CRESCE (baixo)
+liquid-bubble @ 0:07.52 pico -29.0 dBFS (0.40 s) — S05: a raiz brilha (liquid-bubble, baixo)
+whoosh-fast @ 0:08.00 pico -29.3 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+whoosh-swoosh @ 0:08.30 pico -31.0 dBFS (0.40 s) — S06: início de T4 (baixo)
+glass-hit @ 0:08.77 pico -22.0 dBFS (0.70 s) — S06: texto ELE CURVA (baixo)
+camera-click @ 0:09.62 pico -29.0 dBFS (0.14 s) — S06: a seta coral (baixo)
+whoosh-windy @ 0:09.70 pico -28.6 dBFS (0.50 s) — corte S06→S07 (começa 6 quadros antes, 0.5 s)
+glass-hit @ 0:09.87 pico -22.0 dBFS (0.70 s) — S07: a ponta toca a epiderme (glass-hit, baixo, 1 quadro depois)
+water-drop-cave @ 0:10.32 pico -28.5 dBFS (0.40 s) — S07: a perfuração (water-drop-cave, recorte curto, baixo)
+glass-hit @ 0:10.62 pico -22.0 dBFS (0.70 s) — S07: texto PELO ENCRAVADO (baixo)
+heartbeat-single @ 0:11.07 pico -22.3 dBFS (0.45 s) — S07: o brilho coral na entrada (abafado, passa-baixa 400 Hz, recorte a partir de 0.020 s)
+whoosh-air @ 0:11.80 pico -28.3 dBFS (0.44 s) — corte S07→S08 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:11.95 pico -23.5 dBFS (0.70 s) — S08: o banheiro entra (baixo)
+glass-hit @ 0:12.37 pico -22.0 dBFS (0.70 s) — S08: texto É SÓ ARRANCAR? (baixo)
+camera-click @ 0:12.82 pico -29.5 dBFS (0.14 s) — S08: a pinça levantando (baixo)
+whoosh-transition @ 0:13.70 pico -29.2 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+glass-hit @ 0:13.87 pico -22.0 dBFS (0.70 s) — S09: a pinça fecha no pelo, no zoom-punch (glass-hit, baixo, 1 quadro depois)
+whoosh-swoosh @ 0:14.00 pico -31.5 dBFS (0.40 s) — S09: início de T5 (baixo)
+glass-hit @ 0:14.47 pico -22.5 dBFS (0.70 s) — S09: texto ARRANCAR IRRITA (baixo)
+water-bubble @ 0:14.92 pico -29.0 dBFS (0.34 s) — S09: o puxão (water-bubble, baixo)
+whoosh-arrow @ 0:15.50 pico -28.6 dBFS (0.40 s) — corte S09→S10 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:15.65 pico -23.5 dBFS (0.70 s) — S10: a pele irritada entra (baixo)
+heartbeat-single @ 0:16.12 pico -22.0 dBFS (0.45 s) — S10: o caroço incha (abafado, passa-baixa 400 Hz, recorte a partir de 0.040 s)
+glass-hit @ 0:16.57 pico -22.5 dBFS (0.70 s) — S10: texto O CAROÇO PIORA (baixo)
+heartbeat-single @ 0:17.47 pico -22.9 dBFS (0.45 s) — S10: o caroço pulsa de novo (volume diferente) (abafado, passa-baixa 400 Hz, recorte a partir de 0.025 s)
+whoosh-swoosh @ 0:17.75 pico -28.9 dBFS (0.36 s) — corte S10→S11 (começa 6 quadros antes, 0.36 s)
+shimmer-whoosh @ 0:17.90 pico -19.0 dBFS (1.10 s) — PAYOFF: o alívio (shimmer-whoosh, o SFX mais alto do vídeo)
+whoosh-windy @ 0:18.00 pico -31.5 dBFS (0.40 s) — S11: T6, baixo e curto
+glass-hit @ 0:18.47 pico -25.5 dBFS (0.70 s) — S11: texto GUIE A PONTA (bem baixo, sob o payoff)
+camera-click @ 0:19.32 pico -29.0 dBFS (0.14 s) — S11: a ponta sai da pele (baixo)
+whoosh-fast @ 0:19.40 pico -29.3 dBFS (0.32 s) — corte S11→S12 (começa 6 quadros antes, 0.32 s)
+shimmer-touch @ 0:19.55 pico -23.5 dBFS (0.70 s) — S12: o pelo reto entra (baixo)
+glass-hit @ 0:19.97 pico -22.0 dBFS (0.70 s) — S12: texto DIREÇÃO CERTA (baixo)
+shimmer-touch @ 0:20.40 pico -24.0 dBFS (0.70 s) — S12: a seta menta (outro recorte, baixo)
+whoosh-windy @ 0:21.10 pico -28.6 dBFS (0.48 s) — corte S12→S13 (começa 6 quadros antes, 0.48 s)
+whoosh-air @ 0:21.40 pico -30.5 dBFS (0.40 s) — S13: T7 (recorte curto de whoosh-air, baixo)
+glass-hit @ 0:21.92 pico -22.0 dBFS (0.70 s) — S13: texto CRESCER DIREITO (baixo)
+shimmer-touch @ 0:22.40 pico -23.0 dBFS (0.70 s) — S13: a cura (baixo)
+whoosh-air @ 0:22.80 pico -28.3 dBFS (0.42 s) — corte S13→S14 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:22.95 pico -23.5 dBFS (0.70 s) — S14: o banheiro entra (baixo)
+glass-hit @ 0:23.42 pico -22.0 dBFS (0.70 s) — S14: texto TEM ALGUM? (baixo)
+camera-click @ 0:23.87 pico -29.5 dBFS (0.14 s) — S14: a lupa (baixo)
+whoosh-transition @ 0:24.50 pico -29.2 dBFS (0.40 s) — corte S14→S15 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:24.65 pico -24.0 dBFS (0.70 s) — S15: a superfície entra (baixo)
+whoosh-tunnel @ 0:24.80 pico -31.5 dBFS (0.80 s) — S15: início de T8 (whoosh-tunnel só 0,8 s, baixo)
+heartbeat-single @ 0:25.42 pico -22.7 dBFS (0.45 s) — S15: o brilho coral volta (abafado, passa-baixa 400 Hz, recorte a partir de 0.015 s)

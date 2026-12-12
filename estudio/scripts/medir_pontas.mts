@@ -4,6 +4,7 @@ const { cam02, cam03, cam04, cam05, cam06, cam07, CAM0 } = await import("../src/
 const { cam09, cam11, cam13, cam15 } = await import("../src/video/pontas/cenas2");
 const { CORTES, DURACAO } = await import("../src/video/pontas/tempo");
 type C = { pos: number[]; alvo: number[] };
+const { S12cam, S14cam } = { S12cam: null, S14cam: null } as any;
 const fns: Record<number, (f: number) => C> = { 2: cam02, 3: cam03, 4: cam04, 5: cam05, 6: cam06, 7: cam07, 9: (f) => cam09(f, f / 60), 11: (f) => cam11(f, f / 60), 13: (f) => cam13(f, f / 60), 15: cam15 };
 const INI = [0, ...CORTES, DURACAO];
 const dir = (c: C) => { const d = c.alvo.map((v, i) => v - c.pos[i]), n = Math.hypot(...d); return d.map((v) => v / n); };

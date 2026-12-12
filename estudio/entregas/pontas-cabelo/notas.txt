@@ -1,10 +1,10 @@
-Render: UM render (Remotion, --gl=angle, 3 processos) em 619 s (0,33 s/quadro) + reencode crf 18 (H.264, yuv420p, AAC) → 22 MB; 1 tentativa, sem re-render.
-Antes do render: stills de prévia por plano (não contam como render); ajustei câmera (T1 tinha 3,49 m/s → 2,87) e enquadramentos macro.
-Não cumprido 1: na T1 o Palito não desliza para fora; a câmera passa por ele até a mão e ele sai com fade em 24 quadros (q156–180), crescendo.
-Não cumprido 2: no S04 a etiqueta 3D KERATINA encosta logo abaixo do rótulo COMO A UNHA (q≈420–515); visto depois do render, ficou (sem re-render).
-Não cumprido 3: stem em −33,1 LUFS (alvo ≈ −32); não normalizei, como pedido. Música −38,0 LUFS, pico −31,0 dBFS.
-Ambíguo 1: glass-break da fenda em 17,00 s (tabela: batida s09.dentes) e não 17,40 (regra 12); o da quebra em 20,95 s.
-Ambíguo 2: detector de cortes por MAE com salto ISOLADO (movimento rápido contínuo não conta); o scdet do ffmpeg acha 12 dos 14 (q1092/q1224 ficam abaixo do limiar: mesmo fio dos dois lados), nenhum fora da lista.
-Ambíguo 3: o kit pedido em estudio/kit/cabelo/ está em estudio/src/kit/cabelo/ (o kit real do repo fica em src/kit).
-Ambíguo 4: commit e push no branch pedido (claude/laughing-ride-q4xv3b), não no branch de sessão; nada publicado nem agendado.
-Efeitos Mixkit (Free License): não republicar os arquivos isolados; música: 4 caixinhas CC0 (opengameart).
+v2 (ajuste cirúrgico): UM render em 644 s + reencode crf 18; áudio intacto (trilha.wav idêntico ao v1, mesmos wavs de música e SFX).
+v2 fix 1: etiqueta 3D do S04 agora QUERATINA (pt-BR), abaixada para (−0,92; 0,11; 0,08): folga mínima de 178 px do rótulo COMO A UNHA em todo o S04 (medida por projeção, q453); conferida em stills q444/q450/q480.
+v2 fix 2: pulsos de câmera (push-in 11% + órbita 7°) com faíscas em S12 (22,62–24,18 s) e S14 (26,72–28,36 s), e 2 pulsos no bulbo da S15 (28,62/28,88 s) que zeram antes da T10 (câmera em 1859 = CAM0, idêntica).
+v2 medido: MAE mediano por quadro 23–24 s 0,24 → 2,63; 27–28 s 0,50 → 2,40; 20–30 s 1,01 → 2,68; mín. 64 eventos por janela de 10 s (20–30 s: 78); sem freeze, sem flash, 14 cortes da lista.
+v1: UM render em 619 s; ajustei câmera nas prévias (T1 3,49 → 2,87 m/s).
+Não cumprido: na T1 o Palito não desliza para fora; a câmera passa por ele até a mão e ele sai com fade em 24 quadros (q156–180), crescendo.
+Não cumprido: stem em −33,1 LUFS (alvo ≈ −32); não normalizei, como pedido. Música −38,0 LUFS, pico −31,0 dBFS.
+Ambíguo: glass-break da fenda em 17,00 s (tabela) e não 17,40 (regra 12); o da quebra em 20,95 s.
+Ambíguo: cortes medidos por salto isolado de MAE; scdet do ffmpeg acha 12 dos 14 (q1092/q1224 abaixo do limiar), nenhum fora da lista.
+Ambíguo: kit em estudio/src/kit/cabelo/ (o kit real do repo é src/kit); efeitos Mixkit (não republicar isolados), música CC0.

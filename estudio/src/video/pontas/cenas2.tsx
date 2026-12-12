@@ -13,6 +13,17 @@ import { ABRE0, CAM0, Couro, ESPELHO_CANTOS, Fundo, GanchoCena, Macro, Y_TXT, pu
 import { B, FPS, kTrans } from "./tempo";
 
 const PI = Math.PI;
+/** pulsos extras de câmera + faíscas (densidade visual na janela 20–30 s): cada um sobe e desce em 0,35 s, sem corte */
+const pulsos = (t: number, tempos: number[]) => tempos.map((tk, i) => ({ k: pulso(t, tk, 0.35), s: i % 2 ? -1 : 1, tk }));
+const somaP = (ps: { k: number; s: number }[], comSinal = false) => ps.reduce((a, p) => a + p.k * (comSinal ? p.s : 1), 0);
+/** faíscas que se abrem de um ponto a cada pulso (somem sozinhas em 0,5 s) */
+const faiscas = (t: number, c: Vec3, tempos: number[], n = 10, r = 0.09, tam = 0.005) => tempos.flatMap((tk, j) => {
+  const u = (t - tk) / 0.5; if (u <= 0 || u >= 1) return [];
+  return Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * PI + j; const d = r * Math.sqrt(u); return { p: [c[0] + d * Math.cos(a), c[1] + 0.6 * d * Math.sin(a) + 0.02 * u, c[2] + 0.4 * d * Math.sin(a + 1)] as Vec3, rot: [a, i, t * 3] as Vec3, s: tam * Math.sin(PI * u) }; });
+});
+export const EXTRA12 = [22.62, 23.02, 23.42, 23.82, 24.18];
+export const EXTRA14 = [26.72, 27.12, 27.55, 27.98, 28.36];
+export const EXTRA15 = [28.62, 28.88];
 
 // =====================================================================================================================
 // S08 — POR QUE PARECE? (o salão de novo, de longe): o Palito passa a mão no cabelo, o ponto de interrogação de vidro
@@ -137,7 +148,7 @@ export const S11: React.FC<PropsCena> = ({ txt = true }) => {
 export const TOPO12 = 0.34;
 export const S12: React.FC<PropsCena> = ({ txt = true }) => {
   const { f, t, u } = useP(12), b = B.s12, ent = mola(t, b.entra - 0.05, 0.6);
-  const cam = vivo(camMM(esf([0.035, 0.22, 0], mix(0.66, 0.6, u), mix(16, 8, u) * (PI / 180), (5 * PI) / 180), [0.035, 0.22, 0], 50), t, 0.0008);
+  const ps = pulsos(t, EXTRA12), cam = vivo(camMM(esf([0.035, 0.22 + 0.025 * somaP(ps), 0], mix(0.66, 0.6, u) * (1 - 0.11 * somaP(ps)), (mix(16, 8, u) + 7 * somaP(ps, true)) * (PI / 180), (5 + 4 * somaP(ps)) * PI / 180), [0.035, 0.22 + 0.025 * somaP(ps), 0], 50), t, 0.0008);
   const ganha = sst(t, b.ganha, b.ganha + 0.5), perde = t >= b.perde, q = Math.max(0, t - b.perde);
   const topo = TOPO12 + 0.03 * ganha - 0.03 * sst(t, b.perde, b.perde + 0.12);
   const marcaP = Math.max(pulso(t, b.marca, 0.45), 0.6 * pulso(t, b.marca + 0.6, 0.45));
@@ -151,7 +162,8 @@ export const S12: React.FC<PropsCena> = ({ txt = true }) => {
         <mesh><cylinderGeometry args={[0.006, 0.0045, 0.035, 8]} /><meshPhysicalMaterial color={CC.coral} emissive={CC.coralF} emissiveIntensity={0.35} roughness={0.3} clearcoat={1} /></mesh>
       </group> : null}
       <Regua p={[0.075 + 0.25 * (1 - ent), 0, 0.02]} rotY={-0.25} s={1} marca={0.0} acende={0} marca2={TOPO12} corMarca2={CC.mant} pulso2={marcaP} />
-      <PoeiraC c={[0, 0.25, 0.05]} tam={[0.6, 0.5, 0.3]} t={t} n={24} r={0.0025} k="s12" a={0.3} />
+      <PoeiraC c={[0, 0.25, 0.05]} tam={[0.6, 0.5, 0.3]} t={t} n={40} r={0.0032} k="s12" a={0.4} />
+      <Fragmentos itens={faiscas(t, [0, topo, 0.01], EXTRA12, 12, 0.1, 0.006)} k="s12f" cor={CC.coralL} />
     </Macro>
     <Rotulos t={t} mostra={txt} lista={[[b.texto, "PERDE O QUE GANHOU", "coral", Y_TXT]]} />
   </AbsoluteFill>);
@@ -200,7 +212,7 @@ export const S13: React.FC<PropsCena> = ({ txt = true }) => {
 export const S14: React.FC<PropsCena> = ({ txt = true }) => {
   const { f, t, u } = useP(14), b = B.s14, ent = mola(t, b.entra - 0.05, 0.6);
   const rol = (3 * PI) / 180 * sua(t, b.brilha, b.brilha + 0.5);
-  const cam = vivo(camMM(esf([0.035, 0.24, 0], mix(0.66, 0.6, u), mix(-14, -6, u) * (PI / 180), (5 * PI) / 180), [0.035, 0.24, 0], 50, rol), t, 0.0008);
+  const ps = pulsos(t, EXTRA14), cam = vivo(camMM(esf([0.035, 0.24 + 0.025 * somaP(ps), 0], mix(0.66, 0.6, u) * (1 - 0.11 * somaP(ps)), (mix(-14, -6, u) + 7 * somaP(ps, true)) * (PI / 180), (5 + 4 * somaP(ps)) * PI / 180), [0.035, 0.24 + 0.025 * somaP(ps), 0], 50, rol), t, 0.0008);
   const topo = 0.3 + 0.04 * sst(t, b.sobe, b.sobe + 0.4) + 0.04 * sst(t, b.degrau, b.degrau + 0.35);
   const br = pulso(t, b.brilha, 0.6);
   return (<AbsoluteFill>
@@ -210,7 +222,8 @@ export const S14: React.FC<PropsCena> = ({ txt = true }) => {
       <Raiz p={[0, 0, 0]} t={t} pulso={pulsoRaiz(f)} luz={0.7} fioAte={topo} k="s14" rFio={0.0075} sobe={Math.max(pulso(t, b.sobe, 0.6), pulso(t, b.degrau, 0.6))} />
       <HaloC p={[0, topo, 0.02]} r={0.035 + 0.05 * br} cor={CC.perola} a={0.3 + 0.6 * br} k="s14p" frente />
       <Regua p={[0.075 - 0.25 * (1 - ent), 0, 0.02]} rotY={0.25} s={1} marca={0.0} acende={0} marca2={topo} corMarca2={CC.menta} pulso2={Math.max(pulso(t, b.sobe, 0.4), pulso(t, b.degrau, 0.4))} />
-      <PoeiraC c={[0, 0.25, 0.05]} tam={[0.6, 0.5, 0.3]} t={t} n={24} r={0.0025} k="s14" a={0.3} cor={CC.mentaL} />
+      <PoeiraC c={[0, 0.25, 0.05]} tam={[0.6, 0.5, 0.3]} t={t} n={40} r={0.0032} k="s14" a={0.4} cor={CC.mentaL} />
+      <Fragmentos itens={faiscas(t, [0, topo, 0.01], EXTRA14, 12, 0.1, 0.006)} k="s14f" cor={CC.mentaL} />
     </Macro>
     <Rotulos t={t} mostra={txt} lista={[[b.texto, "PARA DE QUEBRAR", "menta", Y_TXT]]} />
   </AbsoluteFill>);
@@ -223,7 +236,11 @@ export const S14: React.FC<PropsCena> = ({ txt = true }) => {
 // =====================================================================================================================
 const AB15: Vec3 = [0, -RAIZ.prof + 0.05, 0];
 export const CAM15: Cam = camMM(esf(AB15, 0.55, (5 * PI) / 180, (3 * PI) / 180), AB15, 85);
-export const cam15 = (f: number) => mixCamM(CAM15, CAM0, kTrans("T10", f));
+export const cam15 = (f: number) => {
+  const k = kTrans("T10", f), ps = pulsos(f / FPS, EXTRA15), e = (1 - k) * somaP(ps), c = mixCamM(CAM15, CAM0, k);
+  if (e === 0) return c;
+  return { ...c, pos: [c.pos[0] + 0.03 * (1 - k) * somaP(ps, true), c.pos[1] + 0.02 * e, c.pos[2] - 0.1 * e] as Vec3 };
+};
 export const S15: React.FC<PropsCena> = () => {
   const { f, t } = useP(15), b = B.s15, tau = f - 1859;
   const entra = sua(t, b.tesoura, 30.95);

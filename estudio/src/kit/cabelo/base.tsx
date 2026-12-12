@@ -344,7 +344,7 @@ export const Unha: React.FC<{ p: Vec3; rot?: Vec3; s?: number; borda?: number }>
 );
 const texEtiqueta = (txt: string) => pinta(`cbEtq${txt}`, 512, 128, (g) => {
   g.fillStyle = CC.mant; g.beginPath(); g.roundRect(4, 4, 504, 120, 26); g.fill(); g.lineWidth = 8; g.strokeStyle = CC.traco; g.stroke();
-  g.fillStyle = CC.traco; g.font = "700 78px Oswald, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 256, 68);
+  g.fillStyle = CC.traco; g.font = "700 78px Oswald, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 256, 68, 460);
 });
 /** etiqueta 3D pequena (placa manteiga com o texto) presa por um fio fino até `ancora` */
 export const Etiqueta: React.FC<{ p: Vec3; texto: string; s: number; ancora?: Vec3; rot?: Vec3 }> = ({ p, texto, s, ancora, rot = [0, 0, 0] }) => s <= 0.001 ? null : (<group>

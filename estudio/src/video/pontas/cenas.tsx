@@ -157,9 +157,11 @@ export const S03: React.FC<PropsCena> = ({ txt = true }) => {
 
 // =====================================================================================================================
 // S04 — COMO A UNHA: na bancada clara, o pedaço de fio cortado e a unha marfim lado a lado; o mesmo brilho azul-céu
-// percorre os dois + etiqueta 3D KERATINA. Ao lado, o couro cabeludo em corte com um fio saindo dele: T3 = a câmera vai
+// percorre os dois + etiqueta 3D QUERATINA. Ao lado, o couro cabeludo em corte com um fio saindo dele: T3 = a câmera vai
 // até esse fio e mergulha pela haste, atravessando a superfície da pele (vista em corte, por dentro).
 // =====================================================================================================================
+/** a etiqueta fica BEM abaixo do rótulo COMO A UNHA em todo o S04 (folga mínima medida: 178 px, q453) */
+export const ETQ4: Vec3 = [-0.92, 0.11, 0.08];
 export const BANC4 = { x: -0.95, w: 0.9, d: 0.7, y: 0.0 };
 export const CAM4a: Cam = camMM(esf([-0.92, 0.04, 0.05], 0.95, (8 * PI) / 180, (26 * PI) / 180), [-0.92, 0.04, 0.05], 50);
 export const CAM4b: Cam = camMM(esf([0.0, -0.075, 0.0], 0.42, (2 * PI) / 180, (1 * PI) / 180), [0.0, -0.08, 0.0], 60);
@@ -178,7 +180,7 @@ export const S04: React.FC<PropsCena> = ({ txt = true }) => {
         <group rotation={[0, 0.3, 0]}><FioMacro L={1.25} R={0.05} chave="s04" t={t} ponta="reta" perola={br < 0 ? -1 : br} escamas /></group>
       </group>
       <Unha p={[-0.78, 0.018, 0.0]} rot={[-PI / 2, 0, 0.2]} s={1.0} borda={br < 0 ? 0 : Math.sin(PI * br)} />
-      <Etiqueta p={[-0.92, 0.2, 0.02]} texto="KERATINA" s={0.95 * etq} ancora={[-0.92, 0.03, 0.02]} rot={[-0.25, 0, 0]} />
+      <Etiqueta p={ETQ4} texto="QUERATINA" s={0.95 * etq} ancora={[ETQ4[0], 0.03, ETQ4[2]]} rot={[-0.25, 0, 0]} />
       <PoeiraC c={[-0.5, 0.15, 0.05]} tam={[1.2, 0.4, 0.5]} t={t} n={30} r={0.0028} k="s04" a={0.3} />
     </Macro>
     <Rotulos t={t} mostra={txt} lista={[[b.texto, "COMO A UNHA", "mant", Y_TXT]]} />

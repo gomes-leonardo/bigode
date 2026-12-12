@@ -11,9 +11,9 @@ lista pedida (14): 120, 240, 372, 516, 648, 756, 864, 960, 1092, 1224, 1344, 145
   q1092 (18.200 s) MAE 13.4 — na lista
   q1224 (20.400 s) MAE 16.8 — na lista
   q1344 (22.400 s) MAE 66.7 — na lista
-  q1458 (24.300 s) MAE 69.8 — na lista
+  q1458 (24.300 s) MAE 72.8 — na lista
   q1590 (26.500 s) MAE 91.0 — na lista
-  q1710 (28.500 s) MAE 77.7 — na lista
+  q1710 (28.500 s) MAE 74.9 — na lista
 faltando da lista: nenhum · fora da lista e fora das janelas T: nenhum · menor intervalo 1.60 s → OK
 
 conferência com o ffmpeg scdet (threshold 10): 12 cortes → q120, q240, q372, q516, q648, q756, q864, q960, q1344, q1458, q1590, q1710

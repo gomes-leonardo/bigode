@@ -102,6 +102,8 @@ export const QUARTO = { yColchao: 0.45, parede: -1.25, janela: [-0.3, 1.05, -1.2
 export const CAB_CAMA: Vec3 = [-0.62, 0.86, 0.06];
 export const DW = 0.5;
 const texParede = () => pinta("paredeS", 256, 512, (g, r) => { const l = g.createLinearGradient(0, 0, 0, 512); l.addColorStop(0, "#1A2440"); l.addColorStop(1, "#263454"); g.fillStyle = l; g.fillRect(0, 0, 256, 512); for (let i = 0; i < 18; i++) { g.fillStyle = `rgba(255,255,255,${0.012 + 0.012 * r()})`; g.fillRect(r() * 256, 0, 2 + 3 * r(), 512); } }, { rep: true });
+/** parede azul-petróleo #1E3A4A (Short mosquito) */
+const texParedeP = () => pinta("paredeSP", 256, 512, (g, r) => { const l = g.createLinearGradient(0, 0, 0, 512); l.addColorStop(0, "#1A3442"); l.addColorStop(1, "#21414F"); g.fillStyle = l; g.fillRect(0, 0, 256, 512); for (let i = 0; i < 18; i++) { g.fillStyle = `rgba(255,255,255,${0.012 + 0.012 * r()})`; g.fillRect(r() * 256, 0, 2 + 3 * r(), 512); } }, { rep: true });
 const texPiso = () => pinta("pisoS", 512, 512, (g, r) => { g.fillStyle = "#1C2438"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(0,0,0,${0.18 + 0.1 * r()})`; g.fillRect(0, i * 57, 512, 3); } for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(160,190,230,${0.02 + 0.03 * r()})`; g.lineWidth = 1 + 2 * r(); const y = r() * 512; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + 8 * (r() - 0.5), 340, y + 8 * (r() - 0.5), 512, y); g.stroke(); } }, { rep: true });
 const texCeuJanela = () => pinta("ceuJanS", 256, 256, (g, r) => { const l = g.createLinearGradient(0, 0, 0, 256); l.addColorStop(0, "#0E1A36"); l.addColorStop(1, "#2B4472"); g.fillStyle = l; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(220,236,255,${0.3 + 0.6 * r()})`; const s = 1 + 1.6 * r(); g.fillRect(r() * 256, r() * 200, s, s); } });
 const texCeuManha = () => pinta("ceuManS", 256, 256, (g) => { const l = g.createLinearGradient(0, 0, 0, 256); l.addColorStop(0, "#F9D98A"); l.addColorStop(1, "#FFF1C9"); g.fillStyle = l; g.fillRect(0, 0, 256, 256); });
@@ -132,15 +134,16 @@ export const Abajur: React.FC<{ p: Vec3; luz: number; puxa?: number }> = ({ p, l
 export type QuartoP = {
   t: number; vinco?: Vinco | null; lua?: number; abajur?: number; puxa?: number; manha?: number;
   relogio?: { min: number; hora: number; brilho?: number }; covinha?: ColchaoP["covinha"]; semCama?: boolean; semTravesseiro?: boolean; children?: React.ReactNode;
+  /** cor das paredes: "noite" (azul-noite, padrão) ou "petroleo" (#1E3A4A) */ tom?: "noite" | "petroleo";
 };
-export const Quarto: React.FC<QuartoP> = ({ t, vinco = null, lua = 1, abajur = 0, puxa = 0, manha = 0, relogio = { min: 0.62, hora: 0.53 }, covinha = null, semCama = false, semTravesseiro = false, children }) => {
-  const Q = QUARTO, yC = Q.yColchao, brLua = 0.85 + 0.15 * onda(t, PER.p120);
+export const Quarto: React.FC<QuartoP> = ({ t, vinco = null, lua = 1, abajur = 0, puxa = 0, manha = 0, relogio = { min: 0.62, hora: 0.53 }, covinha = null, semCama = false, semTravesseiro = false, children, tom = "noite" }) => {
+  const Q = QUARTO, texP = tom === "petroleo" ? texParedeP : texParede, kP = tom === "petroleo" ? "paredeQMP" : "paredeQM", yC = Q.yColchao, brLua = 0.85 + 0.15 * onda(t, PER.p120);
   const mJan = acende(matE("janelaCeu", "#FFFFFF", { map: texCeuJanela(), roughness: 1 }), 0.55 * (1 - manha), "#3A5C9A");
   return (<group>
     {/* piso e paredes */}
     <mesh geometry={G("pisoQ", () => new THREE.PlaneGeometry(9, 9))} material={mat("pisoQM", () => new THREE.MeshStandardMaterial({ map: texPiso(), roughness: 0.75 }))} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
-    <mesh geometry={G("paredeQ", () => new THREE.PlaneGeometry(9, 3.2))} material={mat("paredeQM", () => new THREE.MeshStandardMaterial({ map: texParede(), roughness: 0.95 }))} position={[0, 1.6, Q.parede]} receiveShadow />
-    <mesh geometry={G("paredeQE", () => new THREE.PlaneGeometry(6, 3.2))} material={mat("paredeQM", () => new THREE.MeshStandardMaterial({ map: texParede(), roughness: 0.95 }))} position={[-2.3, 1.6, 1.75]} rotation={[0, Math.PI / 2, 0]} receiveShadow />
+    <mesh geometry={G("paredeQ", () => new THREE.PlaneGeometry(9, 3.2))} material={mat(kP, () => new THREE.MeshStandardMaterial({ map: texP(), roughness: 0.95 }))} position={[0, 1.6, Q.parede]} receiveShadow />
+    <mesh geometry={G("paredeQE", () => new THREE.PlaneGeometry(6, 3.2))} material={mat(kP, () => new THREE.MeshStandardMaterial({ map: texP(), roughness: 0.95 }))} position={[-2.3, 1.6, 1.75]} rotation={[0, Math.PI / 2, 0]} receiveShadow />
     <mesh geometry={caixa(9, 0.1, 0.04, 0.2, 2)} material={std(CS.noiteL, 0.8)} position={[0, 0.05, Q.parede + 0.02]} />
     {/* janela: vidro com céu, moldura, a LUA e o halo */}
     <group position={Q.janela}>

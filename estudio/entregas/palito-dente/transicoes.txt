@@ -1,0 +1,13 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 12
+T1: quadros 126–210 (2.10–3.50 s, 84 quadros) · plano S02 · guindaste + órbita de 24°: da mesa com o Palito (que sai de quadro pela esquerda em 25 quadros) até o macro do palito de madeira subindo do pote · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 228–324 (3.80–5.40 s, 96 quadros) · plano S03 · dolly macro do cabo até a ponta fina e rígida do palito de madeira · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 348–450 (5.80–7.50 s, 102 quadros) · plano S04 · órbita de 35° em volta do ponto onde a ponta arranha a gengiva · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 474–564 (7.90–9.40 s, 90 quadros) · plano S05 · mergulho em dolly-in até a fenda da microferida, que vira a entrada de um corredor · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 588–684 (9.80–11.40 s, 96 quadros) · plano S06 · avanço pelo corredor acompanhando o enxame de bactérias · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 708–804 (11.80–13.40 s, 96 quadros) · plano S07 · recuo em guindaste mostrando a gengiva inchada ao lado da vizinha saudável · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 828–942 (13.80–15.70 s, 114 quadros) · plano S08 · órbita de 30° em volta da lasca presa na gengiva · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 972–1068 (16.20–17.80 s, 96 quadros) · plano S09 · travelling lateral acompanhando a linha da gengiva recuando pelo dente · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1092–1176 (18.20–19.60 s, 84 quadros) · plano S10 · dolly vertical descendo da coroa de esmalte até a raiz amarelada · ease cubic-bezier(0.45,0,0.15,1)
+T10: quadros 1302–1392 (21.70–23.20 s, 90 quadros) · plano S12 · push-in até o vão entre os dentes, que vira uma caverna escura · ease cubic-bezier(0.45,0,0.15,1)
+T11: quadros 1656–1752 (27.60–29.20 s, 96 quadros) · plano S15 · push-in até o buraco grande entre os dentes · ease cubic-bezier(0.45,0,0.15,1)
+T12: quadros 1890–1979 (31.50–32.98 s, 89 quadros) · plano S17 · recuo e reenquadramento até o enquadramento do quadro 0 (loop; chega em 1979 = 33,00 s − 1 quadro) · ease cubic-bezier(0.45,0,0.15,1)

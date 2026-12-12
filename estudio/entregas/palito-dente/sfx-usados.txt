@@ -1,0 +1,133 @@
+Sons usados no stem do Short 'palito de dente' — só arquivos gravados (estudio/sfx + 4 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 33.000 s · -32.8 LUFS integrado · true peak -18.1 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -33.3 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:03.60 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -39.5 dBFS RMS
+música @ 0:03.60–0:07.70 — faixa A (musicbox1_spooky_waltz) · 1,04× (rampa 0,3 s) · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.9 dBFS RMS
+música @ 0:07.70–0:11.60 — faixa D (musicbox3_sad_tune) · 1,00× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.2 dBFS RMS
+música @ 0:11.60–0:16.00 — faixa D (musicbox3_sad_tune) · 0,94× (rampa 0,3 s) · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -41.0 dBFS RMS
+música @ 0:16.00–0:21.50 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 3500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -40.3 dBFS RMS
+música @ 0:21.50–0:25.30 — faixa A (musicbox1_spooky_waltz) · 1,10× (rampa 0,3 s) · passa-baixa 3000 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -42.6 dBFS RMS
+música @ 0:25.30–0:28.95 — faixa D (musicbox3_sad_tune) · 1,00× · passa-baixa 2500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -42.0 dBFS RMS
+música @ 0:28.95–0:29.50 — faixa D (musicbox3_sad_tune) · 1,00× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), cruzamento 0,2 s na entrada e 0,06 s na saída · ganho -6 dB · nível medido -42.9 dBFS RMS
+música @ 0:29.50–0:31.30 — faixa E (musicbox4_happy_polka) · 1,00× · sem filtro (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -41.4 dBFS RMS
+música @ 0:31.30–0:33.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop), cruzamento 0,2 s · ganho +0 dB · nível medido -42.0 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:00.05, 0:00.92, 0:02.82, 0:04.97, 0:06.17, 0:08.27, 0:12.57, 0:14.17, 0:20.22, 0:20.92, 0:22.47, 0:24.17, 0:26.07, 0:26.87, 0:28.37, 0:28.77, 0:29.52, 0:32.62
+
+RECORTES DE MADEIRA (wood-hard-hit, Mixkit 2182, 10; inícios e velocidades diferentes no arquivo, nunca dois juntos)
+  0:00.05 — 0.15 s — S01: a ponta encostando (0,05 s) (recorte de 0.15 s a partir de 0.045 s, 1.00×)
+  0:02.82 — 0.20 s — S02: o palito encostando no copo (recorte de 0.20 s a partir de 0.110 s, 1.12×)
+  0:04.97 — 0.16 s — S03: a farpinha soltando (outro recorte) (recorte de 0.16 s a partir de 0.017 s, 1.21×)
+  0:06.17 — 0.22 s — S04: o contato da ponta (recorte de 0.22 s a partir de 0.060 s, 0.93×)
+  0:14.17 — 0.28 s — S08: o estalo da ponta (recorte de 0.28 s a partir de 0.105 s, 0.96×)
+  0:24.17 — 0.15 s — S13: o milho encaixando (recorte de 0.15 s a partir de 0.135 s, 1.18×)
+  0:26.07 — 0.25 s — S14: o palito indo à boca (recorte de 0.25 s a partir de 0.030 s, 1.06×)
+  0:26.87 — 0.17 s — S14: o palito caindo na pilha (outro recorte) (recorte de 0.18 s a partir de 0.200 s, 1.25×)
+  0:28.37 — 0.24 s — S15: a 1ª passada (recorte de 0.24 s a partir de 0.075 s, 0.88×)
+  0:32.62 — 0.20 s — S17: a ponta encostando (recorte de 0.20 s a partir de 0.090 s, 1.03×)
+  SOMA: 2.02 s (limite 2,50 s)
+BATIMENTOS (heartbeat-single): 0:00.92 pico -24.0 dBFS; 0:08.27 pico -23.3 dBFS; 0:12.57 pico -23.7 dBFS; 0:20.92 pico -22.9 dBFS; 0:22.47 pico -24.3 dBFS; 0:28.77 pico -22.5 dBFS
+
+RECORTES DE ÁGUA / BOLHA (5; fades de 0,05 s, nunca dois ao mesmo tempo)
+  water-drop-cave @ 0:09.07 — 0.22 s a partir de 0.00 s do arquivo
+  water-bubble @ 0:10.12 — 0.22 s a partir de 0.02 s do arquivo
+  liquid-bubble @ 0:10.97 — 0.25 s a partir de 0.10 s do arquivo
+  water-bubble @ 0:24.97 — 0.20 s a partir de 0.08 s do arquivo
+  water-bubble @ 0:30.72 — 0.22 s a partir de 0.15 s do arquivo
+  SOMA: 1.11 s
+
+EFEITOS (93 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 44.83 s)
+wood-hard-hit @ 0:00.05 pico -30.5 dBFS (0.15 s) — S01: a ponta encostando (0,05 s) (recorte de 0.15 s a partir de 0.045 s, 1.00×)
+heartbeat-single @ 0:00.92 pico -24.0 dBFS (0.45 s) — S01: o halo coral (abafado, passa-baixa 400 Hz, recorte a partir de 0.020 s)
+camera-click @ 0:01.32 pico -29.8 dBFS (0.14 s) — S01: a farpinha soltando (camera-click, baixo)
+whoosh-air @ 0:01.80 pico -28.6 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:01.95 pico -23.5 dBFS (0.70 s) — S02: a mesa entra (baixo)
+whoosh-swoosh @ 0:02.10 pico -30.5 dBFS (0.42 s) — S02: início de T1 (baixo)
+glass-hit @ 0:02.42 pico -22.0 dBFS (0.70 s) — S02: texto DEPOIS DO ALMOÇO (baixo)
+wood-hard-hit @ 0:02.82 pico -31.2 dBFS (0.20 s) — S02: o palito encostando no copo (recorte de 0.20 s a partir de 0.110 s, 1.12×)
+whoosh-transition @ 0:03.50 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:03.65 pico -23.9 dBFS (0.70 s) — S03: a ponta entra (baixo)
+whoosh-swoosh @ 0:03.80 pico -31.0 dBFS (0.40 s) — S03: início de T2 (baixo)
+glass-hit @ 0:04.17 pico -22.0 dBFS (0.70 s) — S03: texto PONTA DURA (baixo)
+wood-hard-hit @ 0:04.97 pico -32.0 dBFS (0.16 s) — S03: a farpinha soltando (outro recorte) (recorte de 0.16 s a partir de 0.017 s, 1.21×)
+whoosh-arrow @ 0:05.50 pico -28.3 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:05.65 pico -24.0 dBFS (0.70 s) — S04: os dentes entram (baixo)
+whoosh-air @ 0:05.80 pico -31.0 dBFS (0.34 s) — S04: início de T3 (whoosh-air curto, baixo)
+wood-hard-hit @ 0:06.17 pico -30.2 dBFS (0.22 s) — S04: o contato da ponta (recorte de 0.22 s a partir de 0.060 s, 0.93×)
+glass-hit @ 0:06.57 pico -22.0 dBFS (0.70 s) — S04: texto ARRANHA A GENGIVA (baixo)
+camera-click @ 0:06.97 pico -29.4 dBFS (0.14 s) — S04: os riscos aparecendo (camera-click, baixo)
+whoosh-swoosh @ 0:07.60 pico -28.9 dBFS (0.40 s) — corte S04→S05 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:07.75 pico -23.5 dBFS (0.70 s) — S05: a superfície entra (baixo)
+whoosh-tunnel @ 0:07.90 pico -31.5 dBFS (0.80 s) — S05: início de T4 (whoosh-tunnel só 0,8 s, baixo)
+heartbeat-single @ 0:08.27 pico -23.3 dBFS (0.45 s) — S05: o brilho coral acendendo (abafado, passa-baixa 400 Hz, recorte a partir de 0.045 s)
+glass-hit @ 0:08.67 pico -22.0 dBFS (0.70 s) — S05: texto MICROFERIDA (baixo)
+water-drop-cave @ 0:09.07 pico -29.5 dBFS (0.22 s) — S05: a gotinha (water-drop-cave, recorte curtíssimo)
+whoosh-fast @ 0:09.50 pico -29.3 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:09.65 pico -23.7 dBFS (0.70 s) — S06: o corredor (baixo)
+whoosh-swoosh @ 0:09.80 pico -31.2 dBFS (0.40 s) — S06: início de T5 (baixo)
+water-bubble @ 0:10.12 pico -29.5 dBFS (0.22 s) — S06: as primeiras bactérias (water-bubble, curtíssimo)
+glass-hit @ 0:10.57 pico -22.0 dBFS (0.70 s) — S06: texto BACTÉRIAS ENTRAM (baixo)
+liquid-bubble @ 0:10.97 pico -29.3 dBFS (0.25 s) — S06: a divisão (liquid-bubble, recorte de 0,25 s)
+whoosh-windy @ 0:11.50 pico -28.6 dBFS (0.50 s) — corte S06→S07 (começa 6 quadros antes, 0.5 s)
+shimmer-touch @ 0:11.65 pico -24.0 dBFS (0.70 s) — S07: os dentes entram (baixo)
+whoosh-air @ 0:11.80 pico -31.0 dBFS (0.36 s) — S07: início de T6 (whoosh-air curto, baixo)
+glass-hit @ 0:12.17 pico -22.0 dBFS (0.70 s) — S07: texto GENGIVA INCHA (baixo)
+heartbeat-single @ 0:12.57 pico -23.7 dBFS (0.45 s) — S07: o inchaço (abafado, passa-baixa 400 Hz, recorte a partir de 0.030 s)
+whoosh-air @ 0:13.50 pico -28.3 dBFS (0.44 s) — corte S07→S08 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:13.65 pico -23.0 dBFS (0.70 s) — S08: o palito entra (baixo)
+whoosh-swoosh @ 0:13.80 pico -31.5 dBFS (0.38 s) — S08: início de T7 (baixo)
+wood-hard-hit @ 0:14.17 pico -29.4 dBFS (0.28 s) — S08: o estalo da ponta (recorte de 0.28 s a partir de 0.105 s, 0.96×)
+glass-hit @ 0:14.57 pico -22.0 dBFS (0.70 s) — S08: texto LASCA PRESA (baixo)
+camera-click @ 0:14.97 pico -29.2 dBFS (0.14 s) — S08: a lasca cravando (camera-click, baixo)
+whoosh-transition @ 0:15.90 pico -29.2 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:16.05 pico -23.5 dBFS (0.70 s) — S09: o dente e o calendário entram (baixo)
+whoosh-windy @ 0:16.20 pico -31.5 dBFS (0.40 s) — S09: início de T8 (baixo e curto)
+glass-hit @ 0:16.52 pico -22.0 dBFS (0.70 s) — S09: texto COM O TEMPO (baixo)
+camera-click @ 0:16.92 pico -29.6 dBFS (0.14 s) — S09: a 1ª folha do calendário (camera-click, baixo)
+camera-click @ 0:17.37 pico -30.0 dBFS (0.14 s) — S09: a 2ª folha (camera-click, outro recorte)
+whoosh-arrow @ 0:17.90 pico -28.6 dBFS (0.40 s) — corte S09→S10 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:18.05 pico -23.9 dBFS (0.70 s) — S10: o dente entra (baixo)
+whoosh-swoosh @ 0:18.20 pico -31.4 dBFS (0.38 s) — S10: início de T9 (baixo)
+glass-hit @ 0:18.52 pico -22.0 dBFS (0.70 s) — S10: texto RAIZ SEM ESMALTE (baixo)
+shimmer-touch @ 0:18.90 pico -23.3 dBFS (0.70 s) — S10: a etiqueta ESMALTE (baixo)
+camera-click @ 0:19.32 pico -29.4 dBFS (0.14 s) — S10: a etiqueta RAIZ (camera-click, baixo)
+whoosh-swoosh @ 0:19.70 pico -28.9 dBFS (0.36 s) — corte S10→S11 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:19.85 pico -23.7 dBFS (0.70 s) — S11: a raiz entra (baixo)
+glass-hit @ 0:20.22 pico -22.0 dBFS (0.70 s) — S11: o gelo encostando na raiz (baixo)
+glass-hit @ 0:20.57 pico -22.3 dBFS (0.70 s) — S11: texto SENSÍVEL (outro recorte, baixo)
+heartbeat-single @ 0:20.92 pico -22.9 dBFS (0.45 s) — S11: o 1º anel de alerta (abafado, passa-baixa 400 Hz, recorte a partir de 0.060 s)
+whoosh-fast @ 0:21.40 pico -29.3 dBFS (0.32 s) — corte S11→S12 (começa 6 quadros antes, 0.32 s)
+shimmer-touch @ 0:21.55 pico -24.0 dBFS (0.70 s) — S12: os dentes entram (baixo)
+whoosh-tunnel @ 0:21.70 pico -31.5 dBFS (0.80 s) — S12: início de T10 (whoosh-tunnel só 0,8 s, baixo)
+glass-hit @ 0:22.07 pico -22.0 dBFS (0.70 s) — S12: texto O ESPAÇO AUMENTA (baixo)
+heartbeat-single @ 0:22.47 pico -24.3 dBFS (0.45 s) — S12: o vão crescendo (abafado, passa-baixa 400 Hz, recorte a partir de 0.015 s)
+camera-click @ 0:22.87 pico -29.9 dBFS (0.14 s) — S12: o 2º degrau (camera-click, baixo)
+whoosh-windy @ 0:23.30 pico -28.6 dBFS (0.48 s) — corte S12→S13 (começa 6 quadros antes, 0.48 s)
+shimmer-touch @ 0:23.45 pico -23.8 dBFS (0.70 s) — S13: o vão entra (baixo)
+glass-hit @ 0:23.87 pico -22.0 dBFS (0.70 s) — S13: texto CABE MAIS COMIDA (baixo)
+wood-hard-hit @ 0:24.17 pico -32.2 dBFS (0.15 s) — S13: o milho encaixando (recorte de 0.15 s a partir de 0.135 s, 1.18×)
+camera-click @ 0:24.57 pico -29.5 dBFS (0.14 s) — S13: a fibra de carne (camera-click, baixo)
+water-bubble @ 0:24.97 pico -30.0 dBFS (0.20 s) — S13: a folhinha (water-bubble, outro recorte)
+whoosh-air @ 0:25.20 pico -28.3 dBFS (0.42 s) — corte S13→S14 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:25.35 pico -23.5 dBFS (0.70 s) — S14: a mesa entra (baixo)
+glass-hit @ 0:25.77 pico -22.0 dBFS (0.70 s) — S14: texto PALITA MAIS (baixo)
+wood-hard-hit @ 0:26.07 pico -31.0 dBFS (0.25 s) — S14: o palito indo à boca (recorte de 0.25 s a partir de 0.030 s, 1.06×)
+shimmer-touch @ 0:26.45 pico -23.1 dBFS (0.70 s) — S14: a seta circular (baixo)
+wood-hard-hit @ 0:26.87 pico -31.8 dBFS (0.17 s) — S14: o palito caindo na pilha (outro recorte) (recorte de 0.18 s a partir de 0.200 s, 1.25×)
+whoosh-transition @ 0:27.30 pico -29.0 dBFS (0.40 s) — corte S14→S15 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:27.45 pico -24.1 dBFS (0.70 s) — S15: os dentes entram (baixo)
+whoosh-tunnel @ 0:27.60 pico -31.5 dBFS (0.80 s) — S15: início de T11 (whoosh-tunnel só 0,8 s, baixo)
+glass-hit @ 0:28.02 pico -22.0 dBFS (0.70 s) — S15: texto O BURACO CRESCE (baixo)
+wood-hard-hit @ 0:28.37 pico -30.6 dBFS (0.24 s) — S15: a 1ª passada (recorte de 0.24 s a partir de 0.075 s, 0.88×)
+heartbeat-single @ 0:28.77 pico -22.5 dBFS (0.45 s) — S15: o vão crescendo (volume e início diferentes) (abafado, passa-baixa 400 Hz, recorte a partir de 0.075 s)
+whoosh-arrow @ 0:29.40 pico -28.8 dBFS (0.38 s) — corte S15→S16 (começa 6 quadros antes, 0.38 s)
+shimmer-whoosh @ 0:29.52 pico -19.5 dBFS (1.10 s) — PAYOFF: o alívio do fio dental (shimmer-whoosh, o SFX mais alto do vídeo)
+shimmer-touch @ 0:29.55 pico -25.0 dBFS (0.70 s) — S16: os dentes entram (baixo, sob o payoff)
+glass-hit @ 0:29.97 pico -22.5 dBFS (0.70 s) — S16: texto FIO DENTAL (baixo)
+whoosh-air @ 0:30.30 pico -31.0 dBFS (0.32 s) — S16: o fio entrando (whoosh-air curto, baixo)
+water-bubble @ 0:30.72 pico -29.7 dBFS (0.22 s) — S16: a comida saindo (water-bubble, recorte curtíssimo)
+whoosh-swoosh @ 0:31.20 pico -29.1 dBFS (0.36 s) — corte S16→S17 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:31.35 pico -24.0 dBFS (0.70 s) — S17: os dentes limpos entram (baixo)
+whoosh-tunnel @ 0:31.50 pico -31.5 dBFS (0.80 s) — S17: início de T12 (whoosh-tunnel só 0,8 s, baixo)
+wood-hard-hit @ 0:32.62 pico -31.5 dBFS (0.20 s) — S17: a ponta encostando (recorte de 0.20 s a partir de 0.090 s, 1.03×)

@@ -1,0 +1,10 @@
+Render: UM render final em 1261 s (1980 q, 60 fps, swangle) + reencode crf 18 (21,2 MB); sem prévia de gosto; stills de conferência antes do render.
+Tentativas antes do render (stills, não contam): bordas dos dentes dobradas (geometria corrigida); S14 fora da faixa (câmera); T1 a 5,9 m/s e Palito cortado no meio da tela.
+Decisão T1: a câmera vai ao pote de palitos (macro de um palito de madeira subindo e raspando a borda, no som do "palito encostando") e o Palito sai pela esquerda inteiro em 25 quadros (q137–162); câmera 2,95 m/s, 52 °/s.
+Menor folga entre textos: S02 892 px (DEPOIS DO ALMOÇO × legenda) · S10 84 px (RAIZ × legenda, q1159) · S14 892 px (PALITA MAIS × legenda).
+Não cumprido: na S02, enquanto o Palito sai de quadro (q~133–160), os pés dele descem até 45 px dentro da faixa da legenda (y 1380–1490); no S14 a folga Palito × legenda é 22 px (sem sobrepor).
+Câmera medida (scripts/medir_palito.mts): máx 2,95 m/s (S02) e 64 °/s (S04); cam17(1979) = CAM0 idêntica; frame 0 e 1979 sem personagem.
+Áudio: só gravados (estudio/sfx + 3 faixas CC0), sem ambience-*; wood-hard-hit = Mixkit 2182 (10 recortes, soma 2,02 s); efeitos Mixkit Sound Effects Free License (não republicar isolados).
+Ajuste: heartbeat-single no pico +7,5 dB sobre a régua (o teto de −22 dBFS deixava os 6 batimentos com o mesmo volume).
+Ambíguo: o pedido cita estudio/kit/boca; o kit do repo vive em estudio/src/kit, então o kit novo está em src/kit/boca.
+Stem −32,8 LUFS (alvo ≈ −32, não normalizado); música −38,0 LUFS / pico −31,0 dBFS; ver niveis.txt.

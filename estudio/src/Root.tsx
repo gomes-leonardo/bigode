@@ -18,6 +18,7 @@ import { CapaBanhoQuente1, CapaBanhoQuente2, CapaBanhoQuente3, FIM as FIM_BANHOQ
 import { CapaRoerUnha1, CapaRoerUnha2, CapaRoerUnha3, FIM as FIM_ROER, VideoRoerUnha } from "./video/roerunha/Video";
 import { CapaDormirDeLado1, CapaDormirDeLado2, CapaDormirDeLado3, FIM as FIM_LADO, VideoDormirDeLado } from "./video/dormirdelado/Video";
 import { CapaMosquito1, CapaMosquito2, CapaMosquito3, FIM as FIM_MOSQ, VideoMosquito } from "./video/mosquito/Video";
+import { CapaPalito1, CapaPalito2, CapaPalito3, FIM as FIM_PALITO, QuadroPalito, VideoPalito } from "./video/palitodente/Video";
 import { CapaPontas1, CapaPontas2, CapaPontas3, FIM as FIM_PONTAS, VideoPontas } from "./video/pontas/Video";
 import { CapaPeloEncravado1, CapaPeloEncravado2, CapaPeloEncravado3, FIM as FIM_PELO, VideoPeloEncravado } from "./video/peloencravado/Video";
 import { CapaSegurarXixi1, CapaSegurarXixi2, CapaSegurarXixi3, FIM as FIM_XIXI, VideoSegurarXixi } from "./video/segurarxixi/Video";
@@ -245,6 +246,11 @@ export const RemotionRoot: React.FC = () => (
     <Still id="PontasCapa1" component={CapaPontas1} width={1080} height={1920} />
     <Still id="PontasCapa2" component={CapaPontas2} width={1080} height={1920} />
     <Still id="PontasCapa3" component={CapaPontas3} width={1080} height={1920} />
+    <Composition id="PalitoDente" component={VideoPalito} durationInFrames={FIM_PALITO} fps={60} width={1080} height={1920} />
+    <Composition id="PalitoDenteQuadro" component={QuadroPalito} durationInFrames={FIM_PALITO} fps={60} width={1080} height={1920} />
+    <Still id="PalitoDenteCapa1" component={CapaPalito1} width={1080} height={1920} />
+    <Still id="PalitoDenteCapa2" component={CapaPalito2} width={1080} height={1920} />
+    <Still id="PalitoDenteCapa3" component={CapaPalito3} width={1080} height={1920} />
     <Composition id="QiCompleto" component={QiCompleto} durationInFrames={FRAMES_COMPLETO} fps={30} width={1920} height={1080} />
   </>
 );

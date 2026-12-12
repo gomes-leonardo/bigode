@@ -1,0 +1,9 @@
+Render: 1 render final (Remotion, --gl=angle): 571 s para 1620 quadros = 0,35 s/quadro; reencode crf 18 com quadro-chave em n=1619; mp4 13,9 MB, 60/1, 1620 quadros, yuv420p, AAC 48 kHz.
+Tentativas: 1 render final. Antes dele, só stills de checagem (4 rodadas). A capa 3 foi refeita como still (não é render do vídeo): a cena desceu 250 px para o abdômen vermelho sair de trás do texto.
+QA local: loop 0,452 ≤ mediana 1,017 (quadro 1619 = quadro 0 no código, diferença 0,0 nos stills), freeze 0, flash 0, densidade mín. 21/janela, maior intervalo 1,17 s; checar.sh APROVADO.
+Cortes no vídeo: 12 dos 13 detectados pela régua; o corte 1176 (S10→S11, nervos → nervos com véu) tem MAE 21 mas pouca troca de histograma. Nenhum corte fora da lista; 239 é aviso dentro da T2 (a bainha dobrando).
+Palito (S02, S12): deitado de barriga para cima, ≥ 420 px e inteiro (checado em código); a mão do recorte 2D alcança por IK o braço creme 3D no colchão, onde o mosquito pousa.
+T1: o Palito sai de quadro inteiro deslizando para a esquerda (21 quadros parcialmente na tela, ≥ 20); picos de 2,78 m/s e 56°/s. T8 chega exatamente na câmera do quadro 0 no quadro 1619.
+Áudio: stem −33,2 LUFS (alvo ≈ −32; o limite de −28 dBFS nos whooshes e a música em −38 seguram o nível; não normalizei), TP −19,5; música −38,0 LUFS, pico −31,0 dBFS.
+Ambíguo: S12 mostra o mosquito um pouco maior que na S02 (0,08 contra 0,05) para ser lido de longe. A legenda passa de 3,5 palavras/s na linha 5 (aviso do kit; o tempo vem do voice.json do pedido).
+Não atendido / aviso de gosto: o stem não tem narração (a voz entra no mux depois); na S05 as gotas de saliva ficam grandes no fim do mergulho da T3.

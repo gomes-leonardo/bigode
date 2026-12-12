@@ -1,0 +1,29 @@
+Transições de câmera (src/video/mosquito/tempo.ts → TRANS), easing cubic-bezier(0.45, 0, 0.15, 1) em todas
+velocidades medidas no código quadro a quadro (posição da câmera e ângulo câmera→alvo); limites pedidos: órbita ≤ 90°/s, dolly ≤ 3 m/s
+
+T1  quadros 114–189 (1.900–3.150 s, 75 quadros) · plano S02 · igual ao pedido: SIM
+    guindaste de 0,8 m + órbita de 35°: do Palito dormindo até o macro do mosquito pousando no braço
+    câmera: percurso 1.16 m, giro 36.3° · pico dolly 2.78 m/s (quadro 137) OK · pico órbita 56.5°/s (quadro 165) OK
+T2  quadros 213–294 (3.550–4.900 s, 81 quadros) · plano S03 · igual ao pedido: SIM
+    dolly macro descendo ao lado da probóscide, da cabeça do mosquito até as pontas das seis agulhas dentro da pele
+    câmera: percurso 0.32 m, giro 3.8° · pico dolly 0.75 m/s (quadro 238) OK · pico órbita 8.4°/s (quadro 238) OK
+T3  quadros 429–516 (7.150–8.600 s, 87 quadros) · plano S05 · igual ao pedido: SIM
+    mergulho acompanhando a agulha da saliva até a ponta que solta a saliva
+    câmera: percurso 0.47 m, giro 9.2° · pico dolly 1.03 m/s (quadro 456) OK · pico órbita 13.6°/s (quadro 461) OK
+T4  quadros 549–642 (9.150–10.700 s, 93 quadros) · plano S06 · igual ao pedido: SIM
+    órbita de 40° em volta do vaso sanguíneo com a ponta da agulha dentro
+    câmera: percurso 0.39 m, giro 39.7° · pico dolly 0.70 m/s (quadro 577) OK · pico órbita 80.2°/s (quadro 577) OK
+T5  quadros 801–894 (13.350–14.900 s, 93 quadros) · plano S08 · igual ao pedido: SIM
+    recuo lento com inclinação do abdômen cheio até o mosquito inteiro e o corte da pele
+    câmera: percurso 1.36 m, giro 12.5° · pico dolly 2.74 m/s (quadro 829) OK · pico órbita 28.9°/s (quadro 826) OK
+T6  quadros 927–1020 (15.450–17.000 s, 93 quadros) · plano S09 · igual ao pedido: SIM
+    dolly lateral acompanhando as partículas da saliva até as terminações nervosas
+    câmera: percurso 0.38 m, giro 4.7° · pico dolly 0.76 m/s (quadro 955) OK · pico órbita 9.6°/s (quadro 955) OK
+T7  quadros 1191–1290 (19.850–21.500 s, 99 quadros) · plano S11 · igual ao pedido: SIM
+    órbita de 30° subindo do corte até a superfície da pele com o mosquito pousado
+    câmera: percurso 1.29 m, giro 32.7° · pico dolly 2.39 m/s (quadro 1222) OK · pico órbita 62.4°/s (quadro 1221) OK
+T8  quadros 1536–1620 (25.600–27.000 s, 84 quadros) · plano S14 · igual ao pedido: SIM
+    push-in até o enquadramento do quadro 0 (converge no loop)
+    câmera: percurso 1.28 m, giro 9.0° · pico dolly 2.71 m/s (quadro 1561) OK · pico órbita 18.7°/s (quadro 1562) OK
+
+Obs.: T8 chega EXATAMENTE na câmera do quadro 0 no quadro 1619 (loop). Na T1 o Palito sai de quadro inteiro, deslizando para a esquerda (21 quadros parcialmente na tela, ≥ 20).

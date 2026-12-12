@@ -66,5 +66,5 @@ const Capa: React.FC<{ linhas: [string, string]; children: React.ReactNode }> = 
 export const CapaMosquito1: React.FC = () => <Capa linhas={GANCHO}><GanchoCena f={0} /></Capa>;
 /** capa 2: a bainha aberta e as 6 agulhas entrando na pele (S03) */
 export const CapaMosquito2: React.FC = () => <Capa linhas={["6", "AGULHAS"]}><QuadroFixo.Provider value={Math.round((B.s03.entram + 0.15) * FPS)}><S03 txt={false} /></QuadroFixo.Provider></Capa>;
-/** capa 3: o abdômen cheio e vermelho com o sangue subindo (S07) */
-export const CapaMosquito3: React.FC = () => <Capa linhas={["ELE BEBE", "SEU SANGUE"]}><QuadroFixo.Provider value={Math.round((B.s07.mais + 0.15) * FPS)}><S07 txt={false} /></QuadroFixo.Provider></Capa>;
+/** capa 3: o abdômen cheio e vermelho com o sangue subindo (S07), a cena descida 250 px para o abdômen sair de trás do texto */
+export const CapaMosquito3: React.FC = () => <Capa linhas={["ELE BEBE", "SEU SANGUE"]}><AbsoluteFill style={{ transform: "translateY(250px)" }}><QuadroFixo.Provider value={Math.round((B.s07.mais + 0.15) * FPS)}><S07 txt={false} /></QuadroFixo.Provider></AbsoluteFill></Capa>;

@@ -1,0 +1,20 @@
+Cortes secos do Short 'mosquito' na timeline do código (src/video/mosquito/tempo.ts → CORTES): primeiro quadro do plano novo, 60 fps
+total: 13 cortes · pedidos: 13 · iguais aos pedidos: SIM · 1620 quadros (27.000 s)
+plano mais curto: 96 quadros (1.60 s) · mais longo: 138 quadros (2.30 s) · menor intervalo entre cortes: 1.60 s (≥ 1,5 s)
+a cena é escolhida só por planoEm(quadro); dentro do plano só há movimento contínuo e as 8 transições de câmera (transicoes.txt); sem crossfade, wipe, flash, tremida, whip-pan ou glitch
+
+quadro  tempo      corte       plano que começa
+    0    0.000 s  (quadro 0)  S01 102 quadros (1.70 s)
+  102    1.700 s  S01→S02   S02 96 quadros (1.60 s)
+  198    3.300 s  S02→S03   S03 108 quadros (1.80 s)
+  306    5.100 s  S03→S04   S04 108 quadros (1.80 s)
+  414    6.900 s  S04→S05   S05 120 quadros (2.00 s)
+  534    8.900 s  S05→S06   S06 126 quadros (2.10 s)
+  660   11.000 s  S06→S07   S07 126 quadros (2.10 s)
+  786   13.100 s  S07→S08   S08 126 quadros (2.10 s)
+  912   15.200 s  S08→S09   S09 126 quadros (2.10 s)
+ 1038   17.300 s  S09→S10   S10 138 quadros (2.30 s)
+ 1176   19.600 s  S10→S11   S11 132 quadros (2.20 s)
+ 1308   21.800 s  S11→S12   S12 114 quadros (1.90 s)
+ 1422   23.700 s  S12→S13   S13 102 quadros (1.70 s)
+ 1524   25.400 s  S13→S14   S14 96 quadros (1.60 s)

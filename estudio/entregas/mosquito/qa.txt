@@ -1,0 +1,18 @@
+(7) FFPROBE: r_frame_rate 60/1 · avg 60/1 · 1620 quadros · 1080x1920 → OK
+quadros decodificados 1620 (27.000 s) · mediana do MAE entre vizinhos 1.017
+(1) LOOP: MAE cinza (último quadro 1619 × frame 0) = 0.452 ≤ mediana 1.017 → OK
+(2) FREEZE (freezedetect n=-60dB d=0.5): 0 trecho(s) → OK
+(3) CORTES: limiar 10.00 · detectados 13: [102, 198, 239, 306, 414, 534, 660, 786, 912, 1038, 1308, 1422, 1524]
+    fora da lista dos 13 (±6 quadros) e fora das transições: nenhum · pares a menos de 1,5 s: nenhum · da lista não detectados: [1176] · MAE ≥ limiar sem mudança de histograma: [136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 233, 235, 236, 237, 238, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835, 836, 837, 838, 840, 1176, 1225, 1226, 1227, 1230] → REPROVA
+    AVISO (corte detectado dentro de janela de transição): [(239, ['T2'])]
+    maior MAE global fora dos cortes detectados: 21.35 no quadro 1176
+(4) DENSIDADE (quadros a 2 de distância; cortes + picos locais na grade 6×10; mediana da célula mais ativa 16.39; picos a ≥ 0,3 s):
+    limiar 15: 65 eventos · mínimo por janela de 10 s = 22 (≥ 13) · maior intervalo = 1.17 s (≤ 1,6) → OK
+    limiar 20: 64 eventos · mínimo por janela de 10 s = 21 (≥ 13) · maior intervalo = 1.17 s (≤ 1,6) → OK
+    limiar 25: 63 eventos · mínimo por janela de 10 s = 21 (≥ 13) · maior intervalo = 1.17 s (≤ 1,6) → OK  ← critério
+    limiar 30: 60 eventos · mínimo por janela de 10 s = 20 (≥ 13) · maior intervalo = 1.17 s (≤ 1,6) → OK
+    limiar 35: 55 eventos · mínimo por janela de 10 s = 18 (≥ 13) · maior intervalo = 1.25 s (≤ 1,6) → OK
+    janelas (limiar 25): 0:25 1:23 2:24 3:21 4:22 5:23 6:23 7:23 8:23 9:22 10:23 11:24 12:23 13:25 14:23 15:22 16:22 17:21
+(5) FLASH (salto ≥ 25 que volta em ≤ 8 quadros): 0 → OK · maior salto de brilho médio fora dos cortes: 6.95
+MOVIMENTO por segundo → movimento-por-segundo.csv
+RESULTADO: REPROVADO

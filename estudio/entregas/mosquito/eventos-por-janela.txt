@@ -1,0 +1,106 @@
+Eventos por janela de 10 s do Short 'mosquito', na timeline do código (cortes + batidas dentro do plano; src/video/mosquito/tempo.ts)
+total: 80 eventos = 13 cortes + 67 batidas em 27.000 s
+mínimo por janela: 27 · máximo: 32 (QA: ≥ 13; planejado ≥ 22) · maior intervalo sem evento: 0.55 s (de 22.30 a 22.85 s; QA: ≤ 1,6 s)
+(a medição no vídeo renderizado, com quadros a 2 de distância, está em qa.txt / movimento-por-segundo.csv)
+
+janela (início–fim)   eventos   cortes   batidas
+ 0,0–10,0 s           32        5       27
+ 1,0–11,0 s           31        5       26
+ 2,0–12,0 s           31        5       26
+ 3,0–13,0 s           30        5       25
+ 4,0–14,0 s           29        5       24
+ 5,0–15,0 s           29        5       24
+ 6,0–16,0 s           29        5       24
+ 7,0–17,0 s           28        4       24
+ 8,0–18,0 s           29        5       24
+ 9,0–19,0 s           27        4       23
+10,0–20,0 s           29        5       24
+11,0–21,0 s           29        5       24
+12,0–22,0 s           28        5       23
+13,0–23,0 s           28        5       23
+14,0–24,0 s           27        5       22
+15,0–25,0 s           27        5       22
+16,0–26,0 s           28        5       23
+17,0–27,0 s           28        5       23
+
+LISTA DE EVENTOS
+  0.000 s  q   0  batida  s01.acao — quadro 0 já em ação: o mosquito pousado, a probóscide afundando, as asas batendo, o gancho cheio
+  0.450 s  q  27  batida  s01.afunda — a probóscide afunda mais 8% e a covinha na pele aumenta
+  0.900 s  q  54  batida  s01.asas — as asas batem mais rápido (borrão suave de vidro) e a bainha começa a dobrar
+  1.350 s  q  81  batida  s01.brilho — o brilho pérola percorre a probóscide e as pontas das agulhas aparecem
+  1.700 s  q 102  corte   S01→S02
+  1.780 s  q 107  batida  s02.entra — o quarto de maquete entra (mola 0,8) e o abajur acende suave
+  1.900 s  q 114  batida  s02.t1 — T1 começa: guindaste e órbita descendo para o braço
+  2.100 s  q 126  batida  s02.texto — texto ELE TE PICA
+  2.350 s  q 141  batida  s02.pousa — o mosquito pousa no braço e dobra as pernas
+  2.800 s  q 168  batida  s02.desce — a probóscide desce em direção à pele
+  3.150 s  q 189  batida  s02.fimT1 — T1 termina: macro do mosquito no braço
+  3.300 s  q 198  corte   S02→S03
+  3.350 s  q 201  batida  s03.dobra — a bainha externa dobra para trás em 18 quadros e fica de fora
+  3.550 s  q 213  batida  s03.t2 — T2 começa: dolly descendo ao lado da probóscide
+  3.950 s  q 237  batida  s03.texto — texto 6 AGULHAS e as seis agulhas saindo da bainha
+  4.400 s  q 264  batida  s03.entram — as seis agulhas entram juntas na pele e se abrem em leque curto
+  4.850 s  q 291  batida  s03.fimT2 — T2 termina: as pontas das seis agulhas com brilho pérola
+  5.100 s  q 306  corte   S03→S04
+  5.150 s  q 309  batida  s04.entra — o corte da pele entra (mola 0,8), as agulhas já dentro
+  5.600 s  q 336  batida  s04.texto — texto POR QUE NÃO SENTE?
+  6.050 s  q 363  batida  s04.mexe — as agulhas fazem um movimento lateral procurando caminho
+  6.500 s  q 390  batida  s04.vaso — o vaso sanguíneo aparece no fundo da derme, pulsando
+  6.900 s  q 414  corte   S04→S05
+  6.950 s  q 417  batida  s05.contorno — a agulha da saliva ganha contorno manteiga em 12 quadros
+  7.150 s  q 429  batida  s05.t3 — T3 começa: mergulho até a ponta da agulha
+  7.700 s  q 462  batida  s05.texto — texto SALIVA
+  8.100 s  q 486  batida  s05.gota — a primeira gotinha de saliva sai da ponta e se espalha
+  8.550 s  q 513  batida  s05.fimT3 — T3 termina: a ponta soltando saliva
+  8.900 s  q 534  corte   S05→S06
+  8.950 s  q 537  batida  s06.entra — o vaso de vidro entra (mola 0,8) e o sangue corre dentro
+  9.150 s  q 549  batida  s06.t4 — T4 começa: órbita de 40° em volta do vaso
+  9.700 s  q 582  batida  s06.ponta — a ponta das agulhas entra no vaso
+ 10.200 s  q 612  batida  s06.texto — texto NÃO COAGULA: a saliva se espalha no vaso e as plaquinhas se separam
+ 10.650 s  q 639  batida  s06.fimT4 — T4 termina: o vaso de lado, sangue líquido
+ 11.000 s  q 660  corte   S06→S07
+ 11.050 s  q 663  batida  s07.sobe — o sangue começa a subir pelas agulhas em pulsos
+ 11.450 s  q 687  batida  s07.texto — texto ELE BEBE O SANGUE
+ 11.900 s  q 714  batida  s07.cabeca — o sangue passa pela cabeça do mosquito
+ 12.350 s  q 741  batida  s07.incha — o abdômen começa a inchar e fica avermelhado
+ 12.800 s  q 768  batida  s07.mais — o abdômen incha mais 15% e as asas dão uma batida curta
+ 13.100 s  q 786  corte   S07→S08
+ 13.150 s  q 789  batida  s08.pulsa — o abdômen cheio pulsa
+ 13.350 s  q 801  batida  s08.t5 — T5 começa: recuo lento com inclinação
+ 13.850 s  q 831  batida  s08.luz — uma gotinha de luz percorre o corpo do mosquito
+ 14.350 s  q 861  batida  s08.texto — texto A MESMA SALIVA
+ 14.850 s  q 891  batida  s08.fimT5 — T5 termina: o mosquito inteiro e o corte
+ 15.200 s  q 912  corte   S08→S09
+ 15.250 s  q 915  batida  s09.gotas — as gotas de saliva entram e as partículas manteiga acendem (stagger de 6 quadros)
+ 15.450 s  q 927  batida  s09.t6 — T6 começa: dolly lateral até os nervos
+ 16.000 s  q 960  batida  s09.texto — texto UMA SUBSTÂNCIA
+ 16.500 s  q 990  batida  s09.flutua — as partículas saem das gotas e flutuam até os nervos
+ 16.950 s  q1017  batida  s09.fimT6 — T6 termina: as terminações nervosas em quadro
+ 17.300 s  q1038  corte   S09→S10
+ 17.350 s  q1041  batida  s10.punch — zoom-punch único 1,10 → 1,00 e os pulsos coral sobem pelos nervos
+ 17.850 s  q1071  batida  s10.texto — texto BLOQUEIA A DOR
+ 18.300 s  q1098  batida  s10.cobre — as partículas cobrem as pontinhas receptoras
+ 18.800 s  q1128  batida  s10.param — os pulsos coral param no meio do fio e somem em 14 quadros
+ 19.250 s  q1155  batida  s10.quietas — as terminações ficam quietas, só brilho pérola
+ 19.600 s  q1176  corte   S10→S11
+ 19.650 s  q1179  batida  s11.veu — o véu menta se espalha em volta da picada em 16 quadros
+ 19.850 s  q1191  batida  s11.t7 — T7 começa: órbita subindo até a superfície
+ 20.400 s  q1224  batida  s11.texto — texto PELE ANESTESIADA
+ 20.950 s  q1257  batida  s11.superficie — a superfície lisa e calma aparece com o mosquito pousado
+ 21.450 s  q1287  batida  s11.fimT7 — T7 termina: o mosquito na superfície, véu menta
+ 21.800 s  q1308  corte   S11→S12
+ 21.850 s  q1311  batida  s12.entra — o quarto entra (mola 0,8), o Palito dormindo
+ 22.300 s  q1338  batida  s12.respira — o peito do Palito sobe e desce, ele não se mexe
+ 22.850 s  q1371  batida  s12.texto — texto SEM SENTIR
+ 23.300 s  q1398  batida  s12.chega — a câmera chega perto do braço com o mosquito
+ 23.700 s  q1422  corte   S12→S13
+ 23.750 s  q1425  batida  s13.sobe — o sangue sobe em pulsos pelas agulhas
+ 24.200 s  q1452  batida  s13.texto — texto SUGANDO O SANGUE
+ 24.650 s  q1479  batida  s13.pulsa — o abdômen pulsa e fica mais vermelho
+ 25.100 s  q1506  batida  s13.saliva — a saliva azul-céu desce ao lado das agulhas
+ 25.400 s  q1524  corte   S13→S14
+ 25.450 s  q1527  batida  s14.volta — a câmera começa a voltar para o enquadramento do quadro 0
+ 25.600 s  q1536  batida  s14.t8 — T8 começa: push-in até o quadro 0
+ 26.100 s  q1566  batida  s14.afunda — a probóscide volta a afundar e as asas batem como no quadro 0
+ 26.550 s  q1593  batida  s14.gancho — o texto-gancho volta cheio
+ 26.900 s  q1614  batida  s14.ultimo — o último quadro é o quadro 0

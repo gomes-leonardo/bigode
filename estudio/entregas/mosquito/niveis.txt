@@ -1,0 +1,13 @@
+Níveis do Short 'mosquito' (medidos no código: ffmpeg ebur128 nos wavs entregues; 48 kHz estéreo, 1296000 amostras = 1620 quadros a 60 fps = 27.000 s)
+
+stem (música + SFX, sem voz): -33.2 LUFS integrado (alvo ≈ −32, sem normalizar) · true peak -19.5 dBTP (limite −3) · limitador do stem no fim da cadeia, inativo: o pico do stem (-19.5 dBFS) não chega no limiar de −3,5 dBFS
+música sozinha (mosquito-musica.wav): -38.0 LUFS integrado (faixa −40…−36) · pico de amostra -31.0 dBFS (limite −30) · true peak -30.9 dBTP
+SFX sozinhos (mosquito-sfx.wav): -33.9 LUFS integrado · true peak -19.8 dBTP
+stem = música + SFX amostra a amostra: SIM (int16, mesmo ganho nos três)
+
+RAZÃO VOZ/MÚSICA estimada nas 93 janelas de 250 ms com fala (≥ 50% da janela com palavra no voice.json), régua da voz -14.0 dBFS RMS (mediana informada):
+  música: mediana 27.5 dB abaixo da voz (exigido ≥ 22) · pior décimo 25.3 dB (exigido ≥ 18) · mínimo 24.4 dB
+  SFX: mediana 25.5 dB abaixo da voz (exigido ≥ 14) · pior décimo 18.7 dB
+  música RMS nas janelas com fala: mediana -41.5 dBFS · máximo -38.4 dBFS
+
+picos dos SFX somados (amostra): payoff 19.65–20.85 s -19.8 dBFS (limite −18) · resto do vídeo -21.5 dBFS · maior pico de recorte whoosh/clique/bolha fora do payoff -28.3 dBFS (limite −28)

@@ -1,0 +1,78 @@
+Sons usados no stem do Short 'mosquito' — só arquivos gravados (estudio/sfx + 3 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 27.000 s · -33.2 LUFS integrado · true peak -19.5 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -33.9 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:01.70 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.1 dBFS RMS
+música @ 0:01.70–0:05.10 — faixa B (musicbox2_cute_tune) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.7 dBFS RMS
+música @ 0:05.10–0:06.90 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.5 dBFS RMS
+música @ 0:06.90–0:13.10 — faixa B (musicbox2_cute_tune) · 1,04× (rampa 0,3 s) · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -41.5 dBFS RMS
+música @ 0:13.10–0:19.60 — faixa D (musicbox3_sad_tune) · 1,00× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -42.3 dBFS RMS
+música @ 0:19.60–0:25.40 — faixa B (musicbox2_cute_tune) · 1,00× · sem filtro (a anestesia, com o shimmer-whoosh do payoff) · ganho +0 dB · nível medido -40.6 dBFS RMS
+música @ 0:25.40–0:27.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop), cruzamento 0,2 s · ganho +0 dB · nível medido -43.2 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:08.12, 0:09.72, 0:18.32, 0:19.67
+
+RECORTES DE ÁGUA / BOLHA (5; fades de 0,05 s, nunca dois ao mesmo tempo)
+  water-drop-cave @ 0:08.12 — 0.40 s a partir de 0.05 s do arquivo
+  liquid-bubble @ 0:10.22 — 0.42 s a partir de 0.02 s do arquivo
+  liquid-bubble @ 0:11.07 — 0.40 s a partir de 0.30 s do arquivo
+  water-bubble @ 0:12.37 — 0.36 s a partir de 0.03 s do arquivo
+  liquid-bubble @ 0:23.77 — 0.38 s a partir de 0.55 s do arquivo
+  SOMA: 1.96 s
+
+EFEITOS (55 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 29.16 s)
+whoosh-air @ 0:00.45 pico -31.5 dBFS (0.20 s) — S01: a probóscide afunda (whoosh-air) (recorte curtíssimo de 0,2 s a partir de 0.05 s)
+shimmer-touch @ 0:01.35 pico -23.5 dBFS (0.70 s) — S01: o brilho pérola na probóscide (baixo)
+whoosh-air @ 0:01.60 pico -28.6 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:01.78 pico -23.5 dBFS (0.70 s) — S02: o quarto entra (baixo)
+whoosh-swoosh @ 0:01.90 pico -30.5 dBFS (0.42 s) — S02: início de T1 (baixo)
+glass-hit @ 0:02.12 pico -22.0 dBFS (0.70 s) — S02: texto ELE TE PICA (baixo)
+whoosh-air @ 0:02.35 pico -32.2 dBFS (0.20 s) — S02: o pouso no braço (whoosh-air) (recorte curtíssimo de 0,2 s a partir de 0.12 s)
+whoosh-transition @ 0:03.20 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+whoosh-tunnel @ 0:03.55 pico -31.0 dBFS (0.80 s) — S03: início de T2 (whoosh-tunnel só 0,8 s, baixo)
+glass-hit @ 0:03.97 pico -22.0 dBFS (0.70 s) — S03: texto 6 AGULHAS (baixo)
+shimmer-touch @ 0:04.40 pico -23.0 dBFS (0.70 s) — S03: as agulhas entram na pele (baixo)
+whoosh-arrow @ 0:05.00 pico -28.3 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:05.15 pico -24.0 dBFS (0.70 s) — S04: o corte da pele entra (baixo)
+glass-hit @ 0:05.62 pico -22.0 dBFS (0.70 s) — S04: texto POR QUE NÃO SENTE? (baixo)
+heartbeat-single @ 0:06.52 pico -22.0 dBFS (0.45 s) — S04: o vaso pulsando no fundo da derme (abafado, passa-baixa 400 Hz, recorte a partir de 0.020 s)
+whoosh-swoosh @ 0:06.80 pico -28.9 dBFS (0.40 s) — corte S04→S05 (começa 6 quadros antes, 0.4 s)
+whoosh-tunnel @ 0:07.15 pico -31.5 dBFS (0.80 s) — S05: início de T3 (whoosh-tunnel só 0,8 s, baixo)
+glass-hit @ 0:07.72 pico -22.0 dBFS (0.70 s) — S05: texto SALIVA (baixo)
+water-drop-cave @ 0:08.12 pico -28.5 dBFS (0.40 s) — S05: a gota de saliva (water-drop-cave, recorte curto, baixo)
+whoosh-fast @ 0:08.80 pico -29.3 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+whoosh-swoosh @ 0:09.15 pico -31.0 dBFS (0.40 s) — S06: início de T4 (baixo)
+glass-hit @ 0:09.72 pico -22.0 dBFS (0.70 s) — S06: a ponta entra no vaso (glass-hit, 1 quadro depois)
+liquid-bubble @ 0:10.22 pico -29.0 dBFS (0.42 s) — S06: a saliva se espalha no vaso + texto NÃO COAGULA (liquid-bubble, baixo)
+whoosh-windy @ 0:10.90 pico -28.6 dBFS (0.50 s) — corte S06→S07 (começa 6 quadros antes, 0.5 s)
+liquid-bubble @ 0:11.07 pico -29.3 dBFS (0.40 s) — S07: o sangue sobe pelas agulhas (liquid-bubble, outro recorte)
+glass-hit @ 0:11.47 pico -22.0 dBFS (0.70 s) — S07: texto ELE BEBE O SANGUE (baixo)
+water-bubble @ 0:12.37 pico -29.0 dBFS (0.36 s) — S07: o abdômen incha (water-bubble, baixo)
+whoosh-air @ 0:13.00 pico -28.3 dBFS (0.44 s) — corte S07→S08 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:13.15 pico -23.5 dBFS (0.70 s) — S08: o abdômen pulsa (baixo)
+whoosh-air @ 0:13.35 pico -30.8 dBFS (0.36 s) — S08: T5 (recorte curto de whoosh-air, baixo)
+glass-hit @ 0:14.37 pico -22.0 dBFS (0.70 s) — S08: texto A MESMA SALIVA (baixo)
+whoosh-transition @ 0:15.10 pico -29.2 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:15.25 pico -23.0 dBFS (0.70 s) — S09: as partículas acendem (baixo)
+whoosh-windy @ 0:15.45 pico -31.5 dBFS (0.40 s) — S09: T6, baixo e curto
+glass-hit @ 0:16.02 pico -22.0 dBFS (0.70 s) — S09: texto UMA SUBSTÂNCIA (baixo)
+whoosh-arrow @ 0:17.20 pico -28.6 dBFS (0.40 s) — corte S09→S10 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:17.35 pico -23.0 dBFS (0.70 s) — S10: os pulsos de dor (baixo)
+glass-hit @ 0:17.87 pico -22.0 dBFS (0.70 s) — S10: texto BLOQUEIA A DOR (baixo)
+camera-click @ 0:18.32 pico -29.0 dBFS (0.14 s) — S10: as partículas cobrem as pontinhas (camera-click, 1 quadro depois)
+whoosh-swoosh @ 0:19.50 pico -28.9 dBFS (0.36 s) — corte S10→S11 (começa 6 quadros antes, 0.36 s)
+shimmer-whoosh @ 0:19.67 pico -19.5 dBFS (1.10 s) — PAYOFF: a anestesia (shimmer-whoosh, o SFX mais alto do vídeo)
+whoosh-air @ 0:19.85 pico -32.0 dBFS (0.34 s) — S11: T7 (recorte curto de whoosh-air, bem baixo, sob o payoff)
+glass-hit @ 0:20.42 pico -24.5 dBFS (0.70 s) — S11: texto PELE ANESTESIADA (bem baixo)
+whoosh-fast @ 0:21.70 pico -29.3 dBFS (0.32 s) — corte S11→S12 (começa 6 quadros antes, 0.32 s)
+shimmer-touch @ 0:21.85 pico -23.5 dBFS (0.70 s) — S12: o quarto entra (baixo)
+glass-hit @ 0:22.87 pico -22.0 dBFS (0.70 s) — S12: texto SEM SENTIR (baixo)
+whoosh-air @ 0:23.30 pico -32.6 dBFS (0.20 s) — S12: a câmera chega no mosquito (whoosh-air) (recorte curtíssimo de 0,2 s a partir de 0.20 s)
+whoosh-windy @ 0:23.60 pico -28.6 dBFS (0.48 s) — corte S12→S13 (começa 6 quadros antes, 0.48 s)
+liquid-bubble @ 0:23.77 pico -29.5 dBFS (0.38 s) — S13: o sangue sobe (liquid-bubble, terceiro recorte)
+glass-hit @ 0:24.22 pico -22.0 dBFS (0.70 s) — S13: texto SUGANDO O SANGUE (baixo)
+heartbeat-single @ 0:24.67 pico -22.8 dBFS (0.45 s) — S13: o abdômen pulsa (volume e início diferentes do de S04) (abafado, passa-baixa 400 Hz, recorte a partir de 0.050 s)
+whoosh-air @ 0:25.30 pico -28.3 dBFS (0.42 s) — corte S13→S14 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:25.45 pico -24.0 dBFS (0.70 s) — S14: a volta ao quadro 0 (baixo)
+whoosh-tunnel @ 0:25.60 pico -31.5 dBFS (0.80 s) — S14: início de T8 (whoosh-tunnel só 0,8 s, baixo)
+whoosh-air @ 0:26.10 pico -31.8 dBFS (0.20 s) — S14: as asas batem como no quadro 0 (whoosh-air) (recorte curtíssimo de 0,2 s a partir de 0.08 s)

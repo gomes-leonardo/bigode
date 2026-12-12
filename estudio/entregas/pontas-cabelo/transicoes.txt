@@ -1,0 +1,16 @@
+Transições de câmera 3D (movimento contínuo no mesmo cenário, sem corte, wipe nem crossfade); ease cubic-bezier(0.45, 0, 0.15, 1)
+velocidade e giro medidos quadro a quadro em scripts/medir_pontas.mts (limites: ≤ 3 m/s, ≤ 90°/s) — valores máximos do plano inteiro
+
+T1: q132–q222 (2.20–3.70 s, 90 quadros) · S02 · guindaste de 0,7 m descendo + órbita de 30° para a esquerda: do Palito diante do espelho até o macro das pontas duplas da mecha na mão dele (o Palito cresce e sai do quadro com fade em 24 quadros, q156–180) · v máx 2.87 m/s · giro máx 56.1 °/s
+T2: q258–q354 (4.30–5.90 s, 96 quadros) · S03 · dolly macro descendo ao longo do fio cortado, da ponta lisa até as escamas da cutícula · v máx 2.19 m/s · giro máx 49.4 °/s
+T3: q435–q510 (7.25–8.50 s, 75 quadros) · S04 · da bancada (fio cortado + unha) até o fio que sai do couro, mergulhando pela haste e atravessando a superfície da pele (vista em corte, por dentro) · v máx 2.71 m/s · giro máx 49.0 °/s
+T4: q552–q642 (9.20–10.70 s, 90 quadros) · S05 · órbita de 30° (+9° de elevação) em volta do bulbo, subindo até o fio sair da pele · v máx 0.80 m/s · giro máx 75.4 °/s
+T5: q660–q750 (11.00–12.50 s, 90 quadros) · S06 · guindaste subindo ao lado da régua acompanhando a ponta do fio crescer até a marca · v máx 0.59 m/s · giro máx 20.3 °/s
+T6: q768–q858 (12.80–14.30 s, 90 quadros) · S07 · recuo descendo ao longo do fio, da ponta cortada até o bulbo calmo · v máx 1.11 m/s · giro máx 43.4 °/s
+T7: q972–q1074 (16.20–17.90 s, 102 quadros) · S09 · travelling vertical acompanhando o topo da rachadura subir pela haste (ponta para baixo) · v máx 1.17 m/s · giro máx 40.5 °/s
+T8: q1236–q1338 (20.60–22.30 s, 102 quadros) · S11 · órbita de 35° em volta do ponto da quebra acompanhando o pedaço que cai · v máx 1.70 m/s · giro máx 65.5 °/s
+T9: q1470–q1578 (24.50–26.30 s, 108 quadros) · S13 · push-in ao longo do fio até a ponta nova, reta, selada com o anel menta · v máx 2.50 m/s · giro máx 71.7 °/s
+T10: q1740–q1859 (29.00–30.98 s, 119 quadros) · S15 · subida do bulbo ao longo do fio, atravessando a pele, até CAM0 (o quadro 1859 é o quadro 0) · v máx 2.91 m/s · giro máx 13.0 °/s
+
+planos sem transição (S08, S10, S12, S14): câmera com deriva lenta (dolly/órbita de poucos graus, < 0,3 m/s)
+cam15(1859) == CAM0: idêntica (mesma posição, alvo, campo e rolagem)

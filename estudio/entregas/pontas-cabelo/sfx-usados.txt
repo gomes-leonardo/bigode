@@ -1,0 +1,102 @@
+Sons usados no stem do Short 'pontas do cabelo' — só arquivos gravados (estudio/sfx + 4 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 31.000 s · -33.1 LUFS integrado · true peak -19.6 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -33.7 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:02.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.2 dBFS RMS
+música @ 0:02.00–0:06.20 — faixa B (musicbox2_cute_tune) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.8 dBFS RMS
+música @ 0:06.20–0:10.80 — faixa B (musicbox2_cute_tune) · 1,04× (rampa 0,3 s) · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.7 dBFS RMS
+música @ 0:10.80–0:14.40 — faixa B (musicbox2_cute_tune) · 1,00× (rampa 0,3 s) · passa-baixa 5500 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.7 dBFS RMS
+música @ 0:14.40–0:16.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.0 dBFS RMS
+música @ 0:16.00–0:23.80 — faixa D (musicbox3_sad_tune) · 1,00× → 0,94× na S12 (a partir de 22,40 s, rampa 0,3 s) · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -41.7 dBFS RMS
+música @ 0:23.80–0:24.30 — faixa D (musicbox3_sad_tune) · 0,94× · abafada: passa-baixa 1200 Hz (12 dB/oit.), cruzamento 0,2 s na entrada e 0,06 s na saída · ganho -6 dB · nível medido -43.6 dBFS RMS
+música @ 0:24.30–0:28.50 — faixa E (musicbox4_happy_polka) · 1,00× · sem filtro (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -42.0 dBFS RMS
+música @ 0:28.50–0:31.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop), cruzamento 0,2 s · ganho +0 dB · nível medido -42.9 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:00.47, 0:02.67, 0:13.12, 0:17.02, 0:20.97, 0:24.32, 0:24.97, 0:30.32
+
+RECORTES DA TESOURA (scissors-cut, 5; inícios diferentes no arquivo)
+  0:00.47 — 0.25 s — S01: as lâminas fecham até 60% (recorte de 0.25 s a partir de 0.06 s)
+  0:02.67 — 0.22 s — S02: a tesoura abrindo e se aproximando (recorte de 0.22 s a partir de 0.52 s)
+  0:13.12 — 0.30 s — S07: a tesoura fecha na ponta (recorte de 0.30 s a partir de 1.18 s)
+  0:24.97 — 0.28 s — S13: a tesoura fecha acima da fenda (recorte de 0.28 s a partir de 1.74 s)
+  0:30.32 — 0.22 s — S15: a tesoura entrando por cima (recorte de 0.22 s a partir de 2.30 s)
+  SOMA: 1.27 s (limite 2,00 s)
+RECORTES DE VIDRO QUEBRANDO (glass-break): 0:17.02 0.15 s; 0:20.97 0.20 s
+BATIMENTOS (heartbeat-single): 0:09.67 pico -22.0 dBFS; 0:14.02 pico -22.8 dBFS; 0:28.97 pico -22.4 dBFS
+
+RECORTES DE ÁGUA / BOLHA (2; fades de 0,05 s, nunca dois ao mesmo tempo)
+  liquid-bubble @ 0:22.87 — 0.42 s a partir de 0.02 s do arquivo
+  liquid-bubble @ 0:27.37 — 0.40 s a partir de 0.30 s do arquivo
+  SOMA: 0.82 s
+
+EFEITOS (70 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 35.93 s)
+scissors-cut @ 0:00.47 pico -30.5 dBFS (0.25 s) — S01: as lâminas fecham até 60% (recorte de 0.25 s a partir de 0.06 s)
+shimmer-touch @ 0:00.90 pico -23.5 dBFS (0.70 s) — S01: o brilho coral na rachadura (baixo)
+whoosh-air @ 0:01.90 pico -28.6 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.05 pico -23.5 dBFS (0.70 s) — S02: o salão entra (baixo)
+whoosh-swoosh @ 0:02.20 pico -30.5 dBFS (0.42 s) — S02: início de T1 (baixo)
+glass-hit @ 0:02.47 pico -22.0 dBFS (0.70 s) — S02: texto SERÁ MESMO? (baixo)
+scissors-cut @ 0:02.67 pico -31.5 dBFS (0.22 s) — S02: a tesoura abrindo e se aproximando (recorte de 0.22 s a partir de 0.52 s)
+whoosh-transition @ 0:03.90 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+whoosh-tunnel @ 0:04.30 pico -31.0 dBFS (0.80 s) — S03: início de T2 (whoosh-tunnel só 0,8 s, baixo)
+glass-hit @ 0:04.77 pico -22.0 dBFS (0.70 s) — S03: texto FIO MORTO (baixo)
+shimmer-touch @ 0:05.65 pico -23.0 dBFS (0.70 s) — S03: o brilho pérola (baixo)
+whoosh-arrow @ 0:06.10 pico -28.3 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:06.25 pico -24.0 dBFS (0.70 s) — S04: a bancada entra (baixo)
+glass-hit @ 0:06.72 pico -22.0 dBFS (0.70 s) — S04: texto COMO A UNHA (baixo)
+whoosh-tunnel @ 0:07.25 pico -31.5 dBFS (0.80 s) — S04: início de T3 (whoosh-tunnel só 0,8 s, baixo)
+whoosh-swoosh @ 0:08.50 pico -28.9 dBFS (0.40 s) — corte S04→S05 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:08.65 pico -23.5 dBFS (0.70 s) — S05: o bulbo acende (baixo)
+glass-hit @ 0:09.07 pico -22.0 dBFS (0.70 s) — S05: texto A RAIZ FABRICA (baixo)
+whoosh-swoosh @ 0:09.20 pico -31.0 dBFS (0.40 s) — S05: início de T4 (baixo)
+heartbeat-single @ 0:09.67 pico -22.0 dBFS (0.45 s) — S05: o pulso do bulbo (abafado, passa-baixa 400 Hz, recorte a partir de 0.020 s)
+whoosh-fast @ 0:10.70 pico -29.3 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:10.85 pico -23.7 dBFS (0.70 s) — S06: a régua entra (baixo)
+whoosh-air @ 0:11.00 pico -30.8 dBFS (0.36 s) — S06: T5 (recorte curto de whoosh-air, baixo)
+glass-hit @ 0:11.47 pico -22.0 dBFS (0.70 s) — S06: texto 1 CM POR MÊS (baixo)
+camera-click @ 0:11.97 pico -29.5 dBFS (0.14 s) — S06: a folha do calendário virando (camera-click, baixo)
+whoosh-windy @ 0:12.50 pico -28.6 dBFS (0.50 s) — corte S06→S07 (começa 6 quadros antes, 0.5 s)
+whoosh-swoosh @ 0:12.80 pico -31.2 dBFS (0.40 s) — S07: início de T6 (baixo)
+scissors-cut @ 0:13.12 pico -30.8 dBFS (0.30 s) — S07: a tesoura fecha na ponta (recorte de 0.30 s a partir de 1.18 s)
+glass-hit @ 0:13.57 pico -22.0 dBFS (0.70 s) — S07: texto A RAIZ NÃO SENTE (baixo)
+heartbeat-single @ 0:14.02 pico -22.8 dBFS (0.45 s) — S07: o bulbo pulsa calmo (volume e início diferentes) (abafado, passa-baixa 400 Hz, recorte a partir de 0.050 s)
+whoosh-air @ 0:14.30 pico -28.3 dBFS (0.44 s) — corte S07→S08 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:14.45 pico -24.0 dBFS (0.70 s) — S08: o salão entra (baixo)
+glass-hit @ 0:14.87 pico -22.5 dBFS (0.70 s) — S08: o ponto de interrogação (baixo)
+glass-hit @ 0:15.27 pico -22.0 dBFS (0.70 s) — S08: texto POR QUE PARECE? (baixo)
+camera-click @ 0:15.67 pico -29.8 dBFS (0.14 s) — S08: o reflexo trocando (camera-click, baixo)
+whoosh-transition @ 0:15.90 pico -29.2 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:16.05 pico -23.0 dBFS (0.70 s) — S09: a ponta abrindo (baixo)
+whoosh-windy @ 0:16.20 pico -31.5 dBFS (0.40 s) — S09: T7, baixo e curto
+glass-hit @ 0:16.62 pico -22.0 dBFS (0.70 s) — S09: texto PONTA DUPLA (baixo)
+glass-break @ 0:17.02 pico -31.5 dBFS (0.15 s) — S09: o estalo da fenda (só os primeiros 0.15 s)
+whoosh-arrow @ 0:18.10 pico -28.6 dBFS (0.40 s) — corte S09→S10 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:18.25 pico -23.5 dBFS (0.70 s) — S10: a haste entra (baixo)
+glass-hit @ 0:18.72 pico -22.0 dBFS (0.70 s) — S10: texto RACHA PRA CIMA (baixo)
+camera-click @ 0:19.12 pico -29.2 dBFS (0.14 s) — S10: os dentes abrindo (camera-click, baixo)
+whoosh-swoosh @ 0:20.30 pico -28.9 dBFS (0.36 s) — corte S10→S11 (começa 6 quadros antes, 0.36 s)
+whoosh-air @ 0:20.60 pico -31.0 dBFS (0.34 s) — S11: T8 (recorte curto de whoosh-air, baixo)
+glass-break @ 0:20.97 pico -29.5 dBFS (0.20 s) — S11: a quebra (só os primeiros 0.20 s)
+glass-hit @ 0:21.42 pico -22.0 dBFS (0.70 s) — S11: texto QUEBRA NO MEIO (baixo)
+shimmer-touch @ 0:21.85 pico -24.0 dBFS (0.70 s) — S11: os fragmentos (baixo)
+whoosh-fast @ 0:22.30 pico -29.3 dBFS (0.32 s) — corte S11→S12 (começa 6 quadros antes, 0.32 s)
+shimmer-touch @ 0:22.45 pico -23.9 dBFS (0.70 s) — S12: a régua entra (baixo)
+liquid-bubble @ 0:22.87 pico -29.3 dBFS (0.42 s) — S12: o brilho menta subindo (liquid-bubble, baixo)
+glass-hit @ 0:23.27 pico -22.0 dBFS (0.70 s) — S12: texto PERDE O QUE GANHOU (baixo)
+camera-click @ 0:24.07 pico -29.6 dBFS (0.14 s) — S12: a marca pulsando (camera-click, baixo)
+whoosh-windy @ 0:24.20 pico -28.6 dBFS (0.48 s) — corte S12→S13 (começa 6 quadros antes, 0.48 s)
+shimmer-whoosh @ 0:24.32 pico -19.5 dBFS (1.10 s) — PAYOFF: o alívio do corte limpo (shimmer-whoosh, o SFX mais alto do vídeo)
+whoosh-swoosh @ 0:24.50 pico -32.0 dBFS (0.38 s) — S13: início de T9 (bem baixo, sob o payoff)
+scissors-cut @ 0:24.97 pico -30.2 dBFS (0.28 s) — S13: a tesoura fecha acima da fenda (recorte de 0.28 s a partir de 1.74 s)
+glass-hit @ 0:25.42 pico -22.5 dBFS (0.70 s) — S13: texto CORTA O ESTRAGADO (baixo)
+shimmer-touch @ 0:25.85 pico -24.0 dBFS (0.70 s) — S13: a fenda apagando (baixo)
+whoosh-air @ 0:26.40 pico -28.3 dBFS (0.42 s) — corte S13→S14 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:26.55 pico -23.7 dBFS (0.70 s) — S14: a régua e o fio saudável entram (baixo)
+glass-hit @ 0:26.97 pico -22.0 dBFS (0.70 s) — S14: texto PARA DE QUEBRAR (baixo)
+liquid-bubble @ 0:27.37 pico -29.5 dBFS (0.40 s) — S14: o brilho menta (liquid-bubble, outro recorte)
+camera-click @ 0:27.82 pico -29.4 dBFS (0.14 s) — S14: a marca subindo (camera-click, baixo)
+whoosh-transition @ 0:28.40 pico -29.0 dBFS (0.40 s) — corte S14→S15 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:28.55 pico -24.0 dBFS (0.70 s) — S15: o bulbo entra (baixo)
+heartbeat-single @ 0:28.97 pico -22.4 dBFS (0.45 s) — S15: o bulbo (volume e início diferentes dos outros) (abafado, passa-baixa 400 Hz, recorte a partir de 0.035 s)
+whoosh-tunnel @ 0:29.00 pico -31.5 dBFS (0.80 s) — S15: início de T10 (whoosh-tunnel só 0,8 s, baixo)
+scissors-cut @ 0:30.32 pico -32.0 dBFS (0.22 s) — S15: a tesoura entrando por cima (recorte de 0.22 s a partir de 2.30 s)

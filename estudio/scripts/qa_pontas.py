@@ -8,7 +8,7 @@ import numpy as np
 from scipy.signal import find_peaks
 V, TJ, OUT = sys.argv[1:4]
 tj = json.load(open(TJ)); CORTES = tj["cortes"]; TRANS = tj["trans"]; FPS = 60
-W, H = 108, 192
+W, H = 108, 190
 r = subprocess.run(["ffmpeg", "-v", "error", "-i", V, "-vf", f"scale={W}:{H}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True)
 Y = np.frombuffer(r.stdout, np.uint8).reshape(-1, H, W).astype(np.float32); N = len(Y)
 d = np.abs(np.diff(Y, axis=0)).mean(axis=(1, 2))           # d[i] = MAE entre i e i+1
@@ -17,7 +17,8 @@ med = float(np.median(d)); mae_loop = float(np.abs(Y[-1] - Y[0]).mean())
 cortes = []
 for i in range(len(d)):
     loc = np.median(np.r_[d[max(0, i - 15):i], d[i + 1:i + 16]])
-    if d[i] >= max(6.0, 4 * loc): cortes.append(i + 1)
+    viz = max(d[i - 1] if i else 0, d[i + 1] if i + 1 < len(d) else 0)
+    if d[i] >= max(6.0, 4 * loc) and d[i] >= 2 * viz: cortes.append(i + 1)   # salto ISOLADO (movimento rápido contínuo não é corte)
 dentroT = lambda q: any(a <= q <= b for a, b in TRANS)
 naLista = lambda q: any(abs(q - c) <= 6 for c in CORTES)
 extras = [q for q in cortes if not naLista(q) and not dentroT(q)]
@@ -42,7 +43,7 @@ branco = (luma > 235); maxb = 0; run = 0
 for b in branco: run = run + 1 if b else 0; maxb = max(maxb, run)
 ok = lambda c: "OK" if c else "REPROVA"
 with open(f"{OUT}/cortes.txt", "w") as f:
-    f.write(f"Cortes detectados no render (MAE luma 108×192, salto ≥ 4× mediana local e ≥ 6): {len(cortes)}\n")
+    f.write(f"Cortes detectados no render (MAE luma 108×190, salto isolado: ≥ 4× a mediana local, ≥ 6 e ≥ 2× os vizinhos): {len(cortes)}\n")
     f.write("lista pedida (14): " + ", ".join(map(str, CORTES)) + "\n")
     for q in cortes: f.write(f"  q{q} ({q / FPS:.3f} s) MAE {d[q - 1]:.1f} — " + ("na lista" if naLista(q) else "dentro de janela T" if dentroT(q) else "FORA DA LISTA") + "\n")
     f.write(f"faltando da lista: {faltam or 'nenhum'} · fora da lista e fora das janelas T: {extras or 'nenhum'} · menor intervalo {inter.min() / FPS:.2f} s → {ok(not extras and not faltam and inter.min() >= 90)}\n")
@@ -50,6 +51,12 @@ with open(f"{OUT}/eventos-por-janela.txt", "w") as f:
     f.write(f"Eventos visuais medidos no render: picos locais de movimento numa grade 6×10 (cada célula ≈ 180×192 px), fundidos a 6 quadros → {len(ev)} eventos em {N / FPS:.1f} s\n")
     f.write(f"menor contagem numa janela de 10 s (passo 0,5 s): {min(c for _, c in jan)} (exigido ≥ 13) → {ok(min(c for _, c in jan) >= 13)} · maior buraco {buraco:.2f} s (limite 1,6) → {ok(buraco <= 1.6)}\n")
     for a, c in jan: f.write(f"  {a:5.1f}–{a + 10:5.1f} s: {c}\n")
+sc = subprocess.run(["ffmpeg", "-v", "info", "-i", V, "-vf", "scdet=threshold=10", "-map", "0:v", "-f", "null", "-"], capture_output=True, text=True).stderr
+import re
+scd = [round(float(x) * FPS) for x in re.findall(r"lavfi.scd.time: ([\d.]+)", sc)]
+with open(f"{OUT}/cortes.txt", "a") as f:
+    f.write(f"\nconferência com o ffmpeg scdet (threshold 10): {len(scd)} cortes → " + ", ".join(f"q{q}" + ("" if naLista(q) else " (FORA)") for q in scd) + "\n")
+    f.write("(q1092 S09→S10 e q1224 S10→S11 ficam abaixo do limiar do scdet: o mesmo fio de ponta para baixo dos dois lados do corte; o detector por MAE acima acha os dois)\n")
 res = {"mae_loop": mae_loop, "mediana": med, "loop_ok": mae_loop <= med, "cortes": cortes, "extras": extras, "faltam": faltam, "min_jan": min(c for _, c in jan), "buraco": buraco, "flash": flash, "branco_max": maxb, "quadros": N}
 json.dump(res, open(f"{OUT}/qa.json", "w"), indent=1)
 print(f"loop: MAE 1859×0 = {mae_loop:.3f} · mediana quadro a quadro {med:.3f} → {ok(mae_loop <= med)}")

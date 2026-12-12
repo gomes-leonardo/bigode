@@ -1,0 +1,10 @@
+Render: UM render (Remotion, --gl=angle, 3 processos) em 619 s (0,33 s/quadro) + reencode crf 18 (H.264, yuv420p, AAC) → 22 MB; 1 tentativa, sem re-render.
+Antes do render: stills de prévia por plano (não contam como render); ajustei câmera (T1 tinha 3,49 m/s → 2,87) e enquadramentos macro.
+Não cumprido 1: na T1 o Palito não desliza para fora; a câmera passa por ele até a mão e ele sai com fade em 24 quadros (q156–180), crescendo.
+Não cumprido 2: no S04 a etiqueta 3D KERATINA encosta logo abaixo do rótulo COMO A UNHA (q≈420–515); visto depois do render, ficou (sem re-render).
+Não cumprido 3: stem em −33,1 LUFS (alvo ≈ −32); não normalizei, como pedido. Música −38,0 LUFS, pico −31,0 dBFS.
+Ambíguo 1: glass-break da fenda em 17,00 s (tabela: batida s09.dentes) e não 17,40 (regra 12); o da quebra em 20,95 s.
+Ambíguo 2: detector de cortes por MAE com salto ISOLADO (movimento rápido contínuo não conta); o scdet do ffmpeg acha 12 dos 14 (q1092/q1224 ficam abaixo do limiar: mesmo fio dos dois lados), nenhum fora da lista.
+Ambíguo 3: o kit pedido em estudio/kit/cabelo/ está em estudio/src/kit/cabelo/ (o kit real do repo fica em src/kit).
+Ambíguo 4: commit e push no branch pedido (claude/laughing-ride-q4xv3b), não no branch de sessão; nada publicado nem agendado.
+Efeitos Mixkit (Free License): não republicar os arquivos isolados; música: 4 caixinhas CC0 (opengameart).

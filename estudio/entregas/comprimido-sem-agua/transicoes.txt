@@ -1,0 +1,13 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 12
+T1: quadros 126–228 (2.10–3.80 s, 102 quadros) · plano S02 · dolly do quarto até o peito do Palito; o desenho some por opacidade (25 quadros) antes de tocar a borda e vira o tronco de vidro com o esôfago e o comprimido descendo · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 249–348 (4.15–5.80 s, 99 quadros) · plano S03 · travelling vertical descendo junto com o comprimido seco, perdendo velocidade com ele · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 366–471 (6.10–7.85 s, 105 quadros) · plano S04 · recuo longo em guindaste de dentro do tubo até ver o esôfago inteiro, da boca ao estômago · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 492–588 (8.20–9.80 s, 96 quadros) · plano S05 · órbita de 35° em volta do tronco de vidro até o perfil, com o comprimido no meio do peito · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 606–696 (10.10–11.60 s, 90 quadros) · plano S06 · órbita de 40° em volta do cruzamento da aorta com o esôfago, de cima para o lado · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 822–909 (13.70–15.15 s, 87 quadros) · plano S08 · push-in lento até o ponto onde as gotas ácidas tocam a parede · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 927–1029 (15.45–17.15 s, 102 quadros) · plano S09 · guindaste descendo para dentro do corte das camadas da parede, acompanhando o buraco · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1257–1356 (20.95–22.60 s, 99 quadros) · plano S12 · guindaste subindo e girando até ficar sobre a cama, com o Palito deitado sempre inteiro no quadro · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1374–1476 (22.90–24.60 s, 102 quadros) · plano S13 · órbita de 45° em volta do tronco deitado até o comprimido · ease cubic-bezier(0.45,0,0.15,1)
+T10: quadros 1722–1842 (28.70–30.70 s, 120 quadros) · plano S16 · travelling vertical longo descendo com a coluna de água, da garganta até o estômago · ease cubic-bezier(0.45,0,0.15,1)
+T11: quadros 1860–1974 (31.00–32.90 s, 114 quadros) · plano S17 · travelling descendo pelo tubo junto com o comprimido novo até perto da aorta · ease cubic-bezier(0.45,0,0.15,1)
+T12: quadros 1992–2099 (33.20–34.98 s, 107 quadros) · plano S18 · recuo e reenquadramento até o enquadramento do quadro 0 (loop; chega no quadro 2099, o último, = quadro 0) · ease cubic-bezier(0.45,0,0.15,1)

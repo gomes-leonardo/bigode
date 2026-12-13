@@ -1,0 +1,13 @@
+Níveis do Short 'comprimido sem água' (medidos no código: ffmpeg ebur128 nos wavs entregues; 48 kHz estéreo, 1680000 amostras = 2100 quadros a 60 fps = 35.000 s)
+
+stem (música + SFX, sem voz): -32.4 LUFS integrado (alvo ≈ −32, sem normalizar) · true peak -18.1 dBTP (limite −3) · limitador do stem no fim da cadeia, inativo: o pico do stem (-18.6 dBFS) não chega no limiar de −3,5 dBFS
+música sozinha (comprimido-sem-agua-musica.wav): -38.0 LUFS integrado (faixa −40…−36) · pico de amostra -31.0 dBFS (limite −30) · true peak -30.9 dBTP
+SFX sozinhos (comprimido-sem-agua-sfx.wav): -33.4 LUFS integrado · true peak -18.2 dBTP
+stem = música + SFX amostra a amostra: SIM (int16, mesmo ganho nos três)
+
+RAZÃO VOZ/MÚSICA estimada nas 122 janelas de 250 ms com fala (≥ 50% da janela com palavra no voice.json), régua da voz -14.0 dBFS RMS (mediana informada):
+  música: mediana 26.7 dB abaixo da voz (exigido ≥ 22) · pior décimo 25.0 dB (exigido ≥ 18) · mínimo 23.8 dB
+  SFX: mediana 23.9 dB abaixo da voz (exigido ≥ 14) · pior décimo 18.5 dB
+  música RMS nas janelas com fala: mediana -40.7 dBFS · máximo -37.8 dBFS
+
+picos dos SFX somados (amostra): payoff 28.50–29.70 s -18.6 dBFS (limite −18) · resto do vídeo -21.5 dBFS · maior pico de recorte whoosh/clique/bolha fora do payoff -28.3 dBFS (limite −28)

@@ -81,7 +81,14 @@ export const cam12 = (f: number) => mixOrb(ORB12a, ORB12b, kTrans("T8", f));
 export const R12s = { x0: -0.66, x1: 0.66, y0: -1.72, y1: 0.7 };
 export const R12d = { x0: -1.8, x1: 1.3, y0: -0.62, y1: 0.62 };
 export const deita12 = (t: number) => sua(t, B.s12.deita, B.s12.deita + 24 / FPS);
-export const caixaRel12 = (t: number) => { const k = deita12(t); if (k <= 0) return R12s; if (k >= 1) return R12d; return { x0: Math.min(R12s.x0, R12d.x0), x1: Math.max(R12s.x1, R12d.x1), y0: Math.min(R12s.y0, R12d.y0), y1: Math.max(R12s.y1, R12d.y1) }; };
+/** caixa do Palito durante o deitar: a caixa sentada girada pelo mesmo ângulo do boneco (−90°·k), somada à deitada quando as pernas já esticam */
+export const caixaRel12 = (t: number) => {
+  const k = deita12(t); if (k <= 0) return R12s; if (k >= 1) return R12d;
+  const a = (-90 * k * PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  const q = [[R12s.x0, R12s.y0], [R12s.x1, R12s.y0], [R12s.x0, R12s.y1], [R12s.x1, R12s.y1]].map(([x, y]) => [x * c - y * s, x * s + y * c]);
+  const r = { x0: Math.min(...q.map((p) => p[0])), x1: Math.max(...q.map((p) => p[0])), y0: Math.min(...q.map((p) => p[1])), y1: Math.max(...q.map((p) => p[1])) };
+  return k < 0.3 ? r : { x0: Math.min(r.x0, R12d.x0), x1: Math.max(r.x1, R12d.x1), y0: Math.min(r.y0, R12d.y0), y1: Math.max(r.y1, R12d.y1) };
+};
 export const hip12 = (t: number) => m3(HIP12a, HIP12b, deita12(t));
 export const S12: React.FC<PropsCena> = ({ txt = true }) => {
   const { f, t } = useP(12), b = B.s12, cam = cam12(f), ent = mola(t, b.entra - 0.05, 0.6);
@@ -99,7 +106,7 @@ export const S12: React.FC<PropsCena> = ({ txt = true }) => {
       </CenaFria>
     </AbsoluteFill>
     <PalMundo cam={cam} ancora3={hip} nome="S12" t={t} semente={5} rot={-90 * dk} pose={pose} alvoD={dk < 0.02 ? mao : undefined} cotD={-1}
-      caixaRel={caixaRel12(t)} minAlt={dk < 0.02 ? 420 : 0} minLarg={dk > 0.98 ? 420 : 0} inteiro faixa={[600, 1370]} expr={expr} />
+      caixaRel={caixaRel12(t)} minAlt={dk < 0.02 ? 420 : 0} minLarg={dk > 0.98 ? 420 : 0} inteiro faixa={[560, 1370]} expr={expr} />
     <Rotulo t={t} em={b.texto} texto="TOMAR À NOITE" tom="coral" mostra={txt} ate={b.texto2} />
     <Rotulo t={t} em={b.texto2} texto="DEITAR LOGO DEPOIS PIORA" tom="coral" mostra={txt} />
   </AbsoluteFill>);

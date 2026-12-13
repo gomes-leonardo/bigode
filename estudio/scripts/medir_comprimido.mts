@@ -30,4 +30,8 @@ const cx = (cam: C, p: number[], r: any) => { const c = caixaPal(cam as any, p a
 for (let f = 114; f < 237; f += 6) console.log(`S02 q${f}: Palito ${cx(A.cam02(f), A.HIP2, A.R2)}`);
 console.log(`S02: o desenho tocaria a borda no quadro ${A.TOQUE2}; some por opacidade em ${A.FADE2[0]}–${A.FADE2[1]}`);
 for (let f = 1236; f < 1362; f += 9) console.log(`S12 q${f}: Palito ${cx(Bm.cam12(f), Bm.hip12(f / 60), Bm.caixaRel12(f / 60))}`);
+// todos os quadros com Palito: inteiro, altura/largura ≥ 420 px, faixa (mesmas regras do PalMundo)
+for (let f = 114; f < A.TOQUE2; f++) { const c = caixaPal(A.cam02(f) as any, A.HIP2 as any, A.R2); if (c.x0 < 0 || c.x1 > 1080 || c.y0 < 0 || c.y1 > 1920 || c.y1 - c.y0 < 420 || (f < 150 && (c.y0 < 640 || c.y1 > 1340))) { console.log(`S02 q${f} REPROVA`); falha++; } }
+for (let f = 1236; f < 1362; f++) { const t = f / 60, k = Bm.deita12(t), c = caixaPal(Bm.cam12(f) as any, Bm.hip12(t) as any, Bm.caixaRel12(t)); if (c.x0 < 0 || c.x1 > 1080 || c.y0 < 560 || c.y1 > 1370 || (k < 0.02 && c.y1 - c.y0 < 420) || (k > 0.98 && c.x1 - c.x0 < 420)) { console.log(`S12 q${f} REPROVA ${Math.round(c.y0)}–${Math.round(c.y1)}`); falha++; } }
+console.log(falha ? "REPROVADO" : "Palito S02/S12: todos os quadros aprovados");
 process.exit(falha ? 1 : 0);

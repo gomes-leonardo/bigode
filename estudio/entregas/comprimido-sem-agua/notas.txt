@@ -1,0 +1,10 @@
+Render: 2503 s para 2100 quadros (1,19 s/quadro, --gl=angle, 4 núcleos) + 69 s de reencode H.264 crf 18 yuv420p (faixa limitada), AAC 48 kHz; 25,3 MB. Passou dos 40 min por ~2 min; não reduzi as partículas de fundo para não fazer um 3º render.
+Tentativas: 2 renders. O 1º parou sozinho no quadro 1312 (minha checagem do Palito reprovou a caixa da S12 no meio do deitar) e não gerou arquivo; corrigido, todos os quadros com Palito foram checados em código antes do 2º. Antes disso, só stills de conferência.
+Sem voz (pedido): stem = música + SFX (35,000 s; o mp4 tem 35,008 s pelo enchimento do AAC). Nenhuma voz gerada.
+Menores folgas entre caixas (texto/Palito): S02 q150 88 px (legenda × Palito), q171 78 px; S06 165 px (rótulo × etiqueta AORTA); S12 q1290 124 px, q1320 60 px (rótulo × Palito deitando), q1350 254 px.
+S02/T1: com o ease pedido (que adianta o movimento), a câmera usa o progresso do T1 elevado à 12ª potência na distância e na lente (giro com o progresso direto). Assim o Palito fica inteiro e acima da legenda até o q183 e some por opacidade em 158–183. Isso deixa o fim da engolida (2,85–3,05 s) meio transparente. O tronco de vidro cresce dentro da silhueta em 2,72–3,20 s.
+Escala: esôfago, aorta e tronco em medida real (luz do tubo 12 mm). O comprimido foi ampliado 1,8–2,4× só nos planos abertos (S02, S05, S13, S16) para ser visível; nos macros fica em tamanho real.
+Palito deitado (S12): "≥ 420 px" medido no lado maior (≈ 776×310 px deitado; sentado 335×614 px). Legenda nos planos com Palito em y 1435 (faixa 1380–1490).
+Câmera: v máx 2,89 m/s (S02), giro máx 75,7 °/s (S13); cam18(2099) = CAM0 = camS01(0); quadro 2099 × 0 no render: MAE 0,285 (mediana entre quadros vizinhos 0,943).
+Capa 2 = quadro 590 (S05, comprimido parado no cruzamento com a aorta e anel coral); capa 3 = quadro 1772 (S16, coluna de água chegando no comprimido).
+Kit novo em src/kit/esofago/base.tsx (não estava em estudio/kit/esofago; o kit do repositório mora em src/kit).

@@ -1,0 +1,10 @@
+Render: 1743 s para 2100 quadros (0,83 s/quadro, --gl=angle, 4 núcleos) + 53 s de reencode H.264 crf 18 (o Remotion saiu yuvj420p; convertido para yuv420p faixa limitada, áudio copiado). 25,5 MB.
+Tentativas: 1 render final; antes dele só stills de conferência (frame 0, 2099, meio de cada plano). Áudio montado 2× (a 1ª passou o payoff a −17,6 dBFS; limitador em −18,6).
+Sem voz (não está no repo): stem = música + SFX no mesmo comprimento (35,000 s). Nenhuma voz gerada.
+Menor folga entre caixas de texto: ≈150 px (etiqueta CAÍDA y 958–1042 × legenda macro y≈1195–1305, S17). Rótulo zona A × legenda ≥ 700 px; S02/S11 ≥ 890 px.
+S02/T1: o pedido quer o Palito inteiro E a câmera entrando na boca; ele fica inteiro até o q138, depois a câmera o atravessa (q139–171) e ele some por opacidade em 25 quadros (q172–197).
+S02/T1: a câmera não rola (para ficar ≤ 90°/s); a cabeça de vidro, já em volta da boca, gira 90° (objeto, não câmera) para pôr o perfil em pé.
+S02 deitado: "≥ 420 px" medido no lado maior do recorte (deitado: 696×310 px no q114); S11 sentado 523–542 × 645–669 px.
+Etiquetas 3D NO CÉU DA BOCA / CAÍDA: placas de vidro em CSS por cima do 3D (sem rotateY), ≤ 90 px de altura (84 px).
+Câmera: v máx 2,56 m/s (S02), giro máx 78,5 °/s (S08); cam18(2099) = CAM0 = camS01(0); quadro 2099 idêntico ao 0 no render (MAE 0,28 em luma 108×190).
+Capa 2: o "arco coral" da mandíbula é a seta coral de rotação + contorno menta do queixo (quadro 895 da S08).

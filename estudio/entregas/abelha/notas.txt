@@ -1,0 +1,10 @@
+Render: 1063 s para 1590 quadros (0,67 s/quadro, --gl=angle, 4 núcleos), H.264 crf 18 yuv420p, AAC; 31 MB. TikTok: só os quadros 0–131 e 1500–1589 renderizados com variant="tiktok", montados com os 132–1499 do stem YouTube num reencode (crf 18, 60 fps), áudio copiado (idêntico); MAE fora das janelas média 0,33 / máx 0,50 (perda do reencode).
+Tentativas: 1 render final (YouTube) + 2 trechos curtos da variante TikTok. Antes, só stills de conferência e checagem em código (scripts/abelha_checa.mts).
+Kit novo em estudio/src/kit/abelha/ (não em estudio/kit/abelha/): o kit do estúdio já mora em src/kit e o bundler só enxerga src/.
+Palito: S03 inteiro de q270 a q314 (menor altura 646 px), some por opacidade em 25 quadros antes de tocar a borda; S12 inteiro até q1520 e sai andando pela direita (começa a andar no q1500, fora no q1528). Na S11 aparece só o antebraço e a mão (close).
+Menor folga entre caixas de texto/Palito nos planos do Palito: 67 px (legenda × Palito S03, q313); rótulos e legenda nunca dividem faixa.
+Câmera (escala macro 0,03 m/unid.; S09 maquete ≈ 0,1 m/unid.): translação máx 2,90 m/s (S03), giro máx 75,5 °/s (S04); cam12(1589) = câmera do quadro 0 (Δ = 0).
+TikTok: o gancho grande fica escondido nos quadros 0–125 (S01) para não haver dois textos de topo nem um pop no q120; o texto nativo sai em 12 quadros a partir do q120.
+Loop: últimos 6 quadros (1584–1589) com a legenda congelada no estado do quadro 0; quadro 1589 = enquadramento do quadro 0 (MAE 0,23 × mediana 1,11).
+Pendências/limitações: o stem ficou em −33,0 LUFS (alvo ≈ −32, sem normalizar por regra); dolly da S03 linear-suavizado para caber em 3 m/s, por isso o Palito some cedo (~0,7 s visível); enxame da S10 lido como pontos ao fundo, sem chegar perto da câmera.
+Sem voz no mix (entra no box: mediana −14,3 dBFS RMS como régua). NADA publicado nem agendado.

@@ -1,0 +1,97 @@
+Sons usados no stem do Short 'abelha' — só arquivos gravados (estudio/sfx + 4 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 26.500 s · -33.0 LUFS integrado · true peak -18.1 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -33.7 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:06.95 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.5 dBFS RMS
+música @ 0:06.95–0:12.05 — faixa D (musicbox3_sad_tune) · 1,00× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.8 dBFS RMS
+música @ 0:12.05–0:13.05 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 3000 Hz, cruzamento 0,2 s · ganho -2 dB · nível medido -42.8 dBFS RMS
+música @ 0:13.05–0:13.65 — faixa D (musicbox3_sad_tune) · 0,94× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), entra em 0,2 s e sai em 0,06 s · ganho -6 dB · nível medido -46.8 dBFS RMS
+música @ 0:13.65–0:16.30 — faixa A (musicbox1_spooky_waltz) · 1,06× · sem filtro, +2 dB (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -39.9 dBFS RMS
+música @ 0:16.30–0:23.20 — faixa A (musicbox1_spooky_waltz) · 1,06× (contínua) · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -40.5 dBFS RMS
+música @ 0:23.20–0:24.80 — faixa E (musicbox4_happy_polka) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho +0 dB · nível medido -43.9 dBFS RMS
+música @ 0:24.80–0:26.50 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop sem buraco), cruzamento 0,2 s · ganho +0 dB · nível medido -42.4 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:00.82, 0:09.51, 0:13.65, 0:14.97
+
+CLIQUES (camera-click, 5 recortes de 0,1–0,25 s, nunca dois juntos): 0:01.22 0.12 s; 0:03.02 0.12 s; 0:06.21 0.15 s; 0:08.51 0.13 s; 0:24.01 0.20 s
+ZUMBIDOS (bee-fly-hard / bee-buzz, 11 recortes de 0,3–0,6 s, nunca colados): 0:00.40 bee-fly-hard 0.50 s pico -30.5 dBFS; 0:05.00 bee-fly-hard 0.40 s pico -31.5 dBFS; 0:08.10 bee-fly-hard 0.50 s pico -31.0 dBFS; 0:11.50 bee-fly-hard 0.40 s pico -33.0 dBFS; 0:12.90 bee-buzz 0.40 s pico -33.5 dBFS; 0:17.60 bee-buzz 0.50 s pico -31.5 dBFS; 0:18.40 bee-fly-hard 0.40 s pico -31.5 dBFS; 0:20.95 bee-buzz 0.40 s pico -33.0 dBFS; 0:22.45 bee-buzz 0.33 s pico -31.0 dBFS; 0:22.85 bee-fly-hard 0.40 s pico -31.0 dBFS; 0:25.70 bee-buzz 0.30 s pico -33.5 dBFS
+
+RECORTES DE ÁGUA / BOLHA (4; fades de 0,05 s, nunca dois ao mesmo tempo)
+  liquid-bubble @ 0:10.32 — 0.20 s a partir de 0.05 s do arquivo
+  liquid-bubble @ 0:14.57 — 0.20 s a partir de 0.45 s do arquivo
+  water-drop-cave @ 0:15.37 — 0.25 s a partir de 0.00 s do arquivo
+  water-drop-cave @ 0:24.42 — 0.25 s a partir de 0.03 s do arquivo
+  SOMA: 0.90 s
+
+EFEITOS (71 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 32.39 s)
+bee-fly-hard @ 0:00.40 pico -30.5 dBFS (0.50 s) — S01: as asas acelerando (recorte de 0,5 s, baixo)
+heartbeat-single @ 0:00.82 pico -25.5 dBFS (0.45 s) — S01: o halo pulsando (muito baixo) (abafado, passa-baixa 500 Hz, recorte de 0.45 s a partir de 0.020 s)
+camera-click @ 0:01.22 pico -29.8 dBFS (0.12 s) — S01: a barriga esticando (camera-click baixo e curto)
+whoosh-air @ 0:02.00 pico -28.8 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.15 pico -23.5 dBFS (0.60 s) — S02: o ferrão entra (baixo)
+whoosh-air @ 0:02.25 pico -31.0 dBFS (0.36 s) — S02: início de T1 (whoosh-air baixo e curto)
+glass-hit @ 0:02.62 pico -22.0 dBFS (0.60 s) — S02: texto FERRÃO COM FARPAS (baixo)
+camera-click @ 0:03.02 pico -29.6 dBFS (0.12 s) — S02: as farpas acendendo (camera-click baixo e curto)
+glass-hit @ 0:03.42 pico -22.7 dBFS (0.60 s) — S02: o anzol encostando (glass-hit, outro recorte)
+whoosh-transition @ 0:04.40 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:04.55 pico -23.9 dBFS (0.60 s) — S03: a praça entra (baixo)
+whoosh-swoosh @ 0:04.65 pico -31.0 dBFS (0.42 s) — S03: início de T2 (whoosh-swoosh baixo)
+bee-fly-hard @ 0:05.00 pico -31.5 dBFS (0.40 s) — S03: a abelha pousando (recorte de 0,4 s, baixo)
+glass-hit @ 0:05.42 pico -22.0 dBFS (0.60 s) — S03: texto TRAVA NA PELE (baixo)
+camera-click @ 0:06.21 pico -29.2 dBFS (0.15 s) — S03: as farpas enganchando (camera-click baixo e curto)
+whoosh-arrow @ 0:06.85 pico -28.6 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:07.00 pico -24.0 dBFS (0.60 s) — S04: o macro de perfil entra (baixo)
+whoosh-air @ 0:07.30 pico -31.2 dBFS (0.34 s) — S04: início de T3 (whoosh-air baixo e curto)
+glass-hit @ 0:07.72 pico -22.0 dBFS (0.60 s) — S04: texto ELA TENTA FUGIR (baixo)
+bee-fly-hard @ 0:08.10 pico -31.0 dBFS (0.50 s) — S04: as asas acelerando (recorte de 0,5 s, baixo)
+camera-click @ 0:08.51 pico -29.5 dBFS (0.13 s) — S04: a pele voltando (camera-click baixo e curto)
+whoosh-swoosh @ 0:08.95 pico -29.0 dBFS (0.44 s) — corte S04→S05 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:09.10 pico -23.7 dBFS (0.60 s) — S05: o macro do rasgo entra (baixo)
+whoosh-swoosh @ 0:09.20 pico -31.4 dBFS (0.40 s) — S05: início de T4 (whoosh-swoosh baixo)
+impact-heartbeat @ 0:09.51 pico -23.5 dBFS (0.30 s) — S05: o rasgo (impact-heartbeat, só os primeiros 0,3 s) (abafado, passa-baixa 500 Hz, recorte de 0.30 s a partir de 0.000 s)
+glass-hit @ 0:09.92 pico -22.0 dBFS (0.60 s) — S05: texto ARRANCA O VENENO (baixo)
+liquid-bubble @ 0:10.32 pico -30.5 dBFS (0.20 s) — S05: a bolsa pendurada (liquid-bubble, 0,2 s, bem baixo)
+glass-hit @ 0:11.12 pico -22.8 dBFS (0.60 s) — S05: troca para E PARTE DA BARRIGA (glass-hit, outro recorte)
+bee-fly-hard @ 0:11.50 pico -33.0 dBFS (0.40 s) — S05: a abelha voando torta (recorte de 0,4 s, bem baixo e lento 0,85×)
+whoosh-fast @ 0:11.95 pico -29.4 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:12.10 pico -25.0 dBFS (0.60 s) — S06: a folha entra (muito baixo)
+glass-hit @ 0:12.52 pico -22.0 dBFS (0.60 s) — S06: texto MORRE POUCO DEPOIS (baixo)
+bee-buzz @ 0:12.90 pico -33.5 dBFS (0.40 s) — S06: as asas parando (bee-buzz 0,4 s, bem baixo e desacelerando 0,85×)
+whoosh-windy @ 0:13.55 pico -28.7 dBFS (0.50 s) — corte S06→S07 (começa 6 quadros antes, 0.5 s)
+shimmer-whoosh @ 0:13.65 pico -19.5 dBFS (1.10 s) — PAYOFF: o retorno da luz e da música (shimmer-whoosh, o SFX mais alto do vídeo)
+glass-hit @ 0:14.17 pico -22.5 dBFS (0.60 s) — S07: texto CONTINUA BOMBEANDO (baixo)
+liquid-bubble @ 0:14.57 pico -29.7 dBFS (0.20 s) — S07: o primeiro pulso da bolsa (liquid-bubble, 0,2 s, baixo)
+heartbeat-single @ 0:14.97 pico -24.0 dBFS (0.45 s) — S07: o gânglio piscando (baixo) (abafado, passa-baixa 500 Hz, recorte de 0.45 s a partir de 0.060 s)
+water-drop-cave @ 0:15.37 pico -30.5 dBFS (0.25 s) — S07: as gotas descendo (water-drop-cave, recorte de 0,25 s, bem baixo)
+glass-hit @ 0:15.77 pico -22.9 dBFS (0.60 s) — S07: troca para SOZINHO (glass-hit, outro recorte)
+whoosh-air @ 0:16.20 pico -28.9 dBFS (0.40 s) — corte S07→S08 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:16.35 pico -23.8 dBFS (0.60 s) — S08: a névoa subindo (baixo)
+whoosh-windy @ 0:16.45 pico -31.5 dBFS (0.40 s) — S08: início de T6 (whoosh-windy baixo e curto)
+glass-hit @ 0:16.82 pico -22.0 dBFS (0.60 s) — S08: texto CHEIRO DE BANANA (baixo)
+bee-buzz @ 0:17.60 pico -31.5 dBFS (0.50 s) — S08: as abelhas entrando (bee-buzz 0,5 s, baixo)
+glass-hit @ 0:18.02 pico -22.7 dBFS (0.60 s) — S08: troca para CHAMA AS OUTRAS (glass-hit, outro recorte)
+bee-fly-hard @ 0:18.40 pico -31.5 dBFS (0.40 s) — S08: as abelhas mergulhando (recorte de 0,4 s, baixo)
+whoosh-transition @ 0:19.15 pico -29.3 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:19.30 pico -23.5 dBFS (0.60 s) — S09: o mapa entra (baixo)
+whoosh-air @ 0:19.40 pico -31.4 dBFS (0.32 s) — S09: início de T7 (whoosh-air baixo e curto)
+glass-hit @ 0:19.77 pico -22.0 dBFS (0.60 s) — S09: texto NO BRASIL (baixo)
+shimmer-touch @ 0:20.15 pico -23.5 dBFS (0.60 s) — S09: os alvéolos acendendo (shimmer-touch, outro recorte)
+glass-hit @ 0:20.57 pico -22.8 dBFS (0.60 s) — S09: troca para QUASE TODAS AFRICANIZADAS (glass-hit, outro recorte)
+bee-buzz @ 0:20.95 pico -33.0 dBFS (0.40 s) — S09: as abelhas saindo (bee-buzz 0,4 s, bem baixo)
+whoosh-arrow @ 0:21.45 pico -28.6 dBFS (0.36 s) — corte S09→S10 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:21.60 pico -24.0 dBFS (0.60 s) — S10: o jardim entra (baixo)
+whoosh-fast @ 0:21.70 pico -31.2 dBFS (0.32 s) — S10: início de T8 (whoosh-fast baixo e curto)
+glass-hit @ 0:22.07 pico -22.0 dBFS (0.60 s) — S10: texto ATACAM EM GRUPO (baixo)
+bee-buzz @ 0:22.45 pico -31.0 dBFS (0.33 s) — S10: a nuvem densa (bee-buzz 0,33 s, baixo)
+bee-fly-hard @ 0:22.85 pico -31.0 dBFS (0.40 s) — S10: as abelhas da frente (recorte de 0,4 s, baixo)
+whoosh-swoosh @ 0:23.10 pico -29.1 dBFS (0.42 s) — corte S10→S11 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:23.25 pico -23.8 dBFS (0.60 s) — S11: o antebraço entra (baixo)
+glass-hit @ 0:23.62 pico -22.0 dBFS (0.60 s) — S11: texto TIRE NA HORA (baixo)
+camera-click @ 0:24.01 pico -29.0 dBFS (0.20 s) — S11: a unha raspando (camera-click baixo e curto)
+water-drop-cave @ 0:24.42 pico -30.9 dBFS (0.25 s) — S11: o ferrão caindo (water-drop-cave, outro recorte de 0,25 s, bem baixo)
+whoosh-fast @ 0:24.70 pico -29.5 dBFS (0.34 s) — corte S11→S12 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:24.85 pico -24.0 dBFS (0.60 s) — S12: o jardim aberto entra (baixo)
+whoosh-swoosh @ 0:24.95 pico -31.5 dBFS (0.40 s) — S12: início de T9 (whoosh-swoosh baixo)
+footsteps-stones @ 0:25.00 pico -31.5 dBFS (0.40 s) — S12: o Palito saindo (footsteps-stones, um recorte de 0,4 s, baixo)
+glass-hit @ 0:25.32 pico -22.0 dBFS (0.60 s) — S12: texto E SAIA DE PERTO (baixo)
+bee-buzz @ 0:25.70 pico -33.5 dBFS (0.30 s) — S12: o mergulho pela nuvem (bee-buzz 0,3 s, bem baixo)

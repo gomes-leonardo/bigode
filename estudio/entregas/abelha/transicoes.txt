@@ -1,0 +1,10 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 9
+T1: quadros 135–264 (2.25–4.40 s, 129 quadros) · plano S02 · órbita de 50° em volta do ferrão, da lateral para três quartos, revelando as farpas uma a uma · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 279–411 (4.65–6.85 s, 132 quadros) · plano S03 · dolly da praça até o antebraço do Palito e para dentro do corte da pele (o desenho some por opacidade em 25 quadros) · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 438–537 (7.30–8.95 s, 99 quadros) · plano S04 · órbita lenta de 40° em volta da abelha presa, com o ponto da picada no centro · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 552–717 (9.20–11.95 s, 165 quadros) · plano S05 · recuo em guindaste subindo com a abelha que foge, com o conjunto do ferrão visível na pele · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 828–972 (13.80–16.20 s, 144 quadros) · plano S07 · push-in até a bolsa de veneno pulsando e para dentro da pele com as gotas · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 987–1149 (16.45–19.15 s, 162 quadros) · plano S08 · guindaste subindo pelas fitas do cheiro de banana até as abelhas no alto · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1164–1287 (19.40–21.45 s, 123 quadros) · plano S09 · órbita de 45° em volta do mapa do Brasil de favo, de cima para três quartos, terminando perto do Sudeste · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1302–1386 (21.70–23.10 s, 84 quadros) · plano S10 · dolly para trás enquanto o enxame avança, sem encostar na câmera · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1497–1589 (24.95–26.48 s, 92 quadros) · plano S12 · a câmera sobe, atravessa a nuvem de abelhas e mergulha até o enquadramento do quadro 0 (chega no quadro 1589, o último, = quadro 0) · ease cubic-bezier(0.45,0,0.15,1)

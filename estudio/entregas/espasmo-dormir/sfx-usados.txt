@@ -1,0 +1,94 @@
+Sons usados no stem do Short 'espasmo-dormir' — só arquivos gravados (estudio/sfx + 4 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 27.500 s · -33.1 LUFS integrado · true peak -17.5 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -34.0 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:04.65 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.2 dBFS RMS
+música @ 0:04.65–0:11.40 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -41.0 dBFS RMS
+música @ 0:11.40–0:14.40 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.5 dBFS RMS
+música @ 0:14.40–0:15.00 — faixa A (musicbox1_spooky_waltz) · 1,06× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), entra em 0,2 s e sai em 0,06 s · ganho -6 dB · nível medido -43.5 dBFS RMS
+música @ 0:15.00–0:17.85 — faixa A (musicbox1_spooky_waltz) · 1,06× · sem filtro, +2 dB (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -40.1 dBFS RMS
+música @ 0:17.85–0:25.20 — faixa D (musicbox3_sad_tune) · 1,00× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -41.3 dBFS RMS
+música @ 0:25.20–0:26.70 — faixa E (musicbox4_happy_polka) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -45.1 dBFS RMS
+música @ 0:26.70–0:27.50 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop sem buraco), cruzamento 0,2 s · ganho +0 dB · nível medido -41.6 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:00.82, 0:03.32, 0:09.32, 0:15.00, 0:16.12, 0:19.77, 0:23.92, 0:24.72
+
+CLIQUES (camera-click, 8 recortes de 0,1–0,25 s, nunca dois juntos): 0:03.72 0.12 s; 0:11.02 0.15 s; 0:12.67 0.13 s; 0:14.12 0.18 s; 0:16.52 0.16 s; 0:18.97 0.12 s; 0:19.37 0.10 s; 0:22.47 0.22 s
+
+RECORTES DE ÁGUA / BOLHA (2; 0,2–0,25 s, fades de 0,05 s, nunca dois ao mesmo tempo)
+  water-drop-cave @ 0:06.57 — 0.25 s a partir de 0.00 s do arquivo
+  liquid-bubble @ 0:21.67 — 0.20 s a partir de 0.05 s do arquivo
+  SOMA: 0.45 s
+
+EFEITOS (71 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 31.11 s)
+whoosh-windy @ 0:00.40 pico -30.2 dBFS (0.40 s) — S01: os braços se abrindo (whoosh-windy, recorte de 0,4 s, baixo)
+heartbeat-single @ 0:00.82 pico -26.5 dBFS (0.45 s) — S01: o ponto coral piscando (muito baixo) (abafado, passa-baixa 500 Hz, recorte de 0.45 s a partir de 0.020 s)
+riser-short @ 0:01.60 pico -31.5 dBFS (0.40 s) — S01: as partículas subindo (riser-short, só os primeiros 0,4 s, bem baixo)
+whoosh-air @ 0:02.10 pico -28.8 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.25 pico -23.5 dBFS (0.60 s) — S02: o quarto entra (baixo)
+whoosh-air @ 0:02.50 pico -31.0 dBFS (0.36 s) — S02: início de T1 (whoosh-air baixo e curto)
+glass-hit @ 0:02.92 pico -22.0 dBFS (0.60 s) — S02: texto AQUELE TRANCO (baixo)
+impact-heartbeat @ 0:03.32 pico -24.0 dBFS (0.25 s) — S02: o tranco (impact-heartbeat, só os primeiros 0,25 s) (abafado, passa-baixa 500 Hz, recorte de 0.25 s a partir de 0.000 s)
+camera-click @ 0:03.72 pico -29.6 dBFS (0.12 s) — S02: o travesseiro pulando (camera-click baixo e curto)
+glass-hit @ 0:04.12 pico -22.7 dBFS (0.60 s) — S02: troca para QUASE DORMINDO (glass-hit, outro recorte)
+whoosh-transition @ 0:04.55 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:04.70 pico -23.9 dBFS (0.60 s) — S03: o corpo de vidro entra (baixo)
+whoosh-swoosh @ 0:04.95 pico -31.0 dBFS (0.42 s) — S03: início de T2 (whoosh-swoosh baixo)
+glass-hit @ 0:05.37 pico -22.0 dBFS (0.60 s) — S03: texto PEGA NO SONO (baixo)
+shimmer-touch @ 0:06.15 pico -24.1 dBFS (0.60 s) — S03: os músculos aparecendo (shimmer-touch, outro recorte)
+water-drop-cave @ 0:06.57 pico -30.5 dBFS (0.25 s) — S03: as fibras relaxando (water-drop-cave, recorte de 0,25 s, bem baixo)
+glass-hit @ 0:06.97 pico -22.8 dBFS (0.60 s) — S03: troca para MÚSCULOS RELAXAM (glass-hit, outro recorte)
+whoosh-arrow @ 0:07.70 pico -28.6 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:07.85 pico -24.0 dBFS (0.60 s) — S04: o cérebro entra (baixo)
+whoosh-air @ 0:08.10 pico -31.2 dBFS (0.34 s) — S04: início de T3 (whoosh-air baixo e curto)
+glass-hit @ 0:08.92 pico -22.0 dBFS (0.60 s) — S04: texto UMA PARTE DO CÉREBRO (baixo)
+heartbeat-single @ 0:09.32 pico -24.5 dBFS (0.45 s) — S04: o pulso do tronco encefálico (baixo) (abafado, passa-baixa 500 Hz, recorte de 0.45 s a partir de 0.060 s)
+whoosh-swoosh @ 0:09.40 pico -29.0 dBFS (0.44 s) — corte S04→S05 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:09.55 pico -23.7 dBFS (0.60 s) — S05: a tela de vidro entra (baixo)
+whoosh-transition @ 0:09.80 pico -31.4 dBFS (0.38 s) — S05: início de T4 (whoosh-transition baixo e curto)
+whoosh-windy @ 0:10.20 pico -31.6 dBFS (0.30 s) — S05: o holograma caindo (whoosh-windy, recorte de 0,3 s, bem baixo)
+glass-hit @ 0:10.62 pico -22.0 dBFS (0.60 s) — S05: texto CONFUNDE COM QUEDA (baixo)
+camera-click @ 0:11.02 pico -29.2 dBFS (0.15 s) — S05: o alerta acendendo (camera-click baixo e curto)
+whoosh-fast @ 0:11.30 pico -29.4 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:11.45 pico -23.8 dBFS (0.60 s) — S06: o macro do tronco encefálico entra (baixo)
+glass-hit @ 0:11.87 pico -22.0 dBFS (0.60 s) — S06: texto DISPARA UM SINAL (baixo)
+riser-short @ 0:12.27 pico -31.0 dBFS (0.35 s) — S06: o sinal disparando (riser-short, só os primeiros 0,35 s, baixo)
+camera-click @ 0:12.67 pico -29.5 dBFS (0.13 s) — S06: as faíscas (camera-click baixo e curto)
+whoosh-windy @ 0:12.90 pico -28.7 dBFS (0.36 s) — corte S06→S07 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:13.05 pico -23.7 dBFS (0.60 s) — S07: o corpo de vidro de lado entra (baixo)
+whoosh-arrow @ 0:13.30 pico -31.5 dBFS (0.36 s) — S07: início de T5 (whoosh-arrow baixo e curto)
+glass-hit @ 0:13.72 pico -22.0 dBFS (0.60 s) — S07: texto DESCE PELA COLUNA (baixo)
+camera-click @ 0:14.12 pico -29.0 dBFS (0.18 s) — S07: o sinal se dividindo (camera-click baixo e curto)
+whoosh-air @ 0:14.90 pico -28.9 dBFS (0.40 s) — corte S07→S08 (começa 6 quadros antes, 0.4 s)
+shimmer-whoosh @ 0:15.00 pico -19.5 dBFS (1.10 s) — PAYOFF: o retorno da luz e da música (shimmer-whoosh, o SFX mais alto do vídeo)
+whoosh-air @ 0:15.30 pico -31.4 dBFS (0.32 s) — S08: início de T6 (whoosh-air baixo e curto)
+glass-hit @ 0:15.72 pico -22.5 dBFS (0.60 s) — S08: texto BRAÇO E PERNA (baixo)
+impact-heartbeat @ 0:16.12 pico -23.0 dBFS (0.30 s) — S08: o tranco do corpo (impact-heartbeat, só os primeiros 0,3 s) (abafado, passa-baixa 500 Hz, recorte de 0.30 s a partir de 0.000 s)
+camera-click @ 0:16.52 pico -29.4 dBFS (0.16 s) — S08: o colchão voltando (camera-click baixo e curto)
+glass-hit @ 0:16.92 pico -22.9 dBFS (0.60 s) — S08: troca para NUM TRANCO SÓ (glass-hit, outro recorte)
+whoosh-transition @ 0:17.75 pico -29.3 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:17.90 pico -23.5 dBFS (0.60 s) — S09: o prédio entra (baixo)
+whoosh-swoosh @ 0:18.15 pico -31.5 dBFS (0.40 s) — S09: início de T7 (whoosh-swoosh baixo)
+glass-hit @ 0:18.57 pico -22.0 dBFS (0.60 s) — S09: texto 7 EM CADA 10 (baixo)
+camera-click @ 0:18.97 pico -29.8 dBFS (0.12 s) — S09: as duas primeiras janelas (camera-click baixo e curto)
+camera-click @ 0:19.37 pico -29.3 dBFS (0.10 s) — S09: mais duas janelas (camera-click, outro recorte e velocidade)
+heartbeat-single @ 0:19.77 pico -25.0 dBFS (0.40 s) — S09: as três últimas janelas (baixo) (abafado, passa-baixa 500 Hz, recorte de 0.40 s a partir de 0.100 s)
+glass-hit @ 0:20.17 pico -22.8 dBFS (0.60 s) — S09: troca para JÁ SENTIRAM ISSO (glass-hit, outro recorte)
+whoosh-arrow @ 0:20.85 pico -28.6 dBFS (0.36 s) — corte S09→S10 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:21.00 pico -24.0 dBFS (0.60 s) — S10: o criado-mudo entra (baixo)
+whoosh-air @ 0:21.25 pico -31.2 dBFS (0.30 s) — S10: início de T8 (whoosh-air baixo e curto)
+liquid-bubble @ 0:21.67 pico -30.5 dBFS (0.20 s) — S10: o vapor/café (liquid-bubble, recorte de 0,2 s, bem baixo)
+glass-hit @ 0:22.07 pico -22.0 dBFS (0.60 s) — S10: texto ESTRESSE (baixo)
+camera-click @ 0:22.47 pico -29.0 dBFS (0.22 s) — S10: as notificações (camera-click baixo e curto)
+whoosh-swoosh @ 0:22.70 pico -29.1 dBFS (0.42 s) — corte S10→S11 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:22.85 pico -23.8 dBFS (0.60 s) — S11: o quarto de cima entra (baixo)
+whoosh-swoosh @ 0:23.10 pico -31.6 dBFS (0.40 s) — S11: início de T9 (whoosh-swoosh baixo)
+glass-hit @ 0:23.52 pico -22.0 dBFS (0.60 s) — S11: texto NOITE MAL DORMIDA (baixo)
+impact-heartbeat @ 0:23.92 pico -25.5 dBFS (0.20 s) — S11: o primeiro tranco (impact-heartbeat, só os primeiros 0,2 s, bem baixo) (abafado, passa-baixa 500 Hz, recorte de 0.20 s a partir de 0.000 s)
+glass-hit @ 0:24.32 pico -22.7 dBFS (0.60 s) — S11: troca para MAIS TRANCOS (glass-hit, outro recorte)
+heartbeat-single @ 0:24.72 pico -25.3 dBFS (0.40 s) — S11: o tranco seguinte (baixo) (abafado, passa-baixa 500 Hz, recorte de 0.40 s a partir de 0.040 s)
+whoosh-fast @ 0:25.10 pico -29.5 dBFS (0.34 s) — corte S11→S12 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:25.25 pico -24.0 dBFS (0.60 s) — S12: o Palito deitado entra (baixo)
+whoosh-transition @ 0:25.50 pico -31.5 dBFS (0.36 s) — S12: início de T10 (whoosh-transition baixo e curto)
+glass-hit @ 0:25.92 pico -22.0 dBFS (0.60 s) — S12: texto LEMBRA: (baixo)
+whoosh-windy @ 0:26.70 pico -30.8 dBFS (0.40 s) — S12: a queda começando (whoosh-windy, recorte de 0,4 s, baixo)

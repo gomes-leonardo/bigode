@@ -1,0 +1,10 @@
+Render: 1 render final do YouTube, 767 s para 1650 quadros (0,46 s/quadro). TikTok: só 0–131 e 1560–1649 renderizados (2 trechos) + 1 reencode de montagem. Nenhum re-render.
+Tentativas: 1. Depois do render só uma conversão de cor sem re-render (o Remotion gravou yuvj420p, faixa cheia → reencode crf 18 para yuv420p, faixa tv) e a remontagem do TikTok a partir dela.
+Não cumprido: translação ≤ 3 m/s em S02 (6,0), S09 (39 com 1 u = 6 m), S11 (4,0) e S12 (4,1): a órbita/subida pedida no tempo da T com a curva (0.45,0,0.15,1) (inclinação máx. 3,14) e o raio que mantém o Palito inteiro passa de 3 m/s.
+Para o giro ficar ≤ 90 °/s com essa curva: T1 virou 54° (+17° de elevação) em vez de 60° e T3 virou 36° em vez de 40° (60° em 2 s e 40° em 1,3 s dariam 94 e 97 °/s de pico).
+Ambiguidade: o cartão final do TikTok ficou na zona A (y 272–~490) e não em y 700–1050, porque ali cobriria o rosto do close do quadro 0 (loop); nesse trecho o gancho e o LEMBRA: ficam escondidos na versão TikTok.
+Ambiguidade: a S03 já começa no corpo de vidro (pedido D: sem Palito na S03 vence a seção 2). A S07 usa a câmera com rolagem de −90° para o travelling "vertical" ao longo do corpo deitado.
+Legenda: closes (S01/S12) em y 1550 (faixa 1500–1600) com prop nova do kit (LegendaPalavra limiteY1, default inalterado); S02/S08/S11 em 1435; resto 1250. Menor folga texto/Palito × legenda: 63 px (S02, q132).
+Aviso não bloqueante: a linha 2 da voz tem 3,63 palavras/s (> 3,5); a voz é fixa (voice.json do pedido), então a legenda segue o tempo dela.
+Áudio: WAVs com exatamente 1 320 000 amostras (27,500 s); no mp4 o AAC aparece com 27,52 s (preenchimento do codificador), vídeo com 1650 quadros.
+Na S12 o Palito fica inteiro até o início da T10 (q1530); depois a câmera desce até o close do quadro 0, que por definição corta o corpo (zoom contínuo, sem corte seco).

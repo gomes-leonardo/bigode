@@ -1,0 +1,27 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 10
+T1: quadros 150–270 (2.50–4.50 s, 120 quadros) · plano S02 · órbita de 54° (+17° de elevação) em volta da cama — 60° pedidos, reduzidos para o giro ficar ≤ 90 °/s com a curva pedida — de lado para cima-de-três-quartos, com o Palito dando o tranco · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 297–459 (4.95–7.65 s, 162 quadros) · plano S03 · guindaste descendo do cérebro de vidro, pelo pescoço e ombro, até os músculos do braço · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 486–564 (8.10–9.40 s, 78 quadros) · plano S04 · órbita de 36° em volta do cérebro (40° pedidos, reduzidos para ≤ 90 °/s) até ficar de frente para o tronco encefálico aceso · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 588–678 (9.80–11.30 s, 90 quadros) · plano S05 · push-in lento até o holograma do Palito caindo · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 798–894 (13.30–14.90 s, 96 quadros) · plano S07 · travelling vertical descendo junto com o sinal pela coluna até os nervos · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 918–1065 (15.30–17.75 s, 147 quadros) · plano S08 · recuo do macro do músculo contraindo até o Palito inteiro na cama · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1089–1251 (18.15–20.85 s, 162 quadros) · plano S09 · órbita de 50° em volta do prédio de dez janelas, de frente para três quartos, subindo de leve · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1275–1362 (21.25–22.70 s, 87 quadros) · plano S10 · órbita de 45° em volta do criado-mudo, da xícara ao celular · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1386–1506 (23.10–25.10 s, 120 quadros) · plano S11 · guindaste subindo e girando sobre a cama, com o Palito sempre inteiro · ease cubic-bezier(0.45,0,0.15,1)
+T10: quadros 1530–1649 (25.50–27.48 s, 119 quadros) · plano S12 · a câmera desce e avança até o close do Palito caindo (chega no quadro 1649, o último, = enquadramento do quadro 0) · ease cubic-bezier(0.45,0,0.15,1)
+
+Velocidade das câmeras por plano (scripts/espasmo_checa.mts; escala: quarto 1 u = 1 m, macros do cérebro 1 u = 0,1 m, prédio 1 u = 6 m):
+S01: translação máx 0.00 m/s (q0) · giro da direção de visão máx 0.0 °/s OK
+S02: translação máx 6.02 m/s (q187) · giro da direção de visão máx 85.9 °/s REPROVA (limite 3 m/s, 90 °/s)
+S03: translação máx 0.55 m/s (q347) · giro da direção de visão máx 12.1 °/s OK
+S04: translação máx 0.73 m/s (q510) · giro da direção de visão máx 87.1 °/s OK
+S05: translação máx 0.29 m/s (q616) · giro da direção de visão máx 3.7 °/s OK
+S06: translação máx 0.08 m/s (q732) · giro da direção de visão máx 5.4 °/s OK
+S07: translação máx 1.16 m/s (q827) · giro da direção de visão máx 0.1 °/s OK
+S08: translação máx 2.95 m/s (q964) · giro da direção de visão máx 31.2 °/s OK
+S09: translação máx 39.30 m/s (q1139) · giro da direção de visão máx 58.0 °/s REPROVA (limite 3 m/s, 90 °/s)
+S10: translação máx 1.14 m/s (q1301) · giro da direção de visão máx 88.0 °/s OK
+S11: translação máx 3.97 m/s (q1422) · giro da direção de visão máx 56.1 °/s REPROVA (limite 3 m/s, 90 °/s)
+S12: translação máx 4.07 m/s (q1566) · giro da direção de visão máx 49.5 °/s REPROVA (limite 3 m/s, 90 °/s)
+menor folga entre caixas de texto (e Palito): 63 px — Palito S02 (1320) × legenda (1383) q132 OK
+gancho y 272–566 (zona A 260–600) · rótulos até y 493

@@ -33,6 +33,8 @@ export type LegendaPalavraProps = {
   /** cor do contorno (padrão preto; nanquim usa sépia) e sombra suave atrás (padrão ligada) */
   corContorno?: string;
   sombra?: boolean;
+  /** limite inferior da área da legenda (padrão SEGURO.y1 = 1500; closes do Palito usam a faixa 1500–1600) */
+  limiteY1?: number;
 };
 
 type Bloco = { tokens: TikTokPage["tokens"]; inicioMs: number; fimMs: number };
@@ -80,7 +82,7 @@ export const blocosDaVoz = (voz: Voz, max = 4): Bloco[] => {
   return blocos;
 };
 
-export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = "#FFC83D", evitar = [], tamanho = 80, tamanhoMin = 50, yCentro = 1250, validar = true, ritmo = "erro", corBase = PALETA.branco, maxPalavras = 4, fonte = FONTE_KIT, peso = PESO_TITULO, corContorno = PALETA.contorno, sombra = true }) => {
+export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = "#FFC83D", evitar = [], tamanho = 80, tamanhoMin = 50, yCentro = 1250, validar = true, ritmo = "erro", corBase = PALETA.branco, maxPalavras = 4, fonte = FONTE_KIT, peso = PESO_TITULO, corContorno = PALETA.contorno, sombra = true, limiteY1 = SEGURO.y1 }) => {
   const pronto = useFontesProntas();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -112,10 +114,10 @@ export const LegendaPalavra: React.FC<LegendaPalavraProps> = ({ palavras, cor = 
   const candidatos = [yCentro, 1200, 1300, FAIXA_LEGENDA.y0 + h / 2, FAIXA_LEGENDA.y1 - h / 2, 1420, 1050, 950, 400];
   const yc = candidatos.find((c) => {
     const cx = { x: CENTRO_X - w / 2, y: c - h / 2, w, h };
-    return cx.y >= SEGURO.y0 && cx.y + h <= SEGURO.y1 && !evitar.some((e) => sobrepoe(cx, e));
+    return cx.y >= SEGURO.y0 && cx.y + h <= limiteY1 && !evitar.some((e) => sobrepoe(cx, e));
   });
   if (yc === undefined) throw new Error(`[kit/LegendaPalavra] sem lugar livre para "${texto}" (evitar cobre a área)`);
-  const caixa = checarCaixa("LegendaPalavra", { x: CENTRO_X - w / 2, y: yc - h / 2, w, h });
+  const caixa = checarCaixa("LegendaPalavra", { x: CENTRO_X - w / 2, y: yc - h / 2, w, h }, { ...SEGURO, y1: Math.max(SEGURO.y1, limiteY1) });
   return (
     <div
       style={{

@@ -1,0 +1,12 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 11
+T1: quadros 147–267 (2.45–4.45 s, 120 quadros) · plano S02 · guindaste subindo junto com o jato de gotinhas, de dentro da bacia até acima da borda · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 291–378 (4.85–6.30 s, 87 quadros) · plano S03 · órbita de 40° em volta da privada e da folha de laser verde · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 399–507 (6.65–8.45 s, 108 quadros) · plano S04 · guindaste subindo junto com a nuvem, do chão até a marca de 1,5 m da régua · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 528–645 (8.80–10.75 s, 117 quadros) · plano S05 · órbita de 50° em volta do banheiro, da privada até a pia · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 666–810 (11.10–13.50 s, 144 quadros) · plano S06 · dolly lento atravessando a nuvem de gotinhas no feixe de luz · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 831–924 (13.85–15.40 s, 93 quadros) · plano S07 · travelling lateral ao longo da prateleira das dez escovas · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 945–1068 (15.75–17.80 s, 123 quadros) · plano S08 · push-in contínuo para dentro das cerdas · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1086–1170 (18.10–19.50 s, 84 quadros) · plano S09 · órbita de 40° em volta da privada enquanto a tampa fecha · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1191–1320 (19.85–22.00 s, 129 quadros) · plano S10 · órbita baixa de 60° em volta da fresta, acompanhando os jatos · ease cubic-bezier(0.45,0,0.15,1)
+T10: quadros 1341–1500 (22.35–25.00 s, 159 quadros) · plano S11 · guindaste acompanhando o Palito, da pia até a janela · ease cubic-bezier(0.45,0,0.15,1)
+T11: quadros 1521–1649 (25.35–27.48 s, 128 quadros) · plano S12 · push-in até o close do Palito escovando com a nuvem subindo (chega no quadro 1649, o último, = enquadramento do quadro 0; o pedido diz 1650, que é o quadro 0 do loop) · ease cubic-bezier(0.45,0,0.15,1)

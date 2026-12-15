@@ -1,0 +1,10 @@
+1. UM render final (Remotion, --gl=angle, 1650 quadros a 60 fps); reencode H.264 crf 18 yuv420p + AAC 48 kHz do stem (sem voz).
+2. Menor folga entre caixas de texto: 705 px (zona A até y 493 × legenda a partir de y 1198, quadro 132); gancho em y 272–545.
+3. Loop: a S12 avalia o estado do quadro 0 (fase = f − 1649) e a câmera chega em CAM_CLOSE no 1649; T11 termina no 1649 (o 1650 do pedido é o quadro 0 do loop).
+4. Legenda da S12: desliza de y 1435 para 1550 em 14 quadros a partir do 1522 (início do push-in), antes dos pés do Palito passarem de 1380.
+5. Cartão TikTok na zona A (y 272+): o close do rosto ocupa o meio da tela; texto nativo e cartão só nas janelas 0–131 e 1560–1649.
+6. Câmeras checadas em código (descarga_checa.mts): máx 2,58 m/s e 86,3 °/s; S08 está em mm (cerdas em macro), escala 0,001.
+7. Menta das proteções = #A8F0C6 (distinta das gotas #5FE3C0); coral só nos riscos; bactéria = bastonete #B07A3A com contorno coral, sem rosto.
+8. Stem −33,1 LUFS (alvo ~−32, não normalizado): ficou 1,1 dB abaixo para manter música em −38 LUFS e whooshes ≤ −28 dBFS.
+9. Kit novo em src/kit/banheiro/ (o repo usa estudio/src/kit/, não estudio/kit/). Nada publicado nem agendado.
+10. TikTok: 1650 quadros, 60/1, 1080×1920; MAE fora das janelas média 0,288 (máx 0,548); áudio copiado, idêntico ao do YouTube.

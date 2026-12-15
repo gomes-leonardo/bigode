@@ -1,0 +1,109 @@
+Sons usados no stem do Short 'descarga' — só arquivos gravados (estudio/sfx + 4 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 27.500 s · -33.1 LUFS integrado · true peak -18.8 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -34.2 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:04.60 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -39.8 dBFS RMS
+música @ 0:04.60–0:13.60 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.7 dBFS RMS
+música @ 0:13.60–0:19.00 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.5 dBFS RMS
+música @ 0:19.00–0:19.60 — faixa A (musicbox1_spooky_waltz) · 1,06× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), entra em 0,2 s e sai em 0,06 s · ganho -6 dB · nível medido -50.1 dBFS RMS
+música @ 0:19.60–0:22.10 — faixa A (musicbox1_spooky_waltz) · 1,06× · sem filtro, +2 dB (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -40.1 dBFS RMS
+música @ 0:22.10–0:26.60 — faixa E (musicbox4_happy_polka) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -44.1 dBFS RMS
+música @ 0:26.60–0:27.50 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop sem buraco), cruzamento 0,2 s · ganho +0 dB · nível medido -41.9 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:18.42, 0:19.60
+
+CLIQUES (camera-click, 7 recortes de 0,1–0,15 s, nunca dois juntos): 0:01.22 0.12 s; 0:06.97 0.12 s; 0:07.77 0.10 s; 0:12.27 0.12 s; 0:14.57 0.12 s; 0:23.47 0.12 s; 0:25.77 0.12 s
+
+RECORTES DE ÁGUA / BOLHA (12; 0,2–0,4 s, fades de 0,05 s, nunca dois ao mesmo tempo)
+  filling-sink @ 0:00.42 — 0.40 s a partir de 0.60 s do arquivo
+  water-splash @ 0:02.77 — 0.30 s a partir de 0.05 s do arquivo
+  filling-sink @ 0:05.97 — 0.35 s a partir de 1.40 s do arquivo
+  water-drop-cave @ 0:09.12 — 0.20 s a partir de 0.00 s do arquivo
+  bathroom-drip @ 0:09.52 — 0.20 s a partir de 0.10 s do arquivo
+  water-drop-cave @ 0:10.32 — 0.20 s a partir de 0.03 s do arquivo
+  liquid-bubble @ 0:16.07 — 0.20 s a partir de 0.02 s do arquivo
+  water-splash @ 0:20.57 — 0.25 s a partir de 0.40 s do arquivo
+  water-drop-cave @ 0:21.37 — 0.20 s a partir de 0.06 s do arquivo
+  shower-door-slide @ 0:23.07 — 0.30 s a partir de 0.10 s do arquivo
+  shower-door-slide @ 0:24.27 — 0.40 s a partir de 0.50 s do arquivo
+  filling-sink @ 0:26.57 — 0.35 s a partir de 1.00 s do arquivo
+  SOMA: 3.35 s
+
+EFEITOS (77 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 33.18 s)
+filling-sink @ 0:00.42 pico -29.5 dBFS (0.40 s) — S01: o redemoinho acelerando (filling-sink, recorte de 0,4 s, baixo)
+whoosh-windy @ 0:00.80 pico -31.0 dBFS (0.35 s) — S01: a nuvem subindo (whoosh-windy, recorte de 0,35 s, baixo)
+camera-click @ 0:01.22 pico -30.4 dBFS (0.12 s) — S01: a escova parando (camera-click, recorte de 0,12 s, bem baixo)
+shimmer-touch @ 0:01.60 pico -26.0 dBFS (0.60 s) — S01: as gotinhas cintilando (shimmer-touch, muito baixo)
+whoosh-air @ 0:02.10 pico -28.8 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.25 pico -24.0 dBFS (0.60 s) — S02: o macro da bacia entra (baixo)
+whoosh-air @ 0:02.45 pico -31.2 dBFS (0.36 s) — S02: início de T1 (whoosh-air baixo e curto)
+water-splash @ 0:02.77 pico -29.7 dBFS (0.30 s) — S02: as gotinhas saltando (water-splash, recorte de 0,3 s, baixo)
+glass-hit @ 0:03.17 pico -22.0 dBFS (0.60 s) — S02: texto SOBEM (glass-hit baixo)
+rumble-rocket @ 0:03.57 pico -31.5 dBFS (0.30 s) — S02: o foguetinho subindo (rumble-rocket, só os primeiros 0,3 s, bem baixo, passa-baixa 2500 Hz)
+glass-hit @ 0:03.97 pico -22.7 dBFS (0.60 s) — S02: troca para COMO UM FOGUETE (glass-hit, outro recorte)
+whoosh-transition @ 0:04.50 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:04.65 pico -23.9 dBFS (0.60 s) — S03: o laboratório entra (baixo)
+whoosh-transition @ 0:04.85 pico -31.0 dBFS (0.38 s) — S03: início de T2 (whoosh-transition baixo e curto)
+shimmer-touch @ 0:05.17 pico -24.3 dBFS (0.60 s) — S03: o laser acendendo (shimmer-touch, outro recorte)
+glass-hit @ 0:05.57 pico -22.0 dBFS (0.60 s) — S03: texto TESTE COM LASER (glass-hit baixo)
+filling-sink @ 0:05.97 pico -29.5 dBFS (0.35 s) — S03: a descarga disparando (filling-sink, recorte de 0,35 s, baixo)
+whoosh-arrow @ 0:06.30 pico -28.6 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:06.45 pico -24.1 dBFS (0.60 s) — S04: a régua entra (baixo)
+whoosh-arrow @ 0:06.65 pico -31.2 dBFS (0.34 s) — S04: início de T3 (whoosh-arrow baixo e curto)
+camera-click @ 0:06.97 pico -30.2 dBFS (0.12 s) — S04: as marcas acendendo (camera-click, recorte de 0,12 s, bem baixo)
+glass-hit @ 0:07.37 pico -22.0 dBFS (0.60 s) — S04: texto 1,5 M (glass-hit baixo)
+camera-click @ 0:07.77 pico -30.6 dBFS (0.10 s) — S04: o ponteiro (camera-click, recorte de 0,1 s, outro início)
+glass-hit @ 0:08.17 pico -22.5 dBFS (0.60 s) — S04: troca para EM 8 SEGUNDOS (glass-hit, outro recorte)
+whoosh-swoosh @ 0:08.45 pico -29.0 dBFS (0.44 s) — corte S04→S05 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:08.60 pico -23.7 dBFS (0.60 s) — S05: o banheiro entra (baixo)
+whoosh-swoosh @ 0:08.80 pico -31.4 dBFS (0.36 s) — S05: início de T4 (whoosh-swoosh baixo e curto)
+water-drop-cave @ 0:09.12 pico -29.5 dBFS (0.20 s) — S05: as gotas caindo (water-drop-cave, recorte de 0,2 s, baixo)
+bathroom-drip @ 0:09.52 pico -29.9 dBFS (0.20 s) — S05: os pingos no assento e no chão (bathroom-drip, recorte de 0,2 s, baixo)
+glass-hit @ 0:09.92 pico -22.0 dBFS (0.60 s) — S05: texto CAEM AO REDOR (glass-hit baixo)
+water-drop-cave @ 0:10.32 pico -30.9 dBFS (0.20 s) — S05: o pingo no copo (water-drop-cave, recorte de 0,2 s, bem baixo, outro início)
+whoosh-fast @ 0:10.75 pico -29.4 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:10.90 pico -23.8 dBFS (0.60 s) — S06: o feixe entrando (shimmer-touch baixo)
+whoosh-windy @ 0:11.10 pico -31.5 dBFS (0.30 s) — S06: início de T5 (whoosh-windy, recorte de 0,3 s, baixo)
+glass-hit @ 0:11.87 pico -22.0 dBFS (0.60 s) — S06: texto BOIANDO NO AR (glass-hit baixo)
+camera-click @ 0:12.27 pico -30.0 dBFS (0.12 s) — S06: o ponteiro girando (camera-click, recorte de 0,12 s, bem baixo)
+glass-hit @ 0:12.67 pico -22.7 dBFS (0.60 s) — S06: troca para POR MINUTOS (glass-hit, outro recorte)
+shimmer-touch @ 0:13.05 pico -25.7 dBFS (0.60 s) — S06: as gotinhas passando pela câmera (shimmer-touch, muito baixo, outro recorte)
+whoosh-windy @ 0:13.50 pico -28.7 dBFS (0.36 s) — corte S06→S07 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:13.65 pico -23.7 dBFS (0.60 s) — S07: a prateleira entra (baixo)
+whoosh-arrow @ 0:13.85 pico -31.4 dBFS (0.32 s) — S07: início de T6 (whoosh-arrow baixo e curto)
+glass-hit @ 0:14.17 pico -22.3 dBFS (0.60 s) — S07: as primeiras escovas acendendo (glass-hit baixo)
+camera-click @ 0:14.57 pico -29.8 dBFS (0.12 s) — S07: texto 6 EM CADA 10 (camera-click, recorte de 0,12 s, bem baixo)
+glass-hit @ 0:14.97 pico -22.5 dBFS (0.60 s) — S07: a sexta escova (glass-hit, outro recorte)
+whoosh-air @ 0:15.40 pico -28.9 dBFS (0.40 s) — corte S07→S08 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:15.55 pico -23.5 dBFS (0.60 s) — S08: o macro das cerdas entra (baixo)
+whoosh-tunnel @ 0:15.75 pico -31.0 dBFS (0.80 s) — S08: início de T7 (whoosh-tunnel, só os primeiros 0,8 s, baixo)
+liquid-bubble @ 0:16.07 pico -29.9 dBFS (0.20 s) — S08: as bactérias aparecendo (liquid-bubble, recorte de 0,2 s, baixo)
+glass-hit @ 0:16.47 pico -22.0 dBFS (0.60 s) — S08: texto BACTÉRIA (glass-hit baixo)
+whoosh-swoosh @ 0:16.85 pico -31.2 dBFS (0.30 s) — S08: a lupa passando (whoosh-swoosh, recorte curto e baixo)
+glass-hit @ 0:17.32 pico -22.8 dBFS (0.60 s) — S08: troca para DE COCÔ (glass-hit, outro recorte)
+whoosh-transition @ 0:17.80 pico -29.3 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:17.95 pico -24.0 dBFS (0.60 s) — S09: a privada entra (baixo)
+whoosh-air @ 0:18.10 pico -31.2 dBFS (0.34 s) — S09: início de T8 (whoosh-air baixo e curto)
+impact-movie @ 0:18.42 pico -30.5 dBFS (0.20 s) — S09: a tampa fechando (impact-movie, só os primeiros 0,2 s, bem baixo, passa-baixa 1800 Hz)
+glass-hit @ 0:18.82 pico -22.0 dBFS (0.60 s) — S09: texto FECHAR A TAMPA (glass-hit baixo)
+whoosh-arrow @ 0:19.50 pico -28.6 dBFS (0.36 s) — corte S09→S10 (começa 6 quadros antes, 0.36 s)
+shimmer-whoosh @ 0:19.60 pico -19.5 dBFS (1.10 s) — PAYOFF: o retorno da música e os jatos escapando (shimmer-whoosh, o SFX mais alto do vídeo)
+whoosh-fast @ 0:19.87 pico -31.4 dBFS (0.30 s) — S10: os jatos escapando (whoosh-fast, recorte curto e baixo)
+glass-hit @ 0:20.17 pico -22.0 dBFS (0.60 s) — S10: texto NÃO SEGURA TUDO (glass-hit baixo)
+water-splash @ 0:20.57 pico -29.9 dBFS (0.25 s) — S10: as setas acendendo (water-splash, recorte de 0,25 s, baixo)
+glass-hit @ 0:20.97 pico -22.7 dBFS (0.60 s) — S10: troca para ESCAPA PELAS FRESTAS (glass-hit, outro recorte)
+water-drop-cave @ 0:21.37 pico -30.7 dBFS (0.20 s) — S10: os jatos no chão (water-drop-cave, recorte de 0,2 s, bem baixo)
+whoosh-swoosh @ 0:22.00 pico -29.1 dBFS (0.42 s) — corte S10→S11 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:22.15 pico -24.0 dBFS (0.60 s) — S11: o Palito no banheiro entra (baixo)
+whoosh-air @ 0:22.35 pico -31.5 dBFS (0.36 s) — S11: início de T10 (whoosh-air baixo e curto)
+glass-hit @ 0:22.67 pico -24.5 dBFS (0.60 s) — S11: o copo (glass-hit muito baixo)
+shower-door-slide @ 0:23.07 pico -30.1 dBFS (0.30 s) — S11: o armarinho fechando (shower-door-slide, recorte de 0,3 s, baixo)
+camera-click @ 0:23.47 pico -30.4 dBFS (0.12 s) — S11: a linha pontilhada (camera-click, recorte de 0,12 s, bem baixo)
+shower-door-slide @ 0:24.27 pico -29.7 dBFS (0.40 s) — S11: a janela abrindo (shower-door-slide, recorte de 0,4 s, baixo, outro início)
+whoosh-windy @ 0:24.65 pico -31.4 dBFS (0.30 s) — S11: as setas de ar (whoosh-windy, recorte de 0,3 s, baixo)
+whoosh-fast @ 0:25.00 pico -29.5 dBFS (0.34 s) — corte S11→S12 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:25.15 pico -24.0 dBFS (0.60 s) — S12: o Palito com a escova entra (baixo)
+whoosh-transition @ 0:25.35 pico -31.5 dBFS (0.36 s) — S12: início de T11 (whoosh-transition baixo e curto)
+camera-click @ 0:25.77 pico -30.0 dBFS (0.12 s) — S12: a mão no botão (camera-click, recorte de 0,12 s, bem baixo)
+glass-hit @ 0:26.17 pico -22.0 dBFS (0.60 s) — S12: texto LEMBRA: (glass-hit baixo)
+filling-sink @ 0:26.57 pico -29.5 dBFS (0.35 s) — S12: a descarga começando (filling-sink, recorte de 0,35 s, baixo, outro início)

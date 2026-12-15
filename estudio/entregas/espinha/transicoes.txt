@@ -1,0 +1,12 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 11
+T1: quadros 150–264 (2.50–4.40 s, 114 quadros) · plano S02 · órbita de 50° (+15° de elevação) em volta do bloco de pele (60° pedidos, reduzidos para o giro ficar ≤ 90 °/s com a curva pedida), de lado para três-quartos de cima, enquanto os dedos apertam · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 288–432 (4.80–7.20 s, 144 quadros) · plano S03 · guindaste descendo junto com o creme, da boca do poro até a camada funda da pele · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 456–543 (7.60–9.05 s, 87 quadros) · plano S04 · recuo contínuo do macro da pele (a bochecha) até o rosto inteiro do Palito · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 564–639 (9.40–10.65 s, 75 quadros) · plano S05 · órbita de 35° em volta da cabeça de vidro com o triângulo coral (40° pedidos, reduzidos para ≤ 90 °/s), de frente para três-quartos · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 660–735 (11.00–12.25 s, 75 quadros) · plano S06 · travelling subindo junto com o sangue, do canto da boca até trás do olho · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 753–831 (12.55–13.85 s, 78 quadros) · plano S07 · push-in lento por trás do olho até a almofada de veias colada no cérebro · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 849–927 (14.15–15.45 s, 78 quadros) · plano S08 · travelling acompanhando o glóbulo com as bactérias pelo túnel da veia · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 945–1023 (15.75–17.05 s, 78 quadros) · plano S09 · órbita de 37° em volta do coágulo se formando (50° pedidos, reduzidos para ≤ 90 °/s) · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1044–1203 (17.40–20.05 s, 159 quadros) · plano S10 · dolly lento ao longo da fileira de camas da enfermaria antiga · ease cubic-bezier(0.45,0,0.15,1)
+T10: quadros 1323–1422 (22.05–23.70 s, 99 quadros) · plano S12 · recuo da bochecha com a cicatriz até o Palito inteiro diante do espelho · ease cubic-bezier(0.45,0,0.15,1)
+T11: quadros 1440–1559 (24.00–25.98 s, 119 quadros) · plano S13 · push-in do espelho até o close do Palito apertando a espinha (chega no quadro 1559, o último, = enquadramento do quadro 0) · ease cubic-bezier(0.45,0,0.15,1)

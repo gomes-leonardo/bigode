@@ -1,0 +1,9 @@
+Render: 1 render final, 1 tentativa, 571 s para 1560 quadros (0,37 s/quadro, --gl=angle); depois 1 reencode yuv420p crf 18 (o Remotion grava yuvj420p) + AAC do stem; TikTok: 132 + 90 quadros renderizados e montados num reencode.
+Sem voz (não está no repo): todos os tempos saem do voice.json do pedido; o mp4 leva só música + SFX.
+Menor folga entre caixas de texto: 705 px (rótulo da zona A × legenda, q132); gancho em y 272–566.
+Órbitas reduzidas para o giro ficar ≤ 90 °/s com a curva pedida (inclinação máx 3,14): T1 50° + 15° de elevação (60 pedidos), T4 35° (40), T8 37° (50).
+Cartão final do TikTok ficou na zona A (y 272–~510) e não em 640–990: no fim do loop o rosto ocupa y ~605–1395 e o cartão cobriria os olhos.
+Velocidade de translação medida na escala real de cada maquete (banheiro/enfermaria 1:1, cabeça de vidro raio = 10 cm, bloco de pele e túnel em cm); maior 2,66 m/s (S10).
+Zooms de S04/S12/S13 são troca de lente + dolly para não passar de 3 m/s.
+scdet do ffmpeg (limiar 10) acha 11 dos 12 cortes (o de q1428 fica abaixo do limiar); o detector do QA acha os 12, sem extras.
+Avisos de gosto (sem re-render): capa 2 mostra o triângulo coral pequeno no canto inferior; o S01 pisca em 1,02 s.

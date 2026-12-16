@@ -10,7 +10,8 @@ import { m3, mix, quatCam } from "../../kit/banho/base";
 import { POSE, mixExpr, mixPose } from "../../kit/Palito";
 import { ARREG, ARREG2, CAB, CAM_CLOSE, CAM_LARGA, CURIOSO, CenaPalito, Vinheta, Y_CLOSE, type EstPal } from "./cena";
 import { Rotulo, bat, golpe, mola, sst, sua, useP } from "./comum";
-import { B, DURACAO, FPS, QI, TS, kTrans } from "./tempo";
+import { B, DURACAO, FPS, QI, TRANS, TS, kTrans } from "./tempo";
+import { trem } from "./cenas3d";
 
 const PI = Math.PI;
 const c01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -60,7 +61,9 @@ export const cam11 = (f: number): Cam => {
   if (k >= 1) return CAM_CLOSE;
   const a = CAM_LARGA, c = CAM_CLOSE;
   // na entrada, um respiro de 4 cm para trás que assenta (mola) — sempre atrás do espelho
-  const pa: Vec3 = [a.pos[0] - 0.04 * en * F_L[0], a.pos[1] - 0.04 * en * F_L[1], a.pos[2] - 0.04 * en * F_L[2]];
+  // micro push-in (reedição de densidade): dois pulsos de 0,36 s antes da T10 (k = 0 neles), 3% mais perto do Palito
+  const mp = 0.03 * trem(f / FPS, 24.55, TRANS.T10.a / FPS, 0.39, 0.36), dd = Math.hypot(a.alvo[0] - a.pos[0], a.alvo[1] - a.pos[1], a.alvo[2] - a.pos[2]);
+  const pa: Vec3 = [a.pos[0] + (mp * dd - 0.04 * en) * F_L[0], a.pos[1] + (mp * dd - 0.04 * en) * F_L[1], a.pos[2] + (mp * dd - 0.04 * en) * F_L[2]];
   return { pos: lerp3(pa, c.pos, k), alvo: lerp3(a.alvo, c.alvo, k), fov: mix(a.fov ?? 40, c.fov ?? 40, k), rolagem: 0 };
 };
 /** o Palito entra deslizando da direita (sempre inteiro no quadro): deslocamento no mundo (m) */
@@ -72,15 +75,19 @@ export const S11: React.FC = () => {
   const sobeL = sua(t, b.lanterna - 0.45, b.lanterna), acende = sua(t, b.lanterna, b.lanterna + 10 / FPS);
   const dx = desliza11(t) * (1 - volta);
   const cab: Vec3 = [CAB[0] + dx, CAB[1], CAB[2]];
-  const expr = mixExpr(mixExpr(CURIOSO, ARREG, abre * 0.6), g.e.pal.expr, volta);
+  // batidas de expressão (reedição de densidade): sobrancelhas sobem, piscadas e a úvula balança mais, só até 26,0 s
+  // (antes da convergência para o quadro 0: no quadro 1619 tudo é zero)
+  const pb = trem(t, 24.6, 26.0, 0.42, 0.36) * (1 - volta), pi = trem(t, 24.81, 26.0, 0.84, 0.25) * (1 - volta);
+  const e0 = mixExpr(mixExpr(CURIOSO, ARREG, abre * 0.6), g.e.pal.expr, volta);
+  const expr = pb > 0 ? { ...e0, syE: e0.syE - 0.05 * pb, syD: e0.syD - 0.05 * pb, sobE: e0.sobE - 5 * pb, sobD: e0.sobD - 5 * pb } : e0;
   const pose = mixPose({ ...POSE.emPe, cab: 8 * inclina }, g.e.pal.pose!, volta);
   // a lanterna: apagada, pendurada na mão ao lado do corpo → sobe até o queixo → acende
   const punho: [number, number] = [mix(0.62, g.e.lant.punho[0], sobeL), mix(1.02, g.e.lant.punho[1], sobeL)];
   const ref = 1 - sst(f, 1519, 1540), atras = kTrans("T10", f) > 0.45; // passada a moldura (0,35 m), o espelho fica atrás da câmera
   const e: EstPal = {
     cam, t: t01, fase: g.e.fase,
-    pal: { ...g.e.pal, cab, expr, pose, dy: mix(0, g.e.pal.dy ?? 0, volta), escala: mix(1, g.e.pal.escala ?? 1, volta) },
-    boca: { ...g.e.boca, ab: mix(0.08, 1, abre), luz: acende, e: { ...g.e.boca.e, coral: g.e.boca.e.coral! * volta, brilho: (g.e.boca.e.brilho ?? 0) * volta } },
+    pal: { ...g.e.pal, cab, expr, pose, pisca: (g.e.pal.pisca ?? 0) + pi, dy: mix(0, g.e.pal.dy ?? 0, volta), escala: mix(1, g.e.pal.escala ?? 1, volta) },
+    boca: { ...g.e.boca, ab: mix(0.08, 1, abre), luz: acende, e: { ...g.e.boca.e, ang: (g.e.boca.e.ang ?? 0) + 0.12 * pb * Math.sin((2 * PI * f) / 30), coral: g.e.boca.e.coral! * volta, brilho: (g.e.boca.e.brilho ?? 0) * volta } },
     lant: { punho, ang: mix(-96, g.e.lant.ang, sobeL), luz: acende, cone: acende },
     espelho: atras ? null : { ...ESPELHO, reflexo: ref },
   };

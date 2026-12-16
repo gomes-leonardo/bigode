@@ -51,13 +51,14 @@ const geoCerebro = () => G("cerebroE", () => { const g = new THREE.SphereGeometr
   g.computeVertexNormals(); return g; });
 /** caminho do tronco encefálico (da base do cérebro descendo e um pouco para trás) e o ponto onde ele entra na coluna */
 export const TRONCO_A: Vec3 = [0, -0.38, -0.18], TRONCO_B: Vec3 = [0, -1.12, -0.34];
-export type CerebroP = { p: Vec3; s?: number; q?: THREE.Quaternion; rot?: Vec3; sono?: number; vigia?: number; pulso?: number; contrai?: number; ondas?: number[]; op?: number; k: string; tronco?: boolean; transmissivo?: boolean };
-export const CerebroVidro: React.FC<CerebroP> = ({ p, s = 1, q, rot = [0, 0, 0], sono = 0, vigia = 0, pulso = 0, contrai = 0, ondas = [], op = 1, k, tronco = true, transmissivo = true }) => {
+export type CerebroP = { p: Vec3; s?: number; q?: THREE.Quaternion; rot?: Vec3; sono?: number; vigia?: number; pulso?: number; contrai?: number; ondas?: number[]; op?: number; k: string; tronco?: boolean; transmissivo?: boolean;
+  /** cores do cérebro (padrão lilás): base, escura (sono), clara (núcleo e brilho) e de atenuação do vidro */ cor?: string; corE?: string; corL?: string; corAt?: string };
+export const CerebroVidro: React.FC<CerebroP> = ({ p, s = 1, q, rot = [0, 0, 0], sono = 0, vigia = 0, pulso = 0, contrai = 0, ondas = [], op = 1, k, tronco = true, transmissivo = true, cor = CE.lilas, corE = CE.lilasE, corL = CE.lilasL, corAt = "#7D69B8" }) => {
   if (s <= 0.0005 || op <= 0.003) return null;
-  const corB = mixCor(CE.lilas, CE.lilasE, 0.7 * c01(sono));
+  const corB = mixCor(cor, corE, 0.7 * c01(sono));
   const m = mat(`cerE${k}`, () => new THREE.MeshPhysicalMaterial({ color: CE.lilas, transmission: transmissivo ? 0.45 : 0, thickness: 0.6, ior: 1.42, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.06, emissive: new THREE.Color(CE.lilas), emissiveIntensity: 0.2, transparent: true, attenuationColor: new THREE.Color("#7D69B8"), attenuationDistance: 2.2, sheen: 0.5, sheenColor: new THREE.Color(CE.lilasL) })) as THREE.MeshPhysicalMaterial;
-  m.color.set(corB); m.emissive.set(corB); m.emissiveIntensity = 0.32 * (1 - 0.75 * c01(sono)) + 0.5 * pulso; m.opacity = op;
-  const nucleo = acende(matE(`cerNuc${k}`, CE.lilasL, { transparent: true }), 0.5 * (1 - 0.8 * c01(sono)) + 0.4 * pulso, CE.lilas, undefined, op);
+  m.color.set(corB); m.emissive.set(corB); m.emissiveIntensity = 0.32 * (1 - 0.75 * c01(sono)) + 0.5 * pulso; m.opacity = op; m.attenuationColor.set(corAt); m.sheenColor.set(corL);
+  const nucleo = acende(matE(`cerNuc${k}`, corL, { transparent: true }), 0.5 * (1 - 0.8 * c01(sono)) + 0.4 * pulso, cor, corL, op);
   const v = c01(vigia), cont = 1 - 0.12 * contrai;
   const mT = acende(matE(`tronco${k}`, CE.coral, { roughness: 0.2, clearcoat: 1, transparent: true }), 0.05 + 1.6 * v + 0.8 * pulso * v, CE.coral, mixCor("#9C8BC7", CE.coral, v), op);
   return (<group position={p} quaternion={q} rotation={q ? undefined : rot} scale={s}>

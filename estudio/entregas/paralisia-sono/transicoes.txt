@@ -1,0 +1,11 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 10
+T1: quadros 203–303 (3.38–5.05 s, 100 quadros) · plano S02 · guindaste descendo do cérebro aceso até a alavanca e o corpo apagado · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 351–409 (5.85–6.82 s, 58 quadros) · plano S03 · órbita de 35° ao redor da cama até o balão de sonho (termina no corte 409) · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 450–506 (7.50–8.43 s, 56 quadros) · plano S04 · guindaste descendo seguindo as linhas de luz do cérebro até os músculos (termina no corte 506) · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 566–631 (9.43–10.52 s, 65 quadros) · plano S05 · dolly lateral da cabeceira até o pé da cama (termina no corte 631) · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 703–793 (11.72–13.22 s, 90 quadros) · plano S06 · travelling lateral ao longo das duas trilhas da linha do tempo (termina no corte 793) · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 867–975 (14.45–16.25 s, 108 quadros) · plano S07 · órbita de 40° da cabeceira até a porta, revelando a silhueta lilás (termina no corte 975) · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1034–1175 (17.23–19.58 s, 141 quadros) · plano S08 · guindaste subindo e dolly lento mostrando a grade de cem bonequinhos · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1230–1303 (20.50–21.72 s, 73 quadros) · plano S09 · dolly lento da cama até os dois relógios fantasmas (termina no corte 1303) · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1350–1421 (22.50–23.68 s, 71 quadros) · plano S10 · órbita de 40° em volta da mesa do consultório (termina no corte 1421) · ease cubic-bezier(0.45,0,0.15,1)
+T10: quadros 1465–1559 (24.42–25.98 s, 94 quadros) · plano S11 · push-in até o close do Palito de olhos arregalados (chega no quadro 1559, o último, = enquadramento do quadro 0; o pedido diz 1560, que é o quadro 0 do loop) · ease cubic-bezier(0.45,0,0.15,1)

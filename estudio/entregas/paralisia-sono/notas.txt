@@ -1,0 +1,10 @@
+Render final: 1 só (852 s para 1560 quadros = 0,55 s/quadro, --gl=angle) + só os quadros 0–131 e 1470–1559 da variante TikTok; 0 re-render. Stills de conferência antes do render não contam. Stem reencodado uma vez (sem re-render) de yuvj420p para yuv420p, crf 18, áudio copiado.
+QA: loop MAE 1559×0 = 0,27 (mediana 0,49) · 10 cortes nos quadros pedidos, nenhum extra · ≥ 50 eventos visuais por janela de 10 s, buraco máx 0,63 s · freezedetect nenhum · flash nenhum · branco 0 quadros.
+Sem voz (stem = música + SFX); voice.json do pedido só para a legenda e a régua da voz (−14,5 dBFS RMS). Música −38,0 LUFS, pico −31,0 dBFS; 26,3 dB abaixo da voz (pior décimo 24,6).
+Stem −35,5 LUFS (alvo ≈ −32): sem normalizar, com música −38 LUFS/pico ≤ −31 e whooshes ≤ −28,5 dBFS não há como subir sem quebrar outro limite.
+Cartão final TikTok na zona A (y 272–~510), não em y 640–990: o rosto do close do loop (D 790 px, centro y 850) ocupa essa faixa.
+T10 termina no quadro 1559 (o último), que repete o enquadramento do quadro 0. O gancho volta a ficar cheio no quadro 1559.
+Silhueta lilás: no close do quadro 0 aparece só como névoa discreta no canto de cima (atrás da cabeceira); inteira na S07 (porta) e no fim da S11.
+Durante o push-in da T10 (≈ q1490–1520) a legenda que desce para y 1550 cruza as pernas do Palito por alguns quadros (aviso de gosto, não re-renderizado).
+Kit novo em estudio/src/kit/quarto/base.tsx (o kit do repo fica em src/kit/); CerebroVidro (kit sono) ganhou props de cor opcionais (padrão igual ao anterior).
+Menor folga entre caixas de texto: 663 px (zona A × legenda). Rótulos longos quebram em 2 linhas a 84 px (O CÉREBRO TRAVA / OS MÚSCULOS; OLHOS ABREM, / MÚSCULOS TRAVADOS).

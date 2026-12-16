@@ -1,0 +1,77 @@
+Sons usados no stem do Short 'pele pendurada' — só arquivos gravados (estudio/sfx + 3 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 25.000 s · -35.5 LUFS integrado · true peak -19.6 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -37.9 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:03.83 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -39.5 dBFS RMS
+música @ 0:03.83–0:09.33 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.7 dBFS RMS
+música @ 0:09.33–0:09.93 — faixa D (musicbox3_sad_tune) · 0,94× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), entra em 0,2 s e sai em 0,06 s · ganho -6 dB · nível medido -46.7 dBFS RMS
+música @ 0:09.93–0:11.93 — faixa A (musicbox1_spooky_waltz) · 1,06× · sem filtro, +2 dB (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -40.0 dBFS RMS
+música @ 0:11.93–0:16.17 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 4500 Hz, cruzamento 0,5 s · ganho -1 dB · nível medido -40.1 dBFS RMS
+música @ 0:16.17–0:22.28 — faixa E (musicbox4_happy_polka) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -42.5 dBFS RMS
+música @ 0:22.28–0:25.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop sem buraco), cruzamento 0,2 s · ganho +0 dB · nível medido -41.6 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:00.00, 0:04.64, 0:09.93, 0:17.93
+
+CLIQUES (camera-click, 4 recortes de 0,1–0,15 s, nunca dois juntos): 0:00.87 0.12 s; 0:16.67 0.12 s; 0:20.01 0.12 s; 0:23.95 0.12 s
+
+RECORTES DE ÁGUA / BOLHA (5; 0,2–0,4 s, fades de 0,05 s, nunca dois ao mesmo tempo)
+  water-drop-cave @ 0:05.93 — 0.25 s a partir de 0.00 s do arquivo
+  liquid-bubble @ 0:06.62 — 0.20 s a partir de 0.08 s do arquivo
+  shower-door-slide @ 0:10.75 — 0.30 s a partir de 0.10 s do arquivo
+  liquid-bubble @ 0:14.68 — 0.30 s a partir de 0.40 s do arquivo
+  liquid-bubble @ 0:21.42 — 0.25 s a partir de 0.55 s do arquivo
+  SOMA: 1.30 s
+
+EFEITOS (52 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 21.10 s)
+impact-heartbeat @ 0:00.00 pico -33.0 dBFS (0.30 s) — S01: quadro 0 (impact-heartbeat, só os primeiros 0,3 s, bem baixo, passa-baixa 2200 Hz)
+camera-click @ 0:00.87 pico -30.6 dBFS (0.12 s) — S01: a pinça apertando (camera-click, recorte de 0,12 s, bem baixo)
+shimmer-touch @ 0:01.65 pico -32.0 dBFS (0.60 s) — S01: a pelinha tremendo (shimmer-touch muito baixo)
+whoosh-air @ 0:02.10 pico -28.8 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.24 pico -32.0 dBFS (0.60 s) — S02: entrada (shimmer-touch muito baixo)
+glass-hit @ 0:02.91 pico -30.2 dBFS (0.20 s) — S02: a linha coral acende (glass-hit, recorte de 0,2 s, baixo)
+glass-hit @ 0:03.51 pico -28.5 dBFS (0.50 s) — S02: texto AINDA PRESA NA PELE VIVA (glass-hit baixo)
+whoosh-transition @ 0:03.73 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:03.88 pico -30.8 dBFS (0.60 s) — S03: a pinça entra (shimmer-touch baixo)
+glass-break @ 0:04.64 pico -31.0 dBFS (0.20 s) — S03: a fenda nascendo (glass-break, só os primeiros 0,2 s, bem baixo, 1 quadro depois do impacto)
+glass-hit @ 0:05.23 pico -28.5 dBFS (0.50 s) — S03: texto RASGA MAIS FUNDO (glass-hit baixo)
+whoosh-arrow @ 0:05.42 pico -28.6 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:05.56 pico -32.2 dBFS (0.60 s) — S04: o ângulo novo (shimmer-touch muito baixo)
+water-drop-cave @ 0:05.93 pico -29.6 dBFS (0.25 s) — S04: a gotinha (water-drop-cave, recorte de 0,25 s, bem baixo)
+liquid-bubble @ 0:06.62 pico -30.0 dBFS (0.20 s) — S04: o escorrer (liquid-bubble, recorte de 0,2 s, bem baixo)
+whoosh-swoosh @ 0:07.08 pico -29.0 dBFS (0.44 s) — corte S04→S05 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:07.23 pico -32.0 dBFS (0.60 s) — S05: entrada (shimmer-touch muito baixo)
+shimmer-touch @ 0:07.59 pico -30.4 dBFS (0.60 s) — S05: o selo menta acende (shimmer-touch baixo)
+glass-hit @ 0:08.67 pico -31.0 dBFS (0.15 s) — S05: 1ª batida no muro (glass-hit, recorte de 0,15 s, bem baixo)
+glass-hit @ 0:09.02 pico -28.5 dBFS (0.50 s) — S05: texto BARREIRA CONTRA GERMES (glass-hit baixo)
+glass-hit @ 0:09.38 pico -31.4 dBFS (0.15 s) — S05: 2ª batida no muro (glass-hit, recorte de 0,15 s, bem baixo, outro início)
+glass-hit @ 0:09.49 pico -31.6 dBFS (0.15 s) — S05: 3ª batida no muro (glass-hit, recorte de 0,15 s, bem baixo, outro início)
+whoosh-fast @ 0:09.83 pico -29.4 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-whoosh @ 0:09.93 pico -19.5 dBFS (1.10 s) — PAYOFF: o retorno da música e o muro rasgado (shimmer-whoosh, o SFX mais alto do vídeo)
+shimmer-touch @ 0:10.33 pico -30.6 dBFS (0.60 s) — S06: o selo apagando (shimmer-touch baixo)
+shower-door-slide @ 0:10.75 pico -29.4 dBFS (0.30 s) — S06: o portão abrindo (shower-door-slide, recorte de 0,3 s, baixo)
+glass-hit @ 0:11.46 pico -28.5 dBFS (0.50 s) — S06: texto ENTRADA PARA BACTÉRIAS (glass-hit baixo)
+heartbeat-single @ 0:11.81 pico -32.0 dBFS (0.35 s) — S06: a 1ª bactéria entrando (heartbeat-single, recorte de 0,35 s, baixo)
+whoosh-windy @ 0:12.77 pico -28.7 dBFS (0.36 s) — corte S06→S07 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:12.91 pico -32.0 dBFS (0.60 s) — S07: entrada (shimmer-touch muito baixo)
+glass-hit @ 0:13.80 pico -28.5 dBFS (0.50 s) — S07: texto VERMELHO (glass-hit baixo)
+liquid-bubble @ 0:14.68 pico -29.4 dBFS (0.30 s) — S07: o inchaço (liquid-bubble, recorte de 0,3 s, baixo, outro início)
+glass-hit @ 0:14.80 pico -29.0 dBFS (0.40 s) — S07: troca para INCHADO (glass-hit baixo, outro recorte)
+heartbeat-single @ 0:15.51 pico -31.4 dBFS (0.35 s) — S07: a onda de dor (heartbeat-single, recorte baixo, mais lento)
+glass-hit @ 0:15.65 pico -29.0 dBFS (0.40 s) — S07: troca para DOLORIDO (glass-hit baixo, outro recorte)
+whoosh-air @ 0:16.07 pico -28.9 dBFS (0.40 s) — corte S07→S08 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:16.22 pico -30.8 dBFS (0.60 s) — S08: os dois dedos entram (shimmer-touch baixo)
+camera-click @ 0:16.67 pico -30.0 dBFS (0.12 s) — S08: a mordida (camera-click, recorte de 0,12 s, bem baixo, outro início)
+glass-break @ 0:17.93 pico -31.4 dBFS (0.15 s) — S08: a pelinha arrancada (glass-break, só os primeiros 0,15 s, bem baixo)
+glass-hit @ 0:18.36 pico -28.5 dBFS (0.50 s) — S08: texto MAIS RISCO DE INFECÇÃO (glass-hit baixo)
+whoosh-transition @ 0:19.03 pico -29.3 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:19.18 pico -30.6 dBFS (0.60 s) — S09: o cortador entra (shimmer-touch baixo)
+shimmer-touch @ 0:19.56 pico -30.3 dBFS (0.60 s) — S09: o brilho menta do cortador (shimmer-touch baixo)
+camera-click @ 0:20.01 pico -29.0 dBFS (0.12 s) — S09: o corte (camera-click, recorte de 0,12 s, baixo, outro início)
+glass-hit @ 0:21.16 pico -28.5 dBFS (0.50 s) — S09: texto CORTA LIMPO (glass-hit baixo)
+liquid-bubble @ 0:21.42 pico -30.0 dBFS (0.25 s) — S09: a gota de creme (liquid-bubble, recorte de 0,25 s, bem baixo, outro início)
+glass-hit @ 0:22.02 pico -29.0 dBFS (0.40 s) — S09: troca para HIDRATA (glass-hit baixo, outro recorte)
+whoosh-arrow @ 0:22.18 pico -28.7 dBFS (0.36 s) — corte S09→S10 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:22.34 pico -30.5 dBFS (0.60 s) — S10: o Palito entra (shimmer-touch baixo)
+whoosh-transition @ 0:23.08 pico -31.5 dBFS (0.34 s) — S10: início de T9 (whoosh-transition baixo e curto)
+glass-hit @ 0:23.52 pico -28.5 dBFS (0.50 s) — S10: texto LEMBRA: (glass-hit baixo)
+camera-click @ 0:23.95 pico -30.4 dBFS (0.12 s) — S10: a pinça beliscando (camera-click, recorte de 0,12 s, bem baixo, outro início)

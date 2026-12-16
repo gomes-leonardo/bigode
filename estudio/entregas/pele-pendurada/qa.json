@@ -1,0 +1,28 @@
+{
+ "mae_loop": 0.1487816721200943,
+ "mediana": 0.7000974416732788,
+ "loop_ok": true,
+ "cortes": [
+  132,
+  230,
+  331,
+  431,
+  596,
+  772,
+  970,
+  1148,
+  1337
+ ],
+ "extras": [],
+ "faltam": [],
+ "min_jan": 61,
+ "buraco": 0.6,
+ "flash": [],
+ "branco_max": 0,
+ "quadros": 1500,
+ "freezes": [],
+ "mae_vizinhos_emenda": 0.12719297409057617,
+ "grandes": 31,
+ "min_jan_grandes": 12,
+ "buraco_grandes": 2.716666666666667
+}

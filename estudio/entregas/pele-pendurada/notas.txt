@@ -1,0 +1,10 @@
+Render final: 1 só (558 s = 0,37 s/quadro, 1500 quadros 60 fps, --gl=angle) + só os quadros 0–131 e 1410–1499 da variante TikTok (141 s); 0 re-render. Stills de conferência antes do render não contam. O mp4 do Remotion saiu yuvj420p: reencodado uma vez (crf 17, faixa full→limitada) para yuv420p, áudio copiado.
+QA: loop MAE 1499×0 = 0,149 (mediana 0,700) · 9 cortes nos quadros pedidos, nenhum extra · freezedetect nenhum · flash nenhum · 60/1, 1500 quadros, 1080×1920.
+NÃO CUMPRIDO — densidade de GRANDES eventos (≥ 15% da área em 6 quadros): mín 12 por janela de 10 s (pedido ≥ 15), buraco máx 2,72 s (S01 0–2,2 s; também 13 s e 23–25 s); a régua de eventos locais (grade 6×10) dá ≥ 61 por janela.
+Sem voz (não está no repo): stem = música + SFX; voice.json do pedido só para tempos, legenda e régua (−13,8 dBFS).
+Stem −35,5 LUFS (alvo ≈ −32): sem normalizar e com whooshes ≤ −28 dBFS não sobe sem quebrar outro limite; música −38,0 LUFS (pico −31,0), 26,9 dB abaixo da voz (pior décimo 25,3).
+T1 (35° em 36 quadros) passaria de 90 °/s com a curva pedida: 22° de deriva lenta desde o corte 132 + 13° na janela 191–227 (máx 84,7 °/s); T9 chega no 1499 (= quadro 0 do loop).
+Cartão final TikTok na zona A (y 272–~500), não em y 640–990: ali cobriria o rosto do close do loop; LEMBRA: sai antes do cartão no TikTok.
+Gancho: rosto de 800 px (≥ 40%) com centro em y 780; o topo da cabeça passa atrás da caixa do gancho (y 272–545); olhos e boca livres.
+Folga mínima entre caixas de texto: 705 px (zona A × legenda); pés do Palito em y ≤ 1273 com a legenda em 1435. Kit novo em estudio/src/kit/maos/base.tsx (+ prop material opcional no Cortador do kit unha).
+scdet do ffmpeg acha 7 dos 9 cortes (331 e 970 ficam abaixo do limiar dele); o detector do QA acha os 9.

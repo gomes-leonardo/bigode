@@ -145,9 +145,9 @@ export const Calendario: React.FC<{ p: Vec3; vira: number[]; s?: number }> = ({ 
 export const viraFolhas = (t: number, t0: number, q = 9) => Array.from({ length: 7 }, (_, i) => { const a = t0 + (i * q) / 60, k = c01((t - a) / (q / 60)); return k * k * (3 - 2 * k); });
 
 // ---------- cortador, esmalte, bolinha ----------
-export const Cortador: React.FC<{ p: Vec3; rot?: Vec3; abre: number; s?: number }> = ({ p, rot = [0, 0, 0], abre, s = 1 }) => {
+export const Cortador: React.FC<{ p: Vec3; rot?: Vec3; abre: number; s?: number; material?: THREE.Material }> = ({ p, rot = [0, 0, 0], abre, s = 1, material }) => {
   if (s <= 0.001) return null;
-  const metal = mat("cortadorM", () => new THREE.MeshStandardMaterial({ color: "#D8C2A0", roughness: 0.28, metalness: 0.75 }));
+  const metal = material ?? mat("cortadorM", () => new THREE.MeshStandardMaterial({ color: "#D8C2A0", roughness: 0.28, metalness: 0.75 }));
   return (<group position={p} rotation={rot} scale={s}>
     <mesh geometry={caixa(0.058, 0.0035, 0.013, 0.4)} material={metal} position={[0.029, -0.0045, 0]} castShadow receiveShadow />
     <group position={[0.058, -0.0045, 0]} rotation={[0, 0, 0.16 + 0.22 * abre]}><mesh geometry={caixa(0.058, 0.0035, 0.013, 0.4)} material={metal} position={[-0.029, 0, 0]} castShadow /></group>

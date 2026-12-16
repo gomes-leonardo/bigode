@@ -1,0 +1,10 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 9
+T1: quadros 191–227 (3.18–3.78 s, 36 quadros) · plano S02 · órbita de 35° descendo até a raiz da pelinha · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 295–331 (4.92–5.52 s, 36 quadros) · plano S03 · guindaste descendo acompanhando a fenda coral (termina no corte 331) · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 378–431 (6.30–7.18 s, 53 quadros) · plano S04 · dolly lento para o fundo da fenda (termina no corte 431) · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 497–590 (8.28–9.83 s, 93 quadros) · plano S05 · dolly lateral ao longo do muro de pele em volta da unha · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 665–761 (11.08–12.68 s, 96 quadros) · plano S06 · push-in atravessando o portão no rasgo do muro · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 853–959 (14.22–15.98 s, 106 quadros) · plano S07 · órbita de 45° com recuo lento em volta do dedo · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1049–1141 (17.48–19.02 s, 92 quadros) · plano S08 · dolly lateral da boca roendo até a pinça arrancando · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1222–1326 (20.37–22.10 s, 104 quadros) · plano S09 · órbita de 40° do cortador até o dedo hidratado · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1385–1499 (23.08–24.98 s, 114 quadros) · plano S10 · push-in até o close do Palito com a pinça de dedos na pelinha (chega no quadro 1499, o último, = enquadramento do quadro 0; o pedido diz 1500, que é o quadro 0 do loop) · ease cubic-bezier(0.45,0,0.15,1)

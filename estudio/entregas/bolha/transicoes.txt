@@ -1,0 +1,9 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 8
+T1: quadros 233–311 (3.88–5.18 s, 78 quadros) · plano S02 · órbita de 35° descendo até a altura do vão da pele · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 397–482 (6.62–8.03 s, 85 quadros) · plano S03 · dolly lateral lento ao longo do domo da bolha · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 566–639 (9.43–10.65 s, 73 quadros) · plano S04 · guindaste descendo do teto da bolha até o chão de pele nova · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 718–790 (11.97–13.17 s, 72 quadros) · plano S05 · push-in atravessando a porta aberta no teto · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 917–1000 (15.28–16.67 s, 83 quadros) · plano S06 · órbita de 45° com recuo lento, mostrando o anel coral crescer · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 1061–1148 (17.68–19.13 s, 87 quadros) · plano S07 · dolly lateral da bolha pequena até a enorme · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1246–1356 (20.77–22.60 s, 110 quadros) · plano S08 · órbita de 50° da agulha até o corte lateral da bolha · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1419–1529 (23.65–25.48 s, 110 quadros) · plano S09 · push-in até o close do Palito com a agulha perto da bolha (chega no quadro 1529, o último, = enquadramento do quadro 0; o pedido diz 1530, que é o quadro 0 do loop) · ease cubic-bezier(0.45,0,0.15,1)

@@ -1,0 +1,10 @@
+Render final: 1 só (571 s, 1530 quadros 60 fps, --gl=angle) + só os quadros 0–131 e 1440–1529 da variante TikTok; 0 re-render. Stills de conferência antes do render não contam.
+QA: loop MAE 1529×0 = 0,119 (mediana 0,611) · 8 cortes nos quadros pedidos · ≥ 60 eventos por janela de 10 s, buraco máx 0,65 s · freezedetect nenhum · flash nenhum · 60/1, 1530 quadros.
+Sem voz (não está no repo, não foi gerada): stem = música + SFX; voice.json do pedido usado para legenda e para a régua (−14,6 dBFS).
+Stem −34,1 LUFS (alvo ≈ −32): sem normalizar e com whooshes ≤ −28 dBFS não há como subir sem quebrar outro limite; música −38,0 LUFS, 26,3 dB abaixo da voz (pior décimo 24,5).
+Gancho: rosto ≥ 40% da altura com centro em y≈850 faz o topo da cabeça passar atrás da caixa (y 272–545); olhos, sobrancelhas e boca ficam livres.
+Cartão final TikTok na zona A (y 272–~500), não em y 640–990: ali cobriria os olhos do close do loop; DEIXA QUIETA não aparece no TikTok (cartão no lugar).
+TikTok: gancho grande escondido durante toda a S01 (o texto nativo ocupa 0–119 e sai em 12 quadros), para nada surgir de repente no quadro 120.
+Curativo do quadro 0 já 38% desenhado e crescendo (se desenhando e idêntico no 1529); S09 converge exatamente para o estado do quadro 0.
+Kit novo em estudio/src/kit/pele/bolha.tsx (o kit do repo fica em src/kit/); scdet do ffmpeg acha 7 dos 8 cortes (o 1006 fica abaixo do limiar dele), o detector do QA acha os 8.
+Folga mínima entre caixas de texto: 705 px (zona A × legenda); pés do Palito em y ≤ 1216 com a legenda em 1435.

@@ -1,0 +1,13 @@
+Cortes detectados no render (MAE luma 108×190, salto isolado: ≥ 4× a mediana local, ≥ 6 e ≥ 2× os vizinhos): 8
+lista pedida (8): 132, 323, 487, 646, 796, 1006, 1160, 1368
+  q132 (2.200 s) MAE 60.4 — na lista
+  q323 (5.383 s) MAE 39.9 — na lista
+  q487 (8.117 s) MAE 87.6 — na lista
+  q646 (10.767 s) MAE 113.6 — na lista
+  q796 (13.267 s) MAE 127.5 — na lista
+  q1006 (16.767 s) MAE 11.3 — na lista
+  q1160 (19.333 s) MAE 43.2 — na lista
+  q1368 (22.800 s) MAE 82.6 — na lista
+faltando da lista: nenhum · fora da lista e fora das janelas T: nenhum · menor intervalo 2.50 s → OK
+
+conferência com o ffmpeg scdet (threshold 10): 7 cortes → q132, q323, q487, q646, q796, q1160, q1368

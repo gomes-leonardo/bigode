@@ -1,0 +1,38 @@
+Eventos da linha do tempo (tempo.ts → EVENTOS: batidas, cortes, transições, textos e legendas): 68 em 25.500 s
+contagem por janela de 10 s, uma linha por segundo inicial (exigido ≥ 13 em cada):
+   0–10 s: 29
+   1–11 s: 29
+   2–12 s: 30
+   3–13 s: 28
+   4–14 s: 28
+   5–15 s: 27
+   6–16 s: 26
+   7–17 s: 26
+   8–18 s: 26
+   9–19 s: 26
+  10–20 s: 26
+  11–21 s: 25
+  12–22 s: 24
+  13–23 s: 25
+  14–24 s: 24
+  15–25 s: 25
+menor janela: 24 · maior buraco entre eventos da timeline: 0.61 s (limite 1,6)
+
+CONFERÊNCIA NO RENDER — eventos visuais medidos no render: picos locais de movimento numa grade 6×10 (cada célula ≈ 180×192 px), fundidos a 6 quadros → 173 eventos em 25.5 s
+menor contagem numa janela de 10 s (passo 1 s): 60 (exigido ≥ 13) → OK · maior buraco 0.65 s (limite 1,6) → OK
+    0.0– 10.0 s: 69
+    1.0– 11.0 s: 70
+    2.0– 12.0 s: 72
+    3.0– 13.0 s: 75
+    4.0– 14.0 s: 72
+    5.0– 15.0 s: 67
+    6.0– 16.0 s: 68
+    7.0– 17.0 s: 62
+    8.0– 18.0 s: 60
+    9.0– 19.0 s: 64
+   10.0– 20.0 s: 63
+   11.0– 21.0 s: 65
+   12.0– 22.0 s: 67
+   13.0– 23.0 s: 64
+   14.0– 24.0 s: 68
+   15.0– 25.0 s: 71

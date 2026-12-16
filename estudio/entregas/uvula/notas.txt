@@ -1,0 +1,10 @@
+Render final: 1 só (549 s, 1620 quadros 60 fps, --gl=angle) + só os quadros 0–131 e 1530–1619 da variante TikTok; 0 re-render. Stills de conferência antes do render não contam. Stem reencodado uma vez (sem re-render) de yuvj420p (saída do Remotion) para yuv420p, crf 18, áudio copiado.
+QA: loop MAE 1619×0 = 0,18 (mediana 0,82) · 10 cortes nos quadros pedidos · ≥ 57 eventos visuais por janela de 10 s, buraco máx 0,55 s · freezedetect nenhum · flash nenhum · branco 0 quadros.
+Sem voz (stem = música + SFX); voice.json do pedido usado só para a legenda e a régua (−14,6 dBFS RMS).
+Stem −35,7 LUFS (alvo ≈ −32): sem normalizar, com música −38 LUFS/pico ≤ −31 e recortes ≤ −28,5 dBFS (glass-hit e shimmer-touch também) não há como subir sem quebrar outro limite.
+Textos fora da lista exata não entram: S04 só GARGANTA SECA, S10 só PRONTO-SOCORRO; S07 mantém AINDA NÃO SABEMOS TUDO da S06; DIFÍCIL RESPIRAR OU ENGOLIR? na batida das setas (21,54 s).
+Gancho: rosto D 790 px com centro em y 850 faz o topo da cabeça passar atrás da caixa (y 272–545); olhos e boca livres. Capa 3 usa "INCHOU? CUIDADO" só na capa (fora do vídeo).
+Cartão final TikTok na zona A (y 272–~500), não sobre o rosto do close do loop; ABRE A BOCA E OLHA sai antes do cartão no TikTok.
+S07: órbita de 40° do pedestal mirando um ponto atrás dele (giro de visão 79 °/s ≤ 90); S11 a 24 mm para o push-in da T10 ficar em 2,4 m/s (≤ 3).
+Kit novo em estudio/src/kit/garganta/base.tsx (o kit do repo fica em src/kit/, não em estudio/kit/); scdet acha 9 dos 10 cortes (o 460 fica abaixo do limiar), o detector do QA acha os 10.
+Menor folga entre caixas de texto: 705 px (zona A × legenda); pés do Palito em y ≤ 1279 com a legenda em 1435.

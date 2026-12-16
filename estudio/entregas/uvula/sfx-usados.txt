@@ -1,0 +1,80 @@
+Sons usados no stem do Short 'úvula' — só arquivos gravados (estudio/sfx + 3 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 27.000 s · -35.7 LUFS integrado · true peak -19.6 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -38.2 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:05.40 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.7 dBFS RMS
+música @ 0:05.40–0:10.32 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -41.2 dBFS RMS
+música @ 0:10.32–0:10.92 — faixa D (musicbox3_sad_tune) · 0,94× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), entra em 0,2 s e sai em 0,06 s · ganho -6 dB · nível medido -48.7 dBFS RMS
+música @ 0:10.92–0:12.92 — faixa A (musicbox1_spooky_waltz) · 1,06× · sem filtro, +2 dB (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -40.5 dBFS RMS
+música @ 0:12.92–0:13.98 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 4500 Hz, cruzamento 0,5 s · ganho -1 dB · nível medido -39.7 dBFS RMS
+música @ 0:13.98–0:17.28 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.9 dBFS RMS
+música @ 0:17.28–0:24.53 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 4500 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.0 dBFS RMS
+música @ 0:24.53–0:27.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop sem buraco), cruzamento 0,2 s · ganho +0 dB · nível medido -42.7 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:00.00, 0:09.47, 0:10.92, 0:19.25
+
+CLIQUES (camera-click, 1 recortes de 0,1–0,15 s, nunca dois juntos): 0:15.27 0.12 s
+
+RECORTES DE ÁGUA / BOLHA (7; 0,2–0,4 s, fades de 0,05 s, nunca dois ao mesmo tempo)
+  water-bubble @ 0:01.67 — 0.20 s a partir de 0.00 s do arquivo
+  water-bubble @ 0:02.70 — 0.30 s a partir de 0.04 s do arquivo
+  water-drop-cave @ 0:05.85 — 0.25 s a partir de 0.00 s do arquivo
+  liquid-bubble @ 0:06.66 — 0.30 s a partir de 0.10 s do arquivo
+  water-bubble @ 0:17.80 — 0.25 s a partir de 0.08 s do arquivo
+  water-drop-cave @ 0:19.90 — 0.25 s a partir de 0.02 s do arquivo
+  shower-door-slide @ 0:24.14 — 0.30 s a partir de 0.10 s do arquivo
+  SOMA: 1.85 s
+
+EFEITOS (52 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 22.61 s)
+impact-heartbeat @ 0:00.00 pico -33.0 dBFS (0.30 s) — S01: quadro 0 (impact-heartbeat, só os primeiros 0,3 s, bem baixo, passa-baixa 2200 Hz)
+shimmer-touch @ 0:00.85 pico -31.0 dBFS (0.60 s) — S01: a luz da lanterna varrendo (shimmer-touch baixo)
+water-bubble @ 0:01.67 pico -30.3 dBFS (0.20 s) — S01: a úvula subindo (water-bubble, recorte de 0,2 s, bem baixo)
+whoosh-air @ 0:02.10 pico -28.8 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.25 pico -30.5 dBFS (0.60 s) — S02: o corte da cabeça entra (baixo)
+water-bubble @ 0:02.70 pico -29.7 dBFS (0.30 s) — S02: o gole (water-bubble, recorte de 0,3 s, baixo, outro início)
+shimmer-touch @ 0:03.51 pico -31.4 dBFS (0.60 s) — S02: a tampa menta fecha (shimmer-touch baixo)
+glass-hit @ 0:03.53 pico -28.5 dBFS (0.60 s) — S02: texto SOBE E TAMPA (glass-hit baixo)
+glass-hit @ 0:04.74 pico -29.0 dBFS (0.50 s) — S02: troca para O NARIZ (glass-hit baixo, outro recorte)
+whoosh-transition @ 0:05.30 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:05.45 pico -32.0 dBFS (0.60 s) — S03: o macro entra (muito baixo)
+water-drop-cave @ 0:05.85 pico -30.1 dBFS (0.25 s) — S03: a 1ª gotinha (water-drop-cave, recorte de 0,25 s, bem baixo)
+liquid-bubble @ 0:06.66 pico -29.9 dBFS (0.30 s) — S03: as gotinhas saindo (liquid-bubble, recorte de 0,3 s, baixo)
+glass-hit @ 0:07.04 pico -28.5 dBFS (0.50 s) — S03: texto FABRICA SALIVA (glass-hit baixo)
+whoosh-arrow @ 0:07.57 pico -28.6 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:08.14 pico -31.0 dBFS (0.60 s) — S04: a úvula saindo (shimmer-touch baixo)
+rumble-bass @ 0:09.47 pico -32.0 dBFS (0.30 s) — S04: a mucosa empalidecendo (rumble-bass, só os primeiros 0,3 s, bem baixo)
+glass-hit @ 0:09.89 pico -28.5 dBFS (0.60 s) — S04: texto GARGANTA SECA (glass-hit baixo)
+whoosh-swoosh @ 0:10.82 pico -29.0 dBFS (0.44 s) — corte S04→S05 (começa 6 quadros antes, 0.44 s)
+shimmer-whoosh @ 0:10.92 pico -19.5 dBFS (1.10 s) — PAYOFF: o retorno da música e a vitrine (shimmer-whoosh, o SFX mais alto do vídeo)
+glass-hit @ 0:11.37 pico -31.0 dBFS (0.15 s) — S05: 1ª boca iluminada (glass-hit, recorte de 0,15 s, bem baixo)
+shimmer-touch @ 0:12.50 pico -30.4 dBFS (0.60 s) — S05: a 1ª úvula acende (shimmer-touch baixo)
+glass-hit @ 0:12.90 pico -28.5 dBFS (0.50 s) — S05: texto SÓ DOIS BABUÍNOS (glass-hit baixo)
+shimmer-touch @ 0:13.26 pico -30.6 dBFS (0.60 s) — S05: a 2ª úvula acende (shimmer-touch baixo, outro recorte)
+whoosh-fast @ 0:13.88 pico -29.4 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:14.02 pico -32.2 dBFS (0.60 s) — S06: a bancada entra (muito baixo)
+glass-hit @ 0:14.35 pico -30.6 dBFS (0.20 s) — S06: os dois quadros menta (glass-hit, recorte de 0,2 s, baixo)
+camera-click @ 0:15.27 pico -30.4 dBFS (0.12 s) — S06: a lupa passando (camera-click, recorte de 0,12 s, bem baixo)
+whoosh-windy @ 0:15.53 pico -28.7 dBFS (0.36 s) — corte S06→S07 (começa 6 quadros antes, 0.36 s)
+glass-hit @ 0:15.57 pico -28.5 dBFS (0.60 s) — S06: texto AINDA NÃO SABEMOS TUDO (glass-hit baixo)
+shimmer-touch @ 0:15.68 pico -32.0 dBFS (0.60 s) — S07: o ângulo novo (muito baixo)
+glass-hit @ 0:16.62 pico -30.8 dBFS (0.20 s) — S07: o quadro tracejado acende (glass-hit, recorte de 0,2 s, baixo)
+glass-hit @ 0:16.92 pico -31.0 dBFS (0.20 s) — S07: o outro quadro acende (glass-hit, recorte de 0,2 s, baixo, outro início)
+whoosh-air @ 0:17.18 pico -28.9 dBFS (0.40 s) — corte S07→S08 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:17.34 pico -32.0 dBFS (0.60 s) — S08: a garganta entra (muito baixo)
+water-bubble @ 0:17.80 pico -29.5 dBFS (0.25 s) — S08: o pólen bate (water-bubble, recorte de 0,25 s, baixo)
+glass-hit @ 0:18.33 pico -29.0 dBFS (0.45 s) — S08: a bactéria bate (glass-hit baixo)
+rumble-bass @ 0:19.25 pico -32.5 dBFS (0.30 s) — S08: as ondas de ronco (rumble-bass, só os primeiros 0,3 s, bem baixo, mais lento)
+water-drop-cave @ 0:19.90 pico -29.7 dBFS (0.25 s) — S08: a gota do copo (water-drop-cave, recorte de 0,25 s, baixo, outro início)
+whoosh-transition @ 0:20.63 pico -29.3 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+heartbeat-single @ 0:20.81 pico -31.0 dBFS (0.35 s) — S09: o corte entra (heartbeat-single, recorte de 0,35 s, baixo)
+whoosh-windy @ 0:21.54 pico -31.5 dBFS (0.30 s) — S09: o ar entrando (whoosh-windy, recorte de 0,3 s, bem baixo)
+whoosh-arrow @ 0:22.67 pico -28.7 dBFS (0.36 s) — corte S09→S10 (começa 6 quadros antes, 0.36 s)
+heartbeat-single @ 0:22.68 pico -31.4 dBFS (0.35 s) — S09: o pulso coral (heartbeat-single, recorte de 0,35 s, baixo, mais lento)
+shimmer-touch @ 0:23.14 pico -30.3 dBFS (0.60 s) — S10: a cruz acendendo (shimmer-touch baixo)
+glass-hit @ 0:23.81 pico -28.5 dBFS (0.60 s) — S10: texto PRONTO-SOCORRO (glass-hit baixo)
+shower-door-slide @ 0:24.14 pico -29.9 dBFS (0.30 s) — S10: a porta deslizando (shower-door-slide, recorte de 0,3 s, baixo)
+whoosh-swoosh @ 0:24.43 pico -29.1 dBFS (0.42 s) — corte S10→S11 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:24.59 pico -30.5 dBFS (0.60 s) — S11: o Palito entra (baixo)
+whoosh-transition @ 0:25.31 pico -31.5 dBFS (0.34 s) — S11: início de T10 (whoosh-transition baixo e curto)
+glass-hit @ 0:25.70 pico -28.5 dBFS (0.50 s) — S11: texto ABRE A BOCA E OLHA (glass-hit baixo)
+shimmer-touch @ 0:26.09 pico -31.0 dBFS (0.60 s) — S11: a lanterna acende (shimmer-touch baixo)

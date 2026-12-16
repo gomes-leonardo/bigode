@@ -1,0 +1,11 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 10
+T1: quadros 234–313 (3.90–5.22 s, 79 quadros) · plano S02 · guindaste subindo do fundo da boca até o caminho do nariz · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 376–454 (6.27–7.57 s, 78 quadros) · plano S03 · push-in lento até a ponta da úvula · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 542–649 (9.03–10.82 s, 107 quadros) · plano S04 · dolly para dentro da garganta, atravessando o vazio onde estava a úvula · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 704–827 (11.73–13.78 s, 123 quadros) · plano S05 · travelling lateral ao longo da fileira de pedestais da vitrine · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 878–938 (14.63–15.63 s, 60 quadros) · plano S06 · dolly lento da bancada até o painel de funções (termina no corte 938) · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 977–1037 (16.28–17.28 s, 60 quadros) · plano S07 · órbita de 40° em volta do pedestal do modelo de vidro (termina no corte 1037) · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1128–1244 (18.80–20.73 s, 116 quadros) · plano S08 · dolly lento recuando para mostrar a úvula inchada (termina no corte 1244) · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1315–1366 (21.92–22.77 s, 51 quadros) · plano S09 · push-in até o estreito do caminho do ar (termina no corte 1366) · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1408–1472 (23.47–24.53 s, 64 quadros) · plano S10 · push-in em direção à porta de vidro que se abre (termina no corte 1472) · ease cubic-bezier(0.45,0,0.15,1)
+T10: quadros 1519–1619 (25.32–26.98 s, 100 quadros) · plano S11 · push-in até o close do Palito de boca aberta (chega no quadro 1619, o último, = enquadramento do quadro 0; o pedido diz 1620, que é o quadro 0 do loop) · ease cubic-bezier(0.45,0,0.15,1)

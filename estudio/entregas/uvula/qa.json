@@ -1,6 +1,6 @@
 {
- "mae_loop": 0.17787525057792664,
- "mediana": 0.8165204524993896,
+ "mae_loop": 0.17904482781887054,
+ "mediana": 1.0390838384628296,
  "loop_ok": true,
  "cortes": [
   132,
@@ -17,7 +17,7 @@
  "extras": [],
  "faltam": [],
  "min_jan": 57,
- "buraco": 0.55,
+ "buraco": 0.5166666666666667,
  "flash": [],
  "branco_max": 0,
  "quadros": 1620,

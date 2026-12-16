@@ -1,5 +1,5 @@
-Render final: 1 só (549 s, 1620 quadros 60 fps, --gl=angle) + só os quadros 0–131 e 1530–1619 da variante TikTok; 0 re-render. Stills de conferência antes do render não contam. Stem reencodado uma vez (sem re-render) de yuvj420p (saída do Remotion) para yuv420p, crf 18, áudio copiado.
-QA: loop MAE 1619×0 = 0,18 (mediana 0,82) · 10 cortes nos quadros pedidos · ≥ 57 eventos visuais por janela de 10 s, buraco máx 0,55 s · freezedetect nenhum · flash nenhum · branco 0 quadros.
+Reedição de densidade: 1 render só (537 s, 1620 quadros 60 fps, --gl=angle) + só os quadros 0–131 e 1530–1619 da variante TikTok; stem reencodado para yuv420p (crf 18, áudio copiado). Só mudou o movimento de 12 s em diante: micro push-ins de 0,4 s e pulsos (úvula, painel, setas, cruz, expressão do Palito); 0–11,98 s, frame 0, loop, áudio e cortes iguais.
+QA: loop MAE 1619×0 = 0,18 (mediana 1,04) · 10 cortes nos quadros pedidos, menor intervalo 1,65 s · eventos por 10 s nas janelas 12–17 s (picos de MAE do quadro, proeminência 2): 12–14 → 19–22 · freezedetect, flash e branco: nenhum.
 Sem voz (stem = música + SFX); voice.json do pedido usado só para a legenda e a régua (−14,6 dBFS RMS).
 Stem −35,7 LUFS (alvo ≈ −32): sem normalizar, com música −38 LUFS/pico ≤ −31 e recortes ≤ −28,5 dBFS (glass-hit e shimmer-touch também) não há como subir sem quebrar outro limite.
 Textos fora da lista exata não entram: S04 só GARGANTA SECA, S10 só PRONTO-SOCORRO; S07 mantém AINDA NÃO SABEMOS TUDO da S06; DIFÍCIL RESPIRAR OU ENGOLIR? na batida das setas (21,54 s).

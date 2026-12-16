@@ -20,7 +20,7 @@ contagem por janela de 10 s, uma linha por segundo inicial (exigido ≥ 13 em ca
   17–27 s: 31
 menor janela: 29 · maior buraco entre eventos da timeline: 0.65 s (limite 1,6)
 
-CONFERÊNCIA NO RENDER — eventos visuais medidos no render: picos locais de movimento numa grade 6×10 (cada célula ≈ 180×192 px), fundidos a 6 quadros → 178 eventos em 27.0 s
+CONFERÊNCIA NO RENDER — eventos visuais medidos no render: picos locais de movimento numa grade 6×10 (cada célula ≈ 180×192 px), fundidos a 6 quadros → 177 eventos em 27.0 s
 menor contagem numa janela de 10 s (passo 1 s): 57 (exigido ≥ 13) → OK · maior buraco 0.52 s (limite 1,6) → OK
     0.0– 10.0 s: 57
     1.0– 11.0 s: 59
@@ -32,11 +32,11 @@ menor contagem numa janela de 10 s (passo 1 s): 57 (exigido ≥ 13) → OK · ma
     7.0– 17.0 s: 67
     8.0– 18.0 s: 66
     9.0– 19.0 s: 71
-   10.0– 20.0 s: 73
-   11.0– 21.0 s: 76
-   12.0– 22.0 s: 77
-   13.0– 23.0 s: 74
-   14.0– 24.0 s: 73
-   15.0– 25.0 s: 73
-   16.0– 26.0 s: 75
-   17.0– 27.0 s: 73
+   10.0– 20.0 s: 72
+   11.0– 21.0 s: 74
+   12.0– 22.0 s: 75
+   13.0– 23.0 s: 72
+   14.0– 24.0 s: 71
+   15.0– 25.0 s: 72
+   16.0– 26.0 s: 74
+   17.0– 27.0 s: 72

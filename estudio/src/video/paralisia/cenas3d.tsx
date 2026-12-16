@@ -12,7 +12,7 @@ import type { Vec3 } from "../../kit/Planeta3D";
 import { quatCam } from "../../kit/banho/base";
 import { CenaNoite, PalcoNoite, Abajur } from "../../kit/sono/base";
 import { RelogioFantasma } from "../../kit/sono/espasmo";
-import { ACESOS, CQ, CorpoPe, Escudo, Estetoscopio, Grade, Halo3D, Mesa, Prancheta, TRILHAS, Trilhas, mix } from "../../kit/quarto/base";
+import { ACESOS, CQ, CorpoPe, c01, Escudo, Estetoscopio, Grade, Halo3D, Mesa, Prancheta, TRILHAS, Trilhas, mix } from "../../kit/quarto/base";
 import { Bokeh, Vinheta } from "./cena";
 import { Rotulo, Rotulo2, bat, camMM, golpe, mola, sst, sua, useP } from "./comum";
 import { B, FPS, QI, TS, kTrans } from "./tempo";
@@ -130,7 +130,40 @@ export const S08: React.FC<PropsCena> = ({ txt = true }) => {
 // quente na ponta da mesa. T9 = órbita de 40° em volta da mesa.
 // =====================================================================================================================
 const V10a: Vista = { c: [0, 0.84, 0], r: 1.95, yaw: -22, el: 30, mm: 35 }, V10b: Vista = { c: [0.08, 0.82, 0], r: 1.7, yaw: 14, el: 38, mm: 35 };
-export const cam10 = (f: number): Cam => camV(mixV(V10a, V10b, kTrans("T9", f)), entra(f, 10, B.s10.entra));
+/** push-in da S10: a lente fecha de 35 para 40,25 mm em 10 quadros (a imagem cresce 15%) sem transladar a câmera (limite 3 m/s) */
+const push10 = (f: number) => bat(f / FPS, B.s10.push, 10);
+export const cam10 = (f: number): Cam => { const v = mixV(V10a, V10b, kTrans("T9", f)), k = push10(f); return camV({ ...v, mm: v.mm * (1 + 0.15 * k) }, entra(f, 10, B.s10.entra)); };
+/** a folha de exame grande (2D, sem texto): entra rápido pela direita em 8 quadros, fica, e sai inteira pela esquerda em 22 quadros */
+const FolhaExame: React.FC<{ t: number }> = ({ t }) => {
+  const b = B.s10, en = bat(t, b.folha, 8), sai = sua(t, b.push - 0.2, b.push + 0.17);
+  if (en <= 0.001 || sai >= 0.999) return null;
+  const W = 540, H = 920, x = mix(1100, 470, en) - 1150 * sai, y = 300, rot = mix(14, -4, en) - 10 * sai;
+  const onda = Array.from({ length: 41 }, (_, i) => { const u = i / 40, yy = 0.5 + 0.32 * Math.sin(u * 2 * PI * 3) * (u < 0.55 ? 0.35 : 1) * (0.6 + 0.4 * Math.cos(u * 9)); return `${i ? "L" : "M"} ${50 + u * (W - 100)} ${520 + yy * 150}`; }).join(" ");
+  return (<AbsoluteFill><svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+    <g transform={`translate(${x} ${y}) rotate(${rot} ${W / 2} ${H / 2})`}>
+      <rect x={10} y={16} width={W} height={H} rx={26} fill="#050814" opacity={0.35} />
+      <rect width={W} height={H} rx={26} fill="#EEF3FB" stroke="#9AA8C4" strokeWidth={6} />
+      <rect x={W / 2 - 90} y={-22} width={180} height={56} rx={14} fill="#DCE6F8" stroke="#7D8CA8" strokeWidth={5} />
+      {[110, 170, 230, 290, 350].map((yy, i) => <rect key={i} x={50} y={yy} width={(W - 100) * [0.8, 0.62, 0.72, 0.5, 0.66][i]} height={22} rx={11} fill="#B9C7E6" />)}
+      <rect x={40} y={480} width={W - 80} height={230} rx={18} fill="#DCE6F8" />
+      <path d={onda} fill="none" stroke="#2B3B66" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+      {[770, 830].map((yy, i) => <rect key={i} x={50} y={yy} width={(W - 100) * [0.7, 0.45][i]} height={22} rx={11} fill="#B9C7E6" />)}
+    </g>
+  </svg></AbsoluteFill>);
+};
+/** o selo menta grande (ícone de visto, sem texto): pop de escala 0,6 → 1 com mola */
+const SeloVisto: React.FC<{ t: number }> = ({ t }) => {
+  const b = B.s10, k = mola(t, b.selo, 0.45), op = c01((t - b.selo) * FPS / 4);
+  if (op <= 0) return null;
+  const L = 650, x0 = 540 - L / 2, y0 = 555, s = 0.6 + 0.4 * k, d = sua(t, b.selo + 0.05, b.selo + 0.3);
+  return (<AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: `540px ${y0 + L / 2}px`, opacity: op }}>
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <rect x={x0} y={y0} width={L} height={L} rx={90} fill="#0E1630" fillOpacity={0.93} stroke={CQ.menta} strokeWidth={14} />
+      <circle cx={540} cy={y0 + L / 2} r={250} fill={CQ.menta} fillOpacity={0.16} />
+      <path d={`M ${540 - 170} ${y0 + L / 2 + 10} L ${540 - 50} ${y0 + L / 2 + 130} L ${540 + 190} ${y0 + L / 2 - 140}`} fill="none" stroke={CQ.menta} strokeWidth={64} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - d} />
+    </svg>
+  </AbsoluteFill>);
+};
 export const S10: React.FC<PropsCena> = ({ txt = true }) => {
   const { f, t } = useP(10), b = B.s10, cam = cam10(f);
   const cai = mola(t, b.esteto - 0.2, 0.6), pr = bat(t, b.prancheta, 14), vi = sua(t, b.visto, b.visto + 0.32);
@@ -144,6 +177,8 @@ export const S10: React.FC<PropsCena> = ({ txt = true }) => {
       <pointLight position={[0.62, 1.15, -0.26]} intensity={1.3} distance={0} decay={0} color="#FFD9A0" />
     </Palco>
     <Vinheta />
+    <FolhaExame t={t} />
+    <SeloVisto t={t} />
     <Rotulo t={t} em={b.texto} texto="SE REPETE: MÉDICO" tom="menta" mostra={txt} />
   </AbsoluteFill>);
 };

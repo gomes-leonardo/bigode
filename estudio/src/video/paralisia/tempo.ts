@@ -70,7 +70,7 @@ export const B = {
   s07: { entra: 13.27, ar: 13.65, texto: 14.02, t6: 14.45, forma: 14.88, texto2: 15.3, inclina: 15.73, olhos: 16.11 },
   s08: { entra: 16.3, ondas: 16.77, t7: 17.24, escudo: 17.71, texto: 18.18, pulsam: 18.65, inteira: 19.17 },
   s09: { entra: 19.74, texto: 20.1, t8: 20.5, relogios: 20.91, traco: 21.26, texto2: 21.57 },
-  s10: { entra: 21.77, esteto: 22.11, t9: 22.5, prancheta: 22.9, visto: 23.24, texto: 23.53 },
+  s10: { entra: 21.77, folha: 1312 / 60, esteto: 22.11, t9: 22.5, push: 1352 / 60, prancheta: 22.9, visto: 23.24, selo: 1395 / 60, texto: 23.53 },
   s11: { entra: 23.72, abre: 24.07, t10: 24.41, texto: 24.75, travas: 25.14, silhueta: 25.48, gancho: 25.83 },
 } as const;
 const NOMES: Record<string, string> = {
@@ -83,7 +83,7 @@ const NOMES: Record<string, string> = {
   "s07.entra": "o Palito deitado entra (mola 0,8)", "s07.ar": "o peito sobe e as setas de ar menta entram", "s07.texto": "texto RESPIRA NORMAL (menta) e o peito desce", "s07.t6": "T6 começa: a câmera orbita para a porta", "s07.forma": "a silhueta lilás começa a se formar na porta", "s07.texto2": "texto troca para SENTE UMA PRESENÇA", "s07.inclina": "a silhueta se inclina na direção da cama", "s07.olhos": "os olhos do Palito acompanham, o corpo imóvel",
   "s08.entra": "a grade entra deslizando (mola 0,8)", "s08.ondas": "os bonequinhos acendem em ondas, até oito", "s08.t7": "T7 começa: a câmera sobe", "s08.escudo": "o escudo menta pulsa sobre a grade", "s08.texto": "texto CERCA DE 8 EM 100 (manteiga)", "s08.pulsam": "os oito acesos pulsam juntos", "s08.inteira": "a câmera mostra a grade inteira",
   "s09.entra": "o Palito dormindo de lado entra (mola 0,8)", "s09.texto": "texto DE LADO (menta)", "s09.t8": "T8 começa: a câmera sobe para os relógios", "s09.relogios": "os dois relógios aparecem com os ponteiros iguais", "s09.traco": "o traço menta liga os dois", "s09.texto2": "texto troca para NO MESMO HORÁRIO",
-  "s10.entra": "a mesa entra deslizando (mola 0,8)", "s10.esteto": "o estetoscópio de vidro entra e pousa", "s10.t9": "T9 começa: a câmera orbita a mesa", "s10.prancheta": "a prancheta se acende", "s10.visto": "o visto menta se desenha na prancheta", "s10.texto": "texto SE REPETE: MÉDICO (menta)",
+  "s10.entra": "a mesa entra deslizando (mola 0,8)", "s10.esteto": "o estetoscópio de vidro entra e pousa", "s10.t9": "T9 começa: a câmera orbita a mesa", "s10.prancheta": "a prancheta se acende", "s10.visto": "o visto menta se desenha na prancheta", "s10.texto": "texto SE REPETE: MÉDICO (menta)", "s10.folha": "a folha de exame grande entra rápido pela direita (~25% da tela) e sai pela esquerda", "s10.push": "push-in de câmera +15% em 10 quadros até a prancheta", "s10.selo": "o selo menta grande com o visto aparece com pop de escala",
   "s11.entra": "o quarto e o Palito deitado entram (mola 0,8)", "s11.abre": "o Palito abre os olhos", "s11.t10": "T10 começa: a câmera avança em direção ao rosto", "s11.texto": "texto E É POR ISSO QUE... (manteiga)", "s11.travas": "as travas coral acendem em volta do corpo", "s11.silhueta": "a silhueta lilás aparece no canto", "s11.gancho": "o texto-gancho surge cheio: estado do quadro 0",
 };
 export type Batida = { t: number; plano: number; id: string; nome: string };

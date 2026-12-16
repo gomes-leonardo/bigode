@@ -9,7 +9,7 @@ lista pedida (10): 132, 309, 409, 506, 631, 793, 975, 1181, 1303, 1421
   q975 (16.250 s) MAE 42.4 — na lista
   q1181 (19.683 s) MAE 44.8 — na lista
   q1303 (21.717 s) MAE 67.3 — na lista
-  q1421 (23.683 s) MAE 52.4 — na lista
+  q1421 (23.683 s) MAE 58.7 — na lista
 faltando da lista: nenhum · fora da lista e fora das janelas T: nenhum · menor intervalo 1.62 s → OK
 
 conferência com o ffmpeg scdet (threshold 10): 10 cortes → q132, q309, q409, q506, q631, q793, q975, q1181, q1303, q1421

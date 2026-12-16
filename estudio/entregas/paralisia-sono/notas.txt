@@ -1,5 +1,5 @@
-Render final: 1 só (852 s para 1560 quadros = 0,55 s/quadro, --gl=angle) + só os quadros 0–131 e 1470–1559 da variante TikTok; 0 re-render. Stills de conferência antes do render não contam. Stem reencodado uma vez (sem re-render) de yuvj420p para yuv420p, crf 18, áudio copiado.
-QA: loop MAE 1559×0 = 0,27 (mediana 0,49) · 10 cortes nos quadros pedidos, nenhum extra · ≥ 50 eventos visuais por janela de 10 s, buraco máx 0,63 s · freezedetect nenhum · flash nenhum · branco 0 quadros.
+Render: 1 render completo (852 s, 0,55 s/quadro, --gl=angle) + reedição 1: só os quadros 1303–1420 (S10) re-renderizados (54 s) e colados no render original, um reencode (yuv420p, crf 18, áudio copiado); TikTok remontado com os mesmos quadros 0–131/1470–1559. Resto idêntico (MAE v1×v2 fora da S10 ≤ 0,25).
+QA: loop MAE 1559×0 = 0,27 (mediana 0,53) · 10 cortes nos quadros pedidos · ≥ 50 eventos/10 s, buraco máx 0,63 s · S10: folha q1311 (24% da tela em 6 q), push-in por lente 35→40 mm q1348 (42%), selo menta q1397 (17%; ícone 650×650 = 20% da tela) · sem flash/branco/freeze.
 Sem voz (stem = música + SFX); voice.json do pedido só para a legenda e a régua da voz (−14,5 dBFS RMS). Música −38,0 LUFS, pico −31,0 dBFS; 26,3 dB abaixo da voz (pior décimo 24,6).
 Stem −35,5 LUFS (alvo ≈ −32): sem normalizar, com música −38 LUFS/pico ≤ −31 e whooshes ≤ −28,5 dBFS não há como subir sem quebrar outro limite.
 Cartão final TikTok na zona A (y 272–~510), não em y 640–990: o rosto do close do loop (D 790 px, centro y 850) ocupa essa faixa.

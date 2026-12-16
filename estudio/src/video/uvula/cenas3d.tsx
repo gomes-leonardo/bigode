@@ -13,7 +13,7 @@ import { Seta3D } from "../../kit/pele/base";
 import { PisoNoite } from "../../kit/pele/bolha";
 import {
   Bancada, Boca3D, CG, CHEIOS, CabecaAnimal, CenaBoca, CopoVazio, CorteCabeca, Feixe, HOSP, Halo3D, Hospital, LAB, ModeloUvula, OndasRonco, Painel, Polen, Vitrine,
-  bocaCabeca, c01, hash, mix, pontaUvula, pontoUvula, posCabeca, quadroPos, quatCam, type BocaEstado, type CorteEstado, type Gotinha,
+  acende, bocaCabeca, c01, caixa, hash, matE, mix, pontaUvula, pontoUvula, posCabeca, quadroPos, quatCam, type BocaEstado, type CorteEstado, type Gotinha,
 } from "../../kit/garganta/base";
 import { Bokeh, CenaG, Vinheta } from "./cena";
 import { Rot, Rotulo, Rotulo2, Y_TXT, bat, camMM, golpe, mola, pulso, sst, sua, useP } from "./comum";
@@ -45,6 +45,12 @@ export const MICRO: Record<number, { a: number; b: number; A: number; bc?: numbe
 /** S06: a câmera só pulsa antes da T5 (no dolly da T5 o pulso passaria de 3 m/s); os objetos pulsam o plano todo */
 export const microCam = (n: number, t: number) => { const m = MICRO[n]; return trem(t, m.a, m.bc ?? m.b); };
 export const microObj = (n: number, t: number) => { const m = MICRO[n]; return trem(t, m.a + 0.42, m.b); };
+// ---------- reedição 2: os 6 eventos GRANDES (cada um muda ≥ 15% da tela em ≤ 6 quadros; sem corte) ----------
+/** 16,6 quadro-hipótese salta do painel · 18,2 onda coral na garganta · 19,6 onda areia (seca) · 20,6 onda coral forte ·
+ *  21,3 clarão coral no estreito do ar · 23,8 a cruz menta salta. Sobem em 10 quadros com cubic-bezier(0.16,1,0.3,1)
+ *  (≈ 93% no 6º quadro, centrados no tempo pedido) e saem devagar (0,5–0,6 s): nada aparece/some de um quadro para o outro */
+export const GRANDES = { e1: 16.6, e2: 18.2, e3: 19.6, e4: 20.6, e5: 21.3, e6: 23.8 } as const;
+export const estalo = (t: number, em: number, desce = 0.55) => golpe(t, em - 3 / FPS, 10 / FPS, desce);
 
 // =====================================================================================================================
 // S02 — corte lateral da cabeça de vidro (escala ×10): o gole entra, o palato e a úvula sobem e tampam o nariz (menta),
@@ -214,10 +220,16 @@ export const S07: React.FC<PropsCena> = ({ txt = true }) => {
   const h1 = bat(t, b.hip, 10) * (1 - sua(t, b.troca - 0.05, b.troca + 0.12)), h2 = bat(t, b.troca, 10);
   const hip = (i: number) => (i === HIP[0] ? h1 : i === HIP[1] ? h2 : 0);
   const sobe = sua(t, b.lupaSai, b.lupaSai + 0.4);
+  // GRANDE 1 (16,6 s): o quadro-hipótese salta do painel em direção à câmera e volta
+  const pk = estalo(t, GRANDES.e1, 0.6), qh = quadroPos(HIP[0]), pp = lerp3([qh[0], qh[1], qh[2] + 0.06], cam.pos, 0.35 * pk);
   return (<AbsoluteFill>
     <CenaG cam={cam} alvo={[0, 1.2, -0.3]} area={3}>
       <Lab t={t} cam={cam} f={f} hip={hip} giro={giro} lupaY={1.6 * sobe * sobe} lupaS={1 - 0.3 * sobe} po={microObj(7, t)} />
       {[...HIP].map((i, j) => { const a = j ? h2 : h1, c = quadroPos(i); return a > 0.003 ? <Halo3D key={i} p={[c[0], c[1], c[2] + 0.08]} r={0.3} cor={CG.menta} a={0.3 * a} k={`hip${i}`} /> : null; })}
+      {pk > 0.003 ? <group position={pp} quaternion={quatCam(cam)} scale={1 + 1.6 * pk}>
+        <mesh geometry={caixa(LAB.painel.q, LAB.painel.q, 0.05, 0.2)} material={acende(matE("popHip", CG.menta, { transparent: true, opacity: 0.9, roughness: 0.2, clearcoat: 1, depthWrite: false }), 0.4 + 1.1 * pk, CG.menta, CG.menta, 0.9 * Math.min(1, 1.2 * pk))} renderOrder={15} />
+        <Halo3D p={[0, 0, 0.05]} r={0.4} cor={CG.menta} a={0.45 * pk} k="popHipH" />
+      </group> : null}
     </CenaG>
     <Vinheta quente={0.6} />
     <Rotulo t={t} em={B.s06.texto} texto="AINDA NÃO SABEMOS TUDO" tom="coral" mostra={txt} />
@@ -240,7 +252,10 @@ export const estado08 = (t: number): BocaEstado => {
   const pul = golpe(t, b.pulsa, 9 / 60, 0.4) + (t >= b.pulsa ? 0.25 * (0.5 + 0.5 * Math.sin((2 * PI * (t - b.pulsa) * FPS) / 30)) * sst(t, b.pulsa, b.pulsa + 0.2) : 0);
   const coral = 0.22 * nd * c01(DEG.reduce((s, d) => Math.max(s, bat(t, d, 10)), 0)) + 0.12 * pul;
   const po = microObj(8, t), vib = trem(t, MICRO[8].a + 0.21, MICRO[8].b, 0.84, 0.3);
-  return { t, ang: 0.035 * Math.sin((2 * PI * t * FPS) / 90) + 0.12 * vib * Math.sin((2 * PI * t * FPS) / 15), esc: esc08(t) * (1 + 0.04 * pul + 0.12 * po), coral: Math.min(1, coral + 0.35 * po), brilho: 0.15 + 0.9 * po, dentes: false };
+  // GRANDES 2–4: a garganta INTEIRA muda de cor (coral 18,2 · areia seca 19,6 · coral forte 20,6) e a úvula estala
+  const g2 = estalo(t, GRANDES.e2), g3 = estalo(t, GRANDES.e3), g4 = estalo(t, GRANDES.e4, 0.6), gg = Math.max(g2, g3, g4);
+  const flash = Math.max(0.72 * g2, 0.75 * g3, 0.85 * g4), flashCor = g3 >= Math.max(g2, g4) ? CG.areiaE : CG.coral;
+  return { t, flash, flashCor, ang: 0.035 * Math.sin((2 * PI * t * FPS) / 90) + 0.12 * vib * Math.sin((2 * PI * t * FPS) / 15), esc: esc08(t) * (1 + 0.04 * pul + 0.12 * po + 0.12 * gg), coral: Math.min(1, coral + 0.35 * po + 0.5 * gg), brilho: 0.15 + 0.9 * po + 0.6 * gg, dentes: false };
 };
 /** uma "causa" que voa até a úvula, bate (em `tb`) e quica para fora */
 const voo = (t: number, tb: number, de: Vec3, bate: Vec3, sai: Vec3): { p: Vec3; s: number } => {
@@ -276,8 +291,8 @@ const V9a: Vista = { c: [-0.32, -0.3, 0], r: 4.4, yaw: 12, el: 5, mm: 35 }, V9b:
 export const cam09 = (f: number): Cam => bump(camV(mixV(V9a, V9b, kTrans("T8", f)), entra(f, 9, B.s09.entra)), microCam(9, tq(f)), MICRO[9].A);
 export const estado09 = (t: number): CorteEstado => {
   const b = B.s09, al = golpe(t, b.alerta, 9 / 60, 0.45);
-  const po = microObj(9, t);
-  return { sobe: 0, esc: 1.95 + 0.35 * sua(t, b.entra, b.encosta) + 0.05 * al + 0.2 * po, coral: Math.min(1, 0.6 + 0.4 * al + 0.4 * po), gole: null, t };
+  const po = microObj(9, t), g5 = estalo(t, GRANDES.e5, 0.6);
+  return { sobe: 0, esc: 1.95 + 0.35 * sua(t, b.entra, b.encosta) + 0.05 * al + 0.2 * po + 0.25 * g5, coral: Math.min(1, 0.6 + 0.4 * al + 0.4 * po + g5), gole: null, t };
 };
 /** as setas de ar (m, no corte): descendo pelo nariz e pela boca até a faringe; no estreito ficam finas e curtas */
 const SETAS9: { de: Vec3; dir: Vec3; L: number }[] = [
@@ -287,6 +302,7 @@ const SETAS9: { de: Vec3; dir: Vec3; L: number }[] = [
 export const S09: React.FC<PropsCena> = ({ txt = true }) => {
   const { f, t } = useP(9), b = B.s09, cam = cam09(f), e = estado09(t);
   const ent = bat(t, b.setas, 12), aperta = sua(t, b.apertam, b.apertam + 0.3), al = golpe(t, b.alerta, 9 / 60, 0.45) + 0.4 * sst(t, b.alerta, b.alerta + 0.15);
+  const g5 = estalo(t, GRANDES.e5, 0.6); // GRANDE 5 (21,3 s): clarão coral grande no estreito do ar
   const est: Vec3 = [-0.079, -0.03, 0.012], po = microObj(9, t), sopro = trem(t, MICRO[9].a + 0.21, MICRO[9].b, 0.42, 0.3);
   return (<AbsoluteFill>
     <CenaG cam={cam} alvo={[0, 0, 0]} area={3}>
@@ -294,6 +310,7 @@ export const S09: React.FC<PropsCena> = ({ txt = true }) => {
       <group scale={K}>
         <CorteCabeca e={e} k="s09" />
         {SETAS9.map((s, i) => { const fraca = i >= 2 ? aperta : 0; return <Seta3D key={i} de={s.de} dir={s.dir} L={s.L * (1 - 0.45 * fraca)} cor={CG.menta} k={ent * bat(t, b.setas + 0.06 * i, 10) * (1 - 0.55 * fraca) * (1 - 0.35 * sopro)} r={0.0016 * (1 - 0.4 * fraca)} chave={`s09_${i}`} luz={1.2 * (1 - 0.5 * fraca)} />; })}
+        {g5 > 0.003 ? <Halo3D p={est} r={0.075 + 0.06 * g5} cor={CG.coral} a={0.85 * g5} k="s09g5" /> : null}
         {al + po > 0.003 ? <Halo3D p={est} r={0.03 * (1 + 1.0 * po)} cor={CG.coral} a={0.55 * Math.min(1, al + 0.8 * po)} k="s09al" /> : null}
       </group>
       <pointLight position={[1.4, 0.8, 2.2]} intensity={1.4} distance={0} decay={1} color={CG.quenteL} />
@@ -311,12 +328,18 @@ const V10a: Vista = { c: [0, 1.6, 0.4], r: 7.6, yaw: -14, el: 6, mm: 35 }, V10b:
 export const cam10 = (f: number): Cam => bump(camV(mixV(V10a, V10b, kTrans("T9", f)), entra(f, 10, B.s10.entra)), microCam(10, tq(f)), MICRO[10].A);
 export const S10: React.FC<PropsCena> = ({ txt = true }) => {
   const { f, t } = useP(10), b = B.s10, cam = cam10(f);
+  const g6 = estalo(t, GRANDES.e6, 0.6); // GRANDE 6 (23,8 s): a cruz menta salta em direção à câmera, com halo grande
   const po = microObj(10, t), cruz = sst(t, b.cruz, b.cruz + 8 / FPS) * (1 + 0.6 * po), abre = sua(t, b.porta, b.porta + 0.45), quente = sua(t, b.luz - 0.1, b.luz + 10 / FPS) * 0.9 + 0.1 * abre;
   return (<AbsoluteFill>
     <CenaG cam={cam} alvo={[0, 1.5, 0.5]} area={4} quente={0.6 + 0.4 * quente}>
       <Bokeh c={[0, 1, -2]} fase={f} />
       <PisoNoite y={-0.08} r={9} />
       <Hospital cruz={cruz} abre={abre} quente={quente} t={t} />
+      {g6 > 0.003 ? <group position={lerp3([HOSP.placa[0], HOSP.placa[1], HOSP.placa[2] + 0.12], cam.pos, 0.3 * g6)} quaternion={quatCam(cam)} scale={1 + 2.2 * g6}>
+        <mesh geometry={caixa(0.4, 0.13, 0.05, 0.3)} material={acende(matE("popCruz", CG.menta, { transparent: true, opacity: 0.95, roughness: 0.25, depthWrite: false }), 1.6, CG.menta, CG.menta, Math.min(1, 1.3 * g6))} renderOrder={15} />
+        <mesh geometry={caixa(0.13, 0.4, 0.05, 0.3)} material={acende(matE("popCruz", CG.menta, { transparent: true, opacity: 0.95, roughness: 0.25, depthWrite: false }), 1.6, CG.menta, CG.menta, Math.min(1, 1.3 * g6))} renderOrder={15} />
+      </group> : null}
+      {g6 > 0.003 ? <Halo3D p={[HOSP.placa[0], HOSP.placa[1], HOSP.placa[2] + 0.3]} r={0.9 + 1.9 * g6} cor={CG.menta} a={0.6 * g6} k="s10g6" /> : null}
       {cruz > 0.003 ? <Halo3D p={[HOSP.placa[0], HOSP.placa[1], HOSP.placa[2] + 0.2]} r={0.9 * (1 + 0.3 * po)} cor={CG.menta} a={0.18 * cruz} k="s10c" /> : null}
     </CenaG>
     <Vinheta quente={0.6 + 0.4 * quente} />

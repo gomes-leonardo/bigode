@@ -64,6 +64,7 @@ export type BocaEstado = {
   /** gotinhas de saliva (azul-claras) */ gotas?: Gotinha[];
   /** brilho rosa da úvula (pulso) */ brilho?: number;
   /** sem dentes (planos de dentro da garganta) */ dentes?: boolean;
+  /** ONDA DE COR na garganta inteira (mucosa, céu da boca, língua): 0 = nada … 1 = toda na cor `flashCor` */ flash?: number; flashCor?: string;
 };
 /** perfil da gota alongada (y de 0 no topo até −1 na ponta; raio relativo ao comprimento) */
 const PERFIL_UV: P2[] = (() => { const p: P2[] = []; for (let i = 0; i <= 40; i++) { const u = i / 40, y = -u; const bulbo = 0.235 * Math.sin(PI * Math.max(0, Math.min(1, (u - 0.18) / 0.82)) ** 0.8) * (u > 0.18 ? 1 : 0), haste = 0.16 * (1 - u * 0.6); let r = Math.max(haste * (u < 0.35 ? 1 : 1 - (u - 0.35) / 0.4), bulbo); if (u > 0.93) r *= Math.sqrt(Math.max(0, (1 - u) / 0.07)); p.push([Math.max(0.0001, r), y]); } p[40] = [0.0001, -1]; return p; })();
@@ -111,6 +112,9 @@ export const Boca3D: React.FC<{ e: BocaEstado; k: string }> = ({ e, k }) => {
   mArco.color.set(mixCor("#E995A8", CG.areiaF, seca * 0.8)); mArco.roughness = mix(0.2, 0.7, seca); mArco.clearcoat = mix(1, 0.1, seca);
   const mLing = fis(`lin${k}`, { color: CG.lingua, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.7, sheenColor: new THREE.Color("#FFD9E0"), emissive: new THREE.Color(CG.linguaF), emissiveIntensity: 0.08 });
   mLing.color.set(mixCor(CG.lingua, "#D9B48E", seca * 0.85)); mLing.roughness = mix(0.22, 0.75, seca); mLing.clearcoat = mix(1, 0.1, seca);
+  const fl = c01(e.flash ?? 0), fc = e.flashCor ?? CG.coral;
+  mArco.emissive.set(CG.rosaF); mLing.emissive.set(CG.linguaF); // valores de criação (a onda de cor abaixo não acumula entre quadros)
+  if (fl > 0) { const fx = (m: THREE.MeshPhysicalMaterial) => { m.color.set(mixCor(`#${m.color.getHexString()}`, fc, fl)); m.emissive.set(mixCor(`#${m.emissive.getHexString()}`, fc, fl * 0.6)); }; fx(mCav); fx(mCor); fx(mArco); fx(mLing); }
   const mTun = fis(`tun${k}`, { color: "#FFFFFF", map: texTunel(), roughness: 0.4, clearcoat: 0.6, side: THREE.BackSide, emissive: new THREE.Color("#2A0A14"), emissiveIntensity: 0.2 });
   const mUv = vidroRosa(`uv${k}`); mUv.color.set(mixCor(CG.rosa, "#E9C9B4", seca * 0.8)); mUv.emissiveIntensity = 0.08 + 0.35 * (e.brilho ?? 0);
   const mC = acende(matE(`uvc${k}`, CG.coral, { transparent: true, side: THREE.BackSide, depthWrite: false, roughness: 0.4 }), 0.9, CG.coral, CG.coral, 0.85 * c01(e.coral ?? 0));

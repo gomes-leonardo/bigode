@@ -1,0 +1,10 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 9
+T1: quadros 248–358 (4.13–5.97 s, 110 quadros) · plano S02 · a câmera mergulha pelo couro cabeludo e orbita 35° até o folículo do fio branco · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 392–491 (6.53–8.18 s, 99 quadros) · plano S03 · dolly lento para dentro do folículo até o bulbo · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 523–617 (8.72–10.28 s, 94 quadros) · plano S04 · órbita de 30° em volta do bulbo acompanhando o fio branco subindo · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 680–785 (11.33–13.08 s, 105 quadros) · plano S05 · guindaste subindo acompanhando o fio branco novo · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 846–918 (14.10–15.30 s, 72 quadros) · plano S06 · push-in lento no folículo irritado · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 1006–1115 (16.77–18.58 s, 109 quadros) · plano S07 · guindaste subindo de dentro do folículo até a superfície do couro cabeludo · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1181–1266 (19.68–21.10 s, 85 quadros) · plano S08 · órbita de 35° em volta do Palito com a tesourinha · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1339–1370 (22.32–22.83 s, 31 quadros) · plano S09 · dolly para frente em direção ao rosto do Palito · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1376–1465 (22.93–24.42 s, 89 quadros) · plano S10 · push-in até o close do Palito com a pinça, no enquadramento do quadro 0 (loop) · ease cubic-bezier(0.45,0,0.15,1)

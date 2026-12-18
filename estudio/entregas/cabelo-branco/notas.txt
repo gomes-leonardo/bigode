@@ -1,0 +1,9 @@
+Render: 1 render final (--gl=angle, sem voz), 7 min 18 s para 1470 quadros ≈ 0,30 s/quadro; + 2 janelas TikTok (0–167, 1380–1469). Tentativas: 1.
+Stills de conferência antes do render (não contam): corrigidas 2 câmeras (S07 guindaste 54°→46°, 93→79 °/s; S08 órbita 35° espalhada, 3,66→2,83 m/s).
+Menor folga entre caixas de texto: 663 px (zona A até y 535 × legenda a partir de y 1198, quadro 168).
+Não atingido: stem −35,8 LUFS (alvo ≈ −32): subir mais quebraria música ≤ −30 dBFS de pico/−38 LUFS e SFX ≤ −28; não normalizado.
+Ambiguidade: cartão final TikTok na zona A (y 272–~545) e não em y 640–990, porque ali cobriria o rosto do close (S10/loop).
+Ambiguidade: na TikTok o gancho grande não aparece na S01 (o texto nativo ocupa 0–131 e sai 120–132); a partir de 1370 o gancho grande também sai para dar lugar ao cartão final.
+Ambiguidade: espelho = borda prateada presa à câmera na esquerda (S01/S09/S10) e espelho de pé ao fundo na S08.
+Stem YouTube reencodado uma vez (yuvj420p do Remotion → yuv420p, crf 18) junto com o mux do áudio AAC.
+Os efeitos Mixkit não são republicados isolados (só dentro dos stems).

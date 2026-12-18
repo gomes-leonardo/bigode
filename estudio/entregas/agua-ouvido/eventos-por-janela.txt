@@ -1,0 +1,66 @@
+Eventos da linha do tempo (tempo.ts → EVENTOS: batidas, cortes, transições, textos e legendas): 83 em 28.000 s
+contagem por janela de 10 s, uma linha por segundo inicial (exigido ≥ 13 em cada):
+   0–10 s: 30
+   1–11 s: 31
+   2–12 s: 31
+   3–13 s: 30
+   4–14 s: 30
+   5–15 s: 30
+   6–16 s: 28
+   7–17 s: 30
+   8–18 s: 32
+   9–19 s: 31
+  10–20 s: 30
+  11–21 s: 29
+  12–22 s: 30
+  13–23 s: 29
+  14–24 s: 29
+  15–25 s: 30
+  16–26 s: 32
+  17–27 s: 29
+  18–28 s: 28
+menor janela: 28 · maior buraco entre eventos da timeline: 0.52 s (limite 1,6)
+
+CONFERÊNCIA NO RENDER — eventos visuais medidos no render: picos locais de movimento numa grade 6×10 (cada célula ≈ 180×192 px), fundidos a 6 quadros → 181 eventos em 28.0 s
+menor contagem numa janela de 10 s (passo 1 s): 60 (exigido ≥ 13) → OK · maior buraco 0.40 s (limite 1,6) → OK
+    0.0– 10.0 s: 73
+    1.0– 11.0 s: 74
+    2.0– 12.0 s: 72
+    3.0– 13.0 s: 72
+    4.0– 14.0 s: 69
+    5.0– 15.0 s: 66
+    6.0– 16.0 s: 64
+    7.0– 17.0 s: 63
+    8.0– 18.0 s: 64
+    9.0– 19.0 s: 62
+   10.0– 20.0 s: 61
+   11.0– 21.0 s: 61
+   12.0– 22.0 s: 63
+   13.0– 23.0 s: 62
+   14.0– 24.0 s: 63
+   15.0– 25.0 s: 63
+   16.0– 26.0 s: 62
+   17.0– 27.0 s: 62
+   18.0– 28.0 s: 60
+
+GRANDES eventos (régua da caixa: ≥ 15% da área com |Δluma| > 12 entre i e i+6, pico local, fundidos a 6 quadros) → 67 em 28.0 s
+menor contagem numa janela de 10 s: 20 (exigido ≥ 15) → OK · maior buraco 2.52 s (limite 1,2) → REPROVA
+    0.0– 10.0 s: 26
+    1.0– 11.0 s: 29
+    2.0– 12.0 s: 31
+    3.0– 13.0 s: 35
+    4.0– 14.0 s: 34
+    5.0– 15.0 s: 30
+    6.0– 16.0 s: 27
+    7.0– 17.0 s: 26
+    8.0– 18.0 s: 27
+    9.0– 19.0 s: 25
+   10.0– 20.0 s: 23
+   11.0– 21.0 s: 23
+   12.0– 22.0 s: 23
+   13.0– 23.0 s: 20
+   14.0– 24.0 s: 21
+   15.0– 25.0 s: 21
+   16.0– 26.0 s: 20
+   17.0– 27.0 s: 23
+   18.0– 28.0 s: 22

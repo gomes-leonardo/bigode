@@ -1,0 +1,32 @@
+Cortes detectados no render (MAE luma 108×190, salto isolado: ≥ 4× a mediana local, ≥ 6 e ≥ 2× os vizinhos): 27
+lista pedida (10): 154, 340, 496, 627, 825, 970, 1079, 1280, 1420, 1519
+  q154 (2.567 s) MAE 58.9 — na lista
+  q297 (4.950 s) MAE 23.2 — dentro de janela T
+  q312 (5.200 s) MAE 25.9 — dentro de janela T
+  q316 (5.267 s) MAE 23.1 — dentro de janela T
+  q321 (5.350 s) MAE 25.8 — dentro de janela T
+  q325 (5.417 s) MAE 29.4 — dentro de janela T
+  q340 (5.667 s) MAE 97.2 — na lista
+  q496 (8.267 s) MAE 27.7 — na lista
+  q541 (9.017 s) MAE 8.8 — FORA DA LISTA
+  q627 (10.450 s) MAE 54.1 — na lista
+  q655 (10.917 s) MAE 6.7 — FORA DA LISTA
+  q682 (11.367 s) MAE 7.0 — FORA DA LISTA
+  q730 (12.167 s) MAE 6.6 — dentro de janela T
+  q825 (13.750 s) MAE 24.4 — na lista
+  q970 (16.167 s) MAE 96.8 — na lista
+  q992 (16.533 s) MAE 6.5 — FORA DA LISTA
+  q1079 (17.983 s) MAE 17.0 — na lista
+  q1108 (18.467 s) MAE 7.0 — FORA DA LISTA
+  q1135 (18.917 s) MAE 6.4 — dentro de janela T
+  q1280 (21.333 s) MAE 27.0 — na lista
+  q1309 (21.817 s) MAE 6.1 — dentro de janela T
+  q1365 (22.750 s) MAE 7.0 — dentro de janela T
+  q1396 (23.267 s) MAE 6.6 — dentro de janela T
+  q1420 (23.667 s) MAE 17.3 — na lista
+  q1423 (23.717 s) MAE 8.2 — na lista
+  q1462 (24.367 s) MAE 6.1 — dentro de janela T
+  q1519 (25.317 s) MAE 20.7 — na lista
+faltando da lista: nenhum · fora da lista e fora das janelas T: [541, 655, 682, 992, 1108] · menor intervalo 0.05 s → REPROVA
+
+conferência com o ffmpeg scdet (threshold 10): 4 cortes → q154, q340, q627, q970

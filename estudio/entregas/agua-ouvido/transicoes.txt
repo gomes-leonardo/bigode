@@ -1,0 +1,11 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 10
+T1: quadros 229–334 (3.82–5.57 s, 105 quadros) · plano S02 · a câmera mergulha pela entrada da orelha e orbita 35° dentro do canal até a película da tensão superficial · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 391–487 (6.52–8.12 s, 96 quadros) · plano S03 · travelling lateral acompanhando o cotonete pelo canal · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 544–621 (9.07–10.35 s, 77 quadros) · plano S04 · dolly lento para a parede arranhada do canal · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 705–813 (11.75–13.55 s, 108 quadros) · plano S05 · órbita de 40° em volta do canal úmido · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 880–963 (14.67–16.05 s, 83 quadros) · plano S06 · push-in lento pelo canal estreitando · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 1012–1074 (16.87–17.90 s, 62 quadros) · plano S07 · órbita de 45° em volta do Palito (21° de deriva lenta desde o corte 970 + 24° na janela, para não passar de 90 °/s e 3 m/s) · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1134–1268 (18.90–21.13 s, 134 quadros) · plano S08 · guindaste descendo acompanhando as gotas que escorrem · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1308–1412 (21.80–23.53 s, 104 quadros) · plano S09 · dolly lateral curto até a orelha secada pela toalha · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1461–1513 (24.35–25.22 s, 52 quadros) · plano S10 · órbita de 35° do secador até a orelha (16° de deriva lenta desde o corte 1420 + 19° na janela) · ease cubic-bezier(0.45,0,0.15,1)
+T10: quadros 1570–1674 (26.17–27.90 s, 104 quadros) · plano S11 · push-in até o close do Palito com o cotonete na orelha, no enquadramento do quadro 0 (loop) · ease cubic-bezier(0.45,0,0.15,1)

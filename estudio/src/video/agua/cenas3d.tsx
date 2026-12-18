@@ -88,6 +88,9 @@ export const S02: React.FC<PropsCena> = ({ txt = true }) => {
       <Ouvido e={e} k="s02" boca={1 - c01((k - 0.5) / 0.15)} orelhaOp={0.9 - 0.4 * c01((k - 0.55) / 0.2)} />
       <AnelImpacto p={cPt(AG.u0 - 0.01)} n={L2W([-1, 0, 0])} k={c01((t - b.estica) / 0.6)} R={0.42} kk="s02" cor={CO.claro} />
       <AnelImpacto p={cPt(AG.u0 - 0.01)} n={L2W([-1, 0, 0])} k={c01((t - b.treme) / 0.6)} R={0.42} kk="s02b" cor={CO.claro} />
+      {/* 4,48 s (T1): a boca da orelha acende — anel azul-claro grande e brilho saindo da entrada do canal */}
+      <AnelImpacto p={cPt(-0.03)} n={[0, 0, 1]} k={c01((t - b.acende) / 0.7)} R={1.05} kk="s02c" cor={CO.claro} />
+      <Halo3D p={cPt(0.02)} r={1.3} cor={CO.claro} a={0.7 * golpe(t, b.acende, 6 / FPS, 0.5)} k="s02h" />
     </CenaBo>
     <Vinheta />
     <Rotulo t={t} em={b.texto} texto="PRESA PELA TENSÃO SUPERFICIAL" tom="claro" mostra={txt} />
@@ -141,9 +144,10 @@ export const cam04 = (f: number): Cam => {
 };
 /** a ponta: entra, raspa ao longo do 1º e do 2º arranhão e sai de quadro */
 export const ponta04 = (t: number): { p: Vec3; dir: Vec3; s: number } => {
-  const b = B.s04, r1 = sua(t, b.raspa - 0.05, b.raspa + 0.3), r2 = sua(t, b.raspa + 0.35, b.t3 + 0.3), sai = sua(t, b.sai, b.sai + 0.2);
+  // 1º arranhão → desliza (12 quadros, afastando da parede) até o começo do 2º → 2º arranhão: sem salto de posição
+  const b = B.s04, r1 = sua(t, b.raspa - 0.05, b.raspa + 0.3), tr = sua(t, b.raspa + 0.3, b.raspa + 0.3 + 12 / FPS), r2 = sua(t, b.raspa + 0.3 + 12 / FPS, b.t3 + 0.3), sai = sua(t, b.sai, b.sai + 0.2);
   const a = ARR[0], c = ARR[1], q = (pts: [number, number][], k: number) => { const x = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(x)), u = x - i; return [mix(pts[i][0], pts[i + 1][0], u), mix(pts[i][1], pts[i + 1][1], u)]; };
-  const [u1, a1] = r2 > 0 ? q(c, r2) : q(a, r1), p0 = cPar(u1, a1, 0.62), fora = cPt(-0.4);
+  const qa = q(a, r1), qc = q(c, r2), u1 = mix(qa[0], qc[0], tr), a1 = mix(qa[1], qc[1], tr), p0 = cPar(u1, a1, 0.62 - 0.12 * Math.sin(PI * tr)), fora = cPt(-0.4);
   const p = lerp3(lerp3(add(cPt(0.3), [0, 0.1, 0.0]), p0, mola(t, b.entra - 0.05, 0.45)), fora, sai);
   return { p, dir: L2W([-1, 0.12, -0.15]), s: 1 };
 };

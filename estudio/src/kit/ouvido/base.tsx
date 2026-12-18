@@ -166,7 +166,7 @@ export const CanalCorte: React.FC<{ e: CanalEstado; k: string; p?: Vec3; s?: num
   const ag = e.agua, mPar = vidroO(`canal${k}`, CO.pessego, 0.42, 0.2);
   const veu = e.veu ?? 0, um = e.umido ?? 0;
   // posição da película: na ponta de FORA da água (u0); abaulada para fora quando estica
-  const uP = ag ? ag.u0 : 0.5, pP = canalPt(uP, est), tP = canalTan(uP, est), rP = rf(uP) * 0.97, pel = e.pelicula ?? 0;
+  const uP = ag ? c01(ag.u0 + aguaOnda(ag.balanca ?? 0, e.t)) : 0.5, pP = canalPt(uP, est), tP = canalTan(uP, est), rP = rf(uP) * 0.97, pel = e.pelicula ?? 0;
   return (<group position={p} scale={s} rotation={rot}>
     {cabeca ? <CorteCabeca k={k} /> : null}
     {orelha ? <OrelhaVidro p={[-0.22, 0.03, 0.02]} s={2.3} lado={1} k={`co${k}`} op={0.6} /> : null}
@@ -186,8 +186,8 @@ export const CanalCorte: React.FC<{ e: CanalEstado; k: string; p?: Vec3; s?: num
     {ag && (ag.op ?? 1) > 0.01 ? <AguaPresa c={c} u0={ag.u0} u1={ag.u1} rf={rf} k={k} balanca={ag.balanca ?? 0} brilho={ag.brilho ?? 0.35} op={ag.op ?? 1} t={e.t} est={est} /> : null}
     {/* a película da tensão superficial */}
     {ag && pel > 0.01 ? <group position={pP} quaternion={quatDe([-tP[0], -tP[1], -tP[2]])}>
-      <mesh geometry={G("oPel", () => new THREE.SphereGeometry(1, 48, 16, 0, 2 * PI, 0, 0.9))} position={[0, -0.6 * rP * (0.85 - 0.25 * pel), 0]} scale={[rP * 1.27, rP * (0.4 + 0.25 * pel + 0.08 * (e.peliTreme ?? 0) * Math.sin(e.t * 40)), rP * 1.27]} material={(() => { const m = luzO(`pel${k}`, CO.claro, 1.1, 0.55 * c01(pel)); m.side = THREE.DoubleSide; return m; })()} renderOrder={6} />
-      <mesh geometry={G("oPelAro", () => new THREE.TorusGeometry(1, 0.05, 8, 56))} rotation={[PI / 2, 0, 0]} scale={rP * 0.99} material={luzO(`pelA${k}`, CO.claro, 1.6, 0.9 * c01(pel))} renderOrder={6} />
+      <mesh geometry={G("oPel", () => new THREE.SphereGeometry(1, 48, 16, 0, 2 * PI, 0, 0.9))} position={[0, -0.6 * rP * (0.85 - 0.25 * pel) - 0.14 * rP, 0]} scale={[rP * 1.27 * (1 + 0.03 * (e.peliTreme ?? 0) * Math.sin(e.t * 40)), rP * (0.4 + 0.25 * pel), rP * 1.27 * (1 + 0.03 * (e.peliTreme ?? 0) * Math.sin(e.t * 40))]} material={(() => { const m = luzO(`pel${k}`, CO.claro, 1.1, 0.55 * c01(pel)); m.side = THREE.DoubleSide; return m; })()} renderOrder={6} />
+      <mesh geometry={G("oPelAro", () => new THREE.TorusGeometry(1, 0.05, 8, 56))} rotation={[PI / 2, 0, 0]} scale={rP * 0.99 * (1 - 0.04 * (e.peliTreme ?? 0) * (0.5 + 0.5 * Math.sin(e.t * 40)))} material={luzO(`pelA${k}`, CO.claro, 1.6, 0.9 * c01(pel))} renderOrder={6} />
       <Halo3D p={[0, 0.1 * rP, 0]} r={rP * 1.6} cor={CO.claro} a={0.35 * pel} k={`pelH${k}`} />
     </group> : null}
     {/* setas azul-claras: das bordas da película para dentro */}
@@ -214,8 +214,10 @@ const Arranhao: React.FC<{ pts: Vec3[]; k: number; pulso: number; ch: string }> 
   </group>);
 };
 /** a água presa: trecho do tubo cheio (raio 0,94) com meniscos esféricos nas pontas; `balanca` mexe as pontas */
+/** o vaivém do menisco da água presa (em u); a película acompanha o menisco e fica sempre atrás dele (sem cruzar) */
+const aguaOnda = (balanca: number, t: number) => 0.012 * balanca * Math.sin(t * 2 * PI * 2.5);
 const AguaPresa: React.FC<{ c: THREE.CatmullRomCurve3; u0: number; u1: number; rf: (u: number) => number; k: string; balanca: number; brilho: number; op: number; t: number; est: number }> = ({ c, u0, u1, rf, k, balanca, brilho, op, t, est }) => {
-  const b = 0.012 * balanca * Math.sin(t * 2 * PI * 2.5), a0 = c01(u0 + b), a1 = c01(u1 + b * 0.5);
+  const b = aguaOnda(balanca, t), a0 = c01(u0 + b), a1 = c01(u1 + b * 0.5);
   const g = geoTemp(`oAguaG${k}`, `${quant(a0, 300)}_${quant(a1, 300)}_${quant(est, 40)}_${quant(rf(0.55) / CANAL.R, 50)}`, () => tuboGeo(c, a0, a1, 40, 32, (u) => rf(u) * 0.93));
   const m = aguaM(`ag${k}`, brilho, 0.8 * op);
   const pEnd = (u: number) => { const v = c.getPointAt(u); return [v.x, v.y, v.z] as Vec3; }, tg = (u: number) => { const v = c.getTangentAt(Math.min(0.9999, Math.max(0.0001, u))); return [v.x, v.y, v.z] as Vec3; };

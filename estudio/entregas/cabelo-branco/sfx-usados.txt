@@ -1,0 +1,68 @@
+Sons usados no stem do Short 'cabelo branco (arrancar)' — só arquivos gravados (estudio/sfx + 3 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 24.500 s · -35.8 LUFS integrado · true peak -19.6 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -38.0 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:06.12 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.3 dBFS RMS
+música @ 0:06.12–0:12.66 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.9 dBFS RMS
+música @ 0:12.66–0:13.27 — faixa D (musicbox3_sad_tune) · 0,94× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), entra em 0,2 s e sai em 0,06 s · ganho -6 dB · nível medido -47.3 dBFS RMS
+música @ 0:13.27–0:15.27 — faixa A (musicbox1_spooky_waltz) · 1,06× · sem filtro, +2 dB (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -40.2 dBFS RMS
+música @ 0:15.27–0:18.78 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 4500 Hz, cruzamento 0,5 s · ganho -1 dB · nível medido -39.8 dBFS RMS
+música @ 0:18.78–0:21.27 — faixa E (musicbox4_happy_polka) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -44.3 dBFS RMS
+música @ 0:21.27–0:24.50 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop sem buraco), cruzamento 0,2 s · ganho +0 dB · nível medido -41.5 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:13.27
+
+GLASS-HIT (10 recortes de 0,12–0,15 s): 0:01.62 0.12 s; 0:04.65 0.13 s; 0:05.56 0.13 s; 0:07.12 0.13 s; 0:09.14 0.13 s; 0:12.21 0.13 s; 0:14.68 0.13 s; 0:17.69 0.13 s; 0:20.26 0.13 s; 0:21.65 0.13 s
+
+CLIQUES (camera-click, 7 recortes de 0,1–0,15 s, nunca dois juntos): 0:00.02 0.12 s; 0:10.51 0.12 s; 0:13.33 0.12 s; 0:14.54 0.10 s; 0:20.12 0.12 s; 0:22.02 0.10 s; 0:24.06 0.12 s
+
+RECORTES DE BOLHA (2; 0,2–0,4 s, fades de 0,05 s, nunca dois ao mesmo tempo)
+  liquid-bubble @ 0:07.38 — 0.20 s a partir de 0.40 s do arquivo
+  liquid-bubble @ 0:16.37 — 0.20 s a partir de 0.55 s do arquivo
+  SOMA: 0.40 s
+
+EFEITOS (44 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 15.21 s)
+camera-click @ 0:00.02 pico -28.5 dBFS (0.12 s) — S01: o arranco do quadro 0 (camera-click, recorte de 0,12 s, baixo, 1 quadro depois do impacto)
+shimmer-touch @ 0:00.80 pico -32.0 dBFS (0.60 s) — S01: o fio balançando (shimmer-touch muito baixo)
+glass-hit @ 0:01.62 pico -30.6 dBFS (0.12 s) — S01: a testa franzida (glass-hit, recorte de 0,12 s, bem baixo)
+whoosh-air @ 0:02.70 pico -28.8 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.85 pico -32.0 dBFS (0.60 s) — S02: entrada (shimmer-touch muito baixo)
+glass-hit @ 0:04.65 pico -29.0 dBFS (0.13 s) — S02: texto 1 FOLÍCULO = 1 FIO (glass-hit baixo)
+shimmer-touch @ 0:05.11 pico -32.0 dBFS (0.60 s) — S02: as linhas pontilhadas (shimmer-touch muito baixo, outro início)
+glass-hit @ 0:05.56 pico -29.4 dBFS (0.13 s) — S02: troca para NÃO AVISA OS VIZINHOS (glass-hit baixo, outro recorte)
+whoosh-transition @ 0:06.02 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:06.17 pico -31.0 dBFS (0.60 s) — S03: entrada (shimmer-touch baixo)
+shimmer-touch @ 0:06.95 pico -30.8 dBFS (0.60 s) — S03: os melanócitos aparecendo (shimmer-touch baixo, outro início)
+glass-hit @ 0:07.12 pico -29.0 dBFS (0.13 s) — S03: texto MELANÓCITOS (glass-hit baixo)
+liquid-bubble @ 0:07.38 pico -30.6 dBFS (0.20 s) — S03: os grãozinhos de melanina (liquid-bubble, recorte de 0,2 s, bem baixo)
+whoosh-arrow @ 0:08.23 pico -28.6 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:08.38 pico -32.2 dBFS (0.60 s) — S04: a perda de cor (shimmer-touch muito baixo)
+glass-hit @ 0:09.14 pico -29.2 dBFS (0.13 s) — S04: texto SEM MELANINA (glass-hit baixo)
+whoosh-air @ 0:09.56 pico -31.8 dBFS (0.30 s) — S04: o fio branco subindo (whoosh-air, recorte de 0,3 s, bem baixo)
+whoosh-swoosh @ 0:10.33 pico -29.0 dBFS (0.44 s) — corte S04→S05 (começa 6 quadros antes, 0.44 s)
+camera-click @ 0:10.51 pico -30.4 dBFS (0.12 s) — S05: o arranco (camera-click, recorte de 0,12 s, bem baixo, 1 quadro depois)
+shimmer-touch @ 0:11.74 pico -30.6 dBFS (0.60 s) — S05: o fio novo (shimmer-touch baixo)
+glass-hit @ 0:12.21 pico -29.0 dBFS (0.13 s) — S05: texto NASCE BRANCO DE NOVO (glass-hit baixo)
+whoosh-fast @ 0:13.17 pico -29.4 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-whoosh @ 0:13.27 pico -19.5 dBFS (1.10 s) — PAYOFF: o retorno da música, a pinça arranca de novo e machuca o folículo (shimmer-whoosh, o SFX mais alto do vídeo)
+camera-click @ 0:13.33 pico -30.0 dBFS (0.12 s) — S06: o arranco (camera-click, recorte de 0,12 s, bem baixo, 1 quadro depois)
+camera-click @ 0:14.54 pico -30.4 dBFS (0.10 s) — S06: o novo arranco (camera-click, recorte de 0,1 s, bem baixo, outro início)
+glass-hit @ 0:14.68 pico -29.0 dBFS (0.13 s) — S06: texto MACHUCA O FOLÍCULO (glass-hit baixo)
+whoosh-windy @ 0:15.33 pico -28.7 dBFS (0.36 s) — corte S06→S07 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:15.49 pico -31.0 dBFS (0.60 s) — S07: entrada (shimmer-touch baixo)
+liquid-bubble @ 0:16.37 pico -30.8 dBFS (0.20 s) — S07: o folículo fechando (liquid-bubble, recorte de 0,2 s, bem baixo, outro início)
+whoosh-transition @ 0:16.76 pico -31.5 dBFS (0.34 s) — S07: início de T6 (whoosh-transition baixo e curto)
+glass-hit @ 0:17.69 pico -29.2 dBFS (0.13 s) — S07: texto PODE DEIXAR UMA FALHA (glass-hit baixo)
+whoosh-air @ 0:18.68 pico -28.9 dBFS (0.40 s) — corte S07→S08 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:18.84 pico -30.6 dBFS (0.60 s) — S08: o Palito entra (shimmer-touch baixo)
+camera-click @ 0:20.12 pico -30.0 dBFS (0.12 s) — S08: o corte da tesourinha (camera-click, recorte de 0,12 s, bem baixo, 1 quadro depois)
+glass-hit @ 0:20.26 pico -29.2 dBFS (0.13 s) — S08: texto CORTE COM A TESOURINHA (glass-hit baixo)
+shimmer-touch @ 0:20.58 pico -30.6 dBFS (0.60 s) — S08: o check menta (shimmer-touch baixo, outro início)
+whoosh-transition @ 0:21.17 pico -29.3 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:21.31 pico -30.5 dBFS (0.60 s) — S09: o Palito entra (shimmer-touch baixo)
+glass-hit @ 0:21.65 pico -29.0 dBFS (0.13 s) — S09: texto LEMBRE: (glass-hit baixo)
+camera-click @ 0:22.02 pico -30.6 dBFS (0.10 s) — S09: a pinça (camera-click, recorte de 0,1 s, bem baixo)
+whoosh-transition @ 0:22.32 pico -31.5 dBFS (0.30 s) — S09: início de T8 (whoosh-transition baixo e curto)
+whoosh-arrow @ 0:22.78 pico -28.7 dBFS (0.36 s) — corte S09→S10 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:22.93 pico -32.0 dBFS (0.60 s) — S10: o push-in (shimmer-touch muito baixo)
+camera-click @ 0:24.06 pico -28.5 dBFS (0.12 s) — S10: o arranco (camera-click, recorte de 0,12 s, baixo, 1 quadro depois)

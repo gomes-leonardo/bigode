@@ -1,0 +1,10 @@
+Render final: 1 só (392 s ≈ 0,26 s/quadro, 1500 quadros 60 fps, --gl=angle) + só os quadros 0–150 e 1410–1499 da variante TikTok (114 s com a montagem); 0 re-render. O mp4 do Remotion saiu yuvj420p: reencodado uma vez (crf 17, faixa full→limitada) para yuv420p com o stem de áudio. Stills e uma passada de medição em ¼ de resolução antes do render (não entregues) não contam.
+QA: loop MAE 1499×0 = 0,125 (mediana 1,194) OK · os 9 cortes pedidos detectados, nenhum extra · freezedetect nenhum · flash nenhum, branco 0 quadros · 60/1, 1500 quadros, 1080×1920 · câmeras ≤ 2,52 m/s e ≤ 67,6 °/s (scripts/pescoco_checa.mts).
+Menor folga entre retângulos de texto: 663 px (zona A até y 535 × legenda a partir de y 1198, quadro 151) · gancho y 272–545 · pés do Palito inteiro em y ≤ 1362 com a legenda em 1380–1490.
+Grandes eventos (≥ 15% da área em 6 quadros): 76, mín 28 por janela de 10 s, maior buraco 0,93 s · eventos locais: mín 65 por 10 s, buraco 0,37 s.
+NÃO CUMPRIDO — stem −35,7 LUFS (alvo ≈ −32): sem normalizar e com whooshes/cliques ≤ −28 e payoff ≤ −18 não sobe sem quebrar outro limite. Música −38,0 LUFS, pico −31,0 dBFS, 26,8 dB abaixo da voz (pior décimo 25,1).
+Sem voz (não está no repo): stem = música + SFX; voice.json do pedido só para tempos, legenda e régua (−14,0 dBFS RMS).
+Ambiguidade: cartão TikTok na zona A (y 272–~510), não em 640–990, onde cobriria o rosto do close do loop. LEMBRE: sai em 1398–1408 nas duas versões (antes do cartão).
+Ambiguidade: "punhos de 46 px" lido como mínimo — no close (cabeça de 800 px) o punho tem 120 px, na proporção do Palito; braço da lateral passa atrás da cabeça (prop nova bracoAtras no kit) para não cruzar o rosto.
+Kit novo em estudio/src/kit/pescoco/base.tsx (o kit do estúdio fica em src/kit): vértebra, articulação com bolha, coluna, artéria, cérebro, coágulo, linhas de impacto, check, cruz, ondas, estrelinhas, faixa da visão, mesa.
+Respiro de luz fria nas batidas (sobe em 10 quadros, some em 0,4 s, cada batida com o seu brilho alternando os lados; nos closes fica embaixo do rosto; nenhum nos últimos 0,55 s).

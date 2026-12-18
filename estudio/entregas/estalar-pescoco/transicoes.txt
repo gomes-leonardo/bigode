@@ -1,0 +1,10 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 9
+T1: quadros 226–325 (3.77–5.42 s, 99 quadros) · plano S02 · a câmera mergulha pela lateral do pescoço e orbita 35° até a articulação entre as vértebras · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 382–487 (6.37–8.12 s, 105 quadros) · plano S03 · travelling vertical subindo pela coluna cervical até a cápsula · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 547–663 (9.12–11.05 s, 116 quadros) · plano S04 · órbita de 40° de trás para a lateral, mostrando a artéria vertebral · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 729–825 (12.15–13.75 s, 96 quadros) · plano S05 · guindaste subindo acompanhando a artéria do pescoço até o cérebro · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 861–947 (14.35–15.78 s, 86 quadros) · plano S06 · push-in lento pela artéria até o ponto do coágulo · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 1003–1064 (16.72–17.73 s, 61 quadros) · plano S07 · órbita de 35° em volta do Palito virando a cabeça (12° de deriva lenta desde o corte 956 + 23° na janela, para não passar de 90 °/s e 3 m/s) · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1127–1264 (18.78–21.07 s, 137 quadros) · plano S08 · dolly lateral acompanhando o Palito com dor, tontura e visão falhando · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1338–1374 (22.30–22.90 s, 36 quadros) · plano S09 · dolly para frente em direção ao rosto do Palito · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1380–1495 (23.00–24.92 s, 115 quadros) · plano S10 · push-in até o close do Palito com as mãos na cabeça, no enquadramento do quadro 0 (loop) · ease cubic-bezier(0.45,0,0.15,1)

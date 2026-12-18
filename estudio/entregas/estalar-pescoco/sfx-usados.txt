@@ -1,0 +1,80 @@
+Sons usados no stem do Short 'estalar o pescoço' — só arquivos gravados (estudio/sfx + 3 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 25.000 s · -35.7 LUFS integrado · true peak -19.5 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -38.2 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:05.52 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -40.1 dBFS RMS
+música @ 0:05.52–0:10.65 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.8 dBFS RMS
+música @ 0:10.65–0:11.25 — faixa D (musicbox3_sad_tune) · 0,94× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), entra em 0,2 s e sai em 0,06 s · ganho -6 dB · nível medido -46.5 dBFS RMS
+música @ 0:11.25–0:13.25 — faixa A (musicbox1_spooky_waltz) · 1,06× · sem filtro, +2 dB (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -40.0 dBFS RMS
+música @ 0:13.25–0:15.93 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 4500 Hz, cruzamento 0,5 s · ganho -1 dB · nível medido -39.4 dBFS RMS
+música @ 0:15.93–0:21.27 — faixa E (musicbox4_happy_polka) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -42.9 dBFS RMS
+música @ 0:21.27–0:25.00 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop sem buraco), cruzamento 0,2 s · ganho +0 dB · nível medido -40.9 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:10.02, 0:11.25
+
+GLASS-HIT (17 recortes de 0,12–0,15 s): 0:00.02 0.15 s; 0:04.63 0.15 s; 0:04.80 0.13 s; 0:05.03 0.13 s; 0:07.28 0.14 s; 0:10.18 0.13 s; 0:13.02 0.14 s; 0:14.79 0.14 s; 0:15.73 0.13 s; 0:17.13 0.12 s; 0:17.28 0.13 s; 0:18.48 0.13 s; 0:19.41 0.13 s; 0:19.93 0.13 s; 0:20.77 0.14 s; 0:22.02 0.13 s; 0:24.35 0.15 s
+
+CLIQUES (camera-click, 1 recortes de 0,1–0,15 s, nunca dois juntos): 0:21.98 0.12 s
+
+RECORTES DE BOLHA (4; 0,2–0,4 s, fades de 0,05 s, nunca dois ao mesmo tempo)
+  liquid-bubble @ 0:04.23 — 0.25 s a partir de 0.05 s do arquivo
+  water-bubble @ 0:05.38 — 0.20 s a partir de 0.00 s do arquivo
+  liquid-bubble @ 0:07.68 — 0.20 s a partir de 0.40 s do arquivo
+  liquid-bubble @ 0:15.22 — 0.25 s a partir de 0.55 s do arquivo
+  SOMA: 0.90 s
+
+EFEITOS (54 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 18.14 s)
+glass-hit @ 0:00.02 pico -29.0 dBFS (0.15 s) — S01: o estalo do quadro 0 (glass-hit, recorte de 0,15 s, baixo, 1 quadro depois do impacto)
+shimmer-touch @ 0:00.80 pico -32.0 dBFS (0.60 s) — S01: o alívio (shimmer-touch muito baixo)
+whoosh-air @ 0:01.60 pico -31.8 dBFS (0.30 s) — S01: o suspiro (whoosh-air, recorte de 0,3 s, bem baixo)
+whoosh-air @ 0:02.42 pico -28.8 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.56 pico -32.0 dBFS (0.60 s) — S02: entrada (shimmer-touch muito baixo)
+liquid-bubble @ 0:04.23 pico -29.6 dBFS (0.25 s) — S02: as superfícies se separando (liquid-bubble, recorte de 0,25 s, baixo)
+glass-hit @ 0:04.63 pico -29.2 dBFS (0.15 s) — S02: a bolha surgindo (glass-hit, recorte de 0,15 s, baixo, 1 quadro depois)
+glass-hit @ 0:04.80 pico -29.5 dBFS (0.13 s) — S02: texto BOLHAS DE GÁS (glass-hit baixo, outro recorte)
+glass-hit @ 0:05.03 pico -29.5 dBFS (0.13 s) — S02: troca para NO LÍQUIDO SINOVIAL (glass-hit baixo, outro recorte)
+water-bubble @ 0:05.38 pico -30.6 dBFS (0.20 s) — S02: a bolha pulsando (water-bubble, recorte de 0,2 s, bem baixo)
+whoosh-transition @ 0:05.42 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:05.56 pico -31.0 dBFS (0.60 s) — S03: a coluna entra (shimmer-touch baixo)
+shimmer-touch @ 0:06.81 pico -30.8 dBFS (0.60 s) — S03: a cápsula acendendo (shimmer-touch baixo, outro início)
+glass-hit @ 0:07.28 pico -29.0 dBFS (0.14 s) — S03: texto ENTRE AS VÉRTEBRAS (glass-hit baixo)
+liquid-bubble @ 0:07.68 pico -30.6 dBFS (0.20 s) — S03: o líquido balançando (liquid-bubble, recorte de 0,2 s, bem baixo, outro início)
+whoosh-arrow @ 0:08.17 pico -28.6 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:08.31 pico -32.2 dBFS (0.60 s) — S04: entrada (shimmer-touch muito baixo)
+heartbeat-single @ 0:08.73 pico -30.4 dBFS (0.30 s) — S04: a artéria aparecendo (heartbeat-single, recorte de 0,3 s, baixo)
+whoosh-fast @ 0:09.56 pico -29.0 dBFS (0.30 s) — S04: o tranco (whoosh-fast, recorte de 0,3 s, baixo)
+impact-heartbeat @ 0:10.02 pico -29.0 dBFS (0.30 s) — S04: a dobra da artéria (impact-heartbeat, recorte de 0,3 s, baixo, 1 quadro depois)
+glass-hit @ 0:10.18 pico -29.2 dBFS (0.13 s) — S04: texto TRANCO NA ARTÉRIA (glass-hit baixo)
+whoosh-swoosh @ 0:11.15 pico -29.0 dBFS (0.44 s) — corte S04→S05 (começa 6 quadros antes, 0.44 s)
+shimmer-whoosh @ 0:11.25 pico -19.5 dBFS (1.10 s) — PAYOFF: o retorno da música, a artéria vertebral levando sangue ao cérebro (shimmer-whoosh, o SFX mais alto do vídeo)
+whoosh-transition @ 0:12.15 pico -31.5 dBFS (0.34 s) — S05: início de T4 (whoosh-transition baixo e curto)
+glass-hit @ 0:13.02 pico -29.0 dBFS (0.14 s) — S05: texto LEVA SANGUE AO CÉREBRO (glass-hit baixo)
+heartbeat-single @ 0:13.47 pico -30.6 dBFS (0.30 s) — S05: o cérebro brilhando (heartbeat-single, recorte de 0,3 s, baixo, outro início)
+whoosh-fast @ 0:13.82 pico -29.4 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:13.97 pico -32.0 dBFS (0.60 s) — S06: entrada (shimmer-touch muito baixo)
+glass-hit @ 0:14.79 pico -29.0 dBFS (0.14 s) — S06: texto RARO (glass-hit baixo)
+liquid-bubble @ 0:15.22 pico -29.8 dBFS (0.25 s) — S06: o coágulo se formando (liquid-bubble, recorte de 0,25 s, baixo, outro início)
+heartbeat-single @ 0:15.59 pico -30.4 dBFS (0.30 s) — S06: o cérebro perdendo brilho (heartbeat-single, recorte de 0,3 s, baixo, mais lento)
+glass-hit @ 0:15.73 pico -29.4 dBFS (0.13 s) — S06: troca para PODE CAUSAR UM DERRAME (glass-hit baixo, outro recorte)
+whoosh-windy @ 0:15.83 pico -28.7 dBFS (0.36 s) — corte S06→S07 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:15.99 pico -30.8 dBFS (0.60 s) — S07: o Palito entra (shimmer-touch baixo)
+glass-hit @ 0:17.13 pico -31.0 dBFS (0.12 s) — S07: o estalinho leve (glass-hit, recorte de 0,12 s, bem baixo)
+glass-hit @ 0:17.28 pico -29.2 dBFS (0.13 s) — S07: texto SEM FORÇAR (glass-hit baixo, outro recorte)
+shimmer-touch @ 0:17.50 pico -30.6 dBFS (0.60 s) — S07: o check menta (shimmer-touch baixo, outro início)
+whoosh-air @ 0:17.73 pico -28.9 dBFS (0.40 s) — corte S07→S08 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:17.89 pico -30.6 dBFS (0.60 s) — S08: o Palito entra (shimmer-touch baixo)
+heartbeat-single @ 0:18.33 pico -29.6 dBFS (0.30 s) — S08: a dor (heartbeat-single, recorte de 0,3 s, baixo)
+glass-hit @ 0:18.48 pico -29.2 dBFS (0.13 s) — S08: texto DOR (glass-hit baixo)
+whoosh-air @ 0:19.24 pico -31.6 dBFS (0.30 s) — S08: o balanço da tontura (whoosh-air, recorte de 0,3 s, bem baixo)
+glass-hit @ 0:19.41 pico -29.4 dBFS (0.13 s) — S08: troca para TONTURA (glass-hit baixo, outro recorte)
+shimmer-touch @ 0:19.76 pico -30.6 dBFS (0.60 s) — S08: a visão falhando (shimmer-touch baixo)
+glass-hit @ 0:19.93 pico -29.4 dBFS (0.13 s) — S08: troca para VISÃO FALHANDO (glass-hit baixo, outro recorte)
+glass-hit @ 0:20.77 pico -29.0 dBFS (0.14 s) — S08: troca para PROCURE UM MÉDICO (glass-hit baixo, outro recorte)
+whoosh-transition @ 0:21.17 pico -29.3 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:21.31 pico -30.5 dBFS (0.60 s) — S09: o Palito entra (shimmer-touch baixo)
+camera-click @ 0:21.98 pico -30.6 dBFS (0.12 s) — S09: as mãos na cabeça (camera-click, recorte de 0,12 s, bem baixo)
+glass-hit @ 0:22.02 pico -29.0 dBFS (0.13 s) — S09: texto LEMBRE: (glass-hit baixo)
+whoosh-transition @ 0:22.30 pico -31.5 dBFS (0.30 s) — S09: início de T8 (whoosh-transition baixo e curto)
+whoosh-arrow @ 0:22.83 pico -28.7 dBFS (0.36 s) — corte S09→S10 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:23.00 pico -32.0 dBFS (0.60 s) — S10: o push-in (shimmer-touch muito baixo)
+glass-hit @ 0:24.35 pico -29.0 dBFS (0.15 s) — S10: o estalo (glass-hit, recorte de 0,15 s, baixo, 1 quadro depois)

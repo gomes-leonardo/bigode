@@ -123,6 +123,7 @@ export type PalitoProps = {
   /** piscada dirigida 0–1 (soma com a automática) */ pisca?: number; piscaAuto?: boolean; respira?: boolean;
   /** desenha o corpo (padrão sim) */ corpo?: boolean; semente?: number; opacidade?: number;
   /** a mão esquerda/direita vai até este ponto (em D, relativo ao centro da cabeça; o braço resolve o cotovelo sozinho) */ alvoE?: [number, number]; alvoD?: [number, number];
+  /** braços com alvo cujo traço passa ATRÁS da cabeça (só a mão/punho fica por cima); padrão "" = como antes */ bracoAtras?: "" | "E" | "D" | "ED";
   /** lado do cotovelo no alcance (1 = para fora, −1 = para dentro) */ cotE?: number; cotD?: number;
   /** a mão vira PUNHO (bolinha 2,1× maior com 3 riscos de dedo): "E", "D" ou "ED" */ punho?: "" | "E" | "D" | "ED";
   /** deformação leve do contorno da cabeça (bochecha puxada): ângulo (graus, 0 = para baixo, + = sentido horário... ver código), deslocamento [dx, dy] em D */ puxa?: { ang: number; d: [number, number]; larg?: number };
@@ -142,7 +143,7 @@ export const alcance = (o: [number, number], a: [number, number], l1: number = P
   const base = Math.atan2(dx, dy) / RAD, al = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))) / RAD, g1 = base + lado * al;
   const j = [o[0] + l1 * Math.sin(g1 * RAD), o[1] + l1 * Math.cos(g1 * RAD)]; return [g1, Math.atan2(o[0] + dx - j[0], o[1] + dy - j[1]) / RAD];
 };
-export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0, tufoPorCima = false, boca: bocaO = 1, corOlheira }) => {
+export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, pose: pose0 = POSE.emPe, rot = 0, ancora = "quadril", t = 0, pisca = 0, piscaAuto = true, respira = true, corpo = true, semente = 0, opacidade = 1, alvoE, alvoD, cotE = 1, cotD = 1, punho = "", puxa, forma, costas = false, tracoPx, maoPx, punhoPx, pele = 0, tufoMolhado = 0, tufoPorCima = false, boca: bocaO = 1, corOlheira, bracoAtras = "" }) => {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const e = expr, C = PALITO;
   const resp = respira ? 0.02 * Math.sin((2 * Math.PI * t) / 1.6) : 0;
@@ -158,7 +159,7 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
   const o = ancora === "cabeca" ? CB : [0, 0];
   const sw = tracoPx ? tracoPx / D : PROP.traco, rM = maoPx ? maoPx / 2 / D : PROP.mao, rP = punhoPx ? punhoPx / 2 / D : PROP.mao * 2.1, ow = Math.max(0.011, 6 / D), el = Math.max(0.0052, 3 / D);
   const ph = (((t + semente * 1.37) % 3.1) + 3.1) % 3.1, auto = piscaAuto && ph < 0.22 ? Math.sin((Math.PI * ph) / 0.22) ** 2 : 0, pk = Math.max(pisca, auto);
-  const braco = (b: { j: [number, number]; f: [number, number] }, q: "E" | "D", mostra: boolean) => mostra ? <g key={q}>{linha(OM, b.j, b.f)}{forma?.[q] ? <MaoForma f={b.f} j={b.j} forma={forma[q]!} cor={C.traco} t={t} /> : punho.includes(q) ? <PunhoPalito x={b.f[0]} y={b.f[1]} r={rP} ang={Math.atan2(b.f[0] - b.j[0], b.f[1] - b.j[1])} /> : <circle cx={b.f[0]} cy={b.f[1]} r={rM} fill={C.traco} />}</g> : null;
+  const braco = (b: { j: [number, number]; f: [number, number] }, q: "E" | "D", mostra: boolean, parte: "tudo" | "traco" | "mao" = "tudo") => mostra ? <g key={q}>{parte !== "mao" ? linha(OM, b.j, b.f) : null}{parte === "traco" ? null : forma?.[q] ? <MaoForma f={b.f} j={b.j} forma={forma[q]!} cor={C.traco} t={t} /> : punho.includes(q) ? <PunhoPalito x={b.f[0]} y={b.f[1]} r={rP} ang={Math.atan2(b.f[0] - b.j[0], b.f[1] - b.j[1])} /> : <circle cx={b.f[0]} cy={b.f[1]} r={rM} fill={C.traco} />}</g> : null;
   const linha = (a: [number, number], b: [number, number], c: [number, number]) => <polyline points={`${a[0]},${a[1]} ${b[0]},${b[1]} ${c[0]},${c[1]}`} fill="none" stroke={C.traco} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />;
   // tufo: 3 fios curvos; arrepiado = mais altos, abertos e retos
   const fio = (i: number) => { const k = e.tuf, bx = i * 0.05, w = c01(tufoMolhado), tx0 = i * (0.12 + 0.1 * k) + 0.04 * (1 - k), ty0 = -0.5 - (0.15 + 0.11 * k) - (i === 0 ? 0.035 : 0), cx0 = bx + (i === 0 ? 0.07 : i * 0.02) * (1 - 0.7 * k) + 0.05 * (1 - k), cy0 = (-0.5 + ty0) / 2 - 0.02;
@@ -201,6 +202,7 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
         <line x1={0} y1={0} x2={N[0]} y2={N[1]} stroke={C.traco} strokeWidth={sw} strokeLinecap="round" />
         {[pE.f, pD.f].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={rM} fill={C.traco} />)}
         {braco(bE, "E", !alvoE)}{braco(bD, "D", !alvoD)}
+        {alvoE && bracoAtras.includes("E") ? braco(bE, "E", true, "traco") : null}{alvoD && bracoAtras.includes("D") ? braco(bD, "D", true, "traco") : null}
       </>) : null}
       <g transform={`translate(${CB[0]} ${CB[1]}) rotate(${pose.tr + pose.cab})`}>
         <g transform={`rotate(${e.tufG} 0 -0.47)`}>{[-1, 0, 1].map(fio)}</g>
@@ -217,7 +219,7 @@ export const PalitoG: React.FC<PalitoProps> = ({ x, y, D, expr = EXPR.neutro, po
           {e.den > 0.02 ? <g opacity={c01(e.den)}><rect x={-0.12} y={-0.045} width={0.24} height={0.09} rx={0.035} fill={C.branco} stroke={C.traco} strokeWidth={0.014} /><line x1={-0.115} y1={0} x2={0.115} y2={0} stroke={C.traco} strokeWidth={0.009} />{[-0.06, 0, 0.06].map((q) => <line key={q} x1={q} y1={-0.043} x2={q} y2={0.043} stroke={C.traco} strokeWidth={0.008} />)}</g> : null}</g>
         </>)}
       </g>
-      {corpo ? <>{braco(bE, "E", !!alvoE)}{braco(bD, "D", !!alvoD)}</> : null}
+      {corpo ? <>{braco(bE, "E", !!alvoE, bracoAtras.includes("E") ? "mao" : "tudo")}{braco(bD, "D", !!alvoD, bracoAtras.includes("D") ? "mao" : "tudo")}</> : null}
     </g>
   );
 };

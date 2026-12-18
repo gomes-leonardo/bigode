@@ -1,0 +1,10 @@
+Transições de câmera 3D contínuas (sem corte, sem wipe/crossfade): 9
+T1: quadros 192–287 (3.20–4.78 s, 95 quadros) · plano S02 · órbita de 35° de cima para a frente do dedão · ease cubic-bezier(0.45,0,0.15,1)
+T2: quadros 346–421 (5.77–7.02 s, 75 quadros) · plano S03 · dolly lateral curto até a lateral do dedão · ease cubic-bezier(0.45,0,0.15,1)
+T3: quadros 485–596 (8.08–9.93 s, 111 quadros) · plano S04 · push-in lento até o canto que fura a pele · ease cubic-bezier(0.45,0,0.15,1)
+T4: quadros 663–771 (11.05–12.85 s, 108 quadros) · plano S05 · órbita de 40° em volta da lateral inflamada · ease cubic-bezier(0.45,0,0.15,1)
+T5: quadros 837–943 (13.95–15.72 s, 106 quadros) · plano S06 · órbita de 35° em volta do Palito com dor no dedão · ease cubic-bezier(0.45,0,0.15,1)
+T6: quadros 1009–1120 (16.82–18.67 s, 111 quadros) · plano S07 · dolly de cima descendo até a borda reta · ease cubic-bezier(0.45,0,0.15,1)
+T7: quadros 1154–1257 (19.23–20.95 s, 103 quadros) · plano S08 · órbita de 30° da frente para o lado, mostrando o canto livre · ease cubic-bezier(0.45,0,0.15,1)
+T8: quadros 1337–1366 (22.28–22.77 s, 29 quadros) · plano S09 · dolly para frente em direção ao rosto e ao pé · ease cubic-bezier(0.45,0,0.15,1)
+T9: quadros 1372–1464 (22.87–24.40 s, 92 quadros) · plano S10 · push-in até o close do Palito com o cortador, no enquadramento do quadro 0 (loop) · ease cubic-bezier(0.45,0,0.15,1)

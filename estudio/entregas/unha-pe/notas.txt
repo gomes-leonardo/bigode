@@ -1,0 +1,10 @@
+Render: 1 render final (--gl=angle, sem voz), 7 min 22 s para 1470 quadros ≈ 0,30 s/quadro; + 2 janelas TikTok (0–133, 1380–1469). Tentativas: 1.
+Stills de conferência antes do render (não contam): cortador menor/menos reflexo (S01/S02/S07/S10), S02 câmera mais longe, S04 enquadramento mais aberto, recorte da S06 maior.
+Menor folga entre caixas de texto: 663 px (zona A até y 535 × legenda a partir de y 1198, quadro 134).
+Não atingido: GRANDES eventos visuais na janela 0–10 s = 12 (exigido ≥ 15) e maior buraco 2,22 s (limite 1,2) — o close da S01 mexe em área pequena; demais janelas 15–30. Não re-renderizado (UM render).
+Não atingido: stem −35,8 LUFS (alvo ≈ −32): subir mais quebraria música ≤ −30 dBFS de pico/−38 LUFS e SFX ≤ −28; não normalizado.
+Ambiguidade: cartão final TikTok na zona A (y 272–~545) e não mais abaixo, porque cobriria o rosto do close (S10/loop).
+Ambiguidade: na TikTok o gancho grande não aparece na S01 (o texto nativo ocupa 0–131 e sai 120–131); a partir de 1370 dá lugar ao cartão final.
+Peças 3D novas no kit em src/kit/unha/pe.tsx (dedão, unha, dobras, cortador prateado, pedacinho, gota de pus estilizada, moldura do recorte).
+Stem YouTube reencodado uma vez (yuvj420p do Remotion → yuv420p, crf 18) junto com o mux do áudio AAC.
+Os efeitos Mixkit não são republicados isolados (só dentro dos stems). Nada publicado nem agendado.

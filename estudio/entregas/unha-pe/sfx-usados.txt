@@ -1,0 +1,78 @@
+Sons usados no stem do Short 'unha do pé (unha encravada)' — só arquivos gravados (estudio/sfx + 3 faixas CC0); nada sintetizado; SEM cama de ambiência
+Efeitos: Mixkit Sound Effects Free License (não republicar os arquivos isolados).
+stem 24.500 s · -35.8 LUFS integrado · true peak -19.5 dBTP · música -38.0 LUFS (pico -31.0 dBFS) · SFX -38.0 LUFS
+
+MÚSICA (caixinhas de música, CC0, Aureolus_Omicron — opengameart.org/content/4-music-box-tracks); ganho relativo ao nível-base de −38 LUFS
+música @ 0:00.00–0:02.23 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz (o quadro 0 já com música) · ganho +0 dB · nível medido -39.4 dBFS RMS
+música @ 0:02.23–0:06.55 — faixa D (musicbox3_sad_tune) · 0,94× · passa-baixa 4000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -40.4 dBFS RMS
+música @ 0:06.55–0:07.15 — faixa D (musicbox3_sad_tune) · 0,94× · abafada: −6 dB, passa-baixa 1200 Hz (12 dB/oit.), entra em 0,2 s e sai em 0,06 s · ganho -6 dB · nível medido -47.1 dBFS RMS
+música @ 0:07.15–0:09.15 — faixa A (musicbox1_spooky_waltz) · 1,06× · sem filtro, +2 dB (o payoff, com o shimmer-whoosh), entra em 0,06 s · ganho +2 dB · nível medido -39.9 dBFS RMS
+música @ 0:09.15–0:15.93 — faixa A (musicbox1_spooky_waltz) · 1,06× · passa-baixa 4500 Hz, cruzamento 0,5 s · ganho -1 dB · nível medido -40.4 dBFS RMS
+música @ 0:15.93–0:21.13 — faixa E (musicbox4_happy_polka) · 1,00× · passa-baixa 5000 Hz, cruzamento 0,2 s · ganho -1 dB · nível medido -42.8 dBFS RMS
+música @ 0:21.13–0:24.50 — faixa A (musicbox1_spooky_waltz) · 1,00× · passa-baixa 6000 Hz, estado do quadro 0; termina onde o quadro 0 começa (loop sem buraco), cruzamento 0,2 s · ganho +0 dB · nível medido -40.9 dBFS RMS
+ducking: −3 dB (rampa de 10 quadros) antes de cada impacto forte: 0:07.15
+
+GLASS-HIT (13 recortes de 0,12–0,15 s): 0:03.79 0.13 s; 0:04.63 0.13 s; 0:06.17 0.13 s; 0:09.19 0.13 s; 0:10.92 0.13 s; 0:11.49 0.13 s; 0:12.19 0.13 s; 0:14.65 0.13 s; 0:15.54 0.13 s; 0:17.73 0.13 s; 0:18.21 0.13 s; 0:19.68 0.13 s; 0:21.68 0.13 s
+
+CLIQUES (camera-click, 8 recortes de 0,1–0,15 s, nunca dois juntos): 0:00.02 0.12 s; 0:00.72 0.10 s; 0:02.77 0.12 s; 0:03.67 0.10 s; 0:04.18 0.12 s; 0:17.26 0.12 s; 0:21.56 0.10 s; 0:24.01 0.12 s
+
+RECORTES DE BOLHA (4; 0,2–0,4 s, fades de 0,05 s, nunca dois ao mesmo tempo)
+  liquid-bubble @ 0:05.40 — 0.20 s a partir de 0.40 s do arquivo
+  liquid-bubble @ 0:06.93 — 0.25 s a partir de 0.55 s do arquivo
+  liquid-bubble @ 0:10.65 — 0.25 s a partir de 0.10 s do arquivo
+  water-bubble @ 0:11.97 — 0.20 s a partir de 0.05 s do arquivo
+  SOMA: 0.90 s
+
+EFEITOS (52 entradas; pico = pico do recorte em dBFS; duração de cada recorte; soma das durações 15.72 s)
+camera-click @ 0:00.02 pico -28.5 dBFS (0.12 s) — S01: o corte do cortador no quadro 0 (camera-click, recorte de 0,12 s, baixo, 1 quadro depois do impacto)
+camera-click @ 0:00.72 pico -30.0 dBFS (0.10 s) — S01: o segundo canto (camera-click, recorte de 0,1 s, bem baixo, outro início)
+shimmer-touch @ 0:01.40 pico -32.0 dBFS (0.60 s) — S01: a unha arredondada (shimmer-touch muito baixo)
+whoosh-air @ 0:02.13 pico -28.8 dBFS (0.42 s) — corte S01→S02 (começa 6 quadros antes, 0.42 s)
+shimmer-touch @ 0:02.30 pico -32.0 dBFS (0.60 s) — S02: entrada (shimmer-touch muito baixo)
+camera-click @ 0:02.77 pico -30.2 dBFS (0.12 s) — S02: o corte em curva (camera-click, recorte de 0,12 s, bem baixo)
+camera-click @ 0:03.67 pico -30.4 dBFS (0.10 s) — S02: o outro canto (camera-click, recorte de 0,1 s, bem baixo, outro início)
+glass-hit @ 0:03.79 pico -29.0 dBFS (0.13 s) — S02: texto CANTOS ARREDONDADOS (glass-hit baixo)
+camera-click @ 0:04.18 pico -30.0 dBFS (0.12 s) — S02: o corte bem curto (camera-click, recorte de 0,12 s, bem baixo)
+glass-hit @ 0:04.63 pico -29.4 dBFS (0.13 s) — S02: troca para OU BEM CURTOS (glass-hit baixo, outro recorte)
+whoosh-transition @ 0:04.85 pico -29.2 dBFS (0.40 s) — corte S02→S03 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:05.00 pico -31.0 dBFS (0.60 s) — S03: entrada (shimmer-touch baixo)
+liquid-bubble @ 0:05.40 pico -30.6 dBFS (0.20 s) — S03: a pele dobrando (liquid-bubble, recorte de 0,2 s, bem baixo)
+glass-hit @ 0:06.17 pico -29.0 dBFS (0.13 s) — S03: texto PELE POR CIMA DA UNHA (glass-hit baixo)
+liquid-bubble @ 0:06.93 pico -30.8 dBFS (0.25 s) — S03: a outra lateral dobrando (liquid-bubble, recorte de 0,25 s, bem baixo, outro início)
+whoosh-arrow @ 0:07.05 pico -28.6 dBFS (0.38 s) — corte S03→S04 (começa 6 quadros antes, 0.38 s)
+shimmer-whoosh @ 0:07.15 pico -19.5 dBFS (1.10 s) — PAYOFF: o retorno da música, a ponta da unha fura a carne (shimmer-whoosh, o SFX mais alto do vídeo)
+whoosh-air @ 0:07.62 pico -31.8 dBFS (0.30 s) — S04: a unha crescendo (whoosh-air, recorte de 0,3 s, bem baixo)
+glass-break @ 0:09.03 pico -29.0 dBFS (0.15 s) — S04: a ponta furando (glass-break, primeiros 0,15 s, baixo, 1 quadro depois)
+glass-hit @ 0:09.19 pico -29.2 dBFS (0.13 s) — S04: texto COMO UMA LÂMINA (glass-hit baixo)
+heartbeat-single @ 0:09.50 pico -30.0 dBFS (0.25 s) — S04: a marquinha coral (heartbeat-single, recorte curto e baixo)
+whoosh-swoosh @ 0:10.05 pico -29.0 dBFS (0.44 s) — corte S04→S05 (começa 6 quadros antes, 0.44 s)
+shimmer-touch @ 0:10.20 pico -31.0 dBFS (0.60 s) — S05: entrada (shimmer-touch baixo)
+liquid-bubble @ 0:10.65 pico -29.6 dBFS (0.25 s) — S05: o inchaço (liquid-bubble, recorte de 0,25 s, baixo)
+glass-hit @ 0:10.92 pico -29.0 dBFS (0.13 s) — S05: texto INCHA (glass-hit baixo)
+glass-hit @ 0:11.49 pico -29.2 dBFS (0.13 s) — S05: troca para VERMELHA (glass-hit baixo, outro recorte)
+water-bubble @ 0:11.97 pico -30.4 dBFS (0.20 s) — S05: a gotinha (water-bubble, recorte de 0,2 s, bem baixo)
+glass-hit @ 0:12.19 pico -29.2 dBFS (0.13 s) — S05: troca para PODE SAIR PUS (glass-hit baixo)
+whoosh-fast @ 0:12.97 pico -29.4 dBFS (0.34 s) — corte S05→S06 (começa 6 quadros antes, 0.34 s)
+shimmer-touch @ 0:13.11 pico -30.6 dBFS (0.60 s) — S06: o Palito entra (shimmer-touch baixo)
+footstep-grass @ 0:13.55 pico -30.4 dBFS (0.20 s) — S06: o passo (footstep-grass, recorte de 0,2 s, bem baixo)
+heartbeat-single @ 0:14.38 pico -30.0 dBFS (0.25 s) — S06: a dor (heartbeat-single, recorte curto e baixo)
+glass-hit @ 0:14.65 pico -29.0 dBFS (0.13 s) — S06: texto UNHA ENCRAVADA (glass-hit baixo)
+footstep-grass @ 0:15.32 pico -30.6 dBFS (0.20 s) — S06: o pulo num pé só (footstep-grass, recorte de 0,2 s, bem baixo, outro início)
+glass-hit @ 0:15.54 pico -29.2 dBFS (0.13 s) — S06: troca para DÓI ATÉ PARA ANDAR (glass-hit baixo)
+whoosh-windy @ 0:15.83 pico -28.7 dBFS (0.36 s) — corte S06→S07 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:15.98 pico -31.0 dBFS (0.60 s) — S07: entrada (shimmer-touch baixo)
+camera-click @ 0:17.26 pico -30.0 dBFS (0.12 s) — S07: o corte reto (camera-click, recorte de 0,12 s, bem baixo, 1 quadro depois)
+glass-hit @ 0:17.73 pico -29.2 dBFS (0.13 s) — S07: texto CORTE RETO (glass-hit baixo)
+glass-hit @ 0:18.21 pico -29.2 dBFS (0.13 s) — S07: troca para SEM ARREDONDAR (glass-hit baixo)
+whoosh-air @ 0:18.77 pico -28.9 dBFS (0.40 s) — corte S07→S08 (começa 6 quadros antes, 0.4 s)
+shimmer-touch @ 0:18.92 pico -30.6 dBFS (0.60 s) — S08: entrada (shimmer-touch baixo)
+glass-hit @ 0:19.68 pico -29.0 dBFS (0.13 s) — S08: texto CANTOS LIVRES (glass-hit baixo)
+shimmer-touch @ 0:20.49 pico -30.6 dBFS (0.60 s) — S08: o check menta (shimmer-touch baixo, outro início)
+whoosh-transition @ 0:21.03 pico -29.3 dBFS (0.38 s) — corte S08→S09 (começa 6 quadros antes, 0.38 s)
+shimmer-touch @ 0:21.19 pico -30.5 dBFS (0.60 s) — S09: o Palito entra (shimmer-touch baixo)
+camera-click @ 0:21.56 pico -30.6 dBFS (0.10 s) — S09: o cortador (camera-click, recorte de 0,1 s, bem baixo)
+glass-hit @ 0:21.68 pico -29.0 dBFS (0.13 s) — S09: texto LEMBRE: (glass-hit baixo)
+whoosh-transition @ 0:22.28 pico -31.5 dBFS (0.30 s) — S09: início de T8 (whoosh-transition baixo e curto)
+whoosh-arrow @ 0:22.72 pico -28.7 dBFS (0.36 s) — corte S09→S10 (começa 6 quadros antes, 0.36 s)
+shimmer-touch @ 0:22.87 pico -32.0 dBFS (0.60 s) — S10: o push-in (shimmer-touch muito baixo)
+camera-click @ 0:24.01 pico -28.5 dBFS (0.12 s) — S10: o corte em curva (camera-click, recorte de 0,12 s, baixo, 1 quadro depois)

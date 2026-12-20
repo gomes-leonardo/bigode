@@ -1,0 +1,16 @@
+Transições de câmera (quadros a 60 fps; easing cubic-bezier(0.45,0,0.15,1); sem shake/flash/whip/wipe/crossfade/glitch).
+Velocidades medidas em camera(f) quadro a quadro (posição da câmera e ângulo az/el). Escala: cozinha/cano 1 unidade = 4,5 cm (cano de 50 mm);
+túnel de Londres 1 unidade = 0,25 m (galeria de ~1,5 m). Limites: órbita <= 90 graus/s, translação <= 3 m/s.
+
+T1   194- 287  (3.23-4.78 s)  a câmera acompanha o óleo quente descendo pelo cano em corte; azimute 22 -> 6 graus, distância 3.02 -> 3.30; máx. 36.1 graus/s e 0.10 m/s  OK
+T2   337- 399  (5.62-6.65 s)  dolly lateral curto até a camada de óleo que endurece; azimute -18 -> -8 graus, distância 2.88 -> 2.90; máx. 30.9 graus/s e 0.21 m/s  OK
+T3   459- 538  (7.65-8.97 s)  órbita de 35 graus em volta do cano em corte com a gordura e os restos presos; azimute -14 -> 21 graus, distância 3.75 -> 3.60; máx. 84.2 graus/s e 0.24 m/s  OK
+T4   600- 719  (10.00-11.98 s)  push-in lento até a massa de sabão e gordura endurecendo; azimute 12.5 -> 8 graus, distância 2.55 -> 1.45; máx. 7.8 graus/s e 0.08 m/s  OK
+T5   812- 917  (13.53-15.28 s)  guindaste subindo pelo cano acompanhando a água que volta até a pia; azimute -6 -> 4 graus, distância 7.05 -> 6.10; máx. 33.8 graus/s e 0.42 m/s  OK
+T6   992-1087  (16.53-18.12 s)  dolly para frente pelo túnel de esgoto até o bloco; azimute 5 -> 3 graus, distância 19.15 -> 17.00; máx. 4.0 graus/s e 1.11 m/s  OK
+T7  1150-1237  (19.17-20.62 s)  órbita de 30 graus em volta do bloco gigante; azimute -26 -> 4 graus, distância 5.40 -> 7.80; máx. 65.0 graus/s e 2.34 m/s  OK
+T8  1276-1383  (21.27-23.05 s)  dolly lateral da pia para a garrafa PET; azimute -4 -> -2 graus, distância 8.20 -> 6.00; máx. 17.9 graus/s e 0.33 m/s  OK
+T9  1401-1494  (23.35-24.90 s)  a câmera volta para o close do óleo caindo no ralo, no enquadramento do quadro 0 (loop); azimute -10 -> 10 graus, distância 10.50 -> 11.43; máx. 58.6 graus/s e 0.61 m/s  OK
+
+Zoom-punch único: corte 408, escala 1,10 -> 1,00 em 12 quadros (408-419).
+T9 termina no enquadramento do quadro 0; quadro 1499 = quadro 0 (relógio do loop tau = f - 1499 na S10).

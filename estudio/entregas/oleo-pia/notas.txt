@@ -1,0 +1,9 @@
+Render: 1 render completo (Oleo, 1500 quadros) em 594 s = 0,40 s/quadro, Chromium headless --gl=angle, concorrência 3, sem prévia. TikTok: só 0-131 (57 s) e 1410-1499 (31 s) em ProRes 4444, montados com 132-1409 do stem numa recodificação (H.264 crf 18, yuv420p, 60 fps, 32 s). Total ~12 min.
+Tentativas: 1 render final; antes dele só stills (não contam) e um teste de 60 quadros (0-59) para o freezedetect.
+NÃO cumprido: densidade. Mínimo de 16 eventos por janela de 10 s (OK), mas o maior intervalo é 1,83 s (QA <= 1,6). Fica acima em 930-1036 (S07, 1,77 s), 1098-1208 (S08, 1,83 s) e 1476-86 (S10 -> S01, 1,83 s). Sem re-render porque o pedido diz UM render só.
+Áudio: stem -33,0 LUFS (alvo ~-32; ficou 1 dB abaixo para o shimmer-whoosh continuar o mais alto, a -18,3 dBFS); música -38,0 LUFS, pico -30,6 dBFS; true peak -17,4 dBTP.
+Frame 0: o ralo fica em y ~630 e o cano desce até y ~1410 (~780 px, centro ~1020, não 900), para o fio de óleo não ficar embaixo da caixa do gancho (y 260-528).
+"2017" aparece como texto da zona A (lista do pedido) e na placa do túnel, apesar de "zero números na tela": segui a lista explícita.
+TikTok: o cartão final fica no fundo da faixa (y ~830-986) e cobre parte do cano. O stem sai em yuvj420p (faixa cheia, padrão do Remotion) e o TikTok em yuv420p faixa limitada; mesma imagem (MAE 0,83 fora das janelas).
+Escala da câmera: cozinha 1 unidade = 4,5 cm, túnel 1 unidade = 0,25 m; máximo de 84 graus/s (T3) e 2,3 m/s (T7).
+Nada publicado nem agendado. Kit novo em estudio/kit/oleo/; nenhuma outra pasta de entregas foi tocada.

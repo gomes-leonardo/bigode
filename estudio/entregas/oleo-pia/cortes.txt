@@ -1,0 +1,14 @@
+Cortes secos do Short do óleo na pia (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 1.20) = 10.00 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 132  0:02.200  S01 -> S02  detectado no quadro 132 (MAE 33.4, histograma 0.18)  OK
+ 298  0:04.967  S02 -> S03  detectado no quadro 298 (MAE 71.8, histograma 0.48)  OK
+ 408  0:06.800  S03 -> S04  detectado no quadro 408 (MAE 34.6, histograma 0.34)  OK
+ 547  0:09.117  S04 -> S05  detectado no quadro 547 (MAE 27.2, histograma 0.18)  OK
+ 731  0:12.183  S05 -> S06  detectado no quadro 731 (MAE 69.6, histograma 0.68)  OK
+ 929  0:15.483  S06 -> S07  detectado no quadro 929 (MAE 42.6, histograma 0.41)  OK
+1097  0:18.283  S07 -> S08  detectado no quadro 1097 (MAE 54.6, histograma 0.52)  OK
+1246  0:20.767  S08 -> S09  detectado no quadro 1246 (MAE 56.0, histograma 0.56)  OK
+1398  0:23.300  S09 -> S10  detectado no quadro 1398 (MAE 64.2, histograma 0.48)  OK
+
+Detecções fora dos cortes pedidos: 0

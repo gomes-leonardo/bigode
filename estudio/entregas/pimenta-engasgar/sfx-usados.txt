@@ -1,0 +1,66 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.010- 0.590 |    0 | shimmer-touch      | 1.000x | 0.60 |  -24.0 |  -42.2 | S01 quadro 0 (gancho)
+ 0.690- 0.890 |   42 | water-bubble       | 1.169x | 0.20 |  -25.0 |  -40.4 | S01 gota escorre na semente
+ 1.700- 2.100 |  111 | whoosh-air         | 1.017x | 0.40 |  -29.0 |  -44.0 | S01 vapor envolve a lente
+ 2.533- 2.833 |  158 | whoosh-air         | 1.097x | 0.30 |  -29.5 |  -43.9 | whoosh de corte (corte em 158)
+ 3.040- 3.140 |  183 | camera-click       | 1.000x | 0.10 |  -30.0 |  -49.5 | S02 mordida (quadro 182 + 1)
+ 3.040- 3.540 |  183 | glass-hit          | 1.111x | 0.50 |  -22.0 |  -33.7 | S02 mordida + BASTA MORDER
+ 3.440- 3.740 |  212 | whoosh-air         | 0.958x | 0.30 |  -30.0 |  -44.0 | S02 fita de vapor entra no nariz
+ 3.540- 4.040 |  213 | glass-hit          | 1.205x | 0.50 |  -23.0 |  -34.8 | S02 OU SÓ CHEIRAR (212 + 1)
+ 4.283- 4.583 |  263 | whoosh-transition  | 0.944x | 0.30 |  -30.0 |  -48.0 | whoosh de corte (corte em 263)
+ 4.430- 4.980 |  266 | shimmer-touch      | 1.053x | 0.55 |  -24.5 |  -42.6 | S03 corte da garganta entra (mola)
+ 4.830- 5.080 |  290 | liquid-bubble      | 0.900x | 0.25 |  -24.5 |  -37.5 | S03 gotas caem
+ 5.740- 6.240 |  345 | glass-hit          | 1.147x | 0.50 |  -21.5 |  -33.1 | S03 gotas grudam + CAPSAICINA (344 + 1)
+ 6.180- 6.380 |  371 | liquid-bubble      | 0.994x | 0.20 |  -25.5 |  -38.0 | S03 mais manchas grudam
+ 6.660- 7.560 |  421 | shimmer-whoosh     | 1.000x | 0.90 |  -18.5 |  -33.6 | S04 sensores aparecem + zoom-punch (420 + 1): o mais alto
+ 6.900- 7.200 |  420 | whoosh-arrow       | 1.192x | 0.30 |  -29.0 |  -45.5 | whoosh de corte (corte em 420)
+ 7.390- 7.940 |  444 | shimmer-touch      | 1.089x | 0.55 |  -24.5 |  -42.5 | S04 gotas tocam os sensores
+ 8.207- 8.707 |  493 | glass-hit          | 0.936x | 0.50 |  -25.8 |  -37.3 | S04 sensores acendem + SENSORES DE DOR (492 + 1) (-4.3 dB: soma com o evento do mesmo quadro)
+ 8.207- 8.557 |  493 | heartbeat-single   | 1.183x | 0.35 |  -26.3 |  -38.0 | S04 pulso (-4.3 dB: soma com o evento do mesmo quadro)
+ 8.657- 9.157 |  520 | glass-hit          | 1.030x | 0.50 |  -22.5 |  -34.1 | S04 E DE CALOR (519 + 1)
+ 9.233- 9.533 |  560 | whoosh-swoosh      | 1.039x | 0.30 |  -30.5 |  -42.3 | whoosh de corte (corte em 560)
+ 9.380- 9.930 |  563 | shimmer-touch      | 0.878x | 0.55 |  -24.0 |  -42.3 | S05 cérebro de vidro entra
+ 9.800-10.100 |  594 | whoosh-air         | 1.125x | 0.30 |  -30.5 |  -45.0 | S05 pulsos chegam
+10.723-11.073 |  644 | heartbeat-single   | 0.972x | 0.35 |  -25.6 |  -36.9 | S05 alarme (643 + 1) (-4.1 dB: soma com o evento do mesmo quadro)
+10.723-11.223 |  644 | glass-hit          | 1.219x | 0.50 |  -26.1 |  -37.8 | S05 CÉREBRO ENGANADO (-4.1 dB: soma com o evento do mesmo quadro)
+11.220-11.770 |  674 | shimmer-touch      | 1.066x | 0.55 |  -24.5 |  -42.4 | S05 laringe aparece com brilho de calor
+11.690-12.190 |  702 | glass-hit          | 0.914x | 0.50 |  -22.5 |  -33.9 | S05 VIA DO AR QUEIMANDO? (701 + 1)
+12.150-12.450 |  734 | whoosh-arrow       | 1.161x | 0.30 |  -29.5 |  -46.1 | S05 pulso volta para a garganta
+12.400-12.700 |  750 | whoosh-fast        | 0.886x | 0.30 |  -29.5 |  -44.7 | whoosh de corte (corte em 750)
+12.550-12.900 |  760 | whoosh-transition  | 1.008x | 0.35 |  -30.0 |  -48.6 | S06 T5 desce do cérebro para a laringe
+13.873-14.123 |  833 | impact-movie       | 1.000x | 0.25 |  -24.7 |  -34.3 | S06 pregas FECHAM + CORDAS VOCAIS FECHAM (832 + 1) (-4.2 dB: soma com o evento do mesmo quadro)
+13.873-14.373 |  833 | glass-hit          | 1.102x | 0.50 |  -25.7 |  -37.3 | S06 pregas fecham (-4.2 dB: soma com o evento do mesmo quadro)
+14.373-14.873 |  863 | glass-hit          | 0.950x | 0.50 |  -24.4 |  -35.8 | S06 DE REFLEXO (862 + 1) (-1.9 dB: soma com o evento do mesmo quadro)
+14.823-15.123 |  890 | shower-door-slide  | 1.197x | 0.30 |  -26.9 |  -40.7 | S06 porta batendo (deslize centrado na batida) (-1.9 dB: soma com o evento do mesmo quadro)
+14.823-15.323 |  890 | glass-hit          | 1.044x | 0.50 |  -22.9 |  -34.5 | S06 pregas batem de novo + COMO UMA PORTA BATENDO (889 + 1) (-1.9 dB: soma com o evento do mesmo quadro)
+15.850-16.150 |  957 | whoosh-windy       | 1.133x | 0.30 |  -30.0 |  -42.0 | whoosh de corte (corte em 957)
+16.400-16.800 |  993 | whoosh-air         | 0.891x | 0.40 |  -29.5 |  -44.1 | S07 ar azul sobe
+16.857-17.357 | 1012 | impact-heartbeat   | 1.139x | 0.50 |  -24.2 |  -37.3 | S07 ar bate nas pregas e para + O AR TRAVA (1011 + 1) (-3.7 dB: soma com o evento do mesmo quadro)
+16.857-17.357 | 1012 | glass-hit          | 0.986x | 0.50 |  -25.7 |  -37.2 | S07 O AR TRAVA (-3.7 dB: soma com o evento do mesmo quadro)
+17.800-18.100 | 1074 | whoosh-air         | 0.980x | 0.30 |  -30.5 |  -44.7 | whoosh de corte (corte em 1074)
+18.050-18.350 | 1101 | riser-short        | 1.233x | 0.30 |  -24.5 |  -37.5 | S08 pressão sobe (termina em 18,35)
+18.717-19.117 | 1126 | whoosh-windy       | 1.080x | 0.40 |  -30.2 |  -41.6 | S08 rajada da tosse + VEM A TOSSE (-1.2 dB: soma com o evento do mesmo quadro)
+18.757-19.257 | 1126 | glass-hit          | 0.927x | 0.50 |  -22.7 |  -34.2 | S08 VEM A TOSSE (1125 + 1) (-1.2 dB: soma com o evento do mesmo quadro)
+19.507-20.007 | 1171 | glass-hit          | 1.175x | 0.50 |  -22.5 |  -34.2 | S08 EXPULSAR A AMEAÇA (1170 + 1)
+19.817-20.117 | 1195 | whoosh-transition  | 1.228x | 0.30 |  -29.0 |  -47.5 | whoosh de corte (corte em 1195)
+19.970-20.320 | 1205 | whoosh-transition  | 1.022x | 0.35 |  -30.5 |  -49.1 | S09 T8 recua até o perfil
+20.373-20.873 | 1223 | glass-hit          | 0.869x | 0.50 |  -22.0 |  -33.3 | S09 contorno menta + BOCA VAZIA (1222 + 1)
+20.820-21.120 | 1255 | whoosh-air         | 1.116x | 0.30 |  -30.0 |  -44.4 | S09 vapor entra pelo nariz
+21.673-21.873 | 1301 | impact-movie       | 1.120x | 0.20 |  -21.5 |  -30.9 | S09 pregas fecham por um instante (1300 + 1)
+21.983-22.283 | 1325 | whoosh-arrow       | 1.075x | 0.30 |  -30.0 |  -46.1 | whoosh de corte (corte em 1325)
+22.140-22.540 | 1337 | whoosh-air         | 1.211x | 0.40 |  -29.5 |  -45.0 | S10 T9 recua pelo vapor
+22.590-23.090 | 1356 | glass-hit          | 1.058x | 0.50 |  -22.0 |  -33.7 | S10 vapor abre + LEMBRE: (1355 + 1)
+
+Soma das durações dos cortes: 20.40 s em 51 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos
+ 0,00-4,39 s  A spooky_waltz 1,00x, trilha 23.333-27.723 s, LPF 6000 Hz, 0 dB
+ 4,39-6,40 s  D sad_tune 0,94x, trilha 10.12-12.01 s, LPF 4000 Hz, -1 dB, crossfade de 0,2 s em 4,39
+ 6,40-7,00 s  D (continua) LPF 1200 Hz, -6 dB (trilha até 12.57 s)
+ 7,00-19,92 s A spooky_waltz 1,06x, trilha 30.000-43.695 s, +2 dB sem filtro no 7,00 e rampa de 0,6 s até LPF 4500 Hz e -1 dB
+ 19,92-25,00 s A spooky_waltz 1,00x, trilha 18.253-23.333 s, LPF 6000 Hz, 0 dB, crossfade de 0,2 s em 19,92; termina no ponto do quadro 0 (loop)
+ 24,49 s: a música já está no estado do quadro 0 (mesmo filtro, mesmo ganho, sem ducking).
+ Ganho final da música -15.6 dB sobre a trilha original e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim, para o loop).
+ Faixa E (happy_polka) não entrou: a linha do tempo do pedido só usa A e D.

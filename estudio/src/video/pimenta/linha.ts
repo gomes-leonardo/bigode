@@ -80,9 +80,10 @@ export const camera = (f: number): Cam => {
       return { conj: "G", alvo: [0, lerp(-0.4, -0.9, k), -0.5], d: lerp(5.4, 3.3, k), az: lerp(8, 3, k), el: lerp(62, 50, k), fov: 34, up: CIMA };
     }
     case "S02": {
-      const a: Cam = { conj: "H", alvo: [-0.5, -0.12, 0], d: 5.2, az: -30, el: 6, fov: 30, up: CIMA };
-      const b: Cam = { conj: "H", alvo: [-0.06, -0.25, 0], d: 9.7, az: 0, el: 0, fov: 30, up: CIMA };
-      const c: Cam = { ...b, alvo: [-0.12, -0.24, 0], d: 9.0 };
+      // T1: 25 graus de órbita dentro da janela (pico < 90 graus/s com a curva pedida) + 5 graus de deriva lenta até 262
+      const a: Cam = { conj: "H", alvo: [-0.5, -0.12, 0], d: 5.2, az: -30, el: 4, fov: 30, up: CIMA };
+      const b: Cam = { conj: "H", alvo: [-0.06, -0.25, 0], d: 9.7, az: -5, el: 0.6, fov: 30, up: CIMA };
+      const c: Cam = { ...b, alvo: [-0.12, -0.24, 0], d: 9.0, az: 0, el: 0 };
       if (f <= 212) return mixCam(a, b, EASE_CAM(clamp((f - 158) / 54)));
       return mixCam(b, c, smooth(212, 262, f));
     }
@@ -107,7 +108,8 @@ export const camera = (f: number): Cam => {
     }
     case "S06": {
       const topo = larC([0, 0, -0.22]);
-      const a: Cam = { conj: "C", alvo: [0.15, -0.72, 0.0], d: 2.4, az: 30, el: -6, fov: 34, up: CIMA };
+      // T5: começa alto (58 graus) sobre o nervo, na frente do cérebro, e desce até a vista de cima da laringe (~32 graus de giro)
+      const a: Cam = { conj: "C", alvo: [0.5, -1.0, 0.25], d: 3.0, az: 8, el: 58, fov: 34, up: CIMA };
       const b: Cam = { conj: "C", alvo: topo, d: 3.5 * LAR_C.esc, az: 0, el: 89.5, fov: 34, up: [0, 0, -1] };
       const c: Cam = { ...b, d: 3.25 * LAR_C.esc };
       if (f <= 829) {
@@ -121,9 +123,10 @@ export const camera = (f: number): Cam => {
     }
     case "S07": {
       const alvo = larC([0, -0.35, -0.2]);
+      // T6: 32 graus dentro da janela + 3 graus de deriva até 1073 (35 no total)
       const a: Cam = { conj: "C", alvo, d: 5.6 * LAR_C.esc, az: 0, el: 47, fov: 34, up: CIMA };
-      const b: Cam = { ...a, el: 12 };
-      const c: Cam = { ...b, d: 5.3 * LAR_C.esc };
+      const b: Cam = { ...a, el: 15 };
+      const c: Cam = { ...b, d: 5.3 * LAR_C.esc, el: 12 };
       if (f <= 1029) return mixCam(a, b, EASE_CAM(clamp((f - 960) / 69)));
       return mixCam(b, c, smooth(1029, 1073, f));
     }
@@ -134,9 +137,10 @@ export const camera = (f: number): Cam => {
       return mixCam({ ...a, d: a.d * 0.96 }, b, EASE_CAM(clamp((f - 1149) / 39)));
     }
     case "S09": {
+      // T8: 25 graus dentro da janela + 5 graus de deriva até 1324 (30 no total)
       const a: Cam = { conj: "H", alvo: [0.0, -0.7, 0], d: 5.6, az: 30, el: 4, fov: 30, up: CIMA };
-      const b: Cam = { conj: "H", alvo: [-0.08, -0.36, 0], d: 9.7, az: 0, el: 0, fov: 30, up: CIMA };
-      const c: Cam = { ...b, d: 9.1, alvo: [-0.14, -0.34, 0] };
+      const b: Cam = { conj: "H", alvo: [-0.08, -0.36, 0], d: 9.7, az: 5, el: 0.5, fov: 30, up: CIMA };
+      const c: Cam = { ...b, d: 9.1, alvo: [-0.14, -0.34, 0], az: 0, el: 0 };
       if (f <= 1255) return mixCam(a, b, EASE_CAM(clamp((f - 1198) / 57)));
       return mixCam(b, c, smooth(1255, 1324, f));
     }

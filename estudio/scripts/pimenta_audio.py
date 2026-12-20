@@ -271,10 +271,53 @@ for k, e in enumerate(EV):
     if not (e["arq"].startswith("whoosh") or e["arq"] in ("camera-click", "shimmer-whoosh")):
         e["pico"] += {"impact-movie": 1.0, "impact-heartbeat": 1.5}.get(e["arq"], 2.5)
     seg *= dB(e["pico"]) / np.abs(seg).max()
-    i0 = s2i(t_ini)
-    a, b = max(0, i0), min(N, i0 + n)
-    sfx[a:b] += seg[a - i0: b - i0]
-    e.update(t_ini=t_ini, n=n, rms=db(np.sqrt((seg**2).mean())), pk_real=db(np.abs(seg).max()))
+    e.update(t_ini=t_ini, n=n, seg=seg, i0=s2i(t_ini), red=0.0)
+
+# ------------------------------------------------------------------ teto do barramento de SFX
+# Eventos do mesmo quadro (impacto + camada de apoio) somam o pico. Nenhum outro momento pode passar do shimmer-whoosh
+# (o som mais alto do vídeo): fora da janela dele, pico do barramento <= -20,5 dBFS e RMS de 400 ms pelo menos 0,5 dB
+# abaixo do maior RMS de 400 ms da janela dele. Quem soma acima disso desce por igual (ganho por evento, sem limiter:
+# o transiente fica intacto).
+TETO_PK = -20.5
+SW = next(e for e in EV if e["arq"] == "shimmer-whoosh")
+sw_a, sw_b = SW["i0"], SW["i0"] + SW["n"]
+
+
+def monta():
+    bus = np.zeros((N, 2))
+    for e in EV:
+        a_, b_ = max(0, e["i0"]), min(N, e["i0"] + e["n"])
+        bus[a_:b_] += e["seg"][a_ - e["i0"]: b_ - e["i0"]] * dB(-e["red"])
+    return bus
+
+
+BL, JN, PS = s2i(0.005), s2i(0.4), s2i(0.05)
+for _ in range(60):
+    sfx = monta()
+    pk = np.abs(sfx).max(axis=1)
+    piores = []
+    for j in range(0, N - BL + 1, BL):
+        if j + BL <= sw_a or j >= sw_b:
+            v = db(pk[j: j + BL].max())
+            if v > TETO_PK:
+                piores.append((v - TETO_PK, j, j + BL))
+    e2 = (sfx**2).mean(axis=1)
+    cs = np.concatenate([[0.0], np.cumsum(e2)])
+    rms_j = {j: db(np.sqrt((cs[j + JN] - cs[j]) / JN)) for j in range(0, N - JN + 1, PS)}
+    ref_sw = max(v for j, v in rms_j.items() if j < sw_b and j + JN > sw_a)
+    for j, v in rms_j.items():
+        if (j + JN <= sw_a or j >= sw_b) and v > ref_sw - 0.5:
+            piores.append((v - (ref_sw - 0.5), j, j + JN))
+    if not piores:
+        break
+    exc, j0, j1 = max(piores)
+    for e in EV:
+        if e is not SW and e["i0"] < j1 and e["i0"] + e["n"] > j0:
+            e["red"] += exc + 0.05
+sfx = monta()
+for e in EV:
+    seg = e["seg"] * dB(-e["red"])
+    e.update(rms=db(np.sqrt((seg**2).mean())), pk_real=db(np.abs(seg).max()))
 
 # ------------------------------------------------------------------ ducking da música: -3 dB com rampa de 10 quadros antes de cada impacto
 duck = np.ones(NT)
@@ -367,8 +410,18 @@ ev_rms = [e["rms"] for e in EV]
 med_sfx = float(np.median(ev_rms))
 whoosh_clicks = [e for e in EV if e["arq"].startswith("whoosh") or e["arq"] == "camera-click"]
 max_wc = max(e["pk_real"] for e in whoosh_clicks)
-sw = [e for e in EV if e["arq"] == "shimmer-whoosh"][0]
-outros = max(e["pk_real"] for e in EV if e is not sw)
+sw = SW
+pk_bus = np.abs(sfx).max(axis=1)
+pk_sw_bus = db(pk_bus[sw_a:sw_b].max())
+fora = np.ones(N, bool)
+fora[sw_a:sw_b] = False
+outros = db(pk_bus[fora].max())
+t_outros = int(np.argmax(np.where(fora, pk_bus, 0))) / SR
+cs = np.concatenate([[0.0], np.cumsum((sfx**2).mean(axis=1))])
+rms_j = {j: db(np.sqrt((cs[j + JN] - cs[j]) / JN)) for j in range(0, N - JN + 1, PS)}
+rms_sw = max(v for j, v in rms_j.items() if j < sw_b and j + JN > sw_a)
+rms_fora = max(v for j, v in rms_j.items() if j + JN <= sw_a or j >= sw_b)
+reduzidos = [e for e in EV if e["red"] > 0]
 loop_mus = float(np.abs(musica[-1] - musica[0]).max())
 
 # grava (PCM 24 bits)
@@ -394,7 +447,10 @@ niv = [
     f"SFX sozinho: {L_sfx:.1f} LUFS integrado; {len(EV)} eventos",
     f"Mediana do RMS dos eventos de SFX: {med_sfx:.1f} dBFS -> {VOZ_RMS - med_sfx:.1f} dB abaixo da voz (mínimo 14) {ok(VOZ_RMS - med_sfx >= 14)}",
     f"Pico máximo de whooshes e cliques: {max_wc:.1f} dBFS (teto -28) {ok(max_wc <= -28)}",
-    f"shimmer-whoosh em {sw['t']:.3f} s: pico {sw['pk_real']:.1f} dBFS (teto -18) {ok(sw['pk_real'] <= -18)}; o mais alto (próximo: {outros:.1f} dBFS) {ok(sw['pk_real'] > outros)}",
+    f"shimmer-whoosh em {sw['t']:.3f} s: pico do evento {sw['pk_real']:.1f} dBFS, pico do barramento de SFX na janela dele {pk_sw_bus:.1f} dBFS (teto -18) {ok(pk_sw_bus <= -18)}",
+    f"O mais alto do vídeo: fora da janela do shimmer-whoosh o maior pico do barramento é {outros:.1f} dBFS (em {t_outros:.2f} s) e o maior RMS de 400 ms é {rms_fora:.1f} dBFS, contra {rms_sw:.1f} dBFS na janela dele {ok(pk_sw_bus > outros and rms_sw > rms_fora)}",
+    f"Eventos do mesmo quadro que somavam acima disso e desceram por igual: {len(reduzidos)} ("
+    + ", ".join(f"{e['arq']} {round(e['t'] * FPS)} -{e['red']:.1f} dB" for e in reduzidos) + ")",
     "",
     f"Stem (música + SFX): {L_stem:.1f} LUFS integrado (alvo ~-32; sem normalizar para -18), true peak {tp_stem:.1f} dBTP (teto -3) {ok(tp_stem <= -3)}",
     f"Limiter final: {'sem redução (true peak da soma ' + format(tp_soma, '.1f') + ' dBTP)' if tp_soma <= -3.2 else 'atuou'}; stem - (música + SFX) = {resid:.1f} dBFS (stem = soma)",
@@ -405,7 +461,8 @@ niv = [
 lin = ["SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.",
        "corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê", ""]
 for e in sorted(EV, key=lambda e: e["t_ini"]):
-    lin.append(f"{e['t_ini']:6.3f}-{e['t_ini'] + e['n'] / SR:6.3f} | {round(e['t'] * FPS):4d} | {e['arq']:18s} | {e['r']:.3f}x | {e['n'] / SR:.2f} | {e['pk_real']:6.1f} | {e['rms']:6.1f} | {e['nota']}")
+    lin.append(f"{e['t_ini']:6.3f}-{e['t_ini'] + e['n'] / SR:6.3f} | {round(e['t'] * FPS):4d} | {e['arq']:18s} | {e['r']:.3f}x | {e['n'] / SR:.2f} | {e['pk_real']:6.1f} | {e['rms']:6.1f} | {e['nota']}"
+               + (f" (-{e['red']:.1f} dB: soma com o evento do mesmo quadro)" if e["red"] > 0 else ""))
 soma = sum(e["n"] for e in EV) / SR
 lin += ["", f"Soma das durações dos cortes: {soma:.2f} s em {len(EV)} eventos (maior corte {max(e['n'] for e in EV) / SR:.2f} s).", "",
         "MÚSICA (Aureolus_Omicron, CC0): segmentos",

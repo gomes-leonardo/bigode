@@ -1,0 +1,30 @@
+Eventos grandes por janela de 10 s (uma linha por segundo de início; com a volta do loop depois de 25 s).
+Evento = pico local da fração das 60 células (grade 6x10) com luma média mudando >= 10 em 6 quadros, amostrada a cada 2 quadros; altura >= 15% da tela, picos a >= 6 quadros, proeminência >= 0,03.
+Total no vídeo: 54 eventos em 25 s. Maior intervalo entre eventos: 1.63 s (depois do quadro 646). Meta: >= 15 por janela e intervalo <= 1,2 s; QA: >= 13 e <= 1,6 s.
+Intervalos acima de 1,2 s: 180 a 254 (1.23 s, S02); 574 a 646 (1.20 s, S05); 646 a 744 (1.63 s, S05); 1238 a 1328 (1.50 s, S09).
+
+ 0 s a 10 s: 21 eventos; maior intervalo dentro da janela 1.23 s  OK
+ 1 s a 11 s: 20 eventos; maior intervalo dentro da janela 1.23 s  OK
+ 2 s a 12 s: 18 eventos; maior intervalo dentro da janela 1.23 s  OK
+ 3 s a 13 s: 17 eventos; maior intervalo dentro da janela 1.63 s  OK
+ 4 s a 14 s: 19 eventos; maior intervalo dentro da janela 1.63 s  OK
+ 5 s a 15 s: 18 eventos; maior intervalo dentro da janela 1.63 s  OK
+ 6 s a 16 s: 20 eventos; maior intervalo dentro da janela 1.63 s  OK
+ 7 s a 17 s: 22 eventos; maior intervalo dentro da janela 1.63 s  OK
+ 8 s a 18 s: 22 eventos; maior intervalo dentro da janela 1.63 s  OK
+ 9 s a 19 s: 22 eventos; maior intervalo dentro da janela 1.63 s  OK
+10 s a 20 s: 23 eventos; maior intervalo dentro da janela 1.63 s  OK
+11 s a 21 s: 24 eventos; maior intervalo dentro da janela 1.40 s  OK
+12 s a 22 s: 24 eventos; maior intervalo dentro da janela 1.37 s  OK
+13 s a 23 s: 24 eventos; maior intervalo dentro da janela 1.50 s  OK
+14 s a 24 s: 24 eventos; maior intervalo dentro da janela 1.50 s  OK
+15 s a 25 s: 25 eventos; maior intervalo dentro da janela 1.50 s  OK
+16 s a 26 s: 23 eventos; maior intervalo dentro da janela 1.50 s  OK
+17 s a 27 s: 22 eventos; maior intervalo dentro da janela 1.50 s  OK
+18 s a 28 s: 22 eventos; maior intervalo dentro da janela 1.50 s  OK
+19 s a 29 s: 21 eventos; maior intervalo dentro da janela 1.50 s  OK
+20 s a 30 s: 21 eventos; maior intervalo dentro da janela 1.50 s  OK
+21 s a 31 s: 21 eventos; maior intervalo dentro da janela 1.23 s  OK
+22 s a 32 s: 22 eventos; maior intervalo dentro da janela 1.23 s  OK
+23 s a 33 s: 23 eventos; maior intervalo dentro da janela 1.23 s  OK
+24 s a 34 s: 22 eventos; maior intervalo dentro da janela 1.23 s  OK

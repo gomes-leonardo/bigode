@@ -1,0 +1,16 @@
+Transições do Short da pimenta: só movimento contínuo de câmera (sem wipe, crossfade, flash, glitch ou blur forte).
+Curva de todas: cubic-bezier(0.45,0,0.15,1). Limites: órbita <= 90 graus/s e deslocamento <= 3 m/s (1 unidade = 10 cm).
+Velocidades medidas quadro a quadro na câmera da linha do tempo (src/video/pimenta/linha.ts).
+
+T1 158-212 (0.90 s): sai do vapor e orbita 30 graus até o perfil da cabeça em corte. Órbita total 25.2 graus; pico de órbita 87.5 graus/s (q175); pico de deslocamento 19.33 un/s = 1.93 m/s (q176); giro máx. da visão 87.5 graus/s; distância 5.20 -> 9.70 un. OK
+T2 317-401 (1.40 s): dolly para dentro da garganta. Órbita total 4.0 graus; pico de órbita 9.0 graus/s (q344); pico de deslocamento 9.17 un/s = 0.92 m/s (q344); giro máx. da visão 9.0 graus/s; distância 7.00 -> 3.10 un. OK
+T3 468-546 (1.30 s): push-in lento até os sensores acesos. Órbita total 6.1 graus; pico de órbita 14.8 graus/s (q493); pico de deslocamento 1.20 un/s = 0.12 m/s (q493); giro máx. da visão 14.8 graus/s; distância 1.38 -> 0.95 un. OK
+T4 616-720 (1.73 s): grua subindo dos nervos ao cérebro e órbita de 25 graus. Órbita total 26.0 graus; pico de órbita 47.2 graus/s (q649); pico de deslocamento 8.79 un/s = 0.88 m/s (q649); giro máx. da visão 47.2 graus/s; distância 6.80 -> 9.60 un. OK
+T5 753-829 (1.27 s): desce do cérebro para dentro da laringe, vista de cima. Órbita total 31.5 graus; pico de órbita 78.3 graus/s (q777); pico de deslocamento 5.00 un/s = 0.50 m/s (q777); giro máx. da visão 78.3 graus/s; distância 3.00 -> 1.57 un. OK
+T6 960-1029 (1.15 s): órbita de 35 graus da vista de cima ao corte lateral. Órbita total 32.0 graus; pico de órbita 87.3 graus/s (q982); pico de deslocamento 3.84 un/s = 0.38 m/s (q982); giro máx. da visão 87.3 graus/s; distância 2.52 -> 2.52 un. OK
+T7 1149-1188 (0.65 s): dolly acompanhando a rajada da tosse para cima. Órbita total 2.0 graus; pico de órbita 9.6 graus/s (q1162); pico de deslocamento 3.83 un/s = 0.38 m/s (q1162); giro máx. da visão 9.6 graus/s; distância 1.43 -> 1.71 un. OK
+T8 1198-1255 (0.95 s): recuo e órbita de 30 graus da laringe ao perfil. Órbita total 25.2 graus; pico de órbita 83.1 graus/s (q1216); pico de deslocamento 17.07 un/s = 1.71 m/s (q1217); giro máx. da visão 83.1 graus/s; distância 5.60 -> 9.70 un. OK
+T9 1328-1421 (1.55 s): recuo através do vapor até o close da pimenta do quadro 0 (loop). Órbita total 14.3 graus; pico de órbita 28.9 graus/s (q1358); pico de deslocamento 19.78 un/s = 1.98 m/s (q1357); giro máx. da visão 28.9 graus/s; distância 4.60 -> 12.77 un. OK
+
+T1, T6 e T8: a órbita pedida (30, 35 e 30 graus) não cabe na janela com a curva pedida sem passar de 90 graus/s (o pico da curva é ~3,1x a média). Dentro da janela a câmera orbita 25, 32 e 25 graus; o resto vem numa deriva lenta (abaixo de 10 graus/s) até o fim do plano. Órbita medida no plano inteiro: 158-262 = 30,2 graus; 960-1073 = 35,0 graus; 1198-1324 = 30,2 graus.
+T5 começa a 58 graus de elevação sobre o nervo, na frente do cérebro, e desce até a vista de cima da laringe.

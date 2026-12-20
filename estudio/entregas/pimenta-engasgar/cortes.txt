@@ -1,0 +1,16 @@
+Cortes secos do Short da pimenta (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 1.07) = 10.00 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 158  0:02.633  S01 -> S02  detectado no quadro 158 (MAE 55.8, histograma 0.46)  OK
+ 263  0:04.383  S02 -> S03  detectado no quadro 263 (MAE 62.7, histograma 0.67)  OK
+ 420  0:07.000  S03 -> S04  detectado no quadro 420 (MAE 25.9, histograma 0.19)  OK
+ 560  0:09.333  S04 -> S05  detectado no quadro 560 (MAE 109.2, histograma 0.89)  OK
+ 750  0:12.500  S05 -> S06  detectado no quadro 750 (MAE 76.8, histograma 0.48)  OK
+ 957  0:15.950  S06 -> S07  detectado no quadro 957 (MAE 52.1, histograma 0.34)  OK
+1074  0:17.900  S07 -> S08  detectado no quadro 1074 (MAE 50.2, histograma 0.31)  OK
+1195  0:19.917  S08 -> S09  detectado no quadro 1195 (MAE 103.7, histograma 0.69)  OK
+1325  0:22.083  S09 -> S10  detectado no quadro 1325 (MAE 79.3, histograma 0.88)  OK
+
+Detecções fora dos cortes pedidos: 2
+  175 S02 MAE 11.3, histograma 0.10 dentro de T1 (158-212), movimento de câmera, não é corte
+  176 S02 MAE 11.0, histograma 0.12 dentro de T1 (158-212), movimento de câmera, não é corte

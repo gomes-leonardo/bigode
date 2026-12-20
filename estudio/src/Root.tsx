@@ -30,6 +30,7 @@ import { CapaSaturno3, FIM as FIM_SATURNO3, VideoSaturno3 } from "./video/saturn
 import { CapaLua2, FIM as FIM_LUA2, VideoLua2 } from "./video/lua/Video";
 import { CapaDormir, FIM as FIM_DORMIR, VideoDormir } from "./video/dormir/Video";
 import { CapaMandela, FIM as FIM_MANDELA, VideoMandela } from "./video/mandela/Video";
+import { DURACAO as DURACAO_PIMENTA, Pimenta } from "./video/pimenta/Pimenta";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -68,6 +69,9 @@ export const RemotionRoot: React.FC = () => (
     <Still id="LuaV2Capa" component={CapaLua2} width={1080} height={1920} />
     <Composition id="Dormir" component={VideoDormir} durationInFrames={FIM_DORMIR} fps={30} width={1080} height={1920} />
     <Still id="DormirCapa" component={CapaDormir} width={1080} height={1920} />
+    <Composition id="Pimenta" component={Pimenta} defaultProps={{ variante: "youtube" as const }} durationInFrames={DURACAO_PIMENTA} fps={60} width={1080} height={1920} />
+    <Composition id="PimentaTikTok" component={Pimenta} defaultProps={{ variante: "tiktok" as const }} durationInFrames={DURACAO_PIMENTA} fps={60} width={1080} height={1920} />
+    <Composition id="PimentaSo3D" component={Pimenta} defaultProps={{ variante: "youtube" as const, soCena: true }} durationInFrames={DURACAO_PIMENTA} fps={60} width={1080} height={1920} />
     <Composition id="Mandela" component={VideoMandela} durationInFrames={FIM_MANDELA} fps={30} width={1080} height={1920} />
     <Still id="MandelaCapa" component={CapaMandela} width={1080} height={1920} />
     <Composition id="PatoMetade" component={VideoPato} durationInFrames={FIM_PATO} fps={30} width={1080} height={1920} />

@@ -408,7 +408,8 @@ export const criaParticulas = (o: {
         float cs = cos(giro), sn = sin(giro);
         vec2 q = vec2(position.x * estica.x, position.y * estica.y);
         q = vec2(cs * q.x - sn * q.y, sn * q.x + cs * q.y);
-        mv.xy += q * tam;
+        // o tamanho acompanha a escala do grupo (partículas dentro de um conjunto escalado)
+        mv.xy += q * tam * length(modelMatrix[0].xyz);
         gl_Position = projectionMatrix * mv;
         if (cor.a <= 0.0005) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
       }
@@ -559,6 +560,7 @@ export const criaVaporLente = () => {
         float n = n1 * 0.62 + n2 * 0.38;
         float r = length((vUv - 0.5) * vec2(1.0, 1.78));
         float a = clamp(uCobre * 1.7 - 0.55 + (n - 0.5) * 1.1 + (1.0 - r) * 0.25 * uCobre, 0.0, 1.0);
+        a = max(a, smoothstep(0.8, 1.0, uCobre));
         float abre = smoothstep(uAbre * 1.45 - 0.25, uAbre * 1.45 + 0.08, r + (n - 0.5) * 0.35);
         a *= mix(1.0, abre, step(0.0001, uAbre));
         if (a <= 0.002) discard;

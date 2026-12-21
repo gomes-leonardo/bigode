@@ -1,0 +1,55 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.000- 0.300 |    0 | water-drop-cave    | 1.075x | 0.30 |  -21.5 |  -46.2 | S01 gota caindo no frango (quadro 0)
+ 0.740- 0.990 |   45 | liquid-bubble      | 0.922x | 0.25 |  -21.5 |  -35.2 | S01 respingo da água
+ 1.950- 2.350 |  124 | whoosh-air         | 1.169x | 0.40 |  -30.0 |  -45.4 | S01 câmera segue a gotinha
+ 3.033- 3.353 |  188 | whoosh-air         | 1.097x | 0.32 |  -29.5 |  -44.1 | whoosh de corte (começa em 182, corte em 188)
+ 3.620- 4.170 |  218 | shimmer-touch      | 1.017x | 0.55 |  -26.1 |  -44.1 | S02 bactérias aparecem na pele (-5.1 dB: soma com o evento do mesmo quadro)
+ 3.620- 4.120 |  218 | glass-hit          | 0.864x | 0.50 |  -23.1 |  -34.5 | S02 SALMONELA (-5.1 dB: soma com o evento do mesmo quadro)
+ 4.520- 5.070 |  272 | shimmer-touch      | 1.111x | 0.55 |  -21.0 |  -39.0 | S02 GRUDADA NA PELE
+ 5.420- 5.670 |  326 | water-drop-cave    | 0.958x | 0.25 |  -22.0 |  -48.8 | S02 jato de água chega
+ 5.633- 5.953 |  344 | whoosh-transition  | 0.944x | 0.32 |  -30.0 |  -48.3 | whoosh de corte (começa em 338, corte em 344)
+ 5.720- 6.120 |  347 | filling-sink       | 1.205x | 0.40 |  -21.0 |  -42.1 | S03 água descendo pro ralo
+ 6.670- 7.170 |  401 | glass-hit          | 1.053x | 0.50 |  -21.0 |  -32.7 | S03 NÃO VAI PRO RALO (-3.0 dB: soma com o evento do mesmo quadro)
+ 7.170- 7.420 |  431 | liquid-bubble      | 0.900x | 0.25 |  -21.5 |  -35.1 | S03 bolhas da água
+ 8.060- 9.160 |  505 | shimmer-whoosh     | 1.000x | 1.10 |  -18.6 |  -34.0 | S04 retorno da música, gotinhas explodem (8,41 s): o mais alto
+ 8.317- 8.637 |  505 | whoosh-arrow       | 1.192x | 0.32 |  -30.5 |  -47.2 | whoosh de corte (começa em 499, corte em 505) (-1.5 dB: soma com o evento do mesmo quadro)
+ 8.900- 9.150 |  535 | liquid-bubble      | 0.994x | 0.25 |  -23.0 |  -37.0 | S04 gotinhas no ar (-1.5 dB: soma com o evento do mesmo quadro)
+ 9.850-10.350 |  592 | glass-hit          | 1.241x | 0.50 |  -21.0 |  -32.7 | S04 GOTINHAS COM BACTÉRIA (-3.0 dB: soma com o evento do mesmo quadro)
+10.350-10.550 |  622 | water-bubble       | 1.089x | 0.20 |  -22.0 |  -38.9 | S04 gotinhas estourando
+11.517-11.837 |  697 | whoosh-swoosh      | 1.039x | 0.32 |  -30.5 |  -42.3 | whoosh de corte (começa em 691, corte em 697)
+11.660-11.960 |  700 | water-drop-cave    | 0.936x | 0.30 |  -21.5 |  -48.3 | S05 gota cai na bancada
+12.110-12.610 |  727 | glass-hit          | 1.183x | 0.50 |  -20.9 |  -32.7 | S05 NA BANCADA (-2.9 dB: soma com o evento do mesmo quadro)
+13.000-13.200 |  781 | liquid-bubble      | 1.030x | 0.20 |  -26.9 |  -40.2 | S05 gota na esponja (-5.4 dB: soma com o evento do mesmo quadro)
+13.000-13.500 |  781 | glass-hit          | 0.878x | 0.50 |  -23.4 |  -34.8 | S05 NA ESPONJA (-5.4 dB: soma com o evento do mesmo quadro)
+14.390-14.590 |  864 | water-bubble       | 1.125x | 0.20 |  -26.5 |  -43.5 | S05 gota na salada (-4.5 dB: soma com o evento do mesmo quadro)
+14.390-14.890 |  864 | glass-hit          | 0.972x | 0.50 |  -22.5 |  -34.1 | S05 NA SALADA DO LADO (-4.5 dB: soma com o evento do mesmo quadro)
+14.917-15.237 |  901 | whoosh-fast        | 0.886x | 0.32 |  -29.5 |  -44.7 | whoosh de corte (começa em 895, corte em 901)
+15.080-15.380 |  911 | whoosh-transition  | 1.219x | 0.30 |  -30.5 |  -49.3 | S06 volta à pele
+16.100-16.600 |  967 | glass-hit          | 1.066x | 0.50 |  -21.1 |  -32.7 | S06 CONTINUA CHEIO DELAS (-3.1 dB: soma com o evento do mesmo quadro)
+17.240-17.440 | 1035 | liquid-bubble      | 0.914x | 0.20 |  -21.5 |  -34.3 | S06 água escorrendo
+17.760-18.260 | 1066 | glass-hit          | 1.161x | 0.50 |  -21.0 |  -32.7 | S06 GRUDADAS NA PELE (-3.0 dB: soma com o evento do mesmo quadro)
+18.233-18.553 | 1100 | whoosh-windy       | 1.133x | 0.32 |  -30.0 |  -41.8 | whoosh de corte (começa em 1094, corte em 1100)
+18.390-18.690 | 1109 | whoosh-air         | 1.008x | 0.30 |  -30.5 |  -44.7 | S07 câmera chega na panela
+18.830-19.330 | 1130 | glass-hit          | 0.855x | 0.50 |  -21.4 |  -32.7 | S07 O CALOR DO COZIMENTO (-3.4 dB: soma com o evento do mesmo quadro)
+19.730-20.280 | 1184 | shimmer-touch      | 1.102x | 0.55 |  -21.0 |  -38.9 | S07 bactérias somem
+20.600-20.920 | 1242 | whoosh-air         | 0.980x | 0.32 |  -30.5 |  -44.8 | whoosh de corte (começa em 1236, corte em 1242)
+20.750-21.050 | 1251 | whoosh-transition  | 0.950x | 0.30 |  -30.5 |  -48.5 | S08 bandeja
+21.190-21.690 | 1272 | glass-hit          | 1.197x | 0.50 |  -20.8 |  -32.7 | S08 DIRETO DA EMBALAGEM (-2.8 dB: soma com o evento do mesmo quadro)
+22.090-22.290 | 1326 | impact-movie       | 1.000x | 0.20 |  -29.2 |  -38.5 | S08 frango cai na panela (-6.2 dB: soma com o evento do mesmo quadro)
+22.090-22.590 | 1326 | glass-hit          | 0.891x | 0.50 |  -24.2 |  -35.5 | S08 PRA PANELA (-6.2 dB: soma com o evento do mesmo quadro)
+22.590-22.890 | 1356 | shower-door-slide  | 1.139x | 0.30 |  -22.0 |  -35.4 | S08 tampa desliza
+23.233-23.553 | 1400 | whoosh-transition  | 1.228x | 0.32 |  -29.0 |  -47.8 | whoosh de corte (começa em 1394, corte em 1400)
+23.390-23.790 | 1411 | whoosh-air         | 0.986x | 0.40 |  -30.0 |  -44.9 | S09 volta à pia
+23.840-24.340 | 1431 | glass-hit          | 1.233x | 0.50 |  -21.0 |  -32.7 | S09 LEMBRE: (-3.0 dB: soma com o evento do mesmo quadro)
+
+Soma das durações dos cortes: 16.31 s em 42 eventos (maior corte 1.10 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-3,13 s   A spooky_waltz 1,00x, trilha 23.333-26.463 s, LPF 6000 Hz, 0 dB
+ 3,13-7,81 s   D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s
+ 7,81-8,41 s   D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 8,41-20,70 s  A spooky_waltz 1,06x, trilha desde 30.00 s, +2 dB sem filtro no 8,41 e rampa de 0,6 s até LPF 4500 Hz / -1 dB
+ 20,70-26,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -16.2 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

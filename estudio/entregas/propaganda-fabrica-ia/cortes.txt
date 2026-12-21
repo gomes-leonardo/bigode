@@ -1,0 +1,17 @@
+Cortes secos do anúncio Fábrica de Vídeos Curtos com IA (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 1.78) = 10.00 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 173  0:02.883  S01 -> S02  detectado no quadro 173 (MAE 30.1, histograma 0.54)  OK
+ 370  0:06.167  S02 -> S03  detectado no quadro 370 (MAE 16.7, histograma 0.21)  OK
+ 613  0:10.217  S03 -> S04  detectado no quadro 613 (MAE 35.0, histograma 0.48)  OK
+ 910  0:15.167  S04 -> S05  detectado no quadro 910 (MAE 43.6, histograma 0.26)  OK
+1414  0:23.567  S05 -> S06  detectado no quadro 1414 (MAE 36.5, histograma 0.38)  OK
+1548  0:25.800  S06 -> S07  detectado no quadro 1548 (MAE 20.5, histograma 0.15)  OK
+
+Detecções fora dos cortes pedidos: 6
+  1083 S05 MAE 12.8, histograma 0.15 dentro de T5 (920-1380), movimento de câmera, não é corte
+  1085 S05 MAE 20.2, histograma 0.23 dentro de T5 (920-1380), movimento de câmera, não é corte
+  1086 S05 MAE 21.3, histograma 0.24 dentro de T5 (920-1380), movimento de câmera, não é corte
+  1455 S06 MAE 23.2, histograma 0.13
+  1563 S07 MAE 10.0, histograma 0.16 dentro de T6 (1560-1764), movimento de câmera, não é corte
+  1692 S07 MAE 14.2, histograma 0.14 dentro de T6 (1560-1764), movimento de câmera, não é corte

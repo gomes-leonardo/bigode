@@ -366,6 +366,13 @@ const quadro = (gl: THREE.WebGLRenderer, m: Mundo, f: number, cam: THREE.Perspec
     const ud = m.tag.userData as { ouro: THREE.MeshPhysicalMaterial; faixa: THREE.Mesh; W: number };
     (ud.faixa.material as THREE.MeshBasicMaterial).opacity = fb.tagBrilho;
     ud.faixa.position.x = lerp(-0.45, 0.6, smooth(1494, 1530, f));
+    // na queda (alto, a luz principal reflete direto na câmera) o ouro fica fosco; o brilho metálico sobe em 10 quadros ao
+    // assentar (sem flash: luz entra em rampa)
+    const kBrilho = smooth(1451, 1461, f);
+    ud.ouro.metalness = lerp(0.0, 0.85, kBrilho);
+    ud.ouro.roughness = lerp(0.55, 0.22, kBrilho);
+    ud.ouro.clearcoat = kBrilho;
+    ud.ouro.envMapIntensity = lerp(0.4, 1, kBrilho);
     ud.ouro.emissiveIntensity = 0.25 + 0.35 * fb.tagBrilho + 0.08 * Math.sin((2 * Math.PI * fb.tau) / 59);
     // partículas douradas
     m.ouro.visible = fb.ouro > 0 && (pl === "S06" || pl === "S07");

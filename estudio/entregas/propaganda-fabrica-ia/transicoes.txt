@@ -1,0 +1,18 @@
+Transições de câmera 3D (quadros a 60 fps; medidas na função de câmera do código, a mesma do render).
+Início/fim reais = primeiro e último quadro em que a câmera anda mais de 5% da velocidade de pico da transição
+(o push-in lento de fundo fica abaixo disso). Curva: cubic-bezier(0.45, 0, 0.15, 1). Limites: órbita <= 90 graus/s, avanço/recuo <= 3 m/s.
+
+T1: pedido 110-172, real 111-165 (1.85-2.75 s); avanço/recuo máx. 2.75 m/s, órbita máx. 42.4 graus/s, lente máx. 12.1 graus/s OK
+    arco suave por trás do sofá, saindo da TV e aproximando o ombro do Palito
+T2: pedido 180-300, real 174-312 (2.90-5.20 s); avanço/recuo máx. 1.79 m/s, órbita máx. 37.7 graus/s, lente máx. 0.0 graus/s OK
+    a câmera contorna o Palito e desce até o celular nas mãos dele, por cima do ombro
+T3: pedido 380-560, real 371-572 (6.18-9.53 s); avanço/recuo máx. 0.89 m/s, órbita máx. 20.9 graus/s, lente máx. 0.0 graus/s OK
+    órbita lenta de 30 graus em volta do Palito com o celular e os ícones
+T4: pedido 613-720, real 614-705 (10.23-11.75 s); avanço/recuo máx. 2.60 m/s, órbita máx. 14.1 graus/s, lente máx. 0.0 graus/s OK
+    mergulho na tela do celular (a tela enche o quadro no 642) e saída dentro da fábrica
+T5: pedido 920-1380, real 941-1379 (15.68-22.98 s); avanço/recuo máx. 2.63 m/s, órbita máx. 3.6 graus/s, lente máx. 0.0 graus/s OK
+    travelling lateral lento ao longo da bancada acompanhando os cartões
+T6: pedido 1560-1764, real 1551-1743 (25.85-29.05 s); avanço/recuo máx. 2.99 m/s, órbita máx. 25.9 graus/s, lente máx. 76.5 graus/s OK
+    a lente fecha no brilho dourado da fábrica até a imagem virar a tela da TV (1647); a câmera da sala abre a lente e recua até o enquadramento do quadro 0
+
+Passagens por tela (sem flash): celular enche o quadro em 642 (T4); tela da TV enche o quadro em 1647 (T6).

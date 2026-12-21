@@ -116,11 +116,12 @@ export const camFab = (f: number): Cam => {
     return mixCam(base, b, ct(f, 1290, 1394));
   }
   if (f < 1548) {
-    const b: Cam = { conj: "F", alvo: [GX, 1.72, 0.2], d: 4.6, az: -4, el: 6, fov: 40 };
+    // corte de ponto de vista em 1414: a grade vista mais baixa e de lado (direita), depois assenta na etiqueta
+    const b: Cam = { conj: "F", alvo: [GX + 0.05, 1.5, 0.2], d: 3.4, az: 14, el: 2, fov: 40 };
     const c: Cam = { conj: "F", alvo: [X_TAG + 0.2, 1.36, 0.25], d: 3.9, az: 3, el: 7, fov: 40 };
     const d: Cam = { ...c, d: 3.7 };
-    if (f < 1476) return mixCam(b, c, ct(f, 1414, 1476));
-    return mixCam(c, d, smooth(1476, 1547, f));
+    if (f < 1500) return mixCam(b, c, ct(f, 1414, 1500));
+    return mixCam(c, d, smooth(1500, 1547, f));
   }
   // S07: CTA com o Palito apontando; T6: a câmera sobe para o brilho dourado e a engrenagem acima da etiqueta e fecha a lente até
   // a lente da TV (FOV_TV) em 1647, quando a imagem da fábrica passa a ser a tela da TV da sala

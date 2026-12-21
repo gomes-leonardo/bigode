@@ -1,0 +1,10 @@
+Render: 1 render completo (1770 quadros, 1631 s, 0,92 s/quadro, --gl=angle, 3 abas) + 1 re-render só do S06 (1414-1547, 134 quadros, 108 s) emendado; mux com ffmpeg (yuvj420p bt601 do renderer -> yuv420p bt709 faixa limitada, crf 17).
+Tentativas: o QA do render completo reprovou 2 itens, ambos no S06: corte 1414 invisível (o S06 abria no mesmo enquadramento do fim do S05) e "flash" 1446-1451 (a etiqueta caindo refletia a luz principal na câmera, luma 88->129->92).
+Correção (só código do S06): corte de ponto de vista em 1414 (câmera mais baixa e à direita) e ouro fosco na queda com brilho metálico em rampa de 10 quadros ao assentar. Quadros 0-1413 e 1548-1769 são os do render completo.
+QA final no mp4 entregue: 6/6 cortes, 0 flash, 0 freeze, loop MAE 1,02 (mediana dos vizinhos 1,78), mínimo 17 eventos por janela de 10 s, 1770 quadros a 60/1.
+Não cumprido à risca: o maior intervalo entre eventos grandes medido é 1,27 s (meta 1,2 s; limite do QA 1,6 s).
+Não cumprido à risca: o stem ficou em -33,2 LUFS (alvo ~-32): os tetos de pico dos SFX e o SFX mais alto (shimmer-whoosh, -19 dBFS) seguraram; a música ficou em -37,0 LUFS (faixa -40..-36), 25,5 dB abaixo da voz.
+T6: a lente da fábrica fecha (48 -> 13 graus) até a imagem virar a tela da TV em 1647; a câmera da sala sai do eixo da tela e recua/abre até o quadro 0 (assim o recuo fica <= 3 m/s).
+Faixa A (spooky_waltz) não usada: só a faixa E (happy_polka), como permitido no pedido.
+Menor folga em y entre textos: 69,5 px (legenda x cartão 4, quadro 1394); legenda mais perto do rosto do Palito: 46 px (quadro 134). Textos lado a lado (cartões na mesma fila) contam folga em x.
+Nada foi publicado nem agendado.

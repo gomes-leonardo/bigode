@@ -1,0 +1,13 @@
+Cortes secos do Short do frango cru (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 3.30) = 16.51 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 188  0:03.133  S01 -> S02  detectado no quadro 188 (MAE 42.8, histograma 0.67)  OK
+ 344  0:05.733  S02 -> S03  detectado no quadro 344 (MAE 54.8, histograma 0.33)  OK
+ 505  0:08.417  S03 -> S04  detectado no quadro 505 (MAE 63.0, histograma 0.40)  OK
+ 697  0:11.617  S04 -> S05  detectado no quadro 697 (MAE 21.6, histograma 0.22)  OK
+ 901  0:15.017  S05 -> S06  detectado no quadro 901 (MAE 66.8, histograma 0.56)  OK
+1100  0:18.333  S06 -> S07  detectado no quadro 1100 (MAE 66.4, histograma 0.58)  OK
+1242  0:20.700  S07 -> S08  detectado no quadro 1242 (MAE 41.3, histograma 0.23)  OK
+1400  0:23.333  S08 -> S09  detectado no quadro 1400 (MAE 50.5, histograma 0.32)  OK
+
+Detecções fora dos cortes pedidos: 0

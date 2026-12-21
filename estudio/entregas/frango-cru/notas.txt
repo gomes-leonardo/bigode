@@ -1,0 +1,9 @@
+Render: 1 render final (Frango, 1590 quadros) em 1172 s = 0,74 s/quadro, Chromium headless --gl=angle, concorrência 4, sem prévia e sem voz. TikTok: só 0-187 e 1500-1589 em ProRes 4444, emendados com 188-1499 do stem numa recodificação (H.264 crf 18, yuv420p, 60 fps, áudio copiado). Montagem + QA ~7 min.
+Tentativas: 1 render final. Um primeiro disparo foi interrompido no quadro 0 (nenhum quadro gravado) ao medir as câmeras: T1, T5, T6, T7 e T8 passavam de 90 graus/s ou 3 m/s; corrigido no código e medido de novo (transicoes.txt), depois o render único. Antes só stills (não contam).
+NÃO cumprido: densidade. Mínimo 23 eventos por janela de 10 s (OK), mas o maior intervalo é 1,73 s (QA <= 1,6) na emenda do loop: 1558 (S09) -> 72 (S01), o push-in lento do frame 0 até a gotícula sair. Sem re-render: o pedido diz UM render só.
+Áudio: stem -33,5 LUFS (alvo ~-32; ficou abaixo para o shimmer-whoosh do 8,41 s continuar o mais alto, pico do barramento -18,3 dBFS); música -38,0 LUFS, pico -30,6 dBFS; true peak -16,7 dBTP. Sem voz no repo: stem só com música + SFX.
+Menor distância entre retângulos de texto: 213,2 px (legenda x cartão final do TikTok, quadro 1500); legenda 53 blocos de no máximo 2 palavras.
+Escala da câmera: 1 unidade = 12 cm (cuba de ~62 cm). Máximo medido: 87,8 graus/s (T2) e 2,76 m/s (T6).
+Ambiguidade: no S06 a câmera começa já mostrando a pia com o frango (regra "cena completa no primeiro quadro do corte"), não a salada; S08 abre de cima da panela vazia e recua até a bandeja. Hook NÃO LAVE O FRANGO CRU volta no fim (1554-1589) para o loop.
+O stem sai em yuvj420p (faixa cheia, padrão do Remotion) e o TikTok em yuv420p; mesma imagem (MAE 0,82 fora das janelas).
+Nada publicado nem agendado. Kit novo em estudio/kit/frango/; nenhuma outra pasta de entregas foi tocada; nenhum personagem em quadro.

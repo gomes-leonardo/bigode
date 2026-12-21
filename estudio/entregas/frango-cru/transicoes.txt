@@ -1,0 +1,14 @@
+Transições de câmera 3D contínuas (quadros a 60 fps; easing cubic-bezier(0.45,0,0.15,1); sem shake/flash/whip/wipe/crossfade/glitch).
+Velocidades medidas em camera(f) quadro a quadro (posição da câmera e direção de olhar). Escala: 1 unidade = 12 cm (cuba de 5,2 unidades ~ 62 cm). Limites: órbita <= 90 graus/s, translação <= 3 m/s.
+Cortes secos (nenhuma transição atravessa corte): 188, 344, 505, 697, 901, 1100, 1242, 1400.
+
+T1   191- 242  (3.18-4.03 s)  a câmera volta da bancada e mergulha na pele do frango; azimute 16 -> -10 graus, elevação 60 -> 52, distância 9.00 -> 4.07; máx. 59.8 graus/s e 2.03 m/s  OK
+T2   374- 458  (6.23-7.63 s)  recuo e órbita de 25 graus mostrando a pia e o ralo; azimute 55 -> 30 graus, elevação 12 -> 44, distância 4.18 -> 8.38; máx. 87.8 graus/s e 1.58 m/s  OK
+T3   565- 649  (9.42-10.82 s)  a câmera sobe acompanhando o arco das gotículas; azimute -18 -> -24 graus, elevação 9 -> 22, distância 3.59 -> 5.21; máx. 31.9 graus/s e 0.90 m/s  OK
+T4   754- 838  (12.57-13.97 s)  a câmera sai da pia e desliza pela bancada, passando pela esponja até a salada; azimute -12 -> -8 graus, elevação 40 -> 44, distância 6.15 -> 7.28; máx. 11.2 graus/s e 0.93 m/s  OK
+T5   905- 967  (15.08-16.12 s)  a câmera volta da salada para a pia e mergulha na pele do frango; azimute 22 -> -6 graus, elevação 40 -> 50, distância 7.60 -> 4.40; máx. 68.2 graus/s e 1.78 m/s  OK
+T6  1103-1160  (18.38-19.33 s)  a câmera sai da pia e entra na panela; azimute -18 -> -10 graus, elevação 36 -> 50, distância 9.40 -> 11.05; máx. 50.2 graus/s e 2.76 m/s  OK
+T7  1245-1302  (20.75-21.70 s)  recuo da panela para mostrar a embalagem ao lado; azimute 0 -> -4 graus, elevação 62 -> 40, distância 11.50 -> 14.28; máx. 72.9 graus/s e 2.69 m/s  OK
+T8  1403-1492  (23.38-24.87 s)  da panela de volta ao close do frango na pia do quadro 0 (loop); azimute 0 -> -20 graus, elevação 30 -> 47, distância 10.00 -> 12.19; máx. 49.5 graus/s e 1.30 m/s  OK
+
+Vídeo inteiro (fora dos quadros de corte): máx. 87.8 graus/s (quadro 401) e 2.76 m/s OK

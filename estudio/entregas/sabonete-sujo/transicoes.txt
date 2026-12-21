@@ -1,0 +1,12 @@
+Transições de câmera contínuas T1-T9 (quadros reais no código, src/video/sabonete/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); órbita <= 90 graus/s, deslocamento <= 3 m/s na escala da cena.
+
+T1   167- 218  (0:02.783-0:03.633, 51 quadros)  a câmera sai do mundo microscópico (rente à superfície do sabonete) e recua até o sabonete na saboneteira
+T2   364- 445  (0:06.067-0:07.417, 81 quadros)  dolly para dentro, entre as moléculas
+T3   490- 562  (0:08.167-0:09.367, 72 quadros)  push-in lento até a cabeça azul-céu
+T4   629- 739  (0:10.483-0:12.317, 110 quadros)  a câmera acompanha a cauda até a pele, depois órbita de 25 graus
+T5   825- 878  (0:13.750-0:14.633, 53 quadros)  recuo das mãos para o micro da pele (a câmera entra na espuma e sai no micro)
+T6   947-1001  (0:15.783-0:16.683, 54 quadros)  órbita de 30 graus em volta da bolha
+T7  1067-1184  (0:17.783-0:19.733, 117 quadros)  recuo do micro para as mãos sob a torneira, depois dolly acompanhando a água para o ralo
+T8  1247-1314  (0:20.783-0:21.900, 67 quadros)  recuo e órbita de 30 graus saindo do ralo para a saboneteira
+T9  1409-1498  (0:23.483-0:24.967, 89 quadros)  aproximação até o close do sabonete do quadro 0 (loop)

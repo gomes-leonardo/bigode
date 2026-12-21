@@ -1,0 +1,24 @@
+NÍVEIS DO STEM SEM VOZ (48 kHz, estéreo, 26,500 s = 1272000 amostras)
+Referência da voz: -13.8 dBFS RMS nas janelas de fala (L01-L09 do voice.json); a voz entra depois no mux.
+
+Música sozinha: -38.0 LUFS integrado (alvo ~-38, faixa -40..-36) OK
+Pico da música: -30.6 dBFS (teto -30) OK
+Música nas janelas de fala: -40.8 dBFS RMS -> 27.0 dB abaixo da voz (mínimo 22) OK
+Pior decil (janelas de 400 ms na fala, percentil 90): -39.7 dBFS -> 25.9 dB abaixo (mínimo 18) OK
+Loop da música: diferença entre a última e a primeira amostra -64.6 dBFS (emenda contínua: o fim toca a trilha até o ponto do quadro 0)
+
+SFX sozinho: -33.6 LUFS integrado; 44 eventos
+Mediana do RMS dos eventos de SFX: -41.7 dBFS -> 27.9 dB abaixo da voz (mínimo 14) OK
+Pico máximo de whooshes e cliques: -29.0 dBFS (teto -28) OK
+shimmer-whoosh em 8.167 s: pico do evento -19.4 dBFS, pico do barramento de SFX na janela dele -18.5 dBFS (teto -18) OK
+O mais alto do vídeo: fora da janela do shimmer-whoosh o maior pico do barramento é -20.5 dBFS (em 8.77 s) e o maior RMS de 400 ms é -32.0 dBFS, contra -31.5 dBFS na janela dele OK
+Eventos do mesmo quadro que somavam acima disso e desceram por igual: 17 (whoosh-windy 918 -3.5 dB, water-drop-cave 191 -1.0 dB, glass-hit 191 -1.0 dB, glass-hit 391 -1.2 dB, liquid-bubble 517 -0.6 dB, glass-hit 517 -0.6 dB, glass-hit 656 -1.2 dB, glass-hit 739 -1.0 dB, glass-hit 853 -0.9 dB, water-bubble 921 -3.5 dB, glass-hit 921 -3.5 dB, whoosh-air 1101 -1.3 dB, glass-hit 1095 -1.3 dB, glass-hit 1184 -0.9 dB, glass-hit 1275 -1.0 dB, glass-hit 1339 -1.1 dB, glass-hit 1436 -1.1 dB)
+
+Stem (música + SFX): -33.7 LUFS integrado (alvo ~-32; sem normalizar para -18), true peak -18.2 dBTP (teto -3) OK
+Limiter final em -3,6 dBFS no fim do stem: sem redução (true peak da soma -18.2 dBTP); stem - (música + SFX) = -138.5 dBFS (stem = soma)
+Ducking: -3 dB com rampa de 10 quadros antes de cada impacto (glass-hit nos textos), volta em 15 quadros; a música não cai entre as falas.
+
+Medido com ffmpeg ebur128 (peak=true+sample) nos arquivos entregues:
+ stem (AAC do mp4): -33,7 LUFS integrado, pico de amostra -18,4 dBFS, true peak -18,2 dBTP
+ música (wav): -38,0 LUFS integrado, pico de amostra -30,6 dBFS, true peak -30,5 dBTP
+ SFX (wav): -33,6 LUFS integrado, pico de amostra -18,5 dBFS, true peak -18,3 dBTP

@@ -1,0 +1,10 @@
+Render: 1 render final do Sabonete (1590 quadros em 922 s = 0,58 s/quadro, --gl=angle, 4 em paralelo) + TikTok só 0-163 (128 s) e 1500-1589 (79 s); antes, 1 rascunho 270x480 só para medir densidade/cortes (não entregue).
+Tentativas: 1 render final; nenhum re-render. O mp4 do Remotion sai yuvj420p: reencodei uma vez para yuv420p bt709 crf 18 com o AAC do stem; o TikTok é uma reencodagem única (0-163 TikTok + 164-1499 do mesmo render + 1500-1589 TikTok).
+QA (qa.txt): 9/9 cortes, loop MAE(1589,0)=0,66 <= mediana 3,58, freezedetect 0, flash 0, tela quase branca 0 quadros, densidade mín. 23 eventos/10 s e maior intervalo 1,10 s; TikTok MAE 0,04 fora das janelas.
+Folga mínima entre caixas de texto: 120,2 px (zona A x cartão final do TikTok, quadro 1554); legendas 46 blocos de 1-2 palavras.
+Não cumprido: stem em -33,7 LUFS (alvo ~-32): subir mais os SFX faria outro som passar do shimmer-whoosh, que tem de ser o mais alto; mantive a regra do mais alto.
+Não cumprido: o cartão final do TikTok (y 646-890) fica sobre a parte de cima do sabonete do close final (o close ocupa a tela toda); fica legível sobre o fundo #0E1630 a 90%.
+Decisões: sem voz no repo (só música + SFX); a faixa E não entra porque a linha do tempo da seção 9 não a usa; mãos de vidro só com a face da frente (as costas estouravam em branco).
+Decisões: quadro 0 com sabonete de ~870 px de altura e centro em y~945; 5 bolhas desfocadas atravessam a lente (quadros 26, 58, 244, 1505, 1572) para não haver buraco de evento; a última sai em 1584, antes do loop.
+Capas: capa-1 = quadro 0; capa-2 = quadro 1015 (micela com micróbios, BOLHAS MINÚSCULAS); capa-3 = quadro 1100 (mãos sob a água, ÁGUA CORRENTE LEVA TUDO).
+Peças novas reutilizáveis em estudio/kit/sabonete/ (sdf.ts, mats.ts, banheiro.ts, micro.ts); áudio scripts/sabonete_audio.py, QA scripts/sabonete_qa.py.

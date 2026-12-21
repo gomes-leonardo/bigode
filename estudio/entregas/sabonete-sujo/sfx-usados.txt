@@ -1,0 +1,57 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.000- 0.500 |    0 | shimmer-touch      | 0.934x | 0.50 |  -25.0 |  -43.5 | S01 bolhas do quadro 0 (muito baixo)
+ 0.690- 0.890 |   42 | water-bubble       | 1.120x | 0.20 |  -25.0 |  -42.4 | S01 bolha estourando
+ 1.700- 2.100 |  109 | whoosh-air         | 1.005x | 0.40 |  -31.0 |  -45.9 | S01 mergulho na espuma
+ 2.633- 2.973 |  164 | whoosh-air         | 1.065x | 0.34 |  -29.5 |  -44.2 | whoosh de corte (começa em 158, corte em 164)
+ 3.180- 3.480 |  191 | water-drop-cave    | 0.890x | 0.30 |  -25.5 |  -48.9 | S02 gotas (-1.0 dB: soma com o evento do mesmo quadro)
+ 3.180- 3.630 |  191 | glass-hit          | 1.076x | 0.45 |  -21.0 |  -32.6 | S02 MOLHADO E ENCARDIDO (-1.0 dB: soma com o evento do mesmo quadro)
+ 4.130- 4.380 |  248 | water-drop-cave    | 0.961x | 0.25 |  -25.0 |  -49.3 | S02 gota, outro início
+ 5.130- 5.630 |  308 | shimmer-touch      | 1.147x | 0.50 |  -23.0 |  -41.1 | S02 dissolução
+ 5.517- 5.857 |  337 | whoosh-transition  | 0.951x | 0.34 |  -30.0 |  -48.3 | whoosh de corte (começa em 331, corte em 337)
+ 5.650- 6.150 |  340 | shimmer-touch      | 1.032x | 0.50 |  -23.0 |  -41.3 | S03 entrada da molécula
+ 6.500- 6.950 |  391 | glass-hit          | 0.917x | 0.45 |  -21.2 |  -32.5 | S03 DUAS PONTAS (-1.2 dB: soma com o evento do mesmo quadro)
+ 6.960- 7.460 |  418 | shimmer-touch      | 1.103x | 0.50 |  -24.0 |  -42.0 | S03 cabeça pulsando
+ 7.810- 8.710 |  490 | shimmer-whoosh     | 1.000x | 0.90 |  -19.4 |  -34.5 | S04 retorno da música, a ponta gruda na água (8,16 s): o mais alto
+ 8.067- 8.407 |  490 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 484, corte em 490)
+ 8.600- 8.850 |  517 | liquid-bubble      | 1.174x | 0.25 |  -24.6 |  -43.5 | S04 ponta grudando (-0.6 dB: soma com o evento do mesmo quadro)
+ 8.600- 9.050 |  517 | glass-hit          | 1.059x | 0.45 |  -20.6 |  -32.1 | S04 GRUDA NA ÁGUA (-0.6 dB: soma com o evento do mesmo quadro)
+ 9.050- 9.250 |  544 | water-bubble       | 0.944x | 0.20 |  -24.0 |  -39.6 | S04 gotas
+ 9.900-10.240 |  600 | whoosh-swoosh      | 1.022x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 594, corte em 600)
+10.490-10.810 |  635 | whoosh-transition  | 1.130x | 0.32 |  -31.0 |  -49.8 | S05 acompanhamento da câmera
+10.930-11.380 |  656 | glass-hit          | 1.015x | 0.45 |  -21.2 |  -32.5 | S05 GRUDA NA GORDURA (-1.2 dB: soma com o evento do mesmo quadro)
+11.370-11.620 |  683 | liquid-bubble      | 0.901x | 0.25 |  -24.0 |  -38.9 | S05 caudas grudando
+12.310-12.760 |  739 | glass-hit          | 1.086x | 0.45 |  -21.0 |  -32.5 | S05 MICRÓBIOS ESCONDIDOS (troca) (-1.0 dB: soma com o evento do mesmo quadro)
+13.183-13.523 |  797 | whoosh-fast        | 0.907x | 0.34 |  -29.5 |  -45.2 | whoosh de corte (começa em 791, corte em 797)
+13.340-13.740 |  808 | whoosh-swoosh      | 0.971x | 0.40 |  -30.5 |  -42.5 | S06 mãos esfregando
+14.210-14.660 |  853 | glass-hit          | 1.157x | 0.45 |  -20.9 |  -32.5 | S06 CERCAM A SUJEIRA (-0.9 dB: soma com o evento do mesmo quadro)
+14.770-14.990 |  887 | liquid-bubble      | 1.042x | 0.22 |  -24.0 |  -37.5 | S06 círculo fechando
+15.200-15.540 |  918 | whoosh-windy       | 1.092x | 0.34 |  -33.5 |  -45.3 | whoosh de corte (começa em 912, corte em 918) (-3.5 dB: soma com o evento do mesmo quadro)
+15.340-15.540 |  921 | water-bubble       | 0.928x | 0.20 |  -27.5 |  -44.4 | S07 bolhas minúsculas (-3.5 dB: soma com o evento do mesmo quadro)
+15.340-15.790 |  921 | glass-hit          | 1.113x | 0.45 |  -23.5 |  -35.1 | S07 BOLHAS MINÚSCULAS (-3.5 dB: soma com o evento do mesmo quadro)
+16.730-16.970 | 1004 | liquid-bubble      | 0.999x | 0.24 |  -24.0 |  -38.0 | S07 outro início
+17.167-17.507 | 1036 | whoosh-air         | 0.978x | 0.34 |  -30.5 |  -44.9 | whoosh de corte (começa em 1030, corte em 1036)
+17.260-17.660 | 1039 | filling-sink       | 0.884x | 0.40 |  -24.0 |  -39.2 | S08 água caindo
+18.240-18.690 | 1095 | glass-hit          | 0.955x | 0.45 |  -21.3 |  -32.7 | S08 ÁGUA CORRENTE LEVA TUDO (-1.3 dB: soma com o evento do mesmo quadro)
+18.250-18.550 | 1101 | whoosh-air         | 1.069x | 0.30 |  -32.3 |  -46.6 | S08 água arrastando (-1.3 dB: soma com o evento do mesmo quadro)
+19.720-20.170 | 1184 | glass-hit          | 1.140x | 0.45 |  -20.9 |  -32.5 | S08 ATÉ O QUE VEIO DO SABONETE (troca) (-0.9 dB: soma com o evento do mesmo quadro)
+20.240-20.440 | 1215 | liquid-bubble      | 1.026x | 0.20 |  -24.0 |  -36.6 | S08 ralo
+20.617-20.957 | 1243 | whoosh-transition  | 1.163x | 0.34 |  -29.0 |  -48.3 | whoosh de corte (começa em 1237, corte em 1243)
+20.800-21.100 | 1253 | whoosh-transition  | 0.911x | 0.30 |  -31.5 |  -49.6 | S09 recuo
+21.240-21.690 | 1275 | glass-hit          | 1.096x | 0.45 |  -21.0 |  -32.5 | S09 MESMO ENCARDIDO (-1.0 dB: soma com o evento do mesmo quadro)
+21.770-21.970 | 1307 | water-bubble       | 0.982x | 0.20 |  -24.0 |  -41.0 | S09 espuma
+22.300-22.750 | 1339 | glass-hit          | 1.167x | 0.45 |  -21.1 |  -32.5 | S09 CONTINUA LIMPANDO (troca) (-1.1 dB: soma com o evento do mesmo quadro)
+23.333-23.673 | 1406 | whoosh-arrow       | 1.049x | 0.34 |  -30.0 |  -46.6 | whoosh de corte (começa em 1400, corte em 1406)
+23.480-23.880 | 1416 | whoosh-air         | 1.053x | 0.40 |  -30.5 |  -45.6 | S10 aproximação
+23.930-24.380 | 1436 | glass-hit          | 0.938x | 0.45 |  -21.1 |  -32.5 | S10 LEMBRE: (-1.1 dB: soma com o evento do mesmo quadro)
+
+Soma das durações dos cortes: 16.39 s em 44 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-5,62 s   A spooky_waltz 1,00x, trilha 23.333-28.950 s, LPF 6000 Hz, 0 dB
+ 5,62-7,56 s   D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 7,56-8,17 s   D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 8,17-20,72 s  A spooky_waltz 1,06x, trilha desde 30.00 s, +2 dB sem filtro no 8,17 e rampa de 0,6 s até LPF 4500 Hz / -1 dB
+ 20,72-26,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -15.9 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

@@ -382,20 +382,19 @@ export const criaLente = () => {
         vec2 c = vec2(0.5, 0.8889);
         float r = length(p - c);
         vec3 acc = vec3(0.0); float aa = 0.0;
-        // bolha cobrindo a lente: o filme fecha das bordas para o centro (uCobre) e abre do centro (uAbre)
+        // bolha de vidro limpa cobrindo a lente (sem filme colorido): fecha das bordas para o centro (uCobre) e abre do
+        // centro para as bordas (uAbre) com borda larga e suave, para nenhum quadro mudar de uma vez
         if (uCobre > 0.001) {
-          float n = texture2D(uFbm, p * 0.8 + vec2(uT / 1590.0 * 3.0, 0.0)).r;
-          float n2 = texture2D(uFbm, p * 2.1 + vec2(0.0, uT / 1590.0 * 6.0)).g;
-          float borda = 1.15 * (1.0 - uCobre);
-          float k = smoothstep(borda - 0.18, borda + 0.06, r + (n - 0.5) * 0.25);
-          k = max(k, smoothstep(0.82, 1.0, uCobre));
-          float ab = smoothstep(uAbre * 1.25 - 0.12, uAbre * 1.25 + 0.1, r + (n2 - 0.5) * 0.2);
-          k *= mix(1.0, ab, step(0.0001, uAbre));
-          float anel = exp(-pow((r - borda) / 0.07, 2.0)) * (1.0 - step(0.0001, uAbre)) + exp(-pow((r - uAbre * 1.25) / 0.07, 2.0)) * step(0.0001, uAbre);
-          vec3 iri = filme(n * 1.6 + r * 1.2 + n2 * 0.5);
-          vec3 col = uBase * (0.55 + 0.5 * n) + iri * (0.12 + 0.22 * n2) + iri * anel * 0.45 * uCobre;
-          float a = clamp(k * 0.94 + anel * 0.5 * uCobre, 0.0, 1.0);
-          acc = col; aa = a;
+          float rr = clamp(r / 1.1, 0.0, 1.0);
+          float k = smoothstep(0.0, 1.0, uCobre * 1.4 - (1.0 - rr) * 0.4);
+          float ab = smoothstep(0.0, 1.0, uAbre * 1.4 - rr * 0.4);
+          k *= 1.0 - ab;
+          // vidro: azul-marinho com o miolo um pouco mais claro e um reflexo branco suave no alto (estático)
+          float n = texture2D(uFbm, p * 0.35 + vec2(uT / 1590.0 * 2.0, 0.0)).r;
+          vec3 col = uBase * (0.75 + 0.35 * (1.0 - rr) + 0.08 * (n - 0.5));
+          float reflexo = exp(-pow(length(p - c - vec2(-0.18, 0.32)) / 0.16, 2.0));
+          col += vec3(0.55, 0.65, 0.75) * reflexo * 0.06;
+          acc = col; aa = k;
         }
         // bolhas desfocadas passando na frente da lente (aro claro + miolo translúcido)
         vec3 add = vec3(0.0); float aP = 0.0;
@@ -407,9 +406,8 @@ export const criaLente = () => {
           float disco = 1.0 - smoothstep(0.9, 1.0, d);
           float aro = smoothstep(0.72, 0.96, d) * (1.0 - smoothstep(0.96, 1.0, d));
           float brilho = exp(-pow(length(p - q - vec2(-0.35, 0.35) * b.z) / (0.22 * b.z), 2.0));
-          vec3 iri = filme(d * 0.9 + float(i) * 0.21);
           // miolo escurece um pouco a cena (lente desfocada); só o aro fino e o reflexo somam luz
-          add += (uPassCor[i] * (0.015 * disco + 0.16 * aro) + iri * aro * 0.12 + vec3(1.0) * brilho * 0.1) * b.w;
+          add += (uPassCor[i] * (0.015 * disco + 0.16 * aro) + vec3(1.0) * brilho * 0.08) * b.w;
           aP = max(aP, (0.34 * disco + 0.2 * aro) * b.w);
         }
         vec3 s = paraSRGB(ombro(acc)) * aa + paraSRGB(ombro(add));

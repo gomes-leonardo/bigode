@@ -1,5 +1,5 @@
 Cortes secos do Short do sabonete sujo (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
-Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 3.58) = 17.92 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 4.34) = 21.68 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
 
  164  0:02.733  S01 -> S02  detectado no quadro 164 (MAE 101.3, histograma 0.85)  OK
  337  0:05.617  S02 -> S03  detectado no quadro 337 (MAE 78.0, histograma 0.67)  OK
@@ -11,19 +11,7 @@ Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 3.58) = 17.92 e m
 1243  0:20.717  S08 -> S09  detectado no quadro 1243 (MAE 48.1, histograma 0.41)  OK
 1406  0:23.433  S09 -> S10  detectado no quadro 1406 (MAE 51.8, histograma 0.45)  OK
 
-Detecções fora dos cortes pedidos: 15
-  86 S01 MAE 19.7, histograma 0.13
-  87 S01 MAE 21.8, histograma 0.14
-  120 S01 MAE 23.9, histograma 0.24
-  828 S06 MAE 28.0, histograma 0.10 dentro de T5 (825-878), movimento de câmera, não é corte
-  829 S06 MAE 34.4, histograma 0.13 dentro de T5 (825-878), movimento de câmera, não é corte
-  830 S06 MAE 36.5, histograma 0.11 dentro de T5 (825-878), movimento de câmera, não é corte
-  832 S06 MAE 21.4, histograma 0.11 dentro de T5 (825-878), movimento de câmera, não é corte
-  843 S06 MAE 23.7, histograma 0.27 dentro de T5 (825-878), movimento de câmera, não é corte
-  844 S06 MAE 36.5, histograma 0.29 dentro de T5 (825-878), movimento de câmera, não é corte
-  852 S06 MAE 20.6, histograma 0.22 dentro de T5 (825-878), movimento de câmera, não é corte
-  853 S06 MAE 26.0, histograma 0.14 dentro de T5 (825-878), movimento de câmera, não é corte
+Detecções fora dos cortes pedidos: 3
   928 S07 MAE 22.4, histograma 0.13
   1084 S08 MAE 22.9, histograma 0.10 dentro de T7 (1067-1184), movimento de câmera, não é corte
   1166 S08 MAE 26.1, histograma 0.11 dentro de T7 (1067-1184), movimento de câmera, não é corte
-  1251 S09 MAE 19.3, histograma 0.15 dentro de T8 (1247-1314), movimento de câmera, não é corte

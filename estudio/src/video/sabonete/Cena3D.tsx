@@ -305,7 +305,7 @@ const aplicaBanheiro = (m: Mundo, f: number, tau: number, pl: number, cam: THREE
   void naPia;
 
   // ---- mãos
-  const vMaos = (pl === 6 && f < 840) || pl === 8 || pl === 9;
+  const vMaos = (pl === 6 && f < 843) || pl === 8 || pl === 9;
   B.maoD.visible = vMaos;
   B.maoE.visible = vMaos;
   const mp = maos(f, pl);
@@ -330,7 +330,7 @@ const aplicaBanheiro = (m: Mundo, f: number, tau: number, pl: number, cam: THREE
   for (let i = 0; i < 220; i++) {
     let k = 0;
     let p = V;
-    if (pl === 6 && f < 840) {
+    if (pl === 6 && f < 843) {
       k = smooth(800 + h(i, 7) * 16, 812 + h(i, 7) * 16, f);
       p = naMao(i * 3 + 1, 0.1);
     } else if (pl === 8) {
@@ -348,7 +348,7 @@ const aplicaBanheiro = (m: Mundo, f: number, tau: number, pl: number, cam: THREE
     const r = 0.55 + 0.45 * h(i, 11);
     let k = 0;
     let p = new THREE.Vector3();
-    if (pl === 6 && f < 840) {
+    if (pl === 6 && f < 843) {
       k = smooth(806 + h(i, 12) * 14, 820 + h(i, 12) * 14, f);
       p = naMao(i * 5 + 2, r * 0.9);
     } else if (pl === 8) {

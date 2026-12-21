@@ -42,11 +42,30 @@ export const TRANS = [
 /** batidas escritas no pedido (quadros) — servem para a conta de eventos por janela */
 export const BATIDAS: { f: number; o: string }[] = [
   { f: 0, o: "S01 quadro 0 em ação: gota escorrendo, bolhas brilhando, gancho cheio" },
-  { f: 26, o: "S01 bolha desfocada atravessa a lente" },
-  { f: 58, o: "S01 outra bolha desfocada atravessa a lente" },
-  { f: 244, o: "S02 bolha desfocada atravessa a lente" },
-  { f: 1505, o: "S10 bolha desfocada atravessa a lente" },
-  { f: 1572, o: "S10 última bolha desfocada (sai antes do 1584)" },
+  { f: 104, o: "S01 bolha de vidro limpa passa na frente da lente" },
+  { f: 842, o: "S06 bolha de vidro limpa passa na frente da lente" },
+  { f: 20, o: "S01 bolha de vidro limpa passa na frente da lente" },
+  { f: 50, o: "S01 bolha de vidro limpa passa na frente da lente" },
+  { f: 140, o: "S01 bolha de vidro limpa passa na frente da lente" },
+  { f: 222, o: "S02 bolha de vidro limpa passa na frente da lente" },
+  { f: 244, o: "S02 bolha de vidro limpa passa na frente da lente" },
+  { f: 268, o: "S02 bolha de vidro limpa passa na frente da lente" },
+  { f: 315, o: "S02 bolha de vidro limpa passa na frente da lente" },
+  { f: 365, o: "S03 bolha de vidro limpa passa na frente da lente" },
+  { f: 430, o: "S03 bolha de vidro limpa passa na frente da lente" },
+  { f: 450, o: "S03 bolha de vidro limpa passa na frente da lente" },
+  { f: 690, o: "S05 bolha de vidro limpa passa na frente da lente" },
+  { f: 760, o: "S05 bolha de vidro limpa passa na frente da lente" },
+  { f: 945, o: "S07 bolha de vidro limpa passa na frente da lente" },
+  { f: 1010, o: "S07 bolha de vidro limpa passa na frente da lente" },
+  { f: 1215, o: "S08 bolha de vidro limpa passa na frente da lente" },
+  { f: 1300, o: "S09 bolha de vidro limpa passa na frente da lente" },
+  { f: 1350, o: "S09 bolha de vidro limpa passa na frente da lente" },
+  { f: 1440, o: "S10 bolha de vidro limpa passa na frente da lente" },
+  { f: 1470, o: "S10 bolha de vidro limpa passa na frente da lente" },
+  { f: 1505, o: "S10 bolha de vidro limpa passa na frente da lente" },
+  { f: 1540, o: "S10 bolha de vidro limpa passa na frente da lente" },
+  { f: 1572, o: "S10 bolha de vidro limpa passa na frente da lente" },
   { f: 21, o: "S01 gota escorre pela lateral + brilho especular desliza" },
   { f: 42, o: "S01 bolha estoura, outras crescem" },
   { f: 63, o: "S01 o sabonete gira 8 graus" },
@@ -153,7 +172,7 @@ export const camera = (f: number): Cam => {
     case "S01": {
       if (f < 114) {
         const base = camLoop(f);
-        const fim: Cam = { conj: "B", alvo: v(BOLHA_MERGULHO, [0, 0.05, 0]), d: 0.9, az: 30, el: 30, fov: 30 };
+        const fim: Cam = { conj: "B", alvo: v(BOLHA_MERGULHO, [0, 0.05, 0]), d: 3.4, az: 30, el: 30, fov: 30 };
         return mixCam(base, fim, EASE_CAM(clamp((f - 78) / (118 - 78))));
       }
       // já no mundo micro (a troca acontece com a lente coberta pela bolha)
@@ -192,14 +211,14 @@ export const camera = (f: number): Cam => {
         { f: 796, c: { conj: "M", alvo: [0, -4.4, -1.5], d: 11.8, az: 44, el: 31, fov: 34 }, e: "suave" },
       ]);
     case "S06": {
-      if (f < 840)
+      if (f < 843)
         return porChaves(f, [
           { f: 797, c: { conj: "B", alvo: v(MAOS, [0, 0.5, 0]), d: 36, az: 10, el: 14, fov: 30 } },
           { f: 825, c: { conj: "B", alvo: v(MAOS, [0, 0.5, 0]), d: 31, az: 12, el: 14, fov: 30 }, e: "suave" },
           { f: 846, c: { conj: "B", alvo: v(MAOS, [0, 1.5, 1.5]), d: 2.0, az: 14, el: 16, fov: 30 } },
         ]);
       return porChaves(f, [
-        { f: 836, c: { conj: "M", alvo: C0, d: 2.4, az: -4, el: 8, fov: 34 } },
+        { f: 836, c: { conj: "M", alvo: C0, d: 3.8, az: -4, el: 8, fov: 34 } },
         { f: 878, c: { conj: "M", alvo: C0, d: 8.6, az: 6, el: 10, fov: 34 } },
         { f: 917, c: { conj: "M", alvo: C0, d: 8.0, az: 8, el: 10, fov: 34 }, e: "suave" },
       ]);
@@ -239,8 +258,8 @@ export const camera = (f: number): Cam => {
 
 /** bolha cobrindo a lente nas trocas de mundo (S01 mergulho e T5): cobre (0..1) e abre (0..1) */
 export const lente = (f: number) => {
-  if (f >= 84 && f < 164) return { cobre: smooth(86, 106, f), abre: f < 118 ? 0 : EASE_OBJ(clamp((f - 118) / 22)) };
-  if (f >= 820 && f < 918) return { cobre: smooth(824, 838, f), abre: f < 842 ? 0 : EASE_OBJ(clamp((f - 842) / 20)) };
+  if (f >= 76 && f < 164) return { cobre: smooth(78, 110, f), abre: f < 115 ? 0 : smooth(115, 152, f) };
+  if (f >= 808 && f < 918) return { cobre: smooth(810, 841, f), abre: f < 845 ? 0 : smooth(845, 880, f) };
   return { cobre: 0, abre: 0 };
 };
 /** mundo visível: troca com a lente coberta */
@@ -249,7 +268,7 @@ export const conjEm = (f: number): Conj => {
   if (f < 164) return "M";
   if (f < 337) return "B";
   if (f < 797) return "M";
-  if (f < 840) return "B";
+  if (f < 843) return "B";
   if (f < 1036) return "M";
   return "B";
 };
@@ -262,10 +281,29 @@ export const tauDe = (f: number) => (f >= 1406 ? f - 1589 : f);
 
 /** bolhas desfocadas que atravessam a frente da lente (objeto entrando/saindo): quadro do meio, lado e tamanho */
 export const PASSANTES: { f: number; x0: number; y0: number; x1: number; y1: number; r: number; dur: number }[] = [
-  { f: 26, x0: -0.35, y0: 0.25, x1: 1.35, y1: 0.45, r: 0.3, dur: 26 },
-  { f: 58, x0: 1.35, y0: 0.7, x1: -0.35, y1: 0.55, r: 0.26, dur: 26 },
+  { f: 20, x0: 0.25, y0: -0.3, x1: 0.5, y1: 1.3, r: 0.36, dur: 22 },
+  { f: 50, x0: 0.78, y0: -0.3, x1: 0.48, y1: 1.3, r: 0.32, dur: 22 },
+  { f: 104, x0: 0.65, y0: -0.3, x1: 0.4, y1: 1.3, r: 0.34, dur: 22 },
+  { f: 842, x0: 0.3, y0: -0.3, x1: 0.55, y1: 1.3, r: 0.36, dur: 24 },
+  { f: 140, x0: 0.3, y0: -0.3, x1: 0.5, y1: 1.3, r: 0.38, dur: 24 },
+  { f: 222, x0: 0.72, y0: -0.3, x1: 0.47, y1: 1.3, r: 0.36, dur: 22 },
   { f: 244, x0: -0.35, y0: 0.6, x1: 1.35, y1: 0.35, r: 0.32, dur: 28 },
+  { f: 268, x0: 0.2, y0: -0.3, x1: 0.5, y1: 1.3, r: 0.34, dur: 22 },
+  { f: 315, x0: 0.8, y0: -0.3, x1: 0.6, y1: 1.3, r: 0.4, dur: 24 },
+  { f: 365, x0: 0.35, y0: -0.3, x1: 0.65, y1: 1.3, r: 0.36, dur: 22 },
+  { f: 430, x0: 0.7, y0: -0.3, x1: 0.4, y1: 1.3, r: 0.38, dur: 24 },
+  { f: 450, x0: 0.15, y0: -0.3, x1: 0.35, y1: 1.3, r: 0.3, dur: 20 },
+  { f: 690, x0: 0.3, y0: -0.3, x1: 0.65, y1: 1.3, r: 0.38, dur: 24 },
+  { f: 760, x0: 0.75, y0: -0.3, x1: 0.45, y1: 1.3, r: 0.36, dur: 22 },
+  { f: 945, x0: 0.25, y0: -0.3, x1: 0.55, y1: 1.3, r: 0.38, dur: 24 },
+  { f: 1010, x0: 0.8, y0: -0.3, x1: 0.55, y1: 1.3, r: 0.34, dur: 22 },
+  { f: 1215, x0: 0.3, y0: -0.3, x1: 0.55, y1: 1.3, r: 0.36, dur: 22 },
+  { f: 1300, x0: 0.7, y0: -0.3, x1: 0.4, y1: 1.3, r: 0.38, dur: 24 },
+  { f: 1350, x0: 0.25, y0: -0.3, x1: 0.55, y1: 1.3, r: 0.34, dur: 22 },
+  { f: 1440, x0: 0.75, y0: -0.3, x1: 0.5, y1: 1.3, r: 0.38, dur: 24 },
+  { f: 1470, x0: 0.3, y0: -0.3, x1: 0.6, y1: 1.3, r: 0.34, dur: 22 },
   { f: 1505, x0: 1.35, y0: 0.3, x1: -0.35, y1: 0.5, r: 0.3, dur: 28 },
+  { f: 1540, x0: 0.7, y0: -0.3, x1: 0.4, y1: 1.3, r: 0.36, dur: 22 },
   { f: 1572, x0: -0.35, y0: 0.65, x1: 1.35, y1: 0.8, r: 0.28, dur: 24 },
 ];
 

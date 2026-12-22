@@ -1,0 +1,217 @@
+ondas do mar (onda-j1..4 + onda-t1..4) @ 0:00.00  mar batendo no gancho (até 0:13.80)
+passos-areia @ 0:04.05  levanta a cabeça na areia
+mata-aves-4 @ 0:08.20  aves na mata quando a câmera sobe (até 0:13.40)
+whoosh-air @ 0:13.52  passagem de câmera
+folhas-4 @ 0:13.95  mão no bolso
+passos-areia @ 0:14.75  celular pousa na areia
+liquid-bubble @ 0:18.55  tela do celular pisca
+whoosh-windy @ 0:20.32  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 0:20.50  praia vista da água (até 0:29.50)
+passos-areia @ 0:21.40  caminhada ao longe (11 passos, até 0:28.20)
+whoosh-transition @ 0:28.92  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 0:29.50  sozinho diante do mar (até 0:39.00)
+ambience-crowd @ 0:34.30  cidades desenhadas em giz
+whoosh-swoosh @ 0:39.02  passagem de câmera
+whoosh-windy @ 0:43.92  passagem de bloco
+rio-corrente @ 0:45.30  rio descendo da mata (até 0:58.60)
+mata-aves-2 @ 0:47.50  aves na margem (até 0:52.60)
+mata-aves-5 @ 0:53.80  aves na margem (até 0:57.20)
+whoosh-windy @ 0:58.52  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 0:59.00  praia sem coqueiros (até 1:11.60)
+folhas-12 @ 1:00.95  letras se abrindo na areia
+folhas-12 @ 1:01.75  letras se abrindo na areia
+shimmer-touch @ 1:05.00  1553 aparece
+onda-j1 @ 1:08.60  a onda apaga a palavra
+whoosh-transition @ 1:11.72  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 1:11.90  praia longa (até 1:19.60)
+passos-areia @ 1:13.00  caminhada ao longe (11 passos, até 1:19.40)
+whoosh-swoosh @ 1:19.92  passagem de câmera
+passaros @ 1:20.60  aves na restinga (até 1:31.00)
+folhas-7 @ 1:21.30  câmera passa pelas folhas
+folhas-13 @ 1:24.20  câmera passa pelas folhas
+folhas-3 @ 1:27.50  câmera passa pelas folhas
+whoosh-air @ 1:31.12  passagem de câmera
+folhas-9 @ 1:33.40  galho com frutos
+whoosh-windy @ 1:36.42  passagem de câmera
+folhas-5 @ 1:37.40  mãos seguram a rama
+cavar-terra @ 1:40.70  a terra se abre
+folhas-18 @ 1:42.30  raiz sai da terra
+whoosh-transition @ 1:50.52  passagem de câmera
+mata-aves-4 @ 1:50.90  fim de tarde na mata (até 1:57.60)
+folhas-14 @ 1:51.60  procura nos bolsos
+whoosh-swoosh @ 1:58.12  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 1:58.40  praia no pôr do sol (até 2:13.60)
+passos-areia @ 1:58.60  segue pela areia (5 passos, até 2:01.90)
+passos-areia @ 2:02.40  abaixa junto das pegadas
+whoosh-windy @ 2:05.32  passagem de bloco
+onda-j4 @ 2:07.20  a água cobre as pegadas
+whoosh-windy @ 2:12.72  passagem de câmera
+grilos @ 2:15.60  noite na praia, bem baixo (até 2:26.40)
+whoosh-transition @ 2:25.92  passagem de câmera
+grilos @ 2:26.40  insetos na mata (até 2:47.50)
+folhas-8 @ 2:28.10  folhas mexendo no escuro
+footstep-grass-heavy @ 2:30.60  bicho andando longe
+footstep-grass @ 2:31.45  bicho andando longe
+folhas-17 @ 2:32.60  folhas mexendo no escuro
+whoosh-swoosh @ 2:34.52  passagem de câmera
+guiro-raspar @ 2:35.00  esfrega os gravetos
+wood-hard-hit @ 2:38.55  o graveto quebra
+whoosh-air @ 2:45.82  passagem de câmera
+rio-corrente @ 2:46.20  rio à noite (até 2:54.60)
+grilos @ 2:47.50  insetos ao longe (até 2:56.00)
+fogo-lareira @ 2:50.60  fogueira entre as árvores (até 2:58.20)
+splash2 @ 2:51.30  câmera cruza o rio
+fogo-estalos @ 2:51.60  estalos da fogueira (até 2:58.00)
+fogo-estalos @ 2:56.20  a fogueira aparece inteira
+whoosh-windy @ 2:57.52  passagem de bloco
+passaros @ 2:58.40  manhã na aldeia (até 3:08.00)
+whoosh-transition @ 3:19.32  passagem de câmera
+folhas-19 @ 3:20.40  passa pela porta de palha
+fogo-lareira @ 3:20.60  fogo embaixo das redes (até 3:32.40)
+fogo-estalos @ 3:21.20  estalos dentro da casa (até 3:32.00)
+whoosh-swoosh @ 3:32.32  passagem de câmera
+whoosh-air @ 3:49.12  passagem de câmera
+rio-ondinhas @ 3:49.30  rio perto da aldeia (até 3:55.80)
+splash2 @ 3:51.00  canoa no rio
+splash2 @ 3:52.90  canoa no rio
+splash2 @ 3:54.70  canoa no rio
+whoosh-windy @ 3:55.62  passagem de câmera
+wood-hard-hit @ 3:56.70  madeira na casa sendo refeita
+wood-hard-hit @ 3:57.80  madeira na casa sendo refeita
+wood-hard-hit @ 3:58.90  madeira na casa sendo refeita
+wood-hard-hit @ 4:00.10  madeira na casa sendo refeita
+whoosh-transition @ 4:01.72  passagem de câmera
+cavar-terra @ 4:02.90  trabalho na roça
+cavar-terra @ 4:04.90  trabalho na roça
+cavar-terra @ 4:06.90  trabalho na roça
+whoosh-swoosh @ 4:08.32  passagem de câmera
+guiro-ralar @ 4:08.90  rala a mandioca
+guiro-ralar @ 4:10.15  rala a mandioca
+guiro-ralar @ 4:11.40  rala a mandioca
+whoosh-air @ 4:12.42  passagem de câmera
+mata-aves-4 @ 4:13.00  mata, olhares entre as folhas (até 4:17.00)
+folhas-7 @ 4:14.00  alguém entre as folhas
+footstep-grass @ 4:15.60  passo na mata
+whoosh-windy @ 4:16.92  passagem de câmera
+whoosh-transition @ 4:29.72  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 4:30.00  horizonte vazio (até 4:42.60)
+ambience-wind @ 4:35.40  vento com o céu fechando (até 4:42.80)
+whoosh-swoosh @ 4:42.62  passagem de câmera
+whoosh-air @ 4:48.82  passagem de câmera
+passos-areia @ 4:49.40  graveto risca o barco na terra
+passos-areia @ 4:50.30  graveto risca o barco na terra
+passos-areia @ 4:51.20  graveto risca o barco na terra
+passos-areia @ 4:52.10  graveto risca o barco na terra
+risos @ 4:57.30  eles riem do barco torto
+whoosh-windy @ 4:59.62  passagem de câmera
+wood-hard-hit @ 5:00.30  cuia passa de mão em mão
+crunch-chew @ 5:05.00  você come
+whoosh-transition @ 5:06.92  passagem de câmera
+fogo-lareira @ 5:07.20  roda em volta do fogo (até 5:15.20)
+whoosh-swoosh @ 5:15.02  passagem de câmera
+machado-tronco @ 5:18.35  machado de pedra no tronco
+machado-tronco @ 5:19.60  machado de pedra no tronco
+machado-tronco @ 5:20.85  machado de pedra no tronco
+machado-tronco @ 5:22.10  machado de pedra no tronco
+whoosh-air @ 5:22.32  passagem de câmera
+whoosh-windy @ 5:41.72  passagem de câmera
+rio-ondinhas @ 5:42.00  beira do rio (até 5:47.60)
+splash2 @ 5:43.20  mãos na água
+splash1 @ 5:44.40  mãos na água
+fogo-lareira @ 5:46.40  fogo à noite (até 6:01.40)
+whoosh-transition @ 5:50.62  passagem de câmera
+whoosh-windy @ 6:01.92  passagem de bloco
+ondas do mar (onda-j1..4 + onda-t1..4) @ 6:02.00  manhã na praia, som da cena antes das velas (até 6:14.60)
+passos-areia @ 6:04.20  corre até a praia (12 passos, até 6:08.20)
+ambience-wind @ 6:08.40  vento nas velas (até 6:14.20)
+whoosh-windy @ 6:08.42  passagem de bloco
+whoosh-tunnel @ 6:08.50  as velas aparecem
+whoosh-windy @ 6:14.42  passagem de câmera
+rio-ondinhas @ 6:14.80  água no casco (até 6:33.00)
+onda-t2 @ 6:19.00  ervas batendo na água
+whoosh-transition @ 6:21.92  passagem de câmera
+whoosh-swoosh @ 6:32.92  passagem de câmera
+ambience-wind @ 6:33.20  vento nas velas (até 6:42.00)
+onda-j3 @ 6:35.00  proa corta a água
+onda-j2 @ 6:38.60  proa corta a água
+whoosh-air @ 6:42.12  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 6:42.40  ilhéu ao longe (até 6:48.60)
+whoosh-windy @ 6:48.72  passagem de câmera
+passos-areia @ 6:49.40  puxam a cruz
+machado-tronco @ 6:52.30  a cruz assenta na areia
+whoosh-transition @ 6:54.32  passagem de câmera
+fogo-estalos @ 6:54.80  vela acesa ao lado da carta (até 7:00.80)
+folhas-10 @ 6:55.40  pena no papel
+folhas-10 @ 6:56.50  pena no papel
+folhas-10 @ 6:57.60  pena no papel
+folhas-10 @ 6:58.70  pena no papel
+whoosh-swoosh @ 7:00.92  passagem de câmera
+gaita ao longe (notas gravadas de oboé e fagote, VSCO 2 CE) @ 7:04.60  dança, até 7:11.20
+passos-areia @ 7:05.20  dança na areia (15 passos, até 7:10.80)
+risos @ 7:07.40  riso na roda
+whoosh-air @ 7:11.12  passagem de câmera
+rio-ondinhas @ 7:11.40  água em volta das almadias (até 7:17.00)
+splash2 @ 7:12.62  remo na água
+splash2 @ 7:15.24  remo na água
+whoosh-windy @ 7:16.92  passagem de câmera
+wood-hard-hit @ 7:18.10  ferramenta de ferro na madeira
+machado-tronco @ 7:18.73  ferramenta de ferro na madeira
+wood-hard-hit @ 7:19.35  ferramenta de ferro na madeira
+machado-tronco @ 7:19.98  ferramenta de ferro na madeira
+wood-hard-hit @ 7:20.60  ferramenta de ferro na madeira
+machado-tronco @ 7:21.23  ferramenta de ferro na madeira
+wood-hard-hit @ 7:21.85  ferramenta de ferro na madeira
+machado-tronco @ 7:22.48  ferramenta de ferro na madeira
+wood-hard-hit @ 7:23.10  ferramenta de ferro na madeira
+whoosh-transition @ 7:23.52  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 7:23.80  praia com os navios (até 7:35.40)
+passos-areia @ 7:30.20  anda até os portugueses (7 passos, até 7:34.30)
+whoosh-swoosh @ 7:35.22  passagem de câmera
+ambience-crowd @ 7:39.70  cidades gigantes em giz
+whoosh-air @ 7:43.40  avião de giz cruza o céu
+whoosh-air @ 7:47.32  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 7:47.60  batel saindo (até 7:57.40)
+splash2 @ 7:48.60  remos do batel
+splash2 @ 7:51.02  remos do batel
+splash2 @ 7:53.43  remos do batel
+splash2 @ 7:55.85  remos do batel
+whoosh-windy @ 7:57.52  passagem de câmera
+mata-aves-2 @ 7:58.20  mata do pau-brasil (até 8:03.20)
+folhas-15 @ 7:59.40  câmera desce na mata
+fogo-estalos @ 8:01.60  a brasa na madeira (até 8:09.20)
+whoosh-transition @ 8:09.42  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 8:09.70  praia (até 8:17.20)
+passos-areia @ 8:09.70  corre de volta (6 passos, até 8:11.50)
+passos-areia @ 8:13.40  desenha na areia
+passos-areia @ 8:14.30  desenha na areia
+passos-areia @ 8:15.20  desenha na areia
+whoosh-swoosh @ 8:17.32  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 8:17.80  o ancião olha o mar (até 8:33.20)
+machado-tronco @ 8:18.40  bordão do ancião na areia
+whoosh-windy @ 8:33.32  passagem de bloco
+ondas do mar (onda-j1..4 + onda-t1..4) @ 8:33.60  os navios vão embora (até 8:51.00)
+onda-j1 @ 8:46.20  a praia volta ao silêncio
+whoosh-windy @ 8:50.52  passagem de câmera
+ambience-wind @ 8:50.80  mata coberta de névoa (até 9:00.60)
+whoosh-transition @ 9:00.52  passagem de câmera
+fogo-lareira @ 9:02.60  fogo aceso na aldeia (até 9:09.40)
+fogo-estalos @ 9:02.70  o fogo se acende
+passos-areia @ 9:03.40  pessoas chegam ao fogo (4 passos, até 9:06.00)
+whoosh-swoosh @ 9:09.32  passagem de câmera
+ambience-wind @ 9:09.40  folhas no vento (até 9:13.60)
+whoosh-air @ 9:13.12  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 9:13.40  palavras na areia (até 9:22.40)
+folhas-12 @ 9:13.45  “mandioca” se abre na areia
+folhas-4 @ 9:14.20  “abacaxi” se abre na areia
+folhas-18 @ 9:14.90  “jacaré” se abre na areia
+folhas-5 @ 9:15.55  “pipoca” se abre na areia
+folhas-14 @ 9:16.30  “capivara” se abre na areia
+whoosh-windy @ 9:22.32  passagem de câmera
+fogo-lareira @ 9:22.80  fogueira do fim (até 9:36.80)
+passos-areia @ 9:23.00  chega à roda do fogo (9 passos, até 9:28.60)
+passos-areia @ 9:30.00  senta na areia
+whoosh-transition @ 9:36.52  passagem de câmera
+ondas do mar (onda-j1..4 + onda-t1..4) @ 9:36.60  última onda (até 9:42.60)
+passos-areia @ 9:37.00  a pergunta final se abre na areia
+passos-areia @ 9:37.90  a pergunta final se abre na areia
+passos-areia @ 9:38.80  a pergunta final se abre na areia

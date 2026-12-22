@@ -1,0 +1,2 @@
+import http from 'http';import fs from 'fs';import path from 'path';
+export function serve(root){return new Promise(r=>{const s=http.createServer((q,a)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,b)=>{if(e){a.writeHead(404);a.end();return;}a.writeHead(200,{'content-type':{'.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png'}[path.extname(f)]||'application/octet-stream'});a.end(b);});}).listen(0,'127.0.0.1',()=>r([s,s.address().port]));});}

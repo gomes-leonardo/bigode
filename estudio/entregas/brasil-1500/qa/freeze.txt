@@ -1,0 +1,3 @@
+comando: ffmpeg -i brasil-1500-stem.mp4 -vf freezedetect=n=-60dB:d=1.5 -an -f null -
+nenhum trecho congelado detectado
+frame=17478 fps=169 q=-0.0 Lsize=N/A time=00:09:42.56 bitrate=N/A speed=5.63x    

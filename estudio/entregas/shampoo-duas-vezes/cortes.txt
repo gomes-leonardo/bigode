@@ -1,0 +1,17 @@
+Cortes secos do Short do shampoo duas vezes (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 5.42) = 27.11 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 209  0:03.483  S01 -> S02  detectado no quadro 209 (MAE 45.3, histograma 0.25)  OK
+ 333  0:05.550  S02 -> S03  detectado no quadro 333 (MAE 62.8, histograma 0.60)  OK
+ 444  0:07.400  S03 -> S04  detectado no quadro 444 (MAE 45.7, histograma 0.16)  OK
+ 560  0:09.333  S04 -> S05  detectado no quadro 560 (MAE 82.8, histograma 0.64)  OK
+ 672  0:11.200  S05 -> S06  detectado no quadro 672 (MAE 39.2, histograma 0.16)  OK
+ 778  0:12.967  S06 -> S07  detectado no quadro 778 (MAE 34.9, histograma 0.23)  OK
+ 893  0:14.883  S07 -> S08  detectado no quadro 893 (MAE 67.2, histograma 0.61)  OK
+1070  0:17.833  S08 -> S09  detectado no quadro 1070 (MAE 60.3, histograma 0.40)  OK
+1217  0:20.283  S09 -> S10  detectado no quadro 1217 (MAE 41.3, histograma 0.19)  OK
+1367  0:22.783  S10 -> S11  detectado no quadro 1367 (MAE 43.7, histograma 0.28)  OK
+
+Detecções fora dos cortes pedidos: 2
+  492 S04 MAE 30.7, histograma 0.14 dentro de T3 (474-528), movimento de câmera, não é corte
+  493 S04 MAE 30.1, histograma 0.14 dentro de T3 (474-528), movimento de câmera, não é corte

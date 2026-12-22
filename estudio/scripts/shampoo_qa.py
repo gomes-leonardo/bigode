@@ -96,6 +96,7 @@ def main():
 
     def linha(txt, ok=None):
         nonlocal ok_geral
+        ok = None if ok is None else bool(ok)  # numpy.bool_ não passa em "is False"
         if ok is False:
             ok_geral = False
         qa.append(txt + ("" if ok is None else ("  OK" if ok else "  FALHOU")))

@@ -1,0 +1,9 @@
+Render: 1 render final (1560 quadros em 1322 s = 0,85 s/quadro, 4 abas, --gl=angle) + TikTok só 0-213 (195 s) e 1470-1559 (96 s). Total ~27 min. Antes, stills e 2 rascunhos em escala 0,2 para medir cortes, flash e densidade.
+Codificação: o crf 18 deu 95 MB, acima do teto de 60 MB; subiu para crf 21 (58 MB) a partir do mesmo render (crf 6), sem renderizar de novo.
+Folga mínima entre caixas de texto: 163,2 px (zona A x cartão final do TikTok, quadro 1522); 53 blocos de legenda, máx. 2 palavras.
+Não cumprido: stem em -33,7 LUFS (alvo ~-32), para o shimmer-whoosh continuar o som mais alto dentro do teto de -18 dBFS.
+Não cumprido: SHAMPOO 2 VEZES? ocupa ~78% da largura (84% com a caixa), não ~70%, para caber em 1 linha a 120-130 px.
+Não cumprido: o cartão final do TikTok (y 640-990) cobre parte dos fios do centro; a zona pedida cai em cima deles.
+Aviso: MAE alto em 492-493, dentro da T3 (a câmera cruza a superfície da água); é movimento contínuo, não corte.
+Decisões: o zoom sobe suave até 1,10 em 995-1007 e desce no retorno da música, para não saltar; no TikTok o gancho grande volta no quadro 134, depois do texto nativo; SFX de texto 1 quadro após a batida.
+Capas: capa-1 = quadro 0; capa-2 = quadro 1050; capa-3 = quadro 862, todas sem a legenda. eventos-por-janela.txt traz a contagem do código e a medida no vídeo; qa.txt é extra.

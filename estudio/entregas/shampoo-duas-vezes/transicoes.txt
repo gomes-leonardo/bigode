@@ -1,0 +1,13 @@
+Transições de câmera contínuas T1-T10 (quadros reais no código, src/video/shampoo/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); órbita <= 90 graus/s, deslocamento <= 3 m/s na escala da cena.
+
+T1   212- 265  (0:03.533-0:04.417, 53 quadros)  a câmera sai de entre as raízes e sobe para a vista de cima do couro
+T2   336- 401  (0:05.600-0:06.683, 65 quadros)  dolly para dentro até o fio
+T3   474- 528  (0:07.900-0:08.800, 54 quadros)  órbita de 25 graus acompanhando as moléculas livres até a superfície
+T4   589- 643  (0:09.817-0:10.717, 54 quadros)  recuo do micro do fio para a vista de cima, depois dolly acompanhando a água
+T5   675- 732  (0:11.250-0:12.200, 57 quadros)  órbita de 30 graus em volta do couro
+T6   808- 862  (0:13.467-0:14.367, 54 quadros)  push-in lento para dentro da espuma farta
+T7   923-1006  (0:15.383-0:16.767, 83 quadros)  mergulho pela espuma até o corte do couro, com órbita de 25 graus
+T8  1073-1130  (0:17.883-0:18.833, 57 quadros)  recuo do corte do couro para a vista de cima
+T9  1220-1277  (0:20.333-0:21.283, 57 quadros)  órbita de 30 graus saindo do couro ressecado para o couro oleoso
+T10  1370-1459  (0:22.833-0:24.317, 89 quadros)  aproximação até o close dos fios do quadro 0 (loop)

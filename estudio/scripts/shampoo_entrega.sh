@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Monta as entregas do Short do shampoo a partir dos renders intermediários (crf 6, bt709) e do stem de áudio.
+# Monta as entregas do Short do shampoo a partir dos renders intermediários (crf 6, bt709); crf 21 porque 18 passa de 60 MB e do stem de áudio.
 # uso: bash scripts/shampoo_entrega.sh <pasta-de-trabalho>   (com yt.mp4, tt-a.mp4 [0-213], tt-b.mp4 [1470-1559] e os wavs)
 set -euo pipefail
 T="$1"; E=entregas/shampoo-duas-vezes; N=shampoo-duas-vezes
 mkdir -p "$E"
-CV=(-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 60 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart)
+CV=(-c:v libx264 -preset slow -crf "${CRF:-21}" -pix_fmt yuv420p -r 60 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart)
 ffmpeg -v error -y -i "$T/stem.wav" -c:a aac -b:a 256k -ar 48000 "$T/stem.m4a"
 ffmpeg -v error -y -i "$T/yt.mp4" -i "$T/stem.m4a" -map 0:v:0 -map 1:a:0 "${CV[@]}" -c:a copy "$E/$N-stem.mp4" &
 ffmpeg -v error -y -i "$T/tt-a.mp4" -i "$T/yt.mp4" -i "$T/tt-b.mp4" -i "$T/stem.m4a" -filter_complex \

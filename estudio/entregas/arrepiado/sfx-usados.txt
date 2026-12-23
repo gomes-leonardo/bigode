@@ -1,0 +1,75 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.000- 0.500 |    0 | shimmer-touch      | 1.120x | 0.50 |  -25.5 |  -43.5 | S01 pelos se eriçando no quadro 0 (muito baixo)
+ 0.850- 1.150 |   57 | whoosh-air         | 1.005x | 0.30 |  -32.0 |  -46.2 | S01 a onda avançando
+ 2.200- 2.600 |  139 | whoosh-swoosh      | 0.890x | 0.40 |  -31.0 |  -42.7 | S01 deslize da câmera
+ 2.850- 3.190 |  177 | whoosh-air         | 1.065x | 0.34 |  -29.5 |  -44.2 | whoosh de corte (começa em 171, corte em 177)
+ 3.000- 3.320 |  182 | whoosh-transition  | 1.076x | 0.32 |  -31.5 |  -51.7 | S02 T1 órbita
+ 3.300- 3.700 |  205 | shimmer-whoosh     | 0.961x | 0.40 |  -31.0 |  -45.0 | S02 notas aparecendo (recorte baixo)
+ 3.890- 4.390 |  234 | shimmer-touch      | 1.147x | 0.50 |  -26.8 |  -44.9 | S02 onda de pelos (-3.3 dB: soma com o evento do mesmo quadro)
+ 3.907- 4.357 |  235 | glass-hit          | 1.032x | 0.45 |  -23.3 |  -34.7 | S02 UMA MÚSICA TAMBÉM ARREPIA (-3.3 dB: soma com o evento do mesmo quadro)
+ 4.390- 4.890 |  264 | shimmer-touch      | 0.917x | 0.50 |  -26.0 |  -44.8 | S02 bolinhas (muito baixo)
+ 5.133- 5.473 |  314 | whoosh-transition  | 0.951x | 0.34 |  -30.0 |  -48.3 | whoosh de corte (começa em 308, corte em 314)
+ 5.550- 6.350 |  349 | whoosh-tunnel      | 1.103x | 0.80 |  -31.0 |  -41.2 | S03 T2 mergulho
+ 6.230- 6.730 |  374 | shimmer-touch      | 0.988x | 0.50 |  -25.6 |  -43.5 | S03 músculo destacado (-2.1 dB: soma com o evento do mesmo quadro)
+ 6.245- 6.695 |  375 | glass-hit          | 1.174x | 0.45 |  -22.1 |  -33.7 | S03 UM MÚSCULO MINÚSCULO (-2.1 dB: soma com o evento do mesmo quadro)
+ 6.697- 6.997 |  405 | impact-heartbeat   | 1.059x | 0.30 |  -25.0 |  -36.6 | S03 contração do músculo
+ 7.240- 7.540 |  440 | whoosh-air         | 0.944x | 0.30 |  -32.0 |  -46.0 | S03 pelo subindo
+ 7.747- 8.197 |  465 | glass-hit          | 1.130x | 0.45 |  -20.6 |  -32.2 | S03 PUXA O PELO PRA CIMA (troca) (-0.6 dB: soma com o evento do mesmo quadro)
+ 8.183- 8.523 |  497 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 491, corte em 497)
+ 8.340- 8.740 |  502 | whoosh-swoosh      | 1.015x | 0.40 |  -31.5 |  -45.0 | S04 T3 descida
+ 9.230- 9.730 |  554 | shimmer-touch      | 0.901x | 0.50 |  -24.9 |  -43.8 | S04 bolinha se formando (-1.4 dB: soma com o evento do mesmo quadro)
+ 9.247- 9.697 |  555 | glass-hit          | 1.086x | 0.45 |  -21.4 |  -32.9 | S04 A PELE VIRA BOLINHA (-1.4 dB: soma com o evento do mesmo quadro)
+ 9.680-10.180 |  581 | shimmer-touch      | 0.971x | 0.50 |  -26.0 |  -44.3 | S04 bolinhas em sequência (muito baixo)
+10.417-10.757 |  631 | whoosh-swoosh      | 1.022x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 625, corte em 631)
+10.570-10.910 |  636 | whoosh-transition  | 1.157x | 0.34 |  -31.5 |  -52.2 | S05 T4 recuo
+11.020-11.320 |  667 | whoosh-air         | 1.042x | 0.30 |  -32.0 |  -46.3 | S05 pelagem eriçando
+11.527-11.977 |  692 | glass-hit          | 0.928x | 0.45 |  -20.6 |  -31.9 | S05 NOS BICHOS PELUDOS (-0.6 dB: soma com o evento do mesmo quadro)
+12.010-12.510 |  721 | shimmer-touch      | 1.113x | 0.50 |  -26.4 |  -44.3 | S05 camada de ar (-2.9 dB: soma com o evento do mesmo quadro)
+12.027-12.477 |  722 | glass-hit          | 0.999x | 0.45 |  -22.9 |  -34.2 | S05 PRENDE AR (troca) (-2.9 dB: soma com o evento do mesmo quadro)
+13.010-13.510 |  781 | shimmer-touch      | 0.884x | 0.50 |  -26.8 |  -45.6 | S05 brilho quente (muito baixo) (-0.8 dB: soma com o evento do mesmo quadro)
+13.027-13.477 |  782 | glass-hit          | 1.069x | 0.45 |  -20.8 |  -32.2 | S05 GUARDA CALOR (troca) (-0.8 dB: soma com o evento do mesmo quadro)
+13.333-13.673 |  806 | whoosh-fast        | 0.907x | 0.34 |  -29.5 |  -45.2 | whoosh de corte (começa em 800, corte em 806)
+13.480-13.780 |  811 | whoosh-air         | 0.955x | 0.30 |  -32.0 |  -46.0 | S06 T5 dolly
+13.937-14.387 |  837 | glass-hit          | 1.140x | 0.45 |  -20.6 |  -32.2 | S06 EM NÓS (-0.6 dB: soma com o evento do mesmo quadro)
+14.420-14.920 |  866 | shimmer-touch      | 1.026x | 0.50 |  -26.0 |  -44.3 | S06 camada fininha (muito baixo)
+14.930-15.230 |  902 | whoosh-windy       | 0.911x | 0.30 |  -33.4 |  -45.3 | S06 calor escapando (-1.4 dB: soma com o evento do mesmo quadro)
+14.937-15.387 |  897 | glass-hit          | 1.096x | 0.45 |  -21.4 |  -32.9 | S06 QUASE NÃO ESQUENTA (troca) (-1.4 dB: soma com o evento do mesmo quadro)
+15.717-16.057 |  949 | whoosh-windy       | 1.092x | 0.34 |  -30.0 |  -41.8 | whoosh de corte (começa em 943, corte em 949)
+15.870-16.190 |  954 | whoosh-transition  | 0.982x | 0.32 |  -31.5 |  -51.4 | S07 T6 dolly
+16.260-16.760 |  976 | shimmer-touch      | 1.167x | 0.50 |  -25.9 |  -44.1 | S07 nervo aparecendo (-2.4 dB: soma com o evento do mesmo quadro)
+16.277-16.727 |  977 | glass-hit          | 1.053x | 0.45 |  -22.4 |  -34.0 | S07 O MESMO NERVO (-2.4 dB: soma com o evento do mesmo quadro)
+16.727-17.027 | 1007 | impact-heartbeat   | 0.938x | 0.30 |  -25.0 |  -36.2 | S07 pulso no nervo
+17.450-17.790 | 1053 | whoosh-air         | 0.978x | 0.34 |  -35.6 |  -50.0 | whoosh de corte (começa em 1047, corte em 1053) (-5.1 dB: soma com o evento do mesmo quadro)
+17.600-17.900 | 1058 | whoosh-air         | 1.123x | 0.30 |  -37.1 |  -51.6 | S08 T7 push-in (-5.1 dB: soma com o evento do mesmo quadro)
+17.643-18.543 | 1080 | shimmer-whoosh     | 1.000x | 0.90 |  -19.4 |  -34.5 | S08 retorno da música, células do crescimento (18,00 s): o mais alto
+18.007-18.457 | 1081 | glass-hit          | 0.894x | 0.45 |  -25.1 |  -36.4 | S08 CÉLULAS DO CRESCIMENTO (-5.1 dB: soma com o evento do mesmo quadro)
+18.490-18.990 | 1110 | shimmer-touch      | 1.080x | 0.50 |  -28.6 |  -46.8 | S08 células acendendo (-5.1 dB: soma com o evento do mesmo quadro)
+19.233-19.573 | 1160 | whoosh-transition  | 1.163x | 0.34 |  -29.0 |  -48.3 | whoosh de corte (começa em 1154, corte em 1160)
+19.390-19.730 | 1165 | whoosh-transition  | 0.965x | 0.34 |  -31.5 |  -51.3 | S09 T8 subida
+19.740-20.140 | 1192 | shimmer-whoosh     | 1.151x | 0.40 |  -32.5 |  -46.5 | S09 notas entrando (recorte bem baixo)
+20.330-20.830 | 1220 | shimmer-touch      | 1.036x | 0.50 |  -26.8 |  -45.2 | S09 região acendendo (-3.3 dB: soma com o evento do mesmo quadro)
+20.347-20.797 | 1221 | glass-hit          | 0.921x | 0.45 |  -23.3 |  -34.7 | S09 DOPAMINA (-3.3 dB: soma com o evento do mesmo quadro)
+20.830-21.330 | 1250 | shimmer-touch      | 1.107x | 0.50 |  -26.0 |  -44.2 | S09 partículas (muito baixo)
+21.340-21.640 | 1286 | whoosh-air         | 0.992x | 0.30 |  -32.0 |  -46.1 | S09 mini braço arrepiando
+22.233-22.573 | 1340 | whoosh-arrow       | 1.049x | 0.34 |  -30.0 |  -46.6 | whoosh de corte (começa em 1334, corte em 1340)
+22.380-22.780 | 1345 | whoosh-swoosh      | 1.178x | 0.40 |  -31.5 |  -45.5 | S10 T9 recuo
+23.220-23.720 | 1394 | shimmer-touch      | 1.063x | 0.50 |  -27.0 |  -44.9 | S10 brilho dourado (-3.5 dB: soma com o evento do mesmo quadro)
+23.237-23.687 | 1395 | glass-hit          | 0.948x | 0.45 |  -23.5 |  -34.7 | S10 O QUANTO ELA TE TOCOU (-3.5 dB: soma com o evento do mesmo quadro)
+23.950-24.290 | 1443 | whoosh-swoosh      | 0.934x | 0.34 |  -30.0 |  -41.9 | whoosh de corte (começa em 1437, corte em 1443)
+24.100-24.500 | 1448 | whoosh-air         | 1.134x | 0.40 |  -31.0 |  -46.6 | S11 T10 recuo
+24.540-25.040 | 1473 | shimmer-touch      | 1.019x | 0.50 |  -26.0 |  -44.4 | S11 onda de pelos (muito baixo)
+
+Soma das durações dos cortes: 24.87 s em 59 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-5,24 s   A spooky_waltz 1,00x, trilha 23.333-28.566 s, LPF 6000 Hz, 0 dB
+ 5,24-10,52 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 10,52-14,93 s A spooky_waltz 1,00x, trilha desde 22.39 s, LPF 5000 Hz, -1 dB, crossfade 0,2 s no corte
+ 14,93-15,82 s A (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 15,82-18,00 s A spooky_waltz 1,06x, trilha desde 27.69 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 18,00-19,34 s A (continua) 1,06x, tudo volta: sem filtro, +2 dB
+ 19,34-22,33 s D sad_tune 0,94x, trilha desde 27.00 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 22,33-26,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -16.5 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

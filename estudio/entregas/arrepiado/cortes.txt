@@ -1,0 +1,15 @@
+Cortes secos do Short arrepiado (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.41) = 12.05 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 177  0:02.950  S01 -> S02  detectado no quadro 177 (MAE 29.9, histograma 0.25)  OK
+ 314  0:05.233  S02 -> S03  detectado no quadro 314 (MAE 101.3, histograma 0.46)  OK
+ 497  0:08.283  S03 -> S04  detectado no quadro 497 (MAE 40.5, histograma 0.37)  OK
+ 631  0:10.517  S04 -> S05  detectado no quadro 631 (MAE 57.3, histograma 0.44)  OK
+ 806  0:13.433  S05 -> S06  detectado no quadro 806 (MAE 52.7, histograma 0.35)  OK
+ 949  0:15.817  S06 -> S07  detectado no quadro 949 (MAE 83.2, histograma 0.56)  OK
+1053  0:17.550  S07 -> S08  detectado no quadro 1053 (MAE 35.6, histograma 0.39)  OK
+1160  0:19.333  S08 -> S09  detectado no quadro 1160 (MAE 87.2, histograma 0.50)  OK
+1340  0:22.333  S09 -> S10  detectado no quadro 1340 (MAE 95.6, histograma 0.54)  OK
+1443  0:24.050  S10 -> S11  detectado no quadro 1443 (MAE 46.7, histograma 0.19)  OK
+
+Detecções fora dos cortes pedidos: 0

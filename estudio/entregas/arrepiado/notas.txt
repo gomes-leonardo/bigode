@@ -1,0 +1,10 @@
+1. Render principal: 1590 quadros em 16 min 15 s, em 4 processos paralelos (~2,4 s por quadro em cada um, 0,61 s por quadro no total), sem GPU. Uma tentativa de render final, precedida de rascunhos em 270x480 só para o QA.
+2. Remendo: os quadros 965-1095 foram refeitos uma vez (1 min 39 s) e emendados. No render, a sombra do nervo aparecia antes do nervo (regra de nada surgir de um quadro para o outro).
+3. TikTok: só os quadros 0-176 e 1500-1589 foram renderizados à parte; o resto é o stem, com o mesmo áudio.
+4. Texto nativo do TikTok a 54 px, não 62-70: a 62 px a frase em 2 linhas passa da largura do quadro.
+5. Texto-gancho a 112 px com largura a 84%, não 120-130: é o que cabe em 1 linha na área segura (~80% da largura, não 70%). Menor folga entre textos: 220 px.
+6. Stem a -33,6 LUFS (referência ~-32): subir mais passaria dos tetos de pico pedidos para música e SFX.
+7. Velocidade de câmera: o macro não tem escala em metros; usei 1 unidade = raio do antebraço (~4,5 cm). Assim a T5 dá 0,9 m/s e 89,9 graus/s; a T4 (gato de ~40 cm) fica em ~3,0 m/s, no limite.
+8. "Nenhum rosto": entendi como rosto de pessoa ou personagem. O gato pedido na S05 aparece com a cara serena, de olhos fechados.
+9. S08 começa com luz ~30% menor e sobe em 14 quadros até o retorno da música (18,00 s): marca o corte 1053, que ligava dois planos quase iguais.
+10. Os trechos longos de brilho nos pelos (quadros 18, 47 e 747) foram somados às batidas do pedido para cumprir a densidade.

@@ -10,8 +10,8 @@ src = (RAIZ / "src/video/arrepiado/linha.ts").read_text(encoding="utf-8")
 pasta = Path(sys.argv[1])
 FPS, N = 60, 1590
 cortes = [int(x) for x in re.search(r"export const CORTES = \[([^\]]*)\]", src).group(1).split(",")]
-trans = re.findall(r'\{ id: "(T\d+)", ini: (\d+), fim: (\d+), desc: "([^"]*)" \}', src)
-bat = [(int(f), o) for f, o in re.findall(r'\{ f: (\d+), o: "([^"]*)" \}', src)]
+trans = re.findall(r'id:\s*"(T\d+)",\s*ini:\s*(\d+),\s*fim:\s*(\d+),\s*desc:\s*"([^"]*)"', src)
+bat = [(int(f), o) for f, o in re.findall(r'\{\s*f:\s*(\d+),\s*o:\s*"([^"]*)"', src)]
 tc = lambda q: f"{int(q / FPS // 60)}:{q / FPS % 60:06.3f}"
 
 lin = ["Transições de câmera contínuas T1-T10 (quadros reais no código, src/video/arrepiado/linha.ts; 60 fps).",

@@ -337,6 +337,17 @@ export const criaCorte = () => {
     grupo.add(t.m);
     return { n, t };
   });
+  // a sombra do nervo cresce junto com ele (o material de profundidade precisa do mesmo descarte)
+  [
+    { m: tr.m, u: n1.u },
+    { m: ra.m, u: n2.u },
+    ...gal.map((g) => ({ m: g.t.m, u: g.n.u })),
+  ].forEach((x) => {
+    const p = x.m.userData.prof as THREE.ShaderMaterial;
+    p.fragmentShader =
+      "varying vec2 vUv;uniform float uRev;void main(){if(vUv.x>uRev)discard;gl_FragColor=vec4(1.);}";
+    p.uniforms = { ...p.uniforms, uRev: x.u.uRev };
+  });
   const cam1 = {
     c: null as unknown as (t: number) => THREE.Vector3,
     r: null as unknown as (t: number) => THREE.Vector3,

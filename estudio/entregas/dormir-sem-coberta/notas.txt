@@ -1,0 +1,10 @@
+1. Render principal: 1650 quadros em 35 min 45 s, em 4 processos paralelos (4,5 s por quadro em cada um, 1,3 s por quadro no total), sem GPU. Uma tentativa de render final.
+2. TikTok: só os quadros 0-213 e 1560-1649 foram renderizados à parte; o resto é o stem. Os quadros 0-131 do TikTok foram refeitos uma vez: a caixa branca passava da largura da tela.
+3. Texto nativo do TikTok a 54 px, não 62-70: a 62 px a frase em 2 linhas passa da largura do quadro.
+4. Texto-gancho a 104 px, não 120-130: é o maior que cabe em 1 linha na área segura (caixa com ~84% da largura).
+5. crf 22, não 18: com crf 18 o arquivo dava 102 MB por causa das fibras da coberta (limite 60 MB).
+6. Densidade: mínimo 20 eventos por janela de 10 s; um intervalo de 1,43 s (quadros 1524-1610, S11) passa no QA (1,6 s), mas não na meta de 1,2 s.
+7. Cortes 210 e 1325: estão no quadro certo (MAE 36 e 46), mas os dois lados têm luz parecida e a troca de histograma fica em 0,06-0,07; um detector que exija 0,10 pode não contá-los. O lençol entrando (1374-1375) dá aviso dentro da T9.
+8. Rosto: ~8% da altura no quadro 0; em S03, S05, S06 e S08 fica maior (até ~13%), de lado, para caber na leitura do plano. Menor folga entre textos: 222 px.
+9. Stem a -33,6 LUFS (referência ~-32): subir mais passaria dos tetos de pico pedidos.
+10. Movimento: órbita máxima 83 graus/s, recuo/avanço máximo 2,9 m/s. Em cada transição o deslocamento por órbita soma ao recuo.

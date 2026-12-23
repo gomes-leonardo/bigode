@@ -192,11 +192,11 @@ export const Legenda: React.FC<{ f: number }> = ({ f }) => {
 
 // ------------------------------------------------------------------ versão TikTok
 const TT_LINHAS = ["por que você não consegue dormir", "sem coberta, mesmo no calor?"];
-const TT_TAM = 62;
+const TT_TAM = 54; // a 62 px a frase em 2 linhas passa da largura do quadro (caixa sem cantos)
 export const caixaTikTok = () => {
   const w = Math.max(...TT_LINHAS.map((l) => mede(l, TT_TAM, "600", FONTE_TT))) + 64;
   const h = TT_LINHAS.length * TT_TAM * 1.22 + 40;
-  const y0 = 410 - h / 2;
+  const y0 = 410 - h / 2; if (w > 1000) throw new Error("texto nativo largo demais");
   return { x0: 540 - w / 2, x1: 540 + w / 2, y0, y1: y0 + h };
 };
 export const TextoNativoTikTok: React.FC<{ f: number }> = ({ f }) => {

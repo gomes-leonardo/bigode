@@ -1,0 +1,17 @@
+Cortes secos do Short do dormir sem coberta (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.23) = 11.16 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 210  0:03.500  S01 -> S02  NÃO detectado (maior MAE da janela 36.3 no quadro 210, histograma 0.06)
+ 324  0:05.400  S02 -> S03  detectado no quadro 324 (MAE 88.3, histograma 0.19)  OK
+ 433  0:07.217  S03 -> S04  detectado no quadro 433 (MAE 61.4, histograma 0.33)  OK
+ 599  0:09.983  S04 -> S05  detectado no quadro 599 (MAE 100.0, histograma 0.72)  OK
+ 773  0:12.883  S05 -> S06  detectado no quadro 773 (MAE 27.9, histograma 0.14)  OK
+ 970  0:16.167  S06 -> S07  detectado no quadro 970 (MAE 72.4, histograma 0.49)  OK
+1107  0:18.450  S07 -> S08  detectado no quadro 1107 (MAE 49.5, histograma 0.19)  OK
+1215  0:20.250  S08 -> S09  detectado no quadro 1215 (MAE 32.3, histograma 0.18)  OK
+1325  0:22.083  S09 -> S10  NÃO detectado (maior MAE da janela 45.8 no quadro 1325, histograma 0.07)
+1454  0:24.233  S10 -> S11  detectado no quadro 1454 (MAE 30.8, histograma 0.26)  OK
+
+Detecções fora dos cortes pedidos: 2
+  1374 S10 MAE 16.8, histograma 0.12 dentro de T9 (1328-1385), movimento de câmera, não é corte
+  1375 S10 MAE 19.7, histograma 0.17 dentro de T9 (1328-1385), movimento de câmera, não é corte

@@ -1,0 +1,13 @@
+Transições de câmera contínuas T1-T10 (quadros reais no código, src/video/coberta/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); órbita <= 90 graus/s (máx. medido 83), recuo/avanço <= 3 m/s (máx. medido 2,9).
+
+T1   213- 264  (0:03.550-0:04.400, 51 quadros)  a câmera sobe e recua para mostrar a cama inteira de cima-lateral
+T2   327- 383  (0:05.450-0:06.383, 56 quadros)  dolly para dentro e órbita de 20 graus até a vista lateral da cabeça
+T3   436- 499  (0:07.267-0:08.317, 63 quadros)  a câmera atravessa a porta do quarto e chega ao berço
+T4   602- 695  (0:10.033-0:11.583, 93 quadros)  órbita de 30 graus e descida para o corte lateral da cama
+T5   776- 905  (0:12.933-0:15.083, 129 quadros)  push-in para o peito e guindaste subindo até a cabeça
+T6   973-1030  (0:16.217-0:17.167, 57 quadros)  recuo da cabeça para a vista de cima-lateral da cama
+T7  1110-1167  (0:18.500-0:19.450, 57 quadros)  descida e dolly para dentro do corte lateral da cama
+T8  1218-1274  (0:20.300-0:21.233, 56 quadros)  recuo do corte lateral para o quarto inteiro, luz virando madrugada
+T9  1328-1385  (0:22.133-0:23.083, 57 quadros)  órbita de 30 graus em volta da cama
+T10  1457-1544  (0:24.283-0:25.733, 87 quadros)  recuo e órbita até o enquadramento do quadro 0 (loop)

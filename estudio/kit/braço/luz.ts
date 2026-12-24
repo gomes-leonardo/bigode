@@ -160,6 +160,8 @@ export type OpImagem = {
   ao: number;
   centro: THREE.Vector3;
   raio: number;
+  /** passe extra entre a sombra e a cena (ex.: fundo para a refração do vidro) */
+  antes?: () => void;
 };
 export class Imagem {
   cena: THREE.WebGLRenderTarget;
@@ -326,6 +328,7 @@ export class Imagem {
       m.visible = v;
     }
     G.uSombra.value = this.som.depthTexture;
+    o.antes?.();
     r.setRenderTarget(this.cena);
     r.clear();
     r.render(cena, cam);

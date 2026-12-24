@@ -1,6 +1,6 @@
 Transições de câmera contínuas T1-T10 (quadros reais no código, src/video/soluco/linha.ts; 60 fps).
 Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. medido 81,1, na T5).
-Deslocamento máx. medido: 29,5 unidades da cena/s (T10; 1 unidade = ~10 cm do torso, ou seja ~3,0 m/s); as demais ficam abaixo.
+Deslocamento máx. medido: 29,6 unidades da cena/s (T1 e T10; 1 unidade = ~10 cm do torso, ou seja ~3,0 m/s); as demais ficam abaixo.
 
 T1   205- 256  (0:03.417-0:04.267, 51 quadros)  a câmera recua e orbita 20 graus até mostrar o torso com o relógio ao lado
 T2   328- 385  (0:05.467-0:06.417, 57 quadros)  a câmera sai do torso, orbita e chega ao copo em close

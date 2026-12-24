@@ -1,0 +1,79 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.000- 0.300 |    0 | impact-heartbeat   | 1.120x | 0.30 |  -28.2 |  -41.5 | S01 solavanco do diafragma no quadro 0 (baixo)
+ 0.357- 0.807 |   22 | glass-hit          | 1.005x | 0.45 |  -23.0 |  -34.5 | S01 a glote fecha de estalo (muito baixo)
+ 1.207- 1.507 |   76 | impact-heartbeat   | 0.890x | 0.30 |  -28.6 |  -39.7 | S01 novo solavanco
+ 2.500- 2.900 |  157 | whoosh-swoosh      | 1.076x | 0.40 |  -31.0 |  -43.1 | S01 descida da câmera
+ 3.267- 3.607 |  202 | whoosh-air         | 1.065x | 0.34 |  -29.5 |  -44.2 | whoosh de corte (começa em 196, corte em 202)
+ 3.420- 3.740 |  207 | whoosh-transition  | 0.961x | 0.32 |  -31.5 |  -51.3 | S02 T1 órbita
+ 3.827- 4.277 |  230 | glass-hit          | 1.147x | 0.45 |  -21.0 |  -32.6 | S02 O SOLUÇO VOLTA (-2.5 dB: soma com o evento do mesmo quadro)
+ 3.850- 3.970 |  232 | camera-click       | 1.032x | 0.12 |  -35.5 |  -55.7 | S02 ponteiro do relógio (muito baixo) (-2.5 dB: soma com o evento do mesmo quadro)
+ 4.227- 4.527 |  257 | impact-heartbeat   | 0.917x | 0.30 |  -28.6 |  -39.8 | S02 solavanco
+ 4.727- 5.027 |  287 | impact-heartbeat   | 1.103x | 0.30 |  -28.6 |  -40.3 | S02 novo solavanco, o ponteiro salta
+ 5.127- 5.427 |  311 | impact-heartbeat   | 0.988x | 0.30 |  -28.6 |  -40.0 | S02 terceiro solavanco
+ 5.317- 5.657 |  325 | whoosh-transition  | 0.951x | 0.34 |  -30.0 |  -48.3 | whoosh de corte (começa em 319, corte em 325)
+ 5.470- 5.810 |  330 | whoosh-transition  | 1.174x | 0.34 |  -31.5 |  -51.7 | S03 T2 órbita até o copo
+ 5.910- 6.258 |  358 | water-bubble       | 1.059x | 0.35 |  -28.2 |  -45.7 | S03 água ondulando
+ 6.460- 6.960 |  388 | shimmer-touch      | 0.944x | 0.50 |  -24.9 |  -43.6 | S03 contorno menta na borda oposta (-2.9 dB: soma com o evento do mesmo quadro)
+ 6.477- 6.927 |  389 | glass-hit          | 1.130x | 0.45 |  -21.4 |  -33.0 | S03 O OUTRO LADO DO COPO (-2.9 dB: soma com o evento do mesmo quadro)
+ 7.027- 7.477 |  422 | glass-hit          | 1.015x | 0.45 |  -23.5 |  -34.8 | S03 o copo inclina (muito baixo)
+ 7.460- 7.860 |  451 | filling-sink       | 0.901x | 0.40 |  -28.2 |  -46.5 | S03 a água escorre pela borda oposta
+ 8.450- 8.790 |  513 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 507, corte em 513)
+ 8.600- 9.000 |  518 | whoosh-air         | 1.086x | 0.40 |  -31.5 |  -46.9 | S04 T3 recuo
+ 9.550- 9.950 |  579 | whoosh-swoosh      | 0.971x | 0.40 |  -34.0 |  -46.3 | S04 o corpo se curva (-2.5 dB: soma com o evento do mesmo quadro)
+ 9.557-10.007 |  574 | glass-hit          | 1.157x | 0.45 |  -21.0 |  -32.6 | S04 DE CABEÇA BAIXA (-2.5 dB: soma com o evento do mesmo quadro)
+10.490-10.843 |  633 | water-bubble       | 1.042x | 0.35 |  -28.2 |  -45.7 | S04 a água chega à boca
+10.983-11.323 |  665 | whoosh-swoosh      | 1.022x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 659, corte em 665)
+11.130-11.530 |  670 | whoosh-swoosh      | 0.928x | 0.40 |  -31.5 |  -44.8 | S05 T4 dolly
+11.537-11.837 |  696 | impact-heartbeat   | 1.113x | 0.30 |  -32.0 |  -43.7 | S05 a barriga aperta (-3.4 dB: soma com o evento do mesmo quadro)
+11.587-12.037 |  696 | glass-hit          | 0.999x | 0.45 |  -21.9 |  -33.2 | S05 A BARRIGA APERTA (-3.4 dB: soma com o evento do mesmo quadro)
+12.520-12.820 |  755 | water-drop-cave    | 0.884x | 0.30 |  -28.6 |  -54.4 | S05 o gole desce (-0.4 dB: soma com o evento do mesmo quadro)
+12.587-13.037 |  756 | glass-hit          | 1.069x | 0.45 |  -20.9 |  -32.2 | S05 ENGOLE CONCENTRADO (troca) (-0.4 dB: soma com o evento do mesmo quadro)
+13.120-13.520 |  791 | liquid-bubble      | 0.955x | 0.40 |  -28.2 |  -43.5 | S05 o gole chega ao estômago
+13.633-13.973 |  824 | whoosh-fast        | 0.907x | 0.34 |  -29.5 |  -45.2 | whoosh de corte (começa em 818, corte em 824)
+13.780-14.580 |  839 | whoosh-tunnel      | 1.140x | 0.80 |  -31.0 |  -41.1 | S06 T5 travessia
+14.770-15.270 |  887 | shimmer-touch      | 1.026x | 0.50 |  -27.1 |  -45.4 | S06 nervo vago destacado (-5.1 dB: soma com o evento do mesmo quadro)
+14.787-15.237 |  888 | glass-hit          | 0.911x | 0.45 |  -23.6 |  -34.9 | S06 NERVO VAGO (-5.1 dB: soma com o evento do mesmo quadro)
+15.220-15.520 |  917 | water-drop-cave    | 1.096x | 0.30 |  -28.2 |  -53.3 | S06 um gole desce pelo esôfago
+15.770-16.270 |  947 | shimmer-touch      | 0.982x | 0.50 |  -27.2 |  -45.8 | S06 pulsos no nervo (-5.2 dB: soma com o evento do mesmo quadro)
+15.787-16.237 |  948 | glass-hit          | 1.167x | 0.45 |  -23.7 |  -35.2 | S06 LIGADO AO SOLUÇO (troca) (-5.2 dB: soma com o evento do mesmo quadro)
+16.187-16.487 |  975 | impact-heartbeat   | 1.053x | 0.30 |  -28.6 |  -40.1 | S06 solavanco menor
+16.517-16.857 |  997 | whoosh-windy       | 1.092x | 0.34 |  -30.0 |  -41.8 | whoosh de corte (começa em 991, corte em 997)
+16.670-17.070 | 1002 | whoosh-air         | 0.938x | 0.40 |  -31.5 |  -46.4 | S07 T6 subida
+17.060-17.560 | 1024 | shimmer-touch      | 1.123x | 0.50 |  -24.5 |  -42.7 | S07 cérebro (muito baixo)
+17.510-18.010 | 1051 | shimmer-touch      | 1.009x | 0.50 |  -26.3 |  -44.7 | S07 copo em miniatura (-4.3 dB: soma com o evento do mesmo quadro)
+17.527-17.977 | 1052 | glass-hit          | 0.894x | 0.45 |  -22.8 |  -34.0 | S07 DISTRAI O CÉREBRO (-4.3 dB: soma com o evento do mesmo quadro)
+17.900-18.300 | 1081 | shimmer-whoosh     | 1.080x | 0.40 |  -32.5 |  -46.9 | S07 o ícone do soluço apaga (recorte bem baixo)
+18.483-18.823 | 1115 | whoosh-air         | 0.978x | 0.34 |  -38.3 |  -52.7 | whoosh de corte (começa em 1109, corte em 1115) (-7.8 dB: soma com o evento do mesmo quadro)
+18.630-18.970 | 1120 | whoosh-transition  | 0.965x | 0.34 |  -39.3 |  -59.1 | S08 T7 órbita e mergulho (-7.8 dB: soma com o evento do mesmo quadro)
+18.673-19.573 | 1142 | shimmer-whoosh     | 1.000x | 0.90 |  -19.4 |  -34.5 | S08 retorno da música, o bebê aparece (19,03 s): o mais alto
+19.047-19.497 | 1143 | glass-hit          | 1.036x | 0.45 |  -26.3 |  -37.8 | S08 ANTES DE NASCER (-7.8 dB: soma com o evento do mesmo quadro)
+19.417-19.717 | 1169 | impact-heartbeat   | 0.921x | 0.30 |  -36.4 |  -47.5 | S08 primeiro soluço do bebê (-7.8 dB: soma com o evento do mesmo quadro)
+20.297-20.597 | 1221 | impact-heartbeat   | 1.107x | 0.30 |  -28.6 |  -40.3 | S08 segundo soluço do bebê
+20.700-21.040 | 1248 | whoosh-transition  | 1.163x | 0.34 |  -29.0 |  -48.3 | whoosh de corte (começa em 1242, corte em 1248)
+20.850-21.250 | 1253 | whoosh-swoosh      | 0.992x | 0.40 |  -31.5 |  -44.9 | S09 T8 push-in
+21.257-21.707 | 1276 | glass-hit          | 1.178x | 0.45 |  -20.6 |  -32.3 | S09 AR ENGOLIDO (-2.0 dB: soma com o evento do mesmo quadro)
+21.657-21.957 | 1303 | impact-heartbeat   | 1.063x | 0.30 |  -28.6 |  -40.2 | S09 o diafragma desce
+22.100-22.480 | 1330 | water-bubble       | 0.948x | 0.38 |  -28.2 |  -45.7 | S09 a bolha é puxada para cima
+22.640-23.040 | 1362 | liquid-bubble      | 1.134x | 0.40 |  -28.2 |  -44.3 | S09 a bolha pelo esôfago
+23.050-23.390 | 1389 | whoosh-arrow       | 1.049x | 0.34 |  -30.0 |  -46.6 | whoosh de corte (começa em 1383, corte em 1389)
+23.200-23.600 | 1394 | whoosh-air         | 1.019x | 0.40 |  -31.5 |  -46.7 | S10 T9 recuo
+23.570-23.930 | 1418 | water-bubble       | 0.905x | 0.36 |  -28.2 |  -45.4 | S10 a bolha sai
+24.167-24.617 | 1451 | glass-hit          | 1.090x | 0.45 |  -20.7 |  -32.2 | S10 MAIS ESPAÇO PRO LEITE (-2.2 dB: soma com o evento do mesmo quadro)
+24.690-25.090 | 1485 | filling-sink       | 0.975x | 0.40 |  -28.2 |  -45.2 | S10 o leite sobe
+25.400-25.740 | 1530 | whoosh-swoosh      | 0.934x | 0.34 |  -30.0 |  -41.9 | whoosh de corte (começa em 1524, corte em 1530)
+25.540-25.940 | 1534 | whoosh-air         | 1.161x | 0.40 |  -31.5 |  -47.2 | S11 T10 recuo
+26.167-26.467 | 1574 | impact-heartbeat   | 1.046x | 0.30 |  -28.6 |  -40.1 | S11 solavanco
+
+Soma das durações dos cortes: 25.11 s em 64 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-5,42 s   A spooky_waltz 1,00x, trilha 23.333-28.750 s, LPF 6000 Hz, 0 dB
+ 5,42-11,08 s  A (continua, sem emenda) 1,00x, LPF 5000 Hz, -1 dB, crossfade 0,2 s no corte
+ 11,08-17,62 s D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 17,62-18,58 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 18,58-19,03 s A spooky_waltz 1,06x, trilha desde 29.53 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 19,03-23,15 s A (continua) 1,06x, tudo volta: sem filtro, +2 dB
+ 23,15-27,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -15.2 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

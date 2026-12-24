@@ -1,0 +1,28 @@
+Cortes secos do Short soluco (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 1.43) = 10.00 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 202  0:03.367  S01 -> S02  detectado no quadro 202 (MAE 66.0, histograma 0.37)  OK
+ 325  0:05.417  S02 -> S03  detectado no quadro 325 (MAE 38.1, histograma 0.17)  OK
+ 513  0:08.550  S03 -> S04  detectado no quadro 513 (MAE 68.4, histograma 0.50)  OK
+ 665  0:11.083  S04 -> S05  detectado no quadro 665 (MAE 37.7, histograma 0.21)  OK
+ 824  0:13.733  S05 -> S06  detectado no quadro 824 (MAE 79.1, histograma 0.46)  OK
+ 997  0:16.617  S06 -> S07  detectado no quadro 997 (MAE 51.5, histograma 0.28)  OK
+1115  0:18.583  S07 -> S08  detectado no quadro 1115 (MAE 49.8, histograma 0.28)  OK
+1248  0:20.800  S08 -> S09  detectado no quadro 1248 (MAE 58.2, histograma 0.29)  OK
+1389  0:23.150  S09 -> S10  detectado no quadro 1389 (MAE 44.9, histograma 0.11)  OK
+1530  0:25.500  S10 -> S11  detectado no quadro 1530 (MAE 83.6, histograma 0.51)  OK
+
+Detecções fora dos cortes pedidos: 13
+  1135 S08 MAE 26.7, histograma 0.11 dentro de T7 (1118-1170), movimento de câmera, não é corte
+  1136 S08 MAE 26.1, histograma 0.10 dentro de T7 (1118-1170), movimento de câmera, não é corte
+  1260 S09 MAE 11.1, histograma 0.13 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1261 S09 MAE 12.5, histograma 0.15 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1262 S09 MAE 13.5, histograma 0.16 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1263 S09 MAE 14.3, histograma 0.19 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1264 S09 MAE 15.3, histograma 0.23 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1265 S09 MAE 16.6, histograma 0.27 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1266 S09 MAE 18.3, histograma 0.27 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1267 S09 MAE 20.3, histograma 0.26 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1268 S09 MAE 21.8, histograma 0.28 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1269 S09 MAE 19.9, histograma 0.32 dentro de T8 (1251-1291), movimento de câmera, não é corte
+  1270 S09 MAE 11.9, histograma 0.25 dentro de T8 (1251-1291), movimento de câmera, não é corte

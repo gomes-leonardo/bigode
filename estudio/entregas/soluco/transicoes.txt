@@ -1,0 +1,14 @@
+Transições de câmera contínuas T1-T10 (quadros reais no código, src/video/soluco/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. medido 81,1, na T5).
+Deslocamento máx. medido: 29,5 unidades da cena/s (T10; 1 unidade = ~10 cm do torso, ou seja ~3,0 m/s); as demais ficam abaixo.
+
+T1   205- 256  (0:03.417-0:04.267, 51 quadros)  a câmera recua e orbita 20 graus até mostrar o torso com o relógio ao lado
+T2   328- 385  (0:05.467-0:06.417, 57 quadros)  a câmera sai do torso, orbita e chega ao copo em close
+T3   516- 567  (0:08.600-0:09.450, 51 quadros)  a câmera recua do close do copo e orbita até o plano médio de perfil com o Palito
+T4   668- 713  (0:11.133-0:11.883, 45 quadros)  dolly curto para o tronco, que fica translúcido
+T5   827- 878  (0:13.783-0:14.633, 51 quadros)  a câmera atravessa a parede do tronco e chega ao corte interno
+T6  1000-1051  (0:16.667-0:17.517, 51 quadros)  a câmera sobe do corte interno, pelo pescoço, até o cérebro
+T7  1118-1170  (0:18.633-0:19.500, 52 quadros)  a câmera recua do cérebro, orbita e mergulha até a bolsa translúcida
+T8  1251-1291  (0:20.850-0:21.517, 40 quadros)  push-in da bolsa até o corte do estômago do bebê
+T9  1392-1434  (0:23.200-0:23.900, 42 quadros)  pequeno recuo e órbita de 15 graus ao redor do estômago
+T10  1532-1577  (0:25.533-0:26.283, 45 quadros)  órbita e recuo do estômago até o enquadramento do quadro 0 (loop)

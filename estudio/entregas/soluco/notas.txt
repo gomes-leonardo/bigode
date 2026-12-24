@@ -1,0 +1,9 @@
+1. Render final: 1 tentativa, 810 s para 1650 quadros (0,49 s/quadro em 4 processos). Antes houve só stills e rascunhos a 270x480 para o QA. TikTok: só 0-206 e 1560-1649.
+2. Menor folga entre textos: 220 px (zona A x cartão final do TikTok); mínimo pedido 60 px.
+3. Gancho em 1 linha: letra de 112 px condensada na horizontal, caixa com ~88% da largura; a 120-130 px não cabia em ~70% da largura.
+4. Retorno da música, shimmer-whoosh e zoom-punch: o pedido cita 19,03 s (seções 4 e 9) e 19,88 s (seção 5). Usei 19,03 s; em 19,88 s o diafragma do bebê acende.
+5. Stem em -33,6 LUFS (alvo ~-32): com recortes curtos <= -28 dBFS e payoff <= -18 dBFS não dá para subir mais sem estourar os tetos.
+6. A legenda da zona C passa por cima da borda do diafragma e do estômago no torso; a posição é a do pedido.
+7. S04: no começo da curva o topete do Palito encosta na caixa DE CABEÇA BAIXA. S05: a ponta do topete toca a borda direita; corpo e rosto ficam inteiros.
+8. S05: a luz do fundo pulsa suave (rampa de 9 quadros) em cada batida, para a densidade; não estava escrito no pedido.
+9. T1-T10: giro máx. 81 graus/s; 3 m/s conferido na escala do torso (1 unidade = ~10 cm). T7 e T8 têm movimento forte (MAE até 27), sem corte.

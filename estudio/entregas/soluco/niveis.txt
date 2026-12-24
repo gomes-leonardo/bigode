@@ -1,0 +1,19 @@
+NÍVEIS DO STEM SEM VOZ (48 kHz, estéreo, 27,500 s = 1320000 amostras)
+Referência da voz: -14.3 dBFS RMS nas janelas de fala (L01-L10 do voice.json); a voz entra depois no mux.
+
+Música sozinha: -37.2 LUFS integrado (alvo ~-38, faixa -40..-36) OK
+Pico da música: -30.6 dBFS (teto -30) OK
+Música nas janelas de fala: -40.0 dBFS RMS -> 25.7 dB abaixo da voz (mínimo 22) OK
+Pior decil (janelas de 400 ms na fala, percentil 90): -38.9 dBFS -> 24.6 dB abaixo (mínimo 18) OK
+Loop da música: diferença entre a última e a primeira amostra -63.9 dBFS (emenda contínua: o fim toca a trilha até o ponto do quadro 0)
+
+SFX sozinho: -34.8 LUFS integrado; 64 eventos
+Mediana do RMS dos eventos de SFX: -43.9 dBFS -> 29.6 dB abaixo da voz (mínimo 14) OK
+Pico máximo de whooshes, cliques e recortes curtos (batida, água, gole): -28.2 dBFS (teto -28) OK
+shimmer-whoosh em 19.030 s: pico do evento -19.4 dBFS, pico do barramento de SFX na janela dele -18.3 dBFS (teto -18) OK
+O mais alto do vídeo: fora da janela do shimmer-whoosh o maior pico do barramento é -20.5 dBFS (em 11.61 s) e o maior RMS de 400 ms é -31.7 dBFS, contra -31.2 dBFS na janela dele OK
+Eventos do mesmo quadro que somavam acima disso e desceram por igual: 22 (whoosh-air 1115 -7.8 dB, glass-hit 230 -2.5 dB, camera-click 232 -2.5 dB, shimmer-touch 388 -2.9 dB, glass-hit 389 -2.9 dB, whoosh-swoosh 579 -2.5 dB, glass-hit 574 -2.5 dB, impact-heartbeat 696 -3.4 dB, glass-hit 696 -3.4 dB, water-drop-cave 755 -0.4 dB, glass-hit 756 -0.4 dB, shimmer-touch 887 -5.1 dB, glass-hit 888 -5.1 dB, shimmer-touch 947 -5.2 dB, glass-hit 948 -5.2 dB, shimmer-touch 1051 -4.3 dB, glass-hit 1052 -4.3 dB, whoosh-transition 1120 -7.8 dB, glass-hit 1143 -7.8 dB, impact-heartbeat 1169 -7.8 dB, glass-hit 1276 -2.0 dB, glass-hit 1451 -2.2 dB)
+
+Stem (música + SFX): -33.6 LUFS integrado (alvo ~-32; sem normalizar para -18), true peak -17.4 dBTP (teto -3) OK
+Limiter final em -3,6 dBFS no fim do stem: sem redução (true peak da soma -17.4 dBTP); stem - (música + SFX) = -138.5 dBFS (stem = soma)
+Ducking: -3 dB com rampa de 10 quadros antes de cada impacto (glass-hit nos textos), volta em 15 quadros; a música não cai entre as falas.

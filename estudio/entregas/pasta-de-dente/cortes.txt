@@ -1,0 +1,16 @@
+Cortes secos do Short pasta-de-dente (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 1.55) = 10.00 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 135  0:02.250  S01 -> S01b  detectado no quadro 135 (MAE 26.3, histograma 0.26)  OK
+ 232  0:03.867  S01b -> S02  detectado no quadro 232 (MAE 42.0, histograma 0.46)  OK
+ 418  0:06.967  S02 -> S03  detectado no quadro 418 (MAE 31.3, histograma 0.12)  OK
+ 628  0:10.467  S03 -> S04  detectado no quadro 628 (MAE 47.6, histograma 0.39)  OK
+ 780  0:13.000  S04 -> S05  detectado no quadro 780 (MAE 42.9, histograma 0.33)  OK
+ 885  0:14.750  S05 -> S06  detectado no quadro 885 (MAE 21.9, histograma 0.25)  OK
+ 997  0:16.617  S06 -> S07  detectado no quadro 997 (MAE 17.6, histograma 0.18)  OK
+1163  0:19.383  S07 -> S08  detectado no quadro 1163 (MAE 30.3, histograma 0.31)  OK
+1309  0:21.817  S08 -> S09  detectado no quadro 1309 (MAE 28.1, histograma 0.41)  OK
+1417  0:23.617  S09 -> S09b  detectado no quadro 1417 (MAE 18.2, histograma 0.29)  OK
+1533  0:25.550  S09b -> S10  detectado no quadro 1533 (MAE 30.5, histograma 0.57)  OK
+
+Detecções fora dos cortes pedidos: 0

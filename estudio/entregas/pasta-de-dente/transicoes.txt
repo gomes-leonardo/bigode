@@ -1,0 +1,15 @@
+Transições de câmera contínuas T0-T9 (11, com a T8b) (quadros reais no código, src/video/pasta-de-dente/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. medido 88,7, na T8b).
+Deslocamento máx. medido: 72,4 cm/s, na T1 (limite 3 m/s; 1 unidade da cena = ~1 cm).
+
+T0   138- 177  (0:02.300-0:02.950, 39 quadros)  push-in e leve órbita de 10 graus até o macro das cerdas
+T1   235- 292  (0:03.917-0:04.867, 57 quadros)  a câmera recua e orbita 20 graus até mostrar a torneira e a pia
+T2   422- 486  (0:07.033-0:08.100, 64 quadros)  a câmera sai do plano médio, orbita e mergulha até o macro das cerdas
+T3   631- 696  (0:10.517-0:11.600, 65 quadros)  a câmera recua do macro e orbita até a fileira de dentes
+T4   783- 826  (0:13.050-0:13.767, 43 quadros)  dolly curto para o dente, que fica em corte
+T5   888- 928  (0:14.800-0:15.467, 40 quadros)  pequeno recuo e órbita de 15 graus ao redor do dente
+T6  1000-1057  (0:16.667-0:17.617, 57 quadros)  a câmera recua do corte do dente, orbita e chega à arcada
+T7  1166-1208  (0:19.433-0:20.133, 42 quadros)  push-in da arcada até o macro dos dentes
+T8  1312-1355  (0:21.867-0:22.583, 43 quadros)  a câmera recua do macro e orbita 20 graus ao redor da arcada
+T8b  1420-1455  (0:23.667-0:24.250, 35 quadros)  pequeno travelling lateral até o copo de lado
+T9  1536-1595  (0:25.600-0:26.583, 59 quadros)  órbita e recuo da arcada até o enquadramento do quadro 0 (loop)

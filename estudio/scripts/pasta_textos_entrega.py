@@ -15,8 +15,8 @@ bat = [(int(f), o) for f, o in re.findall(r'\{\s*f:\s*(\d+),\s*o:\s*"([^"]*)"', 
 tc = lambda q: f"{int(q / FPS // 60)}:{q / FPS % 60:06.3f}"
 
 lin = ["Transições de câmera contínuas T0-T9 (11, com a T8b) (quadros reais no código, src/video/pasta-de-dente/linha.ts; 60 fps).",
-       "Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. medido 81,1, na T5).",
-       "Deslocamento máx. medido: 29,6 unidades da cena/s (T1 e T10; 1 unidade = ~10 cm do torso, ou seja ~3,0 m/s); as demais ficam abaixo.", ""]
+       "Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. medido 88,7, na T8b).",
+       "Deslocamento máx. medido: 72,4 cm/s, na T1 (limite 3 m/s; 1 unidade da cena = ~1 cm).", ""]
 for t, a, b, d in trans:
     a, b = int(a), int(b)
     lin.append(f"{t}  {a:4d}-{b:4d}  ({tc(a)}-{tc(b)}, {b - a} quadros)  {d}")

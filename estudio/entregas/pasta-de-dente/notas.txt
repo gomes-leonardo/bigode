@@ -1,0 +1,10 @@
+1. Render final: 1650 quadros em 4 processos, 1705 s (1,03 s/quadro no relógio; 3,4 a 4,1 s/quadro por processo). TikTok: 322 quadros em 605 s. Só CPU.
+2. Tentativas: 1 render final, sem re-render. Antes dele: stills e rascunhos de 216x384 só para QA (corrigiram loop de luz, cortes 1163/1417/135 e giro > 90 graus/s).
+3. Menor distância entre textos: 212 px (zona A x cartão final do TikTok, quadro 1607).
+4. Gancho em uma linha: para caber na área segura a fonte ficou condensada (0,68 na horizontal) e a caixa ocupa ~79% da largura, não ~70%.
+5. Giro máx. 88,7 graus/s (T8b). Para respeitar 90, as órbitas de T2, T7, T8 e T9 começam com ângulo menor.
+6. T9: no começo (~1540-1560) a câmera passa rente ao cabo e às cerdas, que enchem parte da tela. É a geometria da cena, não wipe.
+7. T6 (~1020): a borda reta do bloco de gengiva do dente em corte cruza a tela por instantes. Não houve re-render por isso.
+8. Fundo da S08 mais escuro e da S09b mais claro, dentro dos mesmos azuis, para os cortes 1163 e 1417 serem nítidos.
+9. Stem em -33,1 LUFS (alvo ~-32): os textos caem no mesmo quadro de outros efeitos e desceram para o shimmer-whoosh ser o mais alto.
+10. crf 18 nos dois mp4 (32 MB cada), sem precisar subir.

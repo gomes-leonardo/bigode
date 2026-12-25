@@ -15,8 +15,8 @@ bat = [(round(float(f) * 60), o) for f, o in re.findall(r'B\(([\d.]+), "([^"]*)"
 tc = lambda q: f"{int(q / FPS // 60)}:{q / FPS % 60:06.3f}"
 
 lin = ["Transições de câmera contínuas T1-T31 + T1B (quadros reais no código, src/video/tunel-santos-guaruja/linha.ts; 60 fps).",
-       "Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. calculado no código: 85,3, na T3).",
-       "Deslocamento no quarto (S01, S01B, S04, S08, S09, S10; 1 unidade = ~6 cm): máx. 1,94 m/s, na T7 (limite 3 m/s). Nos macros a escala é a do fio.", ""]
+       "Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. calculado por scripts/tunel_camera.ts: 84, na T10, T14 e T28).",
+       "Deslocamento na escala da maquete (1 unidade = 2,5 cm): máx. 2,93 m/s, na T22 (limite 3 m/s).", ""]
 for t, a, b, d in trans:
     a, b = int(a), int(b)
     lin.append(f"{t}  {a:4d}-{b:4d}  ({tc(a)}-{tc(b)}, {b - a} quadros)  {d}")

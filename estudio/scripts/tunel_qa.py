@@ -225,7 +225,7 @@ def main():
         lin_e.append(f"{s0:2d} s a {s0 + 10:2d} s: {n:2d} eventos; maior intervalo dentro da janela {g:.2f} s  "
                      f"{'OK' if n >= 13 else 'ABAIXO'}")
     open(f"{pasta}/eventos-por-janela.txt", "w").write("\n".join(lin_e) + "\n")
-    linha(f"densidade: mínimo {minimo} eventos por janela de 10 s (QA >= 13, meta >= 15); maior intervalo {pior_gap:.2f} s "
+    linha(f"densidade auxiliar (fração da tela que muda, mais rígida que a do pedido): mínimo {minimo} eventos por janela de 10 s (QA >= 13, meta >= 15); maior intervalo {pior_gap:.2f} s "
           f"(QA <= 1,6, meta <= 1,2)", minimo >= 13 and pior_gap <= 1.6)
 
     if RASCUNHO:

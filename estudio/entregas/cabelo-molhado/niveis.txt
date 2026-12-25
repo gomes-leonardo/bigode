@@ -1,0 +1,19 @@
+NÍVEIS DO STEM SEM VOZ (48 kHz, estéreo, 26,500 s = 1272000 amostras)
+Referência da voz: -14.8 dBFS RMS nas janelas de fala (voice.json do vídeo); a voz entra depois no mux.
+
+Música sozinha: -37.2 LUFS integrado (alvo ~-38, faixa -40..-36) OK
+Pico da música: -30.6 dBFS (teto -30) OK
+Música nas janelas de fala: -40.0 dBFS RMS -> 25.2 dB abaixo da voz (mínimo 22) OK
+Pior decil (janelas de 400 ms na fala, percentil 90): -39.2 dBFS -> 24.4 dB abaixo (mínimo 18) OK
+Loop da música: diferença entre a última e a primeira amostra -65.4 dBFS (emenda contínua: o fim toca a trilha até o ponto do quadro 0)
+
+SFX sozinho: -34.4 LUFS integrado; 60 eventos
+Mediana do RMS dos eventos de SFX: -45.3 dBFS -> 30.5 dB abaixo da voz (mínimo 14) OK
+Pico máximo de whooshes, cliques e recortes curtos (água, bolhas, gotas): -28.2 dBFS (teto -28) OK
+shimmer-whoosh em 18.683 s: pico do evento -19.4 dBFS, pico do barramento de SFX na janela dele -19.4 dBFS (teto -18) OK
+O mais alto do vídeo: fora da janela do shimmer-whoosh o maior pico do barramento é -20.6 dBFS (em 6.81 s) e o maior RMS de 400 ms é -32.7 dBFS, contra -32.2 dBFS na janela dele OK
+Eventos do mesmo quadro que somavam acima disso e desceram por igual: 20 (whoosh-transition 137 -3.3 dB, glass-hit 155 -6.0 dB, whoosh-air 186 -2.7 dB, glass-hit 181 -2.7 dB, glass-hit 285 -3.3 dB, liquid-bubble 406 -3.4 dB, glass-hit 407 -3.4 dB, whoosh-windy 580 -3.2 dB, glass-hit 575 -3.2 dB, whoosh-air 715 -3.5 dB, glass-hit 710 -3.5 dB, whoosh-air 850 -3.4 dB, glass-hit 845 -3.4 dB, camera-click 935 -2.8 dB, glass-hit 936 -2.8 dB, liquid-bubble 1030 -3.4 dB, glass-hit 1031 -3.4 dB, camera-click 1214 -2.9 dB, glass-hit 1215 -2.9 dB, glass-hit 1353 -3.2 dB)
+
+Stem (música + SFX): -33.7 LUFS integrado (alvo ~-32; sem normalizar para -18), true peak -18.1 dBTP (teto -3) OK
+Limiter final em -3,6 dBFS no fim do stem: sem redução (true peak da soma -18.1 dBTP); stem - (música + SFX) = -138.5 dBFS (stem = soma)
+Ducking: -3 dB com rampa de 10 quadros antes de cada impacto (glass-hit nos textos), volta em 15 quadros; a música não cai entre as falas.

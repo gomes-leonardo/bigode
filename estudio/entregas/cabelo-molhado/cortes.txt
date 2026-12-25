@@ -1,0 +1,15 @@
+Cortes secos do Short cabelo-molhado (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 3.54) = 17.70 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 132  0:02.200  S01 -> S01B  detectado no quadro 132 (MAE 40.8, histograma 0.13)  OK
+ 230  0:03.833  S01B -> S02  detectado no quadro 230 (MAE 105.2, histograma 0.62)  OK
+ 347  0:05.783  S02 -> S03  detectado no quadro 347 (MAE 51.8, histograma 0.32)  OK
+ 515  0:08.583  S03 -> S04  detectado no quadro 515 (MAE 85.2, histograma 0.64)  OK
+ 655  0:10.917  S04 -> S05  detectado no quadro 655 (MAE 66.4, histograma 0.37)  OK
+ 785  0:13.083  S05 -> S06  detectado no quadro 785 (MAE 57.2, histograma 0.23)  OK
+ 975  0:16.250  S06 -> S07  detectado no quadro 975 (MAE 58.6, histograma 0.42)  OK
+1094  0:18.233  S07 -> S08  detectado no quadro 1094 (MAE 61.2, histograma 0.29)  OK
+1296  0:21.600  S08 -> S09  detectado no quadro 1296 (MAE 57.9, histograma 0.22)  OK
+1444  0:24.067  S09 -> S10  detectado no quadro 1444 (MAE 53.0, histograma 0.37)  OK
+
+Detecções fora dos cortes pedidos: 0

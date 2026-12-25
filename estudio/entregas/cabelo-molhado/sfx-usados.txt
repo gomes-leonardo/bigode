@@ -1,0 +1,74 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.030- 0.270 |    2 | water-drop-cave    | 1.120x | 0.30 |  -28.2 |  -54.1 | S01 gota escorrendo no quadro 0
+ 0.540- 0.840 |   36 | bathroom-drip      | 1.005x | 0.30 |  -30.5 |  -55.1 | S01 a gota cai no travesseiro (bem baixo)
+ 1.390- 1.890 |   84 | shimmer-touch      | 0.890x | 0.50 |  -22.0 |  -40.9 | S01 brilho das gotas novas
+ 2.100- 2.440 |  132 | whoosh-air         | 1.065x | 0.34 |  -29.5 |  -44.2 | whoosh de corte (começa em 126, corte em 132)
+ 2.250- 2.590 |  137 | whoosh-transition  | 1.076x | 0.34 |  -34.8 |  -55.3 | S01B T0 órbita (-3.3 dB: soma com o evento do mesmo quadro)
+ 2.577- 3.027 |  155 | glass-hit          | 0.961x | 0.45 |  -24.5 |  -35.9 | S01B o X risca o ícone da gripe + NÃO É GRIPE (-6.0 dB: soma com o evento do mesmo quadro)
+ 3.000- 3.300 |  186 | whoosh-air         | 1.147x | 0.30 |  -36.7 |  -51.3 | S01B vírus passando ao fundo (muito baixo) (-2.7 dB: soma com o evento do mesmo quadro)
+ 3.007- 3.457 |  181 | glass-hit          | 1.032x | 0.45 |  -21.7 |  -33.2 | S01B GRIPE É VÍRUS (troca) (-2.7 dB: soma com o evento do mesmo quadro)
+ 3.733- 4.073 |  230 | whoosh-transition  | 0.951x | 0.34 |  -30.0 |  -48.3 | whoosh de corte (começa em 224, corte em 230)
+ 3.880- 4.280 |  235 | whoosh-swoosh      | 0.917x | 0.40 |  -31.5 |  -44.8 | S02 T1 push-in
+ 4.220- 4.520 |  257 | water-bubble       | 1.103x | 0.30 |  -30.5 |  -47.5 | S02 gotículas entrando no fio (bem baixo)
+ 4.737- 5.187 |  285 | glass-hit          | 0.988x | 0.45 |  -21.8 |  -33.2 | S02 MOLHADO, MAIS FRÁGIL (-3.3 dB: soma com o evento do mesmo quadro)
+ 5.240- 5.540 |  320 | whoosh-air         | 1.174x | 0.30 |  -34.0 |  -48.6 | S02 o fio estica (muito baixo)
+ 5.683- 6.023 |  347 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 341, corte em 347)
+ 5.840- 6.180 |  352 | whoosh-transition  | 1.059x | 0.34 |  -31.5 |  -51.6 | S03 T2 entrada no fio
+ 6.710- 7.010 |  406 | liquid-bubble      | 0.944x | 0.30 |  -33.9 |  -47.9 | S03 a água entra entre as fibras (bem baixo) (-3.4 dB: soma com o evento do mesmo quadro)
+ 6.777- 7.227 |  407 | glass-hit          | 1.130x | 0.45 |  -21.9 |  -33.5 | S03 A ÁGUA ENFRAQUECE AS LIGAÇÕES (-3.4 dB: soma com o evento do mesmo quadro)
+ 7.297- 7.747 |  438 | glass-hit          | 1.015x | 0.45 |  -23.5 |  -34.8 | S03 as primeiras pontes se soltam (muito baixo)
+ 7.807- 8.257 |  469 | glass-hit          | 0.901x | 0.45 |  -24.0 |  -35.3 | S03 mais pontes se soltam (muito baixo)
+ 8.483- 8.823 |  515 | whoosh-swoosh      | 1.022x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 509, corte em 515)
+ 8.630- 9.030 |  520 | whoosh-air         | 1.086x | 0.40 |  -31.5 |  -46.9 | S04 T3 recuo
+ 9.570- 9.870 |  580 | whoosh-windy       | 0.971x | 0.30 |  -37.2 |  -49.1 | S04 a mecha desliza (muito baixo) (-3.2 dB: soma com o evento do mesmo quadro)
+ 9.577-10.027 |  575 | glass-hit          | 1.157x | 0.45 |  -21.7 |  -33.3 | S04 A NOITE TODA NO TRAVESSEIRO (-3.2 dB: soma com o evento do mesmo quadro)
+10.090-10.390 |  611 | whoosh-windy       | 1.042x | 0.30 |  -34.5 |  -46.4 | S04 segundo deslize (muito baixo)
+10.550-11.050 |  634 | shimmer-touch      | 0.928x | 0.50 |  -24.5 |  -43.3 | S04 brilhos de atrito (muito baixo)
+10.817-11.157 |  655 | whoosh-fast        | 0.907x | 0.34 |  -29.5 |  -45.2 | whoosh de corte (começa em 649, corte em 655)
+10.970-11.370 |  660 | whoosh-swoosh      | 1.113x | 0.40 |  -31.5 |  -45.4 | S05 T4 push-in
+11.810-12.110 |  715 | whoosh-air         | 0.999x | 0.30 |  -37.5 |  -51.6 | S05 o fio estica (muito baixo) (-3.5 dB: soma com o evento do mesmo quadro)
+11.817-12.267 |  710 | glass-hit          | 0.884x | 0.45 |  -22.0 |  -33.2 | S05 O ATRITO PODE QUEBRAR (-3.5 dB: soma com o evento do mesmo quadro)
+12.257-12.557 |  736 | impact-movie       | 1.069x | 0.30 |  -27.0 |  -37.6 | S05 o fio se parte
+12.690-13.190 |  762 | shimmer-touch      | 0.955x | 0.50 |  -24.5 |  -43.2 | S05 ponta dupla (muito baixo)
+12.983-13.323 |  785 | whoosh-windy       | 1.092x | 0.34 |  -30.0 |  -41.8 | whoosh de corte (começa em 779, corte em 785)
+13.140-13.480 |  790 | whoosh-transition  | 1.140x | 0.34 |  -31.5 |  -51.7 | S06 T5 descida
+14.060-14.360 |  850 | whoosh-air         | 1.026x | 0.30 |  -37.4 |  -51.7 | S06 o travesseiro encosta (muito baixo) (-3.4 dB: soma com o evento do mesmo quadro)
+14.067-14.517 |  845 | glass-hit          | 0.911x | 0.45 |  -21.9 |  -33.3 | S06 ÚMIDO E ABAFADO (-3.4 dB: soma com o evento do mesmo quadro)
+14.510-14.810 |  874 | liquid-bubble      | 1.096x | 0.30 |  -30.5 |  -45.2 | S06 a umidade fica presa (bem baixo)
+15.580-15.700 |  935 | camera-click       | 0.982x | 0.12 |  -33.8 |  -53.9 | S06 o relógio gira (muito baixo) (-2.8 dB: soma com o evento do mesmo quadro)
+15.597-16.047 |  936 | glass-hit          | 1.167x | 0.45 |  -21.8 |  -33.2 | S06 POR HORAS (troca) (-2.8 dB: soma com o evento do mesmo quadro)
+16.150-16.490 |  975 | whoosh-air         | 0.978x | 0.34 |  -30.5 |  -44.9 | whoosh de corte (começa em 969, corte em 975)
+16.300-16.700 |  980 | whoosh-swoosh      | 1.053x | 0.40 |  -31.5 |  -45.2 | S07 T6 push-in
+17.110-17.410 | 1030 | liquid-bubble      | 0.938x | 0.30 |  -33.9 |  -47.9 | S07 micro-organismos se multiplicam (bem baixo) (-3.4 dB: soma com o evento do mesmo quadro)
+17.177-17.627 | 1031 | glass-hit          | 1.123x | 0.45 |  -21.9 |  -33.5 | S07 FUNGOS E CASPA (-3.4 dB: soma com o evento do mesmo quadro)
+17.620-18.120 | 1058 | shimmer-touch      | 1.009x | 0.50 |  -24.5 |  -42.9 | S07 escamas claras (muito baixo)
+18.133-18.473 | 1094 | whoosh-transition  | 1.163x | 0.34 |  -29.0 |  -48.3 | whoosh de corte (começa em 1088, corte em 1094)
+18.290-18.630 | 1099 | whoosh-transition  | 0.894x | 0.34 |  -31.5 |  -51.4 | S08 T7 órbita
+18.326-19.226 | 1121 | shimmer-whoosh     | 1.000x | 0.90 |  -19.4 |  -34.5 | S08 retorno da música, UMA NOITE NÃO CAUSA INFECÇÃO (18,69 s): o mais alto
+19.260-19.560 | 1162 | whoosh-air         | 0.965x | 0.30 |  -32.5 |  -46.6 | S08 o calendário entra (bem baixo)
+19.760-19.880 | 1186 | camera-click       | 1.151x | 0.12 |  -31.0 |  -51.7 | S08 a primeira noite marcada (muito baixo)
+20.220-20.340 | 1214 | camera-click       | 1.036x | 0.12 |  -34.4 |  -54.2 | S08 mais noites marcadas (muito baixo) (-2.9 dB: soma com o evento do mesmo quadro)
+20.237-20.687 | 1215 | glass-hit          | 0.921x | 0.45 |  -21.9 |  -33.2 | S08 O RISCO ESTÁ EM REPETIR (troca) (-2.9 dB: soma com o evento do mesmo quadro)
+20.687-20.987 | 1242 | impact-movie       | 1.107x | 0.30 |  -33.0 |  -43.6 | S08 mais fios quebrando (muito baixo)
+21.500-21.840 | 1296 | whoosh-arrow       | 1.049x | 0.34 |  -30.0 |  -46.6 | whoosh de corte (começa em 1290, corte em 1296)
+21.650-22.050 | 1301 | whoosh-air         | 0.992x | 0.40 |  -31.5 |  -46.6 | S09 T8 travelling
+22.000-22.300 | 1324 | liquid-bubble      | 1.178x | 0.30 |  -30.5 |  -45.5 | S09 a toalha absorve (bem baixo)
+22.537-22.987 | 1353 | glass-hit          | 1.063x | 0.45 |  -21.7 |  -33.2 | S09 SEQUE ANTES DE DEITAR (-3.2 dB: soma com o evento do mesmo quadro)
+22.990-23.390 | 1385 | whoosh-windy       | 0.948x | 0.40 |  -31.5 |  -43.2 | S09 o secador entra
+23.450-23.850 | 1413 | whoosh-windy       | 1.134x | 0.40 |  -34.0 |  -45.7 | S09 o ar seca os fios (muito baixo)
+23.967-24.307 | 1444 | whoosh-swoosh      | 0.934x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 1438, corte em 1444)
+24.120-24.520 | 1449 | whoosh-air         | 1.019x | 0.40 |  -31.5 |  -46.7 | S10 T9 recuo
+24.940-25.240 | 1500 | bathroom-drip      | 0.905x | 0.30 |  -30.5 |  -54.6 | S10 a gota (bem baixo)
+
+Soma das durações dos cortes: 22.17 s em 60 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-8,58 s   A spooky_waltz 1,00x, trilha 23.333-31.916 s, LPF 6000 Hz, 0 dB
+ 8,58-17,95 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 17,95-18,23 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 18,23-18,69 s A spooky_waltz 1,06x, trilha desde 29.52 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 18,69-24,07 s A (continua) 1,06x, tudo volta: sem filtro, +2 dB
+ 24,07-26,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -16.1 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

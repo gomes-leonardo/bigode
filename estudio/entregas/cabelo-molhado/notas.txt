@@ -1,0 +1,10 @@
+Render: 1590 quadros em 25 min 30 s com 4 processos (0,96 s/quadro efetivo; 2,5 a 3,8 s/quadro por processo). TikTok: +320 quadros (0-229 e 1500-1589) em ~5,5 min.
+Tentativas: 1 render final, sem queda e sem refazer. Antes dele, stills de cada plano e 1 rascunho em baixa resolução (216x384), que mostrou um salto de luz na S03 (quadro 386), corrigido no código.
+Menor folga entre textos: 98,7 px (texto-gancho x cartão final, versão TikTok, quadro 1529); na YouTube a folga é maior. Mínimo pedido: 60 px.
+mp4 em crf 19,5 (em crf 18 davam 67 MB, acima do teto de 60 MB); os dois ficaram em ~53 MB.
+Não cumprido à risca: stem em -33,7 LUFS (alvo ~-32), porque os tetos de pico de whooshes, recortes e shimmer-whoosh não deixam subir mais sem passar do limite.
+Não cumprido à risca: a caixa do gancho vai de x 68 a 1012 e entra na faixa de ~140 px da direita; os 80% de largura a 110-125 px pedidos não cabem de outro jeito. Outros rótulos têm até 900 px.
+Ambíguo: transições "T0-T9" e "T1-T10" no pedido; usei T0-T9, com os quadros da seção 4. Borda do cartão TikTok: menta (pedido I.2), não azul-claro (seção 3).
+Ambíguo: 40-60 fios na mecha = 56 fios principais, mais fios finos de preenchimento entre eles. Termômetro em tom perolado, porque coral é só do X.
+Ambíguo: "escamas no couro" na S08, que não mostra o couro: ficaram na mecha, perto da raiz. O fio partido da S05 fica logo abaixo do texto, com a metade direita em parte atrás da caixa.
+MAE da emenda (1589 x 0): 2,11 contra mediana 3,54. O áudio da voz não está neste pacote (entra na box).

@@ -1,0 +1,14 @@
+Transições de câmera contínuas T0-T9 (quadros reais no código, src/video/cabelo-molhado/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. calculado no código: 85,3, na T3).
+Deslocamento no quarto (S01, S01B, S04, S08, S09, S10; 1 unidade = ~6 cm): máx. 1,94 m/s, na T7 (limite 3 m/s). Nos macros a escala é a do fio.
+
+T0   135- 168  (0:02.250-0:02.800, 33 quadros)  leve órbita de 15 graus e pequeno recuo
+T1   233- 278  (0:03.883-0:04.633, 45 quadros)  push-in até o macro do fio
+T2   350- 397  (0:05.833-0:06.617, 47 quadros)  a câmera atravessa a cutícula e entra dentro do fio
+T3   518- 571  (0:08.633-0:09.517, 53 quadros)  a câmera recua e orbita até a vista de cima do travesseiro
+T4   658- 697  (0:10.967-0:11.617, 39 quadros)  push-in e leve órbita de 10 graus até o macro dos fios
+T5   788- 841  (0:13.133-0:14.017, 53 quadros)  a câmera recua do macro e desce até o corte do couro cabeludo
+T6   978-1012  (0:16.300-0:16.867, 34 quadros)  push-in até o macro do couro entre os fios
+T7  1097-1143  (0:18.283-0:19.050, 46 quadros)  a câmera recua e orbita até mostrar a mecha e o calendário
+T8  1299-1333  (0:21.650-0:22.217, 34 quadros)  pequeno travelling lateral até a toalha
+T9  1447-1506  (0:24.117-0:25.100, 59 quadros)  órbita e recuo até o enquadramento do quadro 0 (loop)

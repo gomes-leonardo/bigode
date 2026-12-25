@@ -152,8 +152,8 @@ def main():
     lin_c += ["", f"Detecções fora dos cortes pedidos: {len(extras)}"] + [
         f"  {q} {plano(q)} MAE {viz[q]:.1f}, histograma {hc[q]:.2f}{onde(q)}" for q in extras]
     open(f"{pasta}/cortes.txt", "w").write("\n".join(lin_c) + "\n")
-    linha(f"cortes: {len(CORTES) - perdidos}/{len(CORTES)} detectados a +-6 quadros; {len(extras)} detecção(ões) fora dos cortes",
-          perdidos == 0)
+    linha(f"cortes: {len(CORTES) - perdidos}/{len(CORTES)} detectados a +-6 quadros; {len(extras)} detecção(ões) fora dos cortes, {sum(1 for q in extras if not onde(q))} fora também das janelas de câmera",
+          perdidos == 0 and not any(not onde(q) for q in extras))
 
     # flash
     flashes = []
@@ -180,11 +180,13 @@ def main():
     gr_y = np.array_split(np.arange(H), 10)
     gr_x = np.array_split(np.arange(W), 6)
     amostras = np.arange(0, N, 2)
-    frac = []
+    frac, maxc = [], []
     for t in amostras:
         d = np.abs(Y[t] - Y[(t - 6) % N])
         cel = [d[np.ix_(ry, rx)].mean() for ry in gr_y for rx in gr_x]
         frac.append(np.mean(np.array(cel) >= 10))
+        e = np.abs(Y[t] - Y[(t - 2) % N])
+        maxc.append(max(e[np.ix_(ry, rx)].mean() for ry in gr_y for rx in gr_x))
     frac = np.array(frac)
     M = len(frac)
     triplo = np.concatenate([frac, frac, frac])
@@ -203,6 +205,15 @@ def main():
              "Intervalos acima de 1,2 s: " + ("; ".join(
                  f"{int(round(tempos[i] * FPS))} a {int(round((tempos[i] + gaps[i]) * FPS)) % N} ({gaps[i]:.2f} s, {plano(int(round(tempos[i] * FPS)))})"
                  for i in range(len(gaps)) if gaps[i] > 1.2) or "nenhum") + ".", ""]
+    # métrica do pedido (seção 6.4): maior mudança numa célula, medida a cada 2 quadros
+    mx = np.concatenate([maxc] * 3)
+    pm, _ = find_peaks(mx, height=15, distance=3)
+    pm = np.array(sorted(set(int(p - M) for p in pm if M <= p < 2 * M))) * 2 / FPS
+    gm = np.diff(np.concatenate([pm, [pm[0] + dur_total]]))
+    mm = min(int((((pm - s) % dur_total) < 10).sum()) for s in range(81))
+    linha(f"densidade pela métrica do pedido (maior mudança numa célula 6x10 a cada 2 quadros, pico >= 15 de luma): "
+          f"mínimo {mm} eventos por janela de 10 s; maior intervalo {gm.max():.2f} s (depois do quadro {int(round(pm[int(gm.argmax())] * FPS))})", mm >= 13 and gm.max() <= 1.6)
+    lin_e.insert(4, f"Métrica do pedido (maior mudança numa célula a cada 2 quadros, pico >= 15): {len(pm)} eventos; mínimo {mm} por janela; maior intervalo {gm.max():.2f} s.")
     minimo = 999
     for s0 in range(81):
         rel = (tempos - s0) % dur_total

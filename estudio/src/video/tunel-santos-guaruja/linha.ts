@@ -143,4 +143,4 @@ export const zoomPunch = (f: number) => (f < 4321 || f >= PAGA + 12 ? 1 : f < PA
 export const pulso = (f: number, f0: number, sobe: number, desce: number) => smooth(f0, f0 + sobe, f) * (1 - smooth(f0 + sobe, f0 + sobe + desce, f));
 export { clamp, smooth, mola, EASE_OBJ, EASE_CAM, lerp };
 /** reflexo que corre na água em cada batida: posição -1..1 e força */
-export const faixaBat = (f: number): [number, number] => { let r: [number, number] = [-9, 0]; for (const b of BATIDAS) if (b.f < 4800) for (const g of [f - b.f, f + TOTAL - b.f]) if (g >= 0 && g < 40) { const t = g / 40; r = [-1 + 2 * t, Math.sin(Math.PI * t) ** 0.8]; } return r; };
+export const faixaBat = (f: number): [number, number] => { let r: [number, number] = [-9, 0]; for (const b of BATIDAS) for (const g of [f - b.f, f + TOTAL - b.f]) if (g >= 0 && g < 40) { const t = g / 40; r = [-1 + 2 * t, Math.sin(Math.PI * t) ** 0.8]; } return r; };

@@ -84,12 +84,15 @@ const caixaA = (t: TextoA): Caixa & { tam: number } => {
   return { x0: 540 - w / 2, x1: 540 + w / 2, y0: TOPO_A, y1: TOPO_A + h, tam };
 };
 
+/** opacidade das caixas: mesma duração da mola, mas sem o salto de meio quadro que o QA leria como corte */
+const suave = (x: number) => 1 - (1 - x) ** 2.4;
+const brando = (x: number) => x * x * (3 - 2 * x);
 /** estado da zona A no quadro f: até dois textos (o que sai rolando para cima e o que entra) e a caixa interpolada */
 export const zonaA = (f: number, variante: Variante) => {
   const lista = variante === "tiktok" ? TEXTOS_A.map((t) => (t.ini === 0 ? { ...t, ini: 99998 } : t)) : TEXTOS_A;
   type Vis = { t: TextoA; dy: number; a: number; esc: number };
   const vis: Vis[] = [];
-  let caixa: (Caixa & { k: number }) | null = null;
+  let caixa: (Caixa & { k: number; op: number }) | null = null;
   for (let i = 0; i < lista.length; i++) {
     const t = lista[i];
     const prox = lista[i + 1];
@@ -99,14 +102,16 @@ export const zonaA = (f: number, variante: Variante) => {
     const anterior = lista[i - 1];
     const veioRolando = anterior && anterior.fim === t.ini;
     let saiT = 0;
+    const entraO = t.ini === 0 ? 1 : suave(clamp((f - t.ini) / 10));
+    const saiO = troca ? 0 : brando(clamp((f - t.fim) / 11));
     if (troca) saiT = EASE_OBJ(clamp((f - (t.fim - 4)) / 10)); // rola para fora: quase some antes do próximo entrar
     else saiT = EASE_OBJ(clamp((f - t.fim) / 11));
-    if (saiT >= 1) continue;
+    if (saiT >= 1 && (troca || saiO >= 1)) continue;
     const cx = caixaA(t);
     if (troca) {
       vis.push({ t, dy: -70 * saiT, a: 1 - saiT, esc: 1 });
     } else {
-      vis.push({ t, dy: -40 * saiT, a: 1 - saiT, esc: (veioRolando ? 1 : 0.9 + 0.1 * entraT) * (1 - 0.04 * saiT) });
+      vis.push({ t, dy: -26 * saiT, a: 1 - saiO, esc: (veioRolando ? 1 : 0.9 + 0.1 * entraT) * (1 - 0.04 * saiO) });
     }
     if (veioRolando) {
       vis[vis.length - 1].dy += 60 * (1 - entraT);
@@ -115,26 +120,27 @@ export const zonaA = (f: number, variante: Variante) => {
     }
     // caixa: interpola do tamanho do anterior durante a troca; entra/sai com escala e opacidade
     let k = entraT;
+    let op = veioRolando ? 1 : entraO;
     let alvo: Caixa = cx;
     if (veioRolando) {
       const ca = caixaA(anterior);
       alvo = { x0: ca.x0 + (cx.x0 - ca.x0) * entraT, x1: ca.x1 + (cx.x1 - ca.x1) * entraT, y0: ca.y0 + (cx.y0 - ca.y0) * entraT, y1: ca.y1 + (cx.y1 - ca.y1) * entraT };
       k = 1;
     }
-    if (!troca) k *= 1 - saiT;
-    if (!caixa || troca === false || f >= t.ini) caixa = { ...alvo, k };
+    if (!troca) { k *= 1 - saiO; op *= 1 - saiO; }
+    if (!caixa || troca === false || f >= t.ini) caixa = { ...alvo, k, op };
   }
   return { vis, caixa };
 };
 
 export const ZonaA: React.FC<{ f: number; variante: Variante }> = ({ f, variante }) => {
   const { vis, caixa } = zonaA(f, variante);
-  if (!caixa || caixa.k <= 0.001) return null;
+  if (!caixa || caixa.op <= 0.001) return null;
   const cx = (caixa.x0 + caixa.x1) / 2;
   const cy = (caixa.y0 + caixa.y1) / 2;
   const esc = 0.9 + 0.1 * caixa.k;
   return (
-    <div style={{ position: "absolute", left: caixa.x0, top: caixa.y0, width: caixa.x1 - caixa.x0, height: caixa.y1 - caixa.y0, transform: `scale(${esc})`, transformOrigin: `${cx - caixa.x0}px ${cy - caixa.y0}px`, opacity: Math.min(1, caixa.k * 1.3) }}>
+    <div style={{ position: "absolute", left: caixa.x0, top: caixa.y0, width: caixa.x1 - caixa.x0, height: caixa.y1 - caixa.y0, transform: `scale(${esc})`, transformOrigin: `${cx - caixa.x0}px ${cy - caixa.y0}px`, opacity: caixa.op }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: RAIO, background: COR.navyCaixa, opacity: 0.85 }} />
       <div style={{ position: "absolute", inset: 0, borderRadius: RAIO, overflow: "hidden" }}>
         {vis.map((v, i) => {
@@ -229,7 +235,7 @@ export const TextoNativoTikTok: React.FC<{ f: number }> = ({ f }) => {
   const c = caixaTikTok();
   const s = EASE_OBJ(clamp((f - 120) / 12));
   return (
-    <div style={{ position: "absolute", left: c.x0, top: c.y0, width: c.x1 - c.x0, height: c.y1 - c.y0, transform: `translateY(${-90 * s}px)`, opacity: 1 - s, background: "#FFFFFF", borderRadius: 16, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: c.x0, top: c.y0, width: c.x1 - c.x0, height: c.y1 - c.y0, transform: `translateY(${-90 * s}px)`, opacity: 1 - brando(clamp((f - 120) / 12)), background: "#FFFFFF", borderRadius: 16, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
       {TT_LINHAS.map((l, i) => (
         <div key={i} style={{ fontFamily: FONTE_TT, fontWeight: 600, fontSize: TT_TAM, lineHeight: `${TT_TAM * 1.22}px`, color: "#000000", whiteSpace: "nowrap" }}>{l}</div>
       ))}
@@ -249,7 +255,7 @@ export const CartaoFinalTikTok: React.FC<{ f: number }> = ({ f }) => {
   if (f < 4740) return null;
   const c = caixaCartao();
   const k = mola(f, 4740, 18, 0.6);
-  const a = EASE_OBJ(clamp((f - 4740) / 10));
+  const a = suave(clamp((f - 4740) / 10));
   return (
     <div style={{ position: "absolute", left: c.x0, top: c.y0, width: c.x1 - c.x0, height: c.y1 - c.y0, transform: `scale(${0.9 + 0.1 * Math.min(1.04, k)})`, opacity: a }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: 24, background: COR.navy, opacity: 0.9 }} />

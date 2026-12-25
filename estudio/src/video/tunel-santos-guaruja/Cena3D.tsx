@@ -92,6 +92,7 @@ class Mundo {
       const s = q(1.35); this.baseCanal(g, { gira: g > 0 ? C(g, s, s + 60) : 0 }); const zb = -15.2 + 0.0175 * g; this.nav(this.navio, 0, -0.4, zb, 1, g);
       const U = this.ponte.u; U.uBr.value = 0.45 + 0.55 * pulso(g, 24, 12, 60) + 0.45 * pulso(g, 160, 10, 24) + 0.55 * pulso(g, q(79.15) - TOTAL, 12, 50); this.ponte.g.scale.y = 1 + 0.10 * C(g, q(1.81), q(1.81) + 50); this.ponte.u.uA.value = 1;
       if (P === "S32") { const sob = f < 4752; this.canal.B.visible = this.canal.tunel.visible = sob; this.canal.luz.value = 1; this.canal.A.position.y = -23.5 * (1 - C(f, 4697, 4746)); this.canal.A.position.z = 0.03 * (1 - smooth(4752, 4770, f)); if (sob) this.carrosTunel(f); }
+      if (fk > 0) { for (const a of [this.canal.ag, this.fundo.ag]) a.u.uBri.value = 1.8 * fk; G.uLoc.value.set(fx * 12, 0.5, -7, 8); G.uLocCor.value.setRGB(1.0, 0.86, 0.62).multiplyScalar(0.9 * fk); }
       img.centro.set(0, -1, -10); img.raio = 27;
     }
     if (P === "S02" || P === "S02B") {
@@ -110,6 +111,7 @@ class Mundo {
       img.centro.set(0, -2, -10); img.raio = 30;
     }
     if (P === "S05" || P === "S06") {
+      if (P === "S05") { G.uLoc.value.set(fx * 5, -8.6, 2, 4.5); G.uLocCor.value.setRGB(1.0, 0.92, 0.72).multiplyScalar(2.6 * fk * smooth(770, 790, f)); }
       this.sub.g.visible = true; this.agua0([-32, -2, -34], [32, 9, -0.05]); const xh = P === "S05" ? chaves(f, [[700, -13], [725, -8.0], [752, 0.4], [790, 1.9], [825, 2.5], [838, 2.6]]) - (f > 838 ? 0 : 0) : lerp(2.6, -21, C(f, q(14.67) - 8, q(15.34) + 6)); const x = P === "S05" ? Math.min(2.6, f < 700 ? -13 : xh) : xh;
       const sag = P === "S05" ? 0.62 * C(f, q(12.71) - 6, q(12.71) + 34) + 0.38 * C(f, q(13.33) - 4, q(13.33) + 34) : 1 - 0.4 * C(f, 880, 910); this.sub.u.uXh.value = x; this.sub.u.uSag.value = sag; this.sub.u.uDip.value = P === "S05" ? 1.5 * C(f, q(13.33) - 4, q(13.33) + 40) : 1.5 * (1 - C(f, 875, 925));
       const giro = P === "S05" ? (f < 802 ? f * 0.07 : 802 * 0.07 + 0.07 * 18 * (1 - Math.exp(-(f - 802) / 18))) : 58 - 0.03 * (f - 862); this.liga(this.tbm.g, x - 0.75, -7.5, 0); this.tbm.disco.rotation.x = giro; this.tbm.g.visible = x > -20.9;
@@ -139,7 +141,7 @@ class Mundo {
     if (P === "S11") {
       this.baseDoca(f, { gira: 0.4 }); this.doca.portao.visible = false; this.doca.agC.g.visible = false; this.avental.visible = true; this.agua0(null); for (let i = 0; i < 6; i++) this.blD(i, DO.piso); this.blocosD[0].position.y = DO.piso + 0.9 * C(f, q(26.27) - 12, q(26.27) + 20) * 0; const p = C(f, q(26.71) - 4, q(27.15) + 4); this.cota.g.visible = p > 0; this.cota.g.position.set(-DO.L / 2, DO.piso + BH + 1.1, -0.2); this.cota.g.scale.setScalar(1); this.cota.poe(DO.L, p); if (p > 0) for (const s of [-1, 1]) this.trM.linha([[s * DO.L / 2, DO.piso + BH + 0.05, 0.1], [s * DO.L / 2, DO.piso + BH + 1.6, 0.1]], 0.04, 0.34, s < 0 ? E(f, q(26.71) - 4, 14) : E(f, q(27.15) - 6, 14), 0.6, 0);
       for (let i = 0; i < 3; i++) { const e = E(f, q(27.63) - 8 + i * 5, 34); this.liga(this.caminhao[i], lerp(-13 - i * 2.4, 3.2 - i * 3.1, e) + 0.004 * (f - 1650), DO.piso + 0.02, 2.4, [0, 0, 0], 0.95); }
-      const L2 = pulso(f, q(26.27) - 8, 12, 60); G.uLoc.value.set(0, -1, 7, 9); G.uLocCor.value.setRGB(1.0, 0.86, 0.62).multiplyScalar(L2); img.centro.set(0, -3, -6); img.raio = 20; img.ao = 0.9; img.expo = 0.84;
+      const L2 = pulso(f, q(26.27) - 8, 12, 60); G.uLoc.value.set(L2 > 0.02 ? 0 : fx * 9, -1, L2 > 0.02 ? 7 : 3, 9); G.uLocCor.value.setRGB(1.0, 0.86, 0.62).multiplyScalar(L2 > 0.02 ? L2 : 0.8 * fk * smooth(1655, 1662, f)); img.centro.set(0, -3, -6); img.raio = 20; img.ao = 0.9; img.expo = 0.84;
     }
     if (P === "S12") {
       this.baseDoca(f, {}); for (let i = 0; i < 6; i++) this.blD(i, DO.piso); const d = C(f, q(28.68) - 6, q(29.2) + 2), so = C(f, q(30.69) - 6, 1857), tr = smooth(q(29.71) - 6, q(29.71) + 6, f) * (1 - so); const jit = 0.07 * tr * Math.sin(f * 1.9), jz = 0.06 * tr * Math.sin(f * 2.3 + 1); const yT = DO.piso + BH + 0.3; const yg = lerp(3.6, yT, d) - 0.0 - 0.35 * so; const al = (s: number): P3[] => [[s * 4.3 , yg, -1.1], [s * 2.9, yg, -1.1]].map((p) => [p[0] + jit, p[1], p[2] + jz] as P3);

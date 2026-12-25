@@ -1,0 +1,13 @@
+Transições de câmera contínuas T1-T9 (quadros reais no código, src/video/parar-de-piscar/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. medido 89,4, na T9).
+Deslocamento máx. medido: 54 cm/s, na T4 (limite 3 m/s; 1 unidade da cena = ~1,2 cm).
+
+T1   188- 240  (0:03.133-0:04.000, 52 quadros)  a câmera orbita 25 graus para o lado e mostra o olho em três quartos
+T2   397- 454  (0:06.617-0:07.567, 57 quadros)  a câmera sai da vista de frente e orbita até o corte lateral
+T3   577- 623  (0:09.617-0:10.383, 46 quadros)  a câmera volta da lateral para a frente e recua um pouco
+T4   715- 763  (0:11.917-0:12.717, 48 quadros)  push-in e leve órbita de 10 graus até o macro da córnea
+T5   857- 912  (0:14.283-0:15.200, 55 quadros)  a câmera recua do macro e orbita até a frente
+T6  1052-1103  (0:17.533-0:18.383, 51 quadros)  a câmera atravessa a pupila para dentro do olho (e volta para fora em 1104-1170)
+T7  1205-1243  (0:20.083-0:20.717, 38 quadros)  pequeno recuo e órbita de 10 graus
+T8  1323-1357  (0:22.050-0:22.617, 34 quadros)  pequeno travelling lateral
+T9  1444-1503  (0:24.067-0:25.050, 59 quadros)  órbita e recuo até o enquadramento do quadro 0 (loop)

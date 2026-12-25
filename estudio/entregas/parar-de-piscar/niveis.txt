@@ -1,0 +1,19 @@
+NÍVEIS DO STEM SEM VOZ (48 kHz, estéreo, 26,500 s = 1272000 amostras)
+Referência da voz: -14.5 dBFS RMS nas janelas de fala (voice.json do vídeo); a voz entra depois no mux.
+
+Música sozinha: -37.2 LUFS integrado (alvo ~-38, faixa -40..-36) OK
+Pico da música: -30.6 dBFS (teto -30) OK
+Música nas janelas de fala: -40.0 dBFS RMS -> 25.5 dB abaixo da voz (mínimo 22) OK
+Pior decil (janelas de 400 ms na fala, percentil 90): -39.0 dBFS -> 24.5 dB abaixo (mínimo 18) OK
+Loop da música: diferença entre a última e a primeira amostra -66.4 dBFS (emenda contínua: o fim toca a trilha até o ponto do quadro 0)
+
+SFX sozinho: -33.5 LUFS integrado; 54 eventos
+Mediana do RMS dos eventos de SFX: -45.0 dBFS -> 30.5 dB abaixo da voz (mínimo 14) OK
+Pico máximo de whooshes, cliques e recortes curtos (água, bolhas, gotas): -29.0 dBFS (teto -28) OK
+shimmer-whoosh em 20.483 s: pico do evento -19.4 dBFS, pico do barramento de SFX na janela dele -19.4 dBFS (teto -18) OK
+O mais alto do vídeo: fora da janela do shimmer-whoosh o maior pico do barramento é -20.6 dBFS (em 15.27 s) e o maior RMS de 400 ms é -31.9 dBFS, contra -31.4 dBFS na janela dele OK
+Eventos do mesmo quadro que somavam acima disso e desceram por igual: 20 (whoosh-air 249 -2.4 dB, glass-hit 244 -2.4 dB, whoosh-air 309 -2.0 dB, glass-hit 304 -2.0 dB, shimmer-touch 451 -4.7 dB, glass-hit 452 -4.7 dB, whoosh-air 517 -2.1 dB, glass-hit 512 -2.1 dB, glass-hit 633 -2.5 dB, water-bubble 772 -2.4 dB, glass-hit 773 -2.4 dB, liquid-bubble 915 -3.1 dB, glass-hit 916 -3.1 dB, water-drop-cave 979 -2.1 dB, glass-hit 980 -2.1 dB, glass-hit 1107 -2.6 dB, glass-hit 1164 -1.9 dB, whoosh-air 1261 -2.2 dB, glass-hit 1256 -2.2 dB, glass-hit 1349 -2.4 dB)
+
+Stem (música + SFX): -33.2 LUFS integrado (alvo ~-32; sem normalizar para -18), true peak -18.1 dBTP (teto -3) OK
+Limiter final em -3,6 dBFS no fim do stem: sem redução (true peak da soma -18.1 dBTP); stem - (música + SFX) = -138.5 dBFS (stem = soma)
+Ducking: -3 dB com rampa de 10 quadros antes de cada impacto (glass-hit nos textos), volta em 15 quadros; a música não cai entre as falas.

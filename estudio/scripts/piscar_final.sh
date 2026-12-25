@@ -11,7 +11,7 @@ q "$E/$N-tiktok-stem.mp4" 60 "$E/tiktok-frame-0060.png" & q "$E/$N-tiktok-stem.m
 C=(0 185 394 574 712 854 1049 1202 1320 1441 1590); NM=(S01 S02 S03 S04 S05 S06 S07 S08 S09 S10); P=()
 for i in 1 2 3 4 5 6 7 8 9 10; do m=$(( (C[i-1] + C[i] - 1) / 2 )); q "$T/yt.mp4" "$m" "$E/stills-3d/${NM[i-1]}-quadro-$(printf %04d "$m").png" & P+=($!); if [ ${#P[@]} -ge 4 ]; then wait; P=(); fi; done; wait
 ffmpeg -v error -y -i "$T/capas/PararDePiscarCapa-0000.png" -q:v 2 "$E/$N-capa-1.jpg"
-ffmpeg -v error -y -i "$T/capas/PararDePiscarCapa-1022.png" -q:v 2 "$E/$N-capa-2.jpg"
+ffmpeg -v error -y -i "$T/capas/PararDePiscarCapa-0974.png" -q:v 2 "$E/$N-capa-2.jpg"
 ffmpeg -v error -y -i "$T/capas/PararDePiscarCapa-1291.png" -q:v 2 "$E/$N-capa-3.jpg"
 python3 scripts/piscar_folhas.py "$E/$N-stem.mp4" "$E/storyboard.png"
 python3 scripts/piscar_qa.py "$E/$N-stem.mp4" "$E/$N-tiktok-stem.mp4" "$E"

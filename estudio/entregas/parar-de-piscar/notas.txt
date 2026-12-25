@@ -1,0 +1,10 @@
+1. Render final: 1590 quadros em 4 processos, 944 s (0,59 s/quadro no relógio; 1,7 a 2,4 s/quadro por processo). TikTok: 275 quadros em 196 s. Só CPU.
+2. Tentativas: 1 render final completo + 1 remendo só dos quadros 1104-1170 (4% do vídeo): o QA detectava "corte" em 1134-1137, fora da janela da T6. Não foi gosto.
+3. T6: a volta para fora do olho (1104-1170) fica depois da janela pedida (1052-1103) e usa curva mais macia que a cubic-bezier, para nenhum quadro saltar.
+4. Menor distância entre textos: 210 px (zona A x cartão final do TikTok, quadro 1526).
+5. Gancho em uma linha: para caber na área segura a fonte ficou condensada (0,66 na horizontal) e a caixa ocupa ~84% da largura, não ~70%.
+6. Giro máx. 89,4 graus/s. A T2 não faz os 60 graus na própria janela (passaria de 90 graus/s): parte do giro segue devagar até o fim da S03.
+7. O cartão final do TikTok (y 646) cobre os cílios e o topo da íris: é a posição pedida sobre o enquadramento do quadro 0.
+8. Capa 2 no quadro 974 (S06), porque no meio do plano o texto já é EM SEGUNDOS.
+9. Stem em -33,2 LUFS (alvo ~-32): os textos caem junto de outros efeitos e desceram para o shimmer-whoosh ser o mais alto.
+10. crf 18 nos dois mp4 (~35 MB cada), sem precisar subir.

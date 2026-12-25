@@ -1,0 +1,14 @@
+Cortes secos do Short parar-de-piscar (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.02) = 10.11 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 185  0:03.083  S01 -> S02  detectado no quadro 185 (MAE 38.8, histograma 0.34)  OK
+ 394  0:06.567  S02 -> S03  detectado no quadro 394 (MAE 83.8, histograma 0.63)  OK
+ 574  0:09.567  S03 -> S04  detectado no quadro 574 (MAE 60.8, histograma 0.51)  OK
+ 712  0:11.867  S04 -> S05  detectado no quadro 712 (MAE 51.8, histograma 0.42)  OK
+ 854  0:14.233  S05 -> S06  detectado no quadro 854 (MAE 66.2, histograma 0.52)  OK
+1049  0:17.483  S06 -> S07  detectado no quadro 1049 (MAE 58.6, histograma 0.33)  OK
+1202  0:20.033  S07 -> S08  detectado no quadro 1202 (MAE 21.3, histograma 0.11)  OK
+1320  0:22.000  S08 -> S09  detectado no quadro 1320 (MAE 63.9, histograma 0.24)  OK
+1441  0:24.017  S09 -> S10  detectado no quadro 1441 (MAE 41.5, histograma 0.17)  OK
+
+Detecções fora dos cortes pedidos: 0

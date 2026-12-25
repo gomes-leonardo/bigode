@@ -1,0 +1,68 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.010- 0.490 |    0 | shimmer-touch      | 0.934x | 0.50 |  -22.0 |  -40.7 | S01 brilho da película no quadro 0
+ 0.790- 1.090 |   51 | liquid-bubble      | 1.120x | 0.30 |  -30.5 |  -45.3 | S01 a faixa fosca cresce (bem baixo)
+ 1.680- 1.980 |  104 | water-drop-cave    | 1.005x | 0.30 |  -32.0 |  -56.9 | S01 a película afina (muito baixo)
+ 2.180- 2.630 |  131 | glass-hit          | 0.890x | 0.45 |  -23.5 |  -34.7 | S01 texto do gancho ainda na tela (muito baixo)
+ 2.983- 3.323 |  185 | whoosh-air         | 1.065x | 0.34 |  -29.5 |  -44.2 | whoosh de corte (começa em 179, corte em 185)
+ 3.140- 3.480 |  190 | whoosh-transition  | 1.076x | 0.34 |  -31.5 |  -52.0 | S02 T1 órbita
+ 4.050- 4.350 |  249 | whoosh-air         | 0.961x | 0.30 |  -34.9 |  -49.0 | S02 a pálpebra sobe (bem baixo) (-2.4 dB: soma com o evento do mesmo quadro)
+ 4.057- 4.507 |  244 | glass-hit          | 1.147x | 0.45 |  -20.9 |  -32.4 | S02 CADA PISCADA ESPALHA (-2.4 dB: soma com o evento do mesmo quadro)
+ 4.540- 5.040 |  273 | shimmer-touch      | 1.032x | 0.50 |  -22.0 |  -40.3 | S02 a película se estende
+ 5.050- 5.350 |  309 | whoosh-air         | 0.917x | 0.30 |  -36.0 |  -50.0 | S02 segunda piscada (muito baixo) (-2.0 dB: soma com o evento do mesmo quadro)
+ 5.057- 5.507 |  304 | glass-hit          | 1.103x | 0.45 |  -21.0 |  -32.6 | S02 PELÍCULA DE LÁGRIMA (troca) (-2.0 dB: soma com o evento do mesmo quadro)
+ 5.540- 6.040 |  333 | shimmer-touch      | 0.988x | 0.50 |  -24.5 |  -42.4 | S02 película uniforme (muito baixo)
+ 6.467- 6.807 |  394 | whoosh-transition  | 0.951x | 0.34 |  -30.0 |  -48.3 | whoosh de corte (começa em 388, corte em 394)
+ 6.610- 6.950 |  398 | whoosh-transition  | 1.174x | 0.34 |  -31.5 |  -51.7 | S03 T2 órbita
+ 7.500- 8.000 |  451 | shimmer-touch      | 1.059x | 0.50 |  -26.7 |  -45.0 | S03 raios de luz (-4.7 dB: soma com o evento do mesmo quadro)
+ 7.517- 7.967 |  452 | glass-hit          | 0.944x | 0.45 |  -23.2 |  -34.6 | S03 VISÃO NÍTIDA (-4.7 dB: soma com o evento do mesmo quadro)
+ 8.510- 8.810 |  517 | whoosh-air         | 1.130x | 0.30 |  -36.1 |  -50.6 | S03 o oxigênio desce (muito baixo) (-2.1 dB: soma com o evento do mesmo quadro)
+ 8.517- 8.967 |  512 | glass-hit          | 1.015x | 0.45 |  -21.1 |  -32.5 | S03 LEVA OXIGÊNIO PRA CÓRNEA (troca) (-2.1 dB: soma com o evento do mesmo quadro)
+ 8.950- 9.250 |  541 | water-bubble       | 0.901x | 0.30 |  -30.5 |  -46.9 | S03 o oxigênio se dissolve (bem baixo)
+ 9.467- 9.807 |  574 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 568, corte em 574)
+ 9.610-10.010 |  578 | whoosh-air         | 1.086x | 0.40 |  -31.5 |  -46.9 | S04 T3 recuo
+10.547-10.997 |  633 | glass-hit          | 0.971x | 0.45 |  -21.0 |  -32.5 | S04 SEM VASOS SANGUÍNEOS (-2.5 dB: soma com o evento do mesmo quadro)
+11.040-11.540 |  663 | shimmer-touch      | 1.157x | 0.50 |  -24.5 |  -42.7 | S04 contorno da córnea (muito baixo)
+11.767-12.107 |  712 | whoosh-swoosh      | 1.022x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 706, corte em 712)
+11.920-12.320 |  717 | whoosh-swoosh      | 1.042x | 0.40 |  -31.5 |  -45.1 | S05 T4 push-in
+12.810-13.110 |  772 | water-bubble       | 0.928x | 0.30 |  -32.9 |  -49.4 | S05 o oxigênio entra na película (bem baixo) (-2.4 dB: soma com o evento do mesmo quadro)
+12.877-13.327 |  773 | glass-hit          | 1.113x | 0.45 |  -20.9 |  -32.5 | S05 RESPIRA PELO OXIGÊNIO DA LÁGRIMA (-2.4 dB: soma com o evento do mesmo quadro)
+13.860-14.360 |  832 | shimmer-touch      | 0.999x | 0.50 |  -22.0 |  -40.5 | S05 a córnea brilha
+14.133-14.473 |  854 | whoosh-fast        | 0.907x | 0.34 |  -29.5 |  -45.2 | whoosh de corte (começa em 848, corte em 854)
+14.290-14.630 |  859 | whoosh-transition  | 0.884x | 0.34 |  -31.5 |  -51.3 | S06 T5 órbita
+15.190-15.590 |  915 | liquid-bubble      | 1.069x | 0.40 |  -31.3 |  -47.1 | S06 a primeira falha se abre (-3.1 dB: soma com o evento do mesmo quadro)
+15.257-15.707 |  916 | glass-hit          | 0.955x | 0.45 |  -21.6 |  -33.0 | S06 A PELÍCULA SE PARTE (-3.1 dB: soma com o evento do mesmo quadro)
+15.730-16.030 |  947 | liquid-bubble      | 1.140x | 0.30 |  -30.5 |  -45.4 | S06 novas falhas (bem baixo)
+16.260-16.560 |  979 | water-drop-cave    | 1.026x | 0.30 |  -34.1 |  -60.2 | S06 as falhas se juntam (muito baixo) (-2.1 dB: soma com o evento do mesmo quadro)
+16.327-16.777 |  980 | glass-hit          | 0.911x | 0.45 |  -21.1 |  -32.4 | S06 EM SEGUNDOS (troca) (-2.1 dB: soma com o evento do mesmo quadro)
+17.383-17.723 | 1049 | whoosh-windy       | 1.092x | 0.34 |  -30.0 |  -41.8 | whoosh de corte (começa em 1043, corte em 1049)
+17.540-17.940 | 1054 | whoosh-swoosh      | 1.096x | 0.40 |  -31.5 |  -45.3 | S07 T6 entrada pela pupila
+18.447-18.897 | 1107 | glass-hit          | 0.982x | 0.45 |  -21.1 |  -32.5 | S07 A VISÃO EMBAÇA (-2.6 dB: soma com o evento do mesmo quadro)
+18.930-19.230 | 1142 | whoosh-air         | 1.167x | 0.30 |  -32.5 |  -47.1 | S07 a câmera sai do olho (bem baixo)
+19.387-19.837 | 1164 | glass-hit          | 1.053x | 0.45 |  -20.9 |  -32.4 | S07 O OLHO COMEÇA A ARDER (troca) (-1.9 dB: soma com o evento do mesmo quadro)
+19.933-20.273 | 1202 | whoosh-air         | 0.978x | 0.34 |  -30.5 |  -44.9 | whoosh de corte (começa em 1196, corte em 1202)
+20.080-20.480 | 1207 | whoosh-air         | 0.938x | 0.40 |  -31.5 |  -46.4 | S08 T7 recuo
+20.126-21.026 | 1229 | shimmer-whoosh     | 1.000x | 0.90 |  -19.4 |  -34.5 | S08 retorno da música, a pálpebra pisca sozinha (20,48 s): o mais alto
+20.920-21.220 | 1261 | whoosh-air         | 1.009x | 0.30 |  -34.7 |  -48.9 | S08 a pálpebra sobe (bem baixo) (-2.2 dB: soma com o evento do mesmo quadro)
+20.927-21.377 | 1256 | glass-hit          | 0.894x | 0.45 |  -20.7 |  -31.9 | S08 PISCA SOZINHO (-2.2 dB: soma com o evento do mesmo quadro)
+21.400-21.900 | 1285 | shimmer-touch      | 1.080x | 0.50 |  -22.0 |  -40.1 | S08 a película volta a brilhar
+21.900-22.240 | 1320 | whoosh-transition  | 1.163x | 0.34 |  -29.0 |  -48.3 | whoosh de corte (começa em 1314, corte em 1320)
+22.050-22.350 | 1325 | whoosh-swoosh      | 0.965x | 0.30 |  -31.5 |  -44.1 | S09 T8 travelling
+22.467-22.917 | 1349 | glass-hit          | 1.151x | 0.45 |  -20.9 |  -32.5 | S09 TENTAR SEGURAR? (-2.4 dB: soma com o evento do mesmo quadro)
+22.930-23.230 | 1382 | whoosh-air         | 1.036x | 0.30 |  -34.0 |  -48.3 | S09 piscada involuntária (muito baixo)
+23.380-23.880 | 1403 | shimmer-touch      | 0.921x | 0.50 |  -24.5 |  -43.0 | S09 película lisa (muito baixo)
+23.917-24.257 | 1441 | whoosh-arrow       | 1.049x | 0.34 |  -30.0 |  -46.6 | whoosh de corte (começa em 1435, corte em 1441)
+24.060-24.460 | 1445 | whoosh-air         | 1.107x | 0.40 |  -31.5 |  -47.0 | S10 T9 recuo
+24.880-25.180 | 1496 | liquid-bubble      | 0.992x | 0.30 |  -30.5 |  -44.7 | S10 a faixa fosca (bem baixo)
+
+Soma das durações dos cortes: 21.43 s em 54 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-9,57 s   A spooky_waltz 1,00x, trilha 23.333-32.900 s, LPF 6000 Hz, 0 dB
+ 9,57-19,79 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 19,79-20,03 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 20,03-20,48 s A spooky_waltz 1,06x, trilha desde 29.52 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 20,48-24,02 s A (continua) 1,06x, tudo volta: sem filtro, +2 dB
+ 24,02-26,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -16.1 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

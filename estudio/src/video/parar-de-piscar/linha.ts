@@ -14,7 +14,7 @@ export const TRANS = [
   { id: "T3", ini: 577, fim: 623, desc: "a câmera volta da lateral para a frente e recua um pouco" },
   { id: "T4", ini: 715, fim: 763, desc: "push-in e leve órbita de 10 graus até o macro da córnea" },
   { id: "T5", ini: 857, fim: 912, desc: "a câmera recua do macro e orbita até a frente" },
-  { id: "T6", ini: 1052, fim: 1103, desc: "a câmera atravessa a pupila para dentro do olho (e volta para fora em 1116-1160)" },
+  { id: "T6", ini: 1052, fim: 1103, desc: "a câmera atravessa a pupila para dentro do olho (e volta para fora em 1104-1170)" },
   { id: "T7", ini: 1205, fim: 1243, desc: "pequeno recuo e órbita de 10 graus" },
   { id: "T8", ini: 1323, fim: 1357, desc: "pequeno travelling lateral" },
   { id: "T9", ini: 1444, fim: 1503, desc: "órbita e recuo até o enquadramento do quadro 0 (loop)" },
@@ -44,7 +44,7 @@ export const camera = (f: number): Cam => {
     case 6: return plano(f, 6, K([0.30, 0.04, 0.95], 2.2, 30, 14, 16, -0.05), K([0, 0.03, 0.9], 3.7, 7, 3, 12, -0.1), K([0, 0.02, 0.9], 3.35, 0, 1, 12, -0.1));
     case 7: {
       const fora = K([0, 0.02, 0.8], 4.6, 9, 3, 12, -0.1), den = K([0, 0, 0.8], DENTRO, 0, 0, 0, 0), den2 = { ...den, d: DENTRO * 0.95 }, olho = K([0, 0.06, 0.55], 7.3, -7, 2), olho2 = K([0, 0.06, 0.55], 6.7, -2, 1);
-      const a = EASE_CAM(clamp((f - 1052) / 51)), b = EASE_CAM(clamp((f - 1110) / 58)); return mixCam(mixCam(fora, mixCam(den, den2, clamp((f - 1090) / 40)), a), mixCam(olho, olho2, clamp((f - 1114) / 88)), b);
+      const a = EASE_CAM(clamp((f - 1052) / 51)), b = smooth(1104, 1170, f) /* volta para fora: curva mais macia, para nenhum quadro saltar */; return mixCam(mixCam(fora, mixCam(den, den2, clamp((f - 1090) / 40)), a), mixCam(olho, olho2, clamp((f - 1114) / 88)), b);
     }
     case 8: return plano(f, 8, K([0, 0.08, 0.55], 6.3, 5, 1), K([0, 0.08, 0.55], 7.8, 14, 4), K([0, 0.08, 0.55], 7.1, 17, 3));
     case 9: return plano(f, 9, K([-0.42, 0.10, 0.55], 5.5, -13, 5), K([0.06, 0.08, 0.55], 5.7, -7, 4), K([0.03, 0.08, 0.55], 5.35, -4, 3));

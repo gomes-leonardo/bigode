@@ -1,0 +1,36 @@
+Transições de câmera contínuas T1-T31 + T1B (quadros reais no código, src/video/tunel-santos-guaruja/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. calculado por scripts/tunel_camera.ts: 84, na T10, T14 e T28).
+Deslocamento na escala da maquete (1 unidade = 2,5 cm): máx. 2,93 m/s, na T22 (limite 3 m/s).
+
+T1   202- 246  (0:03.367-0:04.100, 44 quadros)  a câmera sobe em guindaste e recua, abrindo o céu
+T1B   308- 336  (0:05.133-0:05.600, 28 quadros)  pequeno travelling lateral acompanhando o avião
+T2   424- 464  (0:07.067-0:07.733, 40 quadros)  a câmera orbita para cima e chega à vista aérea
+T3   537- 576  (0:08.950-0:09.600, 39 quadros)  a câmera desce da vista aérea e volta ao corte lateral
+T4   667- 713  (0:11.117-0:11.883, 46 quadros)  a câmera desce através da água até o subsolo
+T5   863- 887  (0:14.383-0:14.783, 24 quadros)  pequeno recuo e órbita de 10 graus
+T6   962-1021  (0:16.033-0:17.017, 59 quadros)  a câmera sobe da água e orbita até o terreno em terra firme
+T7  1153-1193  (0:19.217-0:19.883, 40 quadros)  a câmera desce da terra firme para o fundo do canal
+T8  1303-1336  (0:21.717-0:22.267, 33 quadros)  a câmera sobe do fundo do canal e orbita até a vista aérea da doca
+T9  1420-1453  (0:23.667-0:24.217, 33 quadros)  travelling lateral ao longo da fila de blocos
+T10  1550-1582  (0:25.833-0:26.367, 32 quadros)  push-in e órbita até a vista lateral do bloco
+T11  1693-1733  (0:28.217-0:28.883, 40 quadros)  a câmera recua e sobe para mostrar os guindastes
+T12  1860-1894  (0:31.000-0:31.567, 34 quadros)  travelling lateral até a ponta de um bloco
+T13  2053-2099  (0:34.217-0:34.983, 46 quadros)  a câmera sobe e orbita até a vista aérea da doca e do canal
+T14  2257-2297  (0:37.617-0:38.283, 40 quadros)  a câmera desce da vista aérea para o corte lateral
+T15  2412-2446  (0:40.200-0:40.767, 34 quadros)  push-in até o corte do bloco
+T16  2573-2607  (0:42.883-0:43.450, 34 quadros)  a câmera sai do corte e acompanha o bloco descendo
+T17  2708-2743  (0:45.133-0:45.717, 35 quadros)  travelling lateral até a emenda entre os blocos
+T18  2873-2907  (0:47.883-0:48.450, 34 quadros)  pequeno recuo para mostrar os dois blocos inteiros
+T19  3026-3053  (0:50.433-0:50.883, 27 quadros)  push-in até o corte da emenda
+T20  3139-3169  (0:52.317-0:52.817, 30 quadros)  travelling lateral curto até a ponta livre do bloco novo
+T21  3288-3316  (0:54.800-0:55.267, 28 quadros)  push-in até o close da borracha
+T22  3404-3439  (0:56.733-0:57.317, 35 quadros)  a câmera recua do close e sobe um pouco
+T23  3586-3614  (0:59.767-1:00.233, 28 quadros)  travelling lateral até o bloco torto
+T24  3724-3749  (1:02.067-1:02.483, 25 quadros)  push-in até os pinos sob o bloco
+T25  3830-3857  (1:03.833-1:04.283, 27 quadros)  travelling lateral curto sob o bloco
+T26  3947-3980  (1:05.783-1:06.333, 33 quadros)  a câmera sobe e recua para mostrar o topo do túnel
+T27  4075-4100  (1:07.917-1:08.333, 25 quadros)  pequeno travelling lateral
+T28  4177-4223  (1:09.617-1:10.383, 46 quadros)  a câmera sobe do fundo até a superfície e chega à vista aérea
+T29  4324-4364  (1:12.067-1:12.733, 40 quadros)  a câmera desce da superfície para dentro do túnel
+T30  4487-4533  (1:14.783-1:15.550, 46 quadros)  a câmera sai do túnel e recua para a vista geral
+T31  4696-4749  (1:18.267-1:19.150, 53 quadros)  a câmera sobe e volta ao enquadramento do quadro 0 (loop)

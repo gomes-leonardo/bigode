@@ -1,0 +1,37 @@
+Cortes secos do Short tunel-santos-guaruja (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.02) = 10.10 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 199  0:03.317  S01 -> S02  detectado no quadro 199 (MAE 38.3, histograma 0.31)  OK
+ 305  0:05.083  S02 -> S02B  detectado no quadro 305 (MAE 22.9, histograma 0.24)  OK
+ 421  0:07.017  S02B -> S03  detectado no quadro 421 (MAE 53.8, histograma 0.66)  OK
+ 534  0:08.900  S03 -> S04  detectado no quadro 534 (MAE 54.3, histograma 0.31)  OK
+ 664  0:11.067  S04 -> S05  detectado no quadro 664 (MAE 32.5, histograma 0.32)  OK
+ 862  0:14.367  S05 -> S06  detectado no quadro 862 (MAE 31.7, histograma 0.26)  OK
+ 958  0:15.967  S06 -> S07  detectado no quadro 958 (MAE 30.5, histograma 0.45)  OK
+1150  0:19.167  S07 -> S08  detectado no quadro 1150 (MAE 29.5, histograma 0.28)  OK
+1300  0:21.667  S08 -> S09  detectado no quadro 1300 (MAE 57.7, histograma 0.43)  OK
+1417  0:23.617  S09 -> S10  detectado no quadro 1417 (MAE 35.5, histograma 0.30)  OK
+1547  0:25.783  S10 -> S11  detectado no quadro 1547 (MAE 35.4, histograma 0.33)  OK
+1690  0:28.167  S11 -> S12  detectado no quadro 1690 (MAE 32.1, histograma 0.44)  OK
+1857  0:30.950  S12 -> S13  detectado no quadro 1857 (MAE 33.2, histograma 0.25)  OK
+2050  0:34.167  S13 -> S14  detectado no quadro 2050 (MAE 34.5, histograma 0.15)  OK
+2254  0:37.567  S14 -> S15  detectado no quadro 2254 (MAE 40.7, histograma 0.41)  OK
+2409  0:40.150  S15 -> S16  detectado no quadro 2409 (MAE 30.0, histograma 0.27)  OK
+2570  0:42.833  S16 -> S17  detectado no quadro 2570 (MAE 31.3, histograma 0.18)  OK
+2705  0:45.083  S17 -> S18  detectado no quadro 2705 (MAE 22.0, histograma 0.16)  OK
+2870  0:47.833  S18 -> S19  detectado no quadro 2870 (MAE 21.4, histograma 0.23)  OK
+3024  0:50.400  S19 -> S20  detectado no quadro 3024 (MAE 34.2, histograma 0.35)  OK
+3135  0:52.250  S20 -> S21  detectado no quadro 3135 (MAE 48.0, histograma 0.42)  OK
+3285  0:54.750  S21 -> S22  detectado no quadro 3285 (MAE 43.9, histograma 0.43)  OK
+3401  0:56.683  S22 -> S23  detectado no quadro 3401 (MAE 52.1, histograma 0.48)  OK
+3583  0:59.717  S23 -> S24  detectado no quadro 3583 (MAE 26.5, histograma 0.24)  OK
+3721  1:02.017  S24 -> S25  detectado no quadro 3721 (MAE 21.4, histograma 0.17)  OK
+3827  1:03.783  S25 -> S26  detectado no quadro 3827 (MAE 25.4, histograma 0.19)  OK
+3944  1:05.733  S26 -> S27  detectado no quadro 3944 (MAE 19.5, histograma 0.25)  OK
+4072  1:07.867  S27 -> S28  detectado no quadro 4072 (MAE 28.3, histograma 0.18)  OK
+4174  1:09.567  S28 -> S29  detectado no quadro 4174 (MAE 32.3, histograma 0.25)  OK
+4321  1:12.017  S29 -> S30  detectado no quadro 4321 (MAE 43.9, histograma 0.36)  OK
+4484  1:14.733  S30 -> S31  detectado no quadro 4484 (MAE 28.3, histograma 0.24)  OK
+4693  1:18.217  S31 -> S32  detectado no quadro 4693 (MAE 29.2, histograma 0.17)  OK
+
+Detecções fora dos cortes pedidos: 0

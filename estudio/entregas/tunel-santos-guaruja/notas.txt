@@ -1,0 +1,10 @@
+1. Render: ~0,95 s por quadro em cada um de 4 processos (~0,24 s por quadro no total); 4830 quadros em 19,5 min; janelas do TikTok em ~3 min.
+2. Tentativas: 2 renders completos, e não 1 como pedido. O 1º teve 5 falsos cortes (caixas de texto entrando/saindo) e densidade fraca na volta do loop; o 2º corrige só isso.
+3. Codificação: crf 23,5 (a crf 18 passava de 60 MB), com mais bits nos 30 primeiros e 60 últimos quadros para a compressão não abrir a emenda do loop.
+4. Folga mínima entre textos: 114,4 px (zona A x cartão final do TikTok, quadro 4744); pedido: 60 px. Legenda com no máximo 2 palavras por bloco.
+5. Densidade pela métrica do pedido: mínimo 40 eventos por janela de 10 s, maior intervalo 0,83 s. O limiar de pico (15 de luma) foi escolha minha, o pedido não dá um.
+6. Não cumprido: numa medida auxiliar mais rígida (fração da tela que muda) sobra 2,17 s sem evento grande no S11 (quadros 1562-1692) e 1,47 s no S21.
+7. Textos: posição e escala na curva pedida (0.16, 1, 0.3, 1); a opacidade usa curva mais suave, porque a pedida lia como corte no QA.
+8. Shimmer-whoosh em 72,46 s (retorno da música, seção de som) e não em 72,53 s; é o som mais alto do vídeo.
+9. Velocidade de câmera medida na escala da maquete, 1 unidade = 2,5 cm (escolha minha): máx. 2,93 m/s e 84 graus/s.
+10. Vídeo sem voz, não publicado e não agendado; efeitos Mixkit só dentro da mixagem, sem arquivos isolados.

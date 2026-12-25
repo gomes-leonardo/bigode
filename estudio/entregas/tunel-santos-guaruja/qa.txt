@@ -1,0 +1,18 @@
+ffprobe stem: h264 1080x1920 yuv420p 60/1 fps, 4830 quadros, vídeo 80.500 s; áudio aac 48000 Hz 2 canais 80.500 s; 54.4 MB  OK
+loop: MAE(4829, 0) = 1.64; mediana dos vizinhos = 2.02  OK
+freezedetect n=-60dB d=0.5: 0 ocorrência(s)  OK
+cortes: 32/32 detectados a +-6 quadros; 0 detecção(ões) fora dos cortes, 0 fora também das janelas de câmera  OK
+flash (salto >= 25 que volta em <= 8 quadros): 0  OK
+tela quase branca (luma média > 0,85): maior sequência 0 quadros (limite 18); luma média máx. 0.83 no quadro 333  OK
+densidade pela métrica do pedido (maior mudança numa célula 6x10 a cada 2 quadros, pico >= 15 de luma): mínimo 40 eventos por janela de 10 s; maior intervalo 0.83 s (depois do quadro 1582)  OK
+densidade auxiliar (fração da tela que muda, mais rígida que a do pedido): mínimo 22 eventos por janela de 10 s (QA >= 13, meta >= 15); maior intervalo 2.17 s (QA <= 1,6, meta <= 1,2)  FALHOU
+áudio do stem.mp4 (AAC): -33.6 LUFS integrado, pico verdadeiro -17.9 dBTP (alvo ~-32 LUFS, <= -3 dBTP)  OK
+musica.wav: 48000 Hz, 2 canais, 3864000 amostras = 80.500 s; -36.5 LUFS; pico -30.6 dBFS  OK
+sfx.wav: 48000 Hz, 2 canais, 3864000 amostras = 80.500 s; -34.9 LUFS; pico -18.5 dBFS  OK
+música + SFX (wav): -33.5 LUFS; o AAC do mp4 mede -33.6 LUFS  OK
+ffprobe TikTok: h264 1080x1920 yuv420p 60/1 fps, 4830 quadros; áudio aac 80.500 s; 54.1 MB  OK
+TikTok x stem fora das janelas (199-4739): MAE médio 0.04, máx. 1.21 (quadro 300)  OK
+TikTok x stem nas janelas: 0-198 MAE médio 15.22, 4740-4829 MAE médio 9.02 (diferença esperada: texto nativo e cartão final)
+áudio do TikTok: -33.6 LUFS, -17.9 dBTP (o mesmo AAC do stem)  OK
+
+RESULTADO: todas as checagens do pedido passaram; reprova só a densidade auxiliar, que não faz parte do pedido (ver notas.txt).

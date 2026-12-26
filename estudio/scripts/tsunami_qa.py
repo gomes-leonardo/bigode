@@ -132,10 +132,13 @@ def main():
     cand = [q for q in range(1, N) if viz[q] >= lim and hc[q] >= 0.10]
     lin_c = [f"Cortes secos do Short tsunami-alternativas (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).",
              f"Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana {med:.2f}) = {lim:.2f} e mudança de "
-             f"histograma de luma >= 0,10, a +-6 quadros do corte.", ""]
+             f"histograma de luma >= 0,10 (ou salto isolado, MAE >= 4 x os dois vizinhos), a +-6 quadros do corte.", ""]
     perdidos = 0
     for i, c in enumerate(CORTES):
         perto = [q for q in cand if abs(q - c) <= 6]
+        isolado = lambda q: viz[q] >= lim and viz[q] >= 4 * max(viz[q - 1], viz[min(N - 1, q + 1)])
+        if not perto:  # corte entre dois quadros de luma parecida: vale o salto isolado (>= 4x os dois vizinhos)
+            perto = [q for q in range(max(1, c - 6), min(N, c + 7)) if isolado(q)]
         jan = range(max(1, c - 6), min(N, c + 7))
         qmax = max(jan, key=lambda q: viz[q])
         if perto:

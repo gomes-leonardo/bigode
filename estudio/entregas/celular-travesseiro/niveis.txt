@@ -1,0 +1,19 @@
+NÍVEIS DO STEM SEM VOZ (48 kHz, estéreo, 28,000 s = 1344000 amostras)
+Referência da voz: -14.0 dBFS RMS nas janelas de fala (voice.json do vídeo); a voz entra depois no mux.
+
+Música sozinha: -37.2 LUFS integrado (alvo ~-38, faixa -40..-36) OK
+Pico da música: -30.6 dBFS (teto -30) OK
+Música nas janelas de fala: -40.0 dBFS RMS -> 26.0 dB abaixo da voz (mínimo 22) OK
+Pior decil (janelas de 250 ms na fala, percentil 90): -38.9 dBFS -> 24.9 dB abaixo (mínimo 18) OK
+Loop da música: diferença entre a última e a primeira amostra -65.4 dBFS (emenda contínua: o fim toca a trilha até o ponto do quadro 0)
+
+SFX sozinho: -33.6 LUFS integrado; 52 eventos
+Mediana do RMS dos eventos de SFX: -43.6 dBFS -> 29.6 dB abaixo da voz (mínimo 14) OK
+Pico máximo de whooshes, cliques e recortes curtos (rumble-bass): -29.0 dBFS (teto -28) OK
+shimmer-whoosh em 17.900 s: pico do evento -19.4 dBFS, pico do barramento de SFX na janela dele -19.4 dBFS (teto -18) OK
+O mais alto do vídeo: fora da janela do shimmer-whoosh o maior pico do barramento é -20.5 dBFS (em 15.91 s) e o maior RMS de 400 ms é -32.0 dBFS, contra -31.4 dBFS na janela dele OK
+Eventos do mesmo quadro que somavam acima disso e desceram por igual: 22 (whoosh-transition 1155 -0.6 dB, shimmer-touch 189 -2.7 dB, glass-hit 190 -2.7 dB, glass-hit 267 -2.5 dB, shimmer-touch 337 -0.5 dB, glass-hit 365 -2.6 dB, rumble-bass 527 -2.8 dB, glass-hit 528 -2.8 dB, whoosh-windy 660 -2.7 dB, glass-hit 655 -2.7 dB, glass-hit 772 -2.6 dB, rumble-bass 950 -4.4 dB, glass-hit 951 -4.4 dB, impact-movie 981 -3.7 dB, glass-hit 981 -3.7 dB, whoosh-air 1106 -1.9 dB, glass-hit 1101 -1.9 dB, glass-hit 1141 -0.6 dB, whoosh-air 1160 -0.6 dB, glass-hit 1214 -2.4 dB, whoosh-windy 1353 -2.6 dB, glass-hit 1348 -2.6 dB)
+
+Stem (música + SFX): -33.7 LUFS integrado (alvo ~-32; sem normalizar para -18), true peak -18.1 dBTP (teto -3) OK
+Limiter final em -3,6 dBFS no fim do stem: sem redução (true peak da soma -18.1 dBTP); stem - (música + SFX) = -138.5 dBFS (stem = soma)
+Ducking: -3 dB com rampa de 10 quadros antes de cada impacto (glass-hit nos textos), volta em 15 quadros; a música não cai entre as falas.

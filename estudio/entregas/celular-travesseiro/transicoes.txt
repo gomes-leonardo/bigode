@@ -1,0 +1,14 @@
+Transições de câmera contínuas T0-T8 + T6B (quadros reais no código, src/video/celular-travesseiro/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); giro da direção da câmera <= 90 graus/s (máx. calculado no código: 80,2, na T2).
+Deslocamento na cama e na mesa (1 unidade = ~6 cm): máx. 2,79 m/s, na T3 (limite 3 m/s). No corte da bateria a escala é menor (1 unidade = ~2 cm).
+
+T0   135- 168  (0:02.250-0:02.800, 33 quadros)  leve órbita de 15 graus e pequeno recuo
+T1   310- 355  (0:05.167-0:05.917, 45 quadros)  push-in até o celular e a tampa ficando translúcida
+T2   478- 516  (0:07.967-0:08.600, 38 quadros)  a câmera atravessa a tampa e entra no corte da bateria
+T3   601- 644  (0:10.017-0:10.733, 43 quadros)  a câmera sai do corte da bateria e desce para a vista lateral da cama
+T4   716- 756  (0:11.933-0:12.600, 40 quadros)  push-in e leve órbita de 10 graus de volta ao corte da bateria
+T5   895- 935  (0:14.917-0:15.583, 40 quadros)  a câmera recua e volta à vista lateral
+T6  1050-1091  (0:17.500-0:18.183, 41 quadros)  a câmera orbita e recua para mostrar o celular saindo de baixo do travesseiro
+T6B  1158-1193  (0:19.300-0:19.883, 35 quadros)  pequeno travelling lateral até o cartão de manual
+T7  1293-1326  (0:21.550-0:22.100, 33 quadros)  travelling lateral da cama até a mesa de cabeceira
+T8  1503-1560  (0:25.050-0:26.000, 57 quadros)  órbita e recuo até o enquadramento do quadro 0 (loop)

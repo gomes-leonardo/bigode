@@ -1,0 +1,17 @@
+Cortes secos do Short celular-travesseiro (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.14) = 10.68 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 132  0:02.200  S01 -> S01B  detectado no quadro 132 (MAE 36.8, histograma 0.18)  OK
+ 307  0:05.117  S01B -> S02  detectado no quadro 307 (MAE 46.4, histograma 0.25)  OK
+ 475  0:07.917  S02 -> S03  detectado no quadro 475 (MAE 79.9, histograma 0.49)  OK
+ 598  0:09.967  S03 -> S04  detectado no quadro 598 (MAE 66.5, histograma 0.41)  OK
+ 713  0:11.883  S04 -> S05  detectado no quadro 713 (MAE 57.9, histograma 0.53)  OK
+ 892  0:14.867  S05 -> S06  detectado no quadro 892 (MAE 62.6, histograma 0.44)  OK
+1047  0:17.450  S06 -> S07  detectado no quadro 1047 (MAE 70.2, histograma 0.44)  OK
+1155  0:19.250  S07 -> S07B  detectado no quadro 1155 (MAE 25.7, histograma 0.12)  OK
+1290  0:21.500  S07B -> S08  detectado no quadro 1290 (MAE 47.5, histograma 0.24)  OK
+1500  0:25.000  S08 -> S09  detectado no quadro 1500 (MAE 77.2, histograma 0.54)  OK
+
+Detecções fora dos cortes pedidos: 2
+  122 S01 MAE 13.2, histograma 0.15
+  495 S03 MAE 15.5, histograma 0.12 dentro de T2 (478-516), movimento de câmera, não é corte

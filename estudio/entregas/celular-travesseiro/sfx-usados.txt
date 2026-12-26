@@ -1,0 +1,66 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+ 0.010- 0.130 |    1 | camera-click       | 1.120x | 0.12 |  -31.0 |  -52.1 | S01 LED de carga (muito baixo)
+ 0.390- 0.790 |   27 | rumble-bass        | 1.005x | 0.40 |  -32.0 |  -40.8 | S01 calor crescendo (muito baixo)
+ 1.390- 1.890 |   84 | shimmer-touch      | 0.890x | 0.50 |  -24.5 |  -43.4 | S01 ondulação de ar quente (muito baixo)
+ 2.100- 2.440 |  132 | whoosh-air         | 1.065x | 0.34 |  -29.5 |  -44.2 | whoosh de corte (começa em 126, corte em 132)
+ 2.250- 2.590 |  137 | whoosh-transition  | 1.076x | 0.34 |  -31.5 |  -52.0 | S01B T0 órbita
+ 3.140- 3.640 |  189 | shimmer-touch      | 0.961x | 0.50 |  -27.2 |  -45.8 | S01B anéis de sinal (muito baixo) (-2.7 dB: soma com o evento do mesmo quadro)
+ 3.157- 3.607 |  190 | glass-hit          | 1.147x | 0.45 |  -21.2 |  -32.7 | S01B O MEDO É A RADIAÇÃO (-2.7 dB: soma com o evento do mesmo quadro)
+ 4.440- 4.890 |  267 | glass-hit          | 1.032x | 0.45 |  -21.0 |  -32.5 | S01B X coral + NÃO É ISSO, na palavra Não (-2.5 dB: soma com o evento do mesmo quadro)
+ 5.017- 5.357 |  307 | whoosh-transition  | 0.951x | 0.34 |  -30.0 |  -48.3 | whoosh de corte (começa em 301, corte em 307)
+ 5.160- 5.560 |  311 | whoosh-swoosh      | 0.917x | 0.40 |  -31.5 |  -44.8 | S02 T1 push-in
+ 5.600- 6.100 |  337 | shimmer-touch      | 1.103x | 0.50 |  -25.0 |  -43.0 | S02 fluxo de luz do cabo (muito baixo) (-0.5 dB: soma com o evento do mesmo quadro)
+ 6.067- 6.517 |  365 | glass-hit          | 0.988x | 0.45 |  -21.1 |  -32.5 | S02 O RISCO É CARREGANDO (-2.6 dB: soma com o evento do mesmo quadro)
+ 7.010- 7.310 |  424 | rumble-bass        | 1.174x | 0.30 |  -32.0 |  -40.9 | S02 brilho da bateria (muito baixo)
+ 7.817- 8.157 |  475 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 469, corte em 475)
+ 7.970- 8.310 |  480 | whoosh-transition  | 1.059x | 0.34 |  -31.5 |  -51.6 | S03 T2 entrada na bateria
+ 8.730- 9.030 |  527 | rumble-bass        | 0.944x | 0.30 |  -34.8 |  -43.7 | S03 calor nascendo (muito baixo) (-2.8 dB: soma com o evento do mesmo quadro)
+ 8.797- 9.247 |  528 | glass-hit          | 1.130x | 0.45 |  -21.3 |  -33.0 | S03 A BATERIA ESQUENTA (-2.8 dB: soma com o evento do mesmo quadro)
+ 9.170- 9.470 |  554 | rumble-bass        | 1.015x | 0.30 |  -32.0 |  -40.9 | S03 calor crescendo (muito baixo)
+ 9.867-10.207 |  598 | whoosh-swoosh      | 1.022x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 592, corte em 598)
+10.020-10.420 |  603 | whoosh-air         | 0.901x | 0.40 |  -31.5 |  -46.3 | S04 T3 descida
+10.900-11.200 |  660 | whoosh-windy       | 1.086x | 0.30 |  -36.7 |  -48.6 | S04 calor subindo (muito baixo) (-2.7 dB: soma com o evento do mesmo quadro)
+10.907-11.357 |  655 | glass-hit          | 0.971x | 0.45 |  -21.2 |  -32.6 | S04 O TRAVESSEIRO ABAFA (-2.7 dB: soma com o evento do mesmo quadro)
+11.330-11.630 |  683 | rumble-bass        | 1.157x | 0.30 |  -32.0 |  -40.9 | S04 calor preso (muito baixo)
+11.783-12.123 |  713 | whoosh-fast        | 0.907x | 0.34 |  -29.5 |  -45.2 | whoosh de corte (começa em 707, corte em 713)
+11.940-12.340 |  718 | whoosh-swoosh      | 1.042x | 0.40 |  -31.5 |  -45.1 | S05 T4 push-in
+12.857-13.307 |  772 | glass-hit          | 0.928x | 0.45 |  -21.1 |  -32.5 | S05 O CALOR DESGASTA A BATERIA (-2.6 dB: soma com o evento do mesmo quadro)
+13.340-13.460 |  801 | camera-click       | 1.113x | 0.12 |  -31.0 |  -51.2 | S05 medidor aparecendo (muito baixo)
+13.850-13.970 |  832 | camera-click       | 0.999x | 0.12 |  -31.5 |  -51.7 | S05 barra encolhendo (muito baixo)
+14.767-15.107 |  892 | whoosh-windy       | 1.092x | 0.34 |  -30.0 |  -41.8 | whoosh de corte (começa em 886, corte em 892)
+14.920-15.320 |  897 | whoosh-air         | 0.884x | 0.40 |  -31.5 |  -46.2 | S06 T5 recuo
+15.770-16.170 |  950 | rumble-bass        | 1.069x | 0.40 |  -32.6 |  -41.4 | S06 calor ficando vermelho (baixo) (-4.4 dB: soma com o evento do mesmo quadro)
+15.837-16.287 |  951 | glass-hit          | 0.955x | 0.45 |  -22.9 |  -34.3 | S06 EM CASOS RAROS (-4.4 dB: soma com o evento do mesmo quadro)
+16.347-16.647 |  981 | impact-movie       | 1.140x | 0.30 |  -30.7 |  -41.3 | S06 a pequena chama surge (-3.7 dB: soma com o evento do mesmo quadro)
+16.347-16.797 |  981 | glass-hit          | 1.026x | 0.45 |  -22.7 |  -34.1 | S06 PODE VIRAR FOGO (troca) (-3.7 dB: soma com o evento do mesmo quadro)
+17.350-17.690 | 1047 | whoosh-air         | 0.978x | 0.34 |  -30.5 |  -44.9 | whoosh de corte (começa em 1041, corte em 1047)
+17.500-17.840 | 1052 | whoosh-transition  | 0.911x | 0.34 |  -31.5 |  -51.3 | S07 T6 órbita
+17.543-18.443 | 1074 | shimmer-whoosh     | 1.000x | 0.90 |  -19.4 |  -34.5 | S07 retorno da música (17,90 s): o mais alto
+18.330-18.630 | 1106 | whoosh-air         | 0.982x | 0.30 |  -35.9 |  -50.0 | S07 o celular desliza (muito baixo) (-1.9 dB: soma com o evento do mesmo quadro)
+18.337-18.787 | 1101 | glass-hit          | 1.167x | 0.45 |  -20.4 |  -31.9 | S07 A APPLE PEDE (-1.9 dB: soma com o evento do mesmo quadro)
+19.010-19.460 | 1141 | glass-hit          | 1.053x | 0.45 |  -21.1 |  -32.7 | S07 o cartão aparece (-0.6 dB: soma com o evento do mesmo quadro)
+19.150-19.490 | 1155 | whoosh-transition  | 1.163x | 0.34 |  -29.6 |  -48.9 | whoosh de corte (começa em 1149, corte em 1155) (-0.6 dB: soma com o evento do mesmo quadro)
+19.300-19.700 | 1160 | whoosh-air         | 0.938x | 0.40 |  -32.1 |  -47.1 | S07B T6B travelling (-0.6 dB: soma com o evento do mesmo quadro)
+20.217-20.667 | 1214 | glass-hit          | 1.123x | 0.45 |  -20.9 |  -32.5 | S07B X no ícone + NÃO CARREGUE DEBAIXO DO TRAVESSEIRO (-2.4 dB: soma com o evento do mesmo quadro)
+21.170-21.670 | 1271 | shimmer-touch      | 1.009x | 0.50 |  -24.5 |  -42.9 | S07B pulso do cartão (muito baixo)
+21.400-21.740 | 1290 | whoosh-arrow       | 1.049x | 0.34 |  -30.0 |  -46.6 | whoosh de corte (começa em 1284, corte em 1290)
+21.550-21.950 | 1295 | whoosh-air         | 0.894x | 0.40 |  -31.5 |  -46.2 | S08 T7 travelling
+22.450-22.750 | 1353 | whoosh-windy       | 1.080x | 0.30 |  -36.6 |  -48.5 | S08 ar circulando (muito baixo) (-2.6 dB: soma com o evento do mesmo quadro)
+22.457-22.907 | 1348 | glass-hit          | 0.965x | 0.45 |  -21.1 |  -32.6 | S08 NUMA SUPERFÍCIE ABERTA (-2.6 dB: soma com o evento do mesmo quadro)
+22.940-23.060 | 1377 | camera-click       | 1.151x | 0.12 |  -31.0 |  -51.7 | S08 LED de carga (muito baixo)
+24.900-25.240 | 1500 | whoosh-swoosh      | 0.934x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 1494, corte em 1500)
+25.050-25.450 | 1505 | whoosh-air         | 1.036x | 0.40 |  -31.5 |  -46.8 | S09 T8 recuo
+25.840-26.140 | 1554 | rumble-bass        | 0.921x | 0.30 |  -32.0 |  -40.9 | S09 calor (muito baixo)
+
+Soma das durações dos cortes: 19.50 s em 52 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-7,92 s   A spooky_waltz 1,00x, trilha 23.333-31.250 s, LPF 6000 Hz, 0 dB
+ 7,92-16,77 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 16,77-17,45 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 17,45-17,90 s A spooky_waltz 1,06x, trilha desde 29.52 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 17,90-25,00 s A (continua) 1,06x, tudo volta: sem filtro, +2 dB
+ 25,00-28,00 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -16.0 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

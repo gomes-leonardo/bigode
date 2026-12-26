@@ -1,0 +1,10 @@
+Render: 1680 quadros em 622 s (4 processos de ~1,3 s/quadro, 0,37 s/quadro efetivo); janelas do TikTok +110 s; tudo com stills e capas 755 s. 1 tentativa, 1 render final, sem prévia para aprovação.
+Checagens: todas passaram (qa.txt). Stem em -33,7 LUFS, 1,7 dB abaixo do alvo aproximado de -32: os tetos de pico dos SFX e da música seguram o nível.
+Menor distância entre textos: 64,0 px (rótulo x cartão final do TikTok, quadro 1590); no resto do vídeo é maior.
+X coral e NÃO É ISSO foram para o quadro 266 (4,43 s), na palavra "Não" (4,51 s), em vez de 3,66/4,16 s, quando a voz ainda diz "radiação"; no quadro 220 entrou uma onda extra de anéis.
+Transições: a seção de som cita T1 a T10, mas o roteiro define T0 a T8 + T6B (10 no total); segui o roteiro.
+T2, T3 e T6 partem de um ângulo mais próximo do final para não passar de 90 graus/s.
+S02 mostra o celular de costas, para a tampa translúcida e a bateria aparecerem; nos outros planos a tela fica para cima.
+O celular é maior que o real em relação ao travesseiro e 1,5x mais grosso no corte lateral, para ler no telefone.
+O gancho ocupa ~85% da largura, em 3 linhas; no pulso de TRAVESSEIRO (quadros ~55-86, só YouTube) a palavra cresce 7% e quase encosta em FAZ. O X do cartão toca em 20,21 s, quando é desenhado (o pedido repetia o som em 19,20 s).
+2 detecções extras de corte não são cortes: quadro 122 é a caixa do gancho saindo sobre o travesseiro claro (11 quadros), quadro 495 é a câmera na T2.

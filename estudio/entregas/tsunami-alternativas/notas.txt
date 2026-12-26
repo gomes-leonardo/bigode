@@ -1,0 +1,10 @@
+1. Render: ~1,25 s por quadro em cada um de 4 processos (~0,33 s por quadro no total); 3990 quadros em 22 min; janelas do TikTok e capas em ~2 min.
+2. Tentativas: 1 render completo. Antes houve 2 partidas interrompidas nos primeiros minutos (configuração de qualidade errada; processos antigos vivos) e 1 rascunho em 270x480 só para medir.
+3. Codificação: crf 23,5 (a crf ~18 passaria de 60 MB pela experiência do túnel; não medido aqui), com mais bits nos 30 primeiros e 60 últimos quadros. Resultado: 44,8 MB.
+4. Folga mínima entre textos: 114,4 px (zona A x cartão final do TikTok, quadro 3931); pedido: 60 px. Legenda com no máximo 2 palavras por bloco.
+5. Densidade: mínimo 31 eventos por janela na métrica do pedido e 24 na medida de área (>= 15% da tela); maior intervalo 1,13 s. No S01 sombras de nuvem correm pela praia para o gancho não ficar parado.
+6. Corte S14 -> S15 (1792): salto claro de imagem (MAE 27,4), mas histograma de luma parecido (0,07); um detector só de histograma pode não vê-lo. No meu QA ele passou por um critério de salto isolado que acrescentei depois do rascunho.
+7. Shimmer-whoosh, retorno da música e zoom-punch em 61,56 s (seção de som), e não em 62,01 s (linha "Som" da S28); o texto PARABÉNS entra em 62,01 s.
+8. S12, S19, S23 e S24 são vistos do lado da terra para a onda aparecer atrás da torre; a escada só aparece a partir da S21. Na S30 a torre aparece só no começo e sai pela esquerda.
+9. Stem em -33,3 LUFS (alvo ~-32): subir mais faria os efeitos passarem dos tetos de pico. Velocidade de câmera na escala da maquete, 1 unidade = 2,5 cm (escolha minha): máx. 2,97 m/s e 85 graus/s.
+10. Vídeo sem voz, não publicado e não agendado; efeitos Mixkit só dentro da mixagem, sem arquivos isolados.

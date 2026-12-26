@@ -1,0 +1,19 @@
+NÍVEIS DO STEM SEM VOZ (48 kHz, estéreo, 66,500 s = 3192000 amostras)
+Referência da voz: -14.7 dBFS RMS nas janelas de fala (voice.json do vídeo); a voz entra depois no mux.
+
+Música sozinha: -36.5 LUFS integrado (alvo ~-38, faixa -40..-36) OK
+Pico da música: -30.6 dBFS (teto -30) OK
+Música nas janelas de fala: -39.3 dBFS RMS -> 24.6 dB abaixo da voz (mínimo 22) OK
+Pior decil (janelas de 400 ms na fala, percentil 90): -38.4 dBFS -> 23.7 dB abaixo (mínimo 18) OK
+Loop da música: diferença entre a última e a primeira amostra -54.3 dBFS (emenda contínua: o fim toca a trilha até o ponto do quadro 0)
+
+SFX sozinho: -34.6 LUFS integrado; 147 eventos
+Mediana do RMS dos eventos de SFX: -44.8 dBFS -> 30.1 dB abaixo da voz (mínimo 14) OK
+Pico máximo de whooshes, cliques e recortes curtos (água, bolhas, gotas): -28.2 dBFS (teto -28) OK
+shimmer-whoosh em 61.560 s: pico do evento -19.4 dBFS, pico do barramento de SFX na janela dele -19.4 dBFS (teto -18) OK
+O mais alto do vídeo: fora da janela do shimmer-whoosh o maior pico do barramento é -20.5 dBFS (em 7.99 s) e o maior RMS de 400 ms é -31.9 dBFS, contra -31.4 dBFS na janela dele OK
+Eventos do mesmo quadro que somavam acima disso e desceram por igual: 58 (whoosh-air 2573 -0.1 dB, whoosh-fast 259 -2.6 dB, glass-hit 254 -2.6 dB, impact-movie 321 -2.2 dB, glass-hit 321 -2.2 dB, whoosh-arrow 418 -2.9 dB, glass-hit 417 -2.9 dB, whoosh-swoosh 482 -2.3 dB, glass-hit 477 -2.3 dB, shimmer-touch 596 -3.4 dB, glass-hit 597 -3.4 dB, camera-click 707 -2.5 dB, glass-hit 708 -2.5 dB, whoosh-arrow 834 -2.8 dB, glass-hit 833 -2.8 dB, shimmer-touch 941 -4.2 dB, glass-hit 942 -4.2 dB, glass-hit 1071 -2.6 dB, water-splash 1185 -2.7 dB, glass-hit 1186 -2.7 dB, impact-trailer 1253 -3.6 dB, glass-hit 1253 -3.6 dB, impact-movie 1374 -3.4 dB, glass-hit 1374 -3.4 dB, glass-hit 1526 -2.5 dB, glass-hit 1639 -2.5 dB, water-splash 1743 -3.2 dB, glass-hit 1744 -3.2 dB, impact-movie 1846 -2.6 dB, glass-hit 1846 -2.6 dB, glass-hit 1962 -2.3 dB, shimmer-touch 2149 -2.5 dB, glass-hit 2150 -2.5 dB, glass-break 2276 -3.4 dB, glass-hit 2276 -3.4 dB, impact-movie 2333 -2.4 dB, glass-hit 2333 -2.4 dB, glass-hit 2408 -2.5 dB, shimmer-touch 2501 -2.8 dB, glass-hit 2502 -2.8 dB, rumble-bass 2518 -2.8 dB, impact-movie 2561 -2.3 dB, glass-hit 2561 -2.3 dB, whoosh-air 2578 -0.1 dB, glass-hit 2629 -2.6 dB, whoosh-arrow 2750 -3.0 dB, glass-hit 2750 -3.0 dB, glass-hit 2849 -2.3 dB, glass-hit 2972 -2.6 dB, camera-click 3097 -2.5 dB, glass-hit 3098 -2.5 dB, glass-hit 3214 -2.5 dB, glass-hit 3423 -2.4 dB, whoosh-arrow 3579 -3.3 dB, glass-hit 3578 -3.3 dB, glass-hit 3722 -1.8 dB, water-splash 3826 -2.7 dB, glass-hit 3827 -2.7 dB)
+
+Stem (música + SFX): -33.3 LUFS integrado (alvo ~-32; sem normalizar para -18), true peak -18.1 dBTP (teto -3) OK
+Limiter final em -3,6 dBFS no fim do stem: sem redução (true peak da soma -18.1 dBTP); stem - (música + SFX) = -138.5 dBFS (stem = soma)
+Ducking: -3 dB com rampa de 10 quadros antes de cada impacto (glass-hit nos textos), volta em 15 quadros; a música não cai entre as falas.

@@ -1,0 +1,33 @@
+Transições de câmera contínuas T1-T29 (quadros reais no código, src/video/tsunami-alternativas/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); giro da câmera <= 90 graus/s (máx. calculado por scripts/tsunami_camera.ts: 85, na T7).
+Deslocamento na escala da maquete (1 unidade = 2,5 cm): máx. 2,97 m/s, na T17 (limite 3 m/s).
+
+T1   196- 241  (0:03.267-0:04.017, 45 quadros)  a câmera sobe em guindaste e orbita até a vista aérea da rua
+T2   365- 392  (0:06.083-0:06.533, 27 quadros)  pequeno recuo e travelling lateral acompanhando a trilha
+T4   545- 590  (0:09.083-0:09.833, 45 quadros)  a câmera desce do morro e orbita até a praia plana
+T5   655- 683  (0:10.917-0:11.383, 28 quadros)  travelling lateral curto até a vista lateral da praia
+T6   781- 820  (0:13.017-0:13.667, 39 quadros)  a câmera sobe e recua para a vista aérea
+T7   889- 923  (0:14.817-0:15.383, 34 quadros)  push-in e órbita de 15 graus até a torre
+T8  1020-1052  (0:17.000-0:17.533, 32 quadros)  travelling lateral da torre até a casa comum
+T9  1127-1160  (0:18.783-0:19.333, 33 quadros)  push-in até o corte lateral da casa
+T10  1316-1361  (0:21.933-0:22.683, 45 quadros)  a câmera recua e sobe para mostrar a torre inteira
+T11  1473-1507  (0:24.550-0:25.117, 34 quadros)  órbita lenta de 20 graus ao redor da torre
+T12  1588-1621  (0:26.467-0:27.017, 33 quadros)  a câmera desce ao longo da torre até o térreo
+T13  1697-1721  (0:28.283-0:28.683, 24 quadros)  travelling lateral curto acompanhando a água
+T14  1795-1822  (0:29.917-0:30.367, 27 quadros)  pequeno recuo para mostrar a comparação
+T15  1904-1943  (0:31.733-0:32.383, 39 quadros)  a câmera sobe e recua para a vista lateral da orla
+T16  2100-2126  (0:35.000-0:35.433, 26 quadros)  push-in até as colunas
+T17  2200-2228  (0:36.667-0:37.133, 28 quadros)  a câmera sai do close e recua para o térreo inteiro
+T18  2356-2389  (0:39.267-0:39.817, 33 quadros)  a câmera recua para a vista lateral ampla
+T19  2476-2491  (0:41.267-0:41.517, 15 quadros)  push-in até o corte transparente da torre
+T19B  2576-2604  (0:42.933-0:43.400, 28 quadros)  pequeno recuo para mostrar a torre inteira
+T20  2701-2732  (0:45.017-0:45.533, 31 quadros)  órbita de 25 graus até a lateral da escada
+T21  2802-2834  (0:46.700-0:47.233, 32 quadros)  a câmera sobe acompanhando a escada
+T22  2919-2959  (0:48.650-0:49.317, 40 quadros)  a câmera desce da plataforma e recua para a vista lateral
+T23  3048-3074  (0:50.800-0:51.233, 26 quadros)  pequeno travelling lateral
+T24  3155-3194  (0:52.583-0:53.233, 39 quadros)  a câmera sobe até a plataforma do topo
+T25  3331-3375  (0:55.517-0:56.250, 44 quadros)  a câmera sobe e recua para a vista aérea ampla
+T26  3528-3571  (0:58.800-0:59.517, 43 quadros)  a câmera orbita e viaja até a praia plana com a torre
+T27  3670-3703  (1:01.167-1:01.717, 33 quadros)  a câmera desce e inclina para cima, mostrando a torre de baixo
+T28  3775-3808  (1:02.917-1:03.467, 33 quadros)  a câmera orbita para a vista lateral
+T29  3883-3928  (1:04.717-1:05.467, 45 quadros)  a câmera volta ao enquadramento do frame 0 (loop)

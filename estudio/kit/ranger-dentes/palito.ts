@@ -1,0 +1,33 @@
+// Palito em 3D para o quarto: cabeça creme com borda marrom (o crânio pode ficar translúcido), membros de traço, tufo de 3 fios, olhos
+// que fecham, boca que abre e trava. A cabeça olha para +z local. Unidade: diâmetro da cabeça = 0,9.
+import * as THREE from "three";
+import { Tubo } from "../braço/corte";
+import { G, LUZ, PRE, RUIDO, T, lin, solido } from "./mats";
+
+export type P3 = [number, number, number];
+const V = (p: P3) => new THREE.Vector3(...p);
+export const RC = 0.45;
+export const criaPalito = () => {
+  const g = new THREE.Group(); const traco = solido({ cor: "#3A271A", rug: 0.45, esp: 0.45 }), creme = solido({ cor: "#F3E6CF", k: 0.88, rug: 0.5, esp: 0.35, sss: 0.35 });
+  const tubos = Array.from({ length: 5 }, () => { const t = new Tubo(40, 14, traco); g.add(t.m); return t; }); const bolas = Array.from({ length: 4 }, () => { const m = T(new THREE.SphereGeometry(1, 28, 20), traco); g.add(m); return m; });
+  const cab = new THREE.Group(); g.add(cab); const uX = { value: 0 }, uXy = { value: new THREE.Vector2(-0.02, 0.10) }, uDor = { value: 0 }, uMx = { value: 0 };
+  const mC = new THREE.ShaderMaterial({ ...PRE, uniforms: { ...G, uCor: { value: lin("#F3E6CF", 0.88) }, uTr: { value: lin("#2A1C12") }, uCo: { value: lin("#E07A5F") }, uAz: { value: lin("#7FB7D9") }, uX, uXy, uDor, uMx }, vertexShader: "varying vec3 vP,vN,vO;void main(){vO=position;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}", fragmentShader: `precision highp float;varying vec3 vP,vN,vO;uniform vec3 uCor,uTr,uCo,uAz;uniform float uX,uDor,uMx;uniform vec2 uXy;${RUIDO}${LUZ}
+void main(){vec3 n=normalize(vN),v=normalize(uCam-vP);float nv=max(dot(n,v),0.);float jan=uX*smoothstep(uXy.x,uXy.x+uXy.y,vO.y);vec3 c=uCor;float mj=exp(-pow(length((vO-vec3(.27,-.20,.28))*vec3(1.,1.1,1.))/.15,2.));c=mix(c,uCo,mj*uDor*.62);vec3 r=ilumina(vP,n,v,c,.5,.35,.35,1.);float mx=exp(-pow((vO.y+.27+.10*vO.x*vO.x*4.)/.040,2.))*smoothstep(-.1,.2,vO.z);r+=uAz*mx*uMx*1.5;
+float bo=smoothstep(.36,.27,nv)*(1.-.80*uX*step(uXy.x,-.5));r=mix(r,uTr,bo);float f=pow(1.-nv,2.5);float s=smoothstep(.93,.97,dot(reflect(-v,n),normalize(vec3(-.45,.65,.6))));vec3 vi=uAz*(.10+.7*f)+vec3(.9)*s*.35;float av=max(.10+.35*f+s*.3,bo);vi=mix(vi,uTr,bo);float bd=smoothstep(.0,.35,jan)*smoothstep(1.,.65,jan);vec3 pr=mix(r,vi*av,jan)+vec3(.75,.88,1.)*bd*.10;float a=mix(1.,av,jan);gl_FragColor=vec4(pr,a);}` });
+  const esf = T(new THREE.SphereGeometry(RC, 72, 52), mC); esf.renderOrder = 22; cab.add(esf); const rosto = new THREE.Group(); cab.add(rosto);
+  const olho = solido({ cor: "#FFFFFF", k: 0.92, rug: 0.2, esp: 0.7 }), pret = solido({ cor: "#17100A", rug: 0.2, esp: 0.8 }); const olhos: { p: THREE.Mesh; b: THREE.Mesh; w: THREE.Mesh; f: THREE.Mesh; o: THREE.Mesh; s: THREE.Mesh }[] = [];
+  const poeS = (m: THREE.Object3D, a: number, e: number, d: number) => { const n = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); m.position.copy(n).multiplyScalar(d); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); };
+  for (const s of [-1, 1]) {
+    const a = 0.36 * s, e = 0.10; const o = T(new THREE.SphereGeometry(1, 32, 24), traco), w = T(new THREE.SphereGeometry(1, 32, 24), olho), p = T(new THREE.SphereGeometry(1, 28, 20), pret), b = T(new THREE.SphereGeometry(1, 32, 20), creme); poeS(o, a, e, 0.405); poeS(w, a, e, 0.416); poeS(p, a * 0.93, e - 0.03, 0.448); poeS(b, a, e, 0.424);
+    const arc = new THREE.TorusGeometry(0.088, 0.0150, 10, 30, Math.PI * 0.86).rotateZ(Math.PI * 1.07); const f = T(arc, traco); poeS(f, a, e + 0.02, 0.462); const sb = T(new THREE.CapsuleGeometry(0.0165, 0.12, 6, 12).rotateZ(Math.PI / 2), traco); poeS(sb, a * 1.02, 0.50, RC + 0.004); rosto.add(o, w, p, b, f, sb); olhos.push({ p, b, w, f, o, s: sb });
+  }
+  const boca = new THREE.Group(); poeS(boca, 0, -0.46, RC + 0.002); rosto.add(boca); const bo = T(new THREE.SphereGeometry(1, 32, 20), traco), bi = T(new THREE.SphereGeometry(1, 32, 20), solido({ cor: "#4A2620", rug: 0.6, esp: 0.2 })), dn = T(new THREE.BoxGeometry(1, 1, 1, 1, 1, 1), olho), ln = T(new THREE.BoxGeometry(1, 1, 1), traco); boca.add(bo, bi, dn, ln); const vs = [-1, 0, 1].map(() => { const m = T(new THREE.BoxGeometry(1, 1, 1), traco); boca.add(m); return m; });
+  [-0.42, 0, 0.40].forEach((a, i) => { const c = new THREE.QuadraticBezierCurve3(V([0.03 * (i - 1), 0.43, 0]), V([Math.sin(a) * 0.10 - 0.02, 0.54, -0.02]), V([Math.sin(a) * 0.27 - 0.05, 0.62 + (i === 1 ? 0.03 : 0), -0.03])); cab.add(T(new THREE.TubeGeometry(c, 14, 0.0165, 10), traco)); });
+  return { g, cab, esf, rosto, uX, uXy, uDor, uMx, boca, creme,
+    /** abre: olhos 0 fechados..1; dor 0..1 franze; bocaA: 0 travada (dentes cerrados) .. 1 aberta em O */
+    rostoEm: (abre: number, dor: number, bocaA: number, rk = 1) => { rosto.scale.setScalar(1); for (const [i, o] of olhos.entries()) { const k = Math.max(0.02, abre), v = abre > 0.05; o.o.visible = o.w.visible = o.p.visible = v; o.b.visible = v; o.o.scale.set(0.098, 0.126 * k + 0.004, 0.05); o.w.scale.set(0.083, 0.110 * k, 0.052); o.p.scale.set(0.046, 0.058 * k, 0.022); o.b.scale.set(0.001, 0.001, 0.001); o.f.visible = !v; o.s.rotation.z = 0; const s = i ? 1 : -1; o.s.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), o.s.position.clone().normalize()); o.s.rotateZ(s * (-0.10 - 0.38 * dor)); }
+      const A = bocaA, B = 1 - A; const w = 0.050 * A + 0.120 * B, h = 0.030 * A + 0.050 * B; bo.scale.set(w + 0.017, h + 0.017, 0.022); bi.scale.set(w * A + 1e-4, h * A + 1e-4, 0.027 * A + 1e-4); dn.scale.set(w * 1.62 * B + 1e-4, h * 1.35 * B + 1e-4, 0.030 * B + 1e-4); dn.position.z = 0.012; ln.scale.set(w * 1.68 * B + 1e-4, 0.012 * B + 1e-4, 0.034 * B + 1e-4); ln.position.z = 0.013; vs.forEach((m, i) => { m.scale.set(0.009 * B + 1e-4, h * 1.40 * B + 1e-4, 0.033 * B + 1e-4); m.position.set((i - 1) * 0.052, 0, 0.013); }); void rk; },
+    /** pontos no espaço do grupo: tronco (quadril, peito, pescoço), braços (ombro, cotovelo, mão) e pernas (quadril, joelho, pé) */
+    corpo: (tronco: P3[], bracos: P3[][], pernas: P3[][], mao = 0.062) => { const poe = (i: number, p: P3[], r: number) => { const c = new THREE.CatmullRomCurve3(p.map(V), false, "centripetal"); tubos[i].poe((t) => c.getPoint(t), () => r); }; poe(0, tronco, 0.050); bracos.forEach((b, i) => { poe(1 + i, b, 0.036); bolas[i].position.set(...b[b.length - 1]); bolas[i].scale.setScalar(mao); }); pernas.forEach((b, i) => { poe(3 + i, b, 0.040); const p = b[b.length - 1]; bolas[2 + i].position.set(p[0], p[1], p[2] + 0.05); bolas[2 + i].scale.set(0.058, 0.046, 0.105); }); },
+  };
+};

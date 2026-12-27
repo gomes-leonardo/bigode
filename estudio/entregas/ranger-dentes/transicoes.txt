@@ -1,0 +1,14 @@
+Transições de câmera contínuas T1-T8 + T7B (quadros reais no código, src/video/ranger-dentes/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); giro da direção da câmera <= 90 graus/s (máx. calculado no código: 89,0, na T8).
+Deslocamento máx.: no quarto 33,5 un/s = 2,7 m/s (miniatura, 1 un = ~8 cm); nos dentes 87,6 un/s = 0,44 m/s (1 un = ~5 mm). Limite 3 m/s.
+Além delas, o S07 tem uma abertura de câmera dentro do plano, 1120-1224 (articulação -> cabeça -> quarto), máx. 30,4 graus/s.
+
+T1   173- 212  (0:02.883-0:03.533, 39 quadros)  recuo em órbita suave até o plano médio do Palito dormindo
+T2   332- 371  (0:05.533-0:06.183, 39 quadros)  push-in até a mandíbula anatômica em perfil
+T3   532- 571  (0:08.867-0:09.517, 39 quadros)  a câmera atravessa a mandíbula e entra no corte do molar
+T4   739- 772  (0:12.317-0:12.867, 33 quadros)  órbita de 15 graus e push-in no topo desgastado
+T5   912- 951  (0:15.200-0:15.850, 39 quadros)  recuo e inclinação até os três dentes com raízes
+T6  1093-1132  (0:18.217-0:18.867, 39 quadros)  a câmera sobe da raiz até a articulação da mandíbula
+T7  1301-1340  (0:21.683-0:22.333, 39 quadros)  push-in até a arcada iluminada
+T7B  1425-1458  (0:23.750-0:24.300, 33 quadros)  órbita lateral de 20 graus aproximando o corte da placa
+T8  1534-1585  (0:25.567-0:26.417, 51 quadros)  órbita e recuo até o enquadramento do quadro 0 (loop)

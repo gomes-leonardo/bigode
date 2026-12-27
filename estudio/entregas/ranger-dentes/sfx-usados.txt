@@ -1,0 +1,58 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.040- 0.360 |    1 | rumble-bass        | 0.934x | 0.40 |  -32.0 |  -40.8 | S01 aperto dos molares (muito baixo)
+ 1.007- 1.457 |   61 | glass-hit          | 1.120x | 0.45 |  -21.5 |  -33.1 | S01 pó de esmalte (muito baixo)
+ 2.057- 2.357 |  127 | rumble-bass        | 1.005x | 0.30 |  -32.0 |  -40.9 | S01 novo aperto (muito baixo)
+ 2.733- 3.073 |  170 | whoosh-air         | 1.065x | 0.34 |  -29.5 |  -44.2 | whoosh de corte (começa em 164, corte em 170)
+ 2.880- 3.280 |  175 | whoosh-air         | 0.890x | 0.40 |  -31.5 |  -46.2 | S02 T1 recuo em órbita
+ 3.940- 4.060 |  237 | camera-click       | 1.076x | 0.12 |  -31.2 |  -51.9 | S02 trava do freio abrindo (-2.2 dB: soma com o evento do mesmo quadro)
+ 3.940- 4.390 |  237 | glass-hit          | 0.961x | 0.45 |  -20.7 |  -32.1 | S02 SOLTA O FREIO DA MORDIDA (muito baixo) (-2.2 dB: soma com o evento do mesmo quadro)
+ 4.473- 4.973 |  269 | shimmer-touch      | 1.147x | 0.50 |  -22.5 |  -40.6 | S02 pulso azul descendo (muito baixo)
+ 5.383- 5.723 |  329 | whoosh-transition  | 0.951x | 0.34 |  -30.0 |  -48.3 | whoosh de corte (começa em 323, corte em 329)
+ 5.530- 5.930 |  334 | whoosh-transition  | 1.032x | 0.40 |  -31.5 |  -52.3 | S03 T2 push-in
+ 6.037- 6.437 |  366 | rumble-bass        | 0.917x | 0.40 |  -28.2 |  -37.0 | S03 músculos contraindo (baixo)
+ 6.690- 6.990 |  402 | impact-movie       | 1.103x | 0.30 |  -30.3 |  -40.9 | S03 força máxima (baixo) (-3.3 dB: soma com o evento do mesmo quadro)
+ 6.690- 7.140 |  402 | glass-hit          | 0.988x | 0.45 |  -20.8 |  -32.2 | S03 MAIS FORÇA QUE MASTIGANDO (muito baixo) (-3.3 dB: soma com o evento do mesmo quadro)
+ 8.717- 9.057 |  529 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 523, corte em 529)
+ 8.870- 9.270 |  534 | whoosh-arrow       | 1.174x | 0.40 |  -31.5 |  -50.8 | S04 T3 entrada no molar
+ 9.423- 9.873 |  566 | glass-hit          | 1.059x | 0.45 |  -21.5 |  -33.0 | S04 poeira de esmalte (muito baixo)
+10.573-10.873 |  638 | rumble-bass        | 0.944x | 0.30 |  -31.8 |  -40.7 | S04 desgaste (baixo) (-3.6 dB: soma com o evento do mesmo quadro)
+10.623-11.073 |  638 | glass-hit          | 1.130x | 0.45 |  -21.1 |  -32.7 | S04 LIXA O ESMALTE (muito baixo) (-3.6 dB: soma com o evento do mesmo quadro)
+12.167-12.507 |  736 | whoosh-swoosh      | 1.022x | 0.34 |  -30.5 |  -42.4 | whoosh de corte (começa em 730, corte em 736)
+12.320-12.720 |  741 | whoosh-swoosh      | 1.015x | 0.40 |  -31.5 |  -45.0 | S05 T4 órbita e push-in
+13.457-13.957 |  808 | shimmer-touch      | 0.901x | 0.50 |  -23.6 |  -42.5 | S05 nervos iluminando (baixo) (-3.6 dB: soma com o evento do mesmo quadro)
+13.473-13.923 |  809 | glass-hit          | 1.086x | 0.45 |  -21.1 |  -32.6 | S05 CAMADA SENSÍVEL EXPOSTA (muito baixo) (-3.6 dB: soma com o evento do mesmo quadro)
+14.073-14.523 |  845 | glass-hit          | 0.971x | 0.45 |  -20.7 |  -32.1 | S05 estímulo frio (muito baixo) (-0.2 dB: soma com o evento do mesmo quadro)
+15.050-15.390 |  909 | whoosh-fast        | 0.907x | 0.34 |  -29.5 |  -45.2 | whoosh de corte (começa em 903, corte em 909)
+15.200-15.463 |  914 | whoosh-fast        | 1.157x | 0.26 |  -31.5 |  -47.7 | S06 T5 recuo
+16.507-16.957 |  991 | glass-hit          | 1.042x | 0.45 |  -20.7 |  -32.1 | S06 lasca soltando + ACHATAM, LASCAM OU RACHAM (baixo) (-4.7 dB: soma com o evento do mesmo quadro)
+17.107-17.457 | 1027 | glass-break        | 0.928x | 0.35 |  -19.4 |  -35.2 | S06 trinca descendo até a raiz (baixo) (-1.9 dB: soma com o evento do mesmo quadro)
+18.067-18.407 | 1090 | whoosh-windy       | 1.092x | 0.34 |  -30.0 |  -41.8 | whoosh de corte (começa em 1084, corte em 1090)
+18.220-18.620 | 1095 | whoosh-windy       | 1.113x | 0.40 |  -31.5 |  -42.9 | S07 T6 subida até a articulação
+18.773-19.173 | 1130 | rumble-bass        | 0.999x | 0.40 |  -28.2 |  -37.0 | S07 articulação sobrecarregada (baixo)
+19.473-19.873 | 1169 | heartbeat-single   | 0.884x | 0.40 |  -24.9 |  -37.0 | S07 dor ao acordar (baixo) (-8.4 dB: soma com o evento do mesmo quadro)
+19.473-19.923 | 1169 | glass-hit          | 1.069x | 0.45 |  -25.9 |  -37.3 | S07 DOR NA MANDÍBULA E NA CABEÇA (muito baixo) (-8.4 dB: soma com o evento do mesmo quadro)
+21.533-21.873 | 1298 | whoosh-air         | 0.978x | 0.34 |  -30.5 |  -44.9 | whoosh de corte (começa em 1292, corte em 1298)
+21.690-22.070 | 1303 | whoosh-air         | 0.955x | 0.38 |  -31.5 |  -46.3 | S08 T7 push-in
+21.726-22.626 | 1325 | shimmer-whoosh     | 1.000x | 0.90 |  -18.4 |  -33.4 | S08 retorno da música e encaixe da placa (22,09 s): o mais alto
+22.090-22.210 | 1326 | camera-click       | 1.026x | 0.12 |  -29.0 |  -49.5 | S08 encaixe da placa
+23.600-23.940 | 1422 | whoosh-transition  | 1.163x | 0.34 |  -29.0 |  -48.3 | whoosh de corte (começa em 1416, corte em 1422)
+23.750-24.100 | 1427 | whoosh-transition  | 0.911x | 0.35 |  -31.5 |  -51.4 | S08B T7B órbita
+24.157-24.457 | 1450 | impact-movie       | 1.096x | 0.30 |  -30.0 |  -40.6 | S08B impacto amortecido (muito baixo)
+24.590-25.090 | 1476 | shimmer-touch      | 0.982x | 0.50 |  -25.6 |  -44.2 | S08B dissipação azul (baixo) (-5.6 dB: soma com o evento do mesmo quadro)
+24.607-25.057 | 1477 | glass-hit          | 1.167x | 0.45 |  -23.1 |  -34.6 | S08B ABSORVE O IMPACTO (muito baixo) (-5.6 dB: soma com o evento do mesmo quadro)
+25.417-25.757 | 1531 | whoosh-arrow       | 1.049x | 0.34 |  -30.0 |  -46.6 | whoosh de corte (começa em 1525, corte em 1531)
+25.570-25.970 | 1536 | whoosh-swoosh      | 1.053x | 0.40 |  -31.5 |  -45.2 | S09 T8 órbita e recuo
+26.673-27.023 | 1604 | rumble-bass        | 0.938x | 0.35 |  -32.0 |  -40.8 | S09 tensão volta (muito baixo)
+
+Soma das durações dos cortes: 17.09 s em 44 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-8,82 s   A spooky_waltz 1,00x, trilha 23.333-32.150 s, LPF 6000 Hz, 0 dB
+ 8,82-21,26 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 21,26-21,63 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 21,63-22,08 s A spooky_waltz 1,06x, trilha desde 29.52 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 22,08-25,52 s A (continua) 1,06x, tudo volta: sem filtro, +2 dB
+ 25,52-28,00 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -15.2 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

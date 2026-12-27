@@ -1,0 +1,15 @@
+Cortes secos do Short ranger-dentes (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 1.59) = 10.00 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 170  0:02.833  S01 -> S02  detectado no quadro 170 (MAE 98.2, histograma 0.72)  OK
+ 329  0:05.483  S02 -> S03  detectado no quadro 329 (MAE 47.4, histograma 0.43)  OK
+ 529  0:08.817  S03 -> S04  detectado no quadro 529 (MAE 93.0, histograma 0.46)  OK
+ 736  0:12.267  S04 -> S05  detectado no quadro 736 (MAE 42.3, histograma 0.17)  OK
+ 909  0:15.150  S05 -> S06  detectado no quadro 909 (MAE 43.4, histograma 0.34)  OK
+1090  0:18.167  S06 -> S07  detectado no quadro 1090 (MAE 45.2, histograma 0.42)  OK
+1298  0:21.633  S07 -> S08  detectado no quadro 1298 (MAE 73.5, histograma 0.52)  OK
+1422  0:23.700  S08 -> S08B  detectado no quadro 1422 (MAE 118.7, histograma 0.72)  OK
+1531  0:25.517  S08B -> S09  detectado no quadro 1531 (MAE 32.9, histograma 0.15)  OK
+
+Detecções fora dos cortes pedidos: 1
+  1173 S07 MAE 12.8, histograma 0.10 dentro de abertura do S07 (1120-1224), movimento de câmera, não é corte

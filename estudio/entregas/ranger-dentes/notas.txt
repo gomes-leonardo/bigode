@@ -1,0 +1,10 @@
+1. Render: 1,48-2,02 s por quadro em 4 processos paralelos; vídeo principal 14min22s; total com janelas TikTok, stills e capas 19min19s.
+2. Tentativas: 1 render final, sem quedas. Antes, só stills e trechos de teste em 270x480 para medir cortes, loop e densidade.
+3. Não cumprido (por pouco): um intervalo de 1,23 s entre eventos grandes no S03 (458-532), meta 1,2 s; dentro do limite do QA (1,6 s).
+4. Atenção no QA: o quadro 1173 (S07) marca MAE 12,8 e histograma 0,10. É a abertura de câmera 1120-1224, dentro do plano e fora das janelas T; não é corte.
+5. Stem em -33,6 LUFS (alvo ~-32): os tetos de pico da música e dos SFX impedem subir mais; não normalizei.
+6. Menor distância entre textos: 118,9 px (mínimo 60). Legendas com no máximo 2 palavras por bloco.
+7. Transições: o pedido cita T1-T9; são 9, com os nomes T1-T8 + T7B da lista de quadros.
+8. Escala para o limite de 3 m/s: quarto em miniatura (1 un = ~8 cm), dentes 1 un = ~5 mm.
+9. Texto do S04 saiu "LIXA O ESMALTE", sem o parêntese do roteiro; o texto nativo do TikTok ficou em maiúsculas, como escrito.
+10. A faixa de luz dos dentes é apagada perto da emenda: MAE 1679 x 0 = 0,80 contra mediana 1,59.

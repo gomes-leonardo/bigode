@@ -1,0 +1,53 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+ 0.000- 0.300 |    4 | shower-door-slide  | 0.934x | 0.30 |  -28.6 |  -41.2 | S01 porta fechada, já no quadro 0 (muito baixo)
+ 1.007- 1.457 |   61 | glass-hit          | 1.120x | 0.45 |  -20.9 |  -32.5 | S01 pulso do contorno da porta (muito baixo) (-1.4 dB: soma com o evento do mesmo quadro)
+ 1.600- 1.950 |  103 | whoosh-air         | 1.005x | 0.35 |  -31.0 |  -45.5 | S01 fitas de ar voltando (muito baixo)
+ 2.233- 2.573 |  140 | whoosh-air         | 1.065x | 0.34 |  -29.0 |  -43.7 | whoosh de corte (começa em 134, corte em 140)
+ 2.380- 2.730 |  146 | whoosh-transition  | 0.890x | 0.35 |  -30.5 |  -49.7 | S02 T1 órbita e recuo (baixo)
+ 3.430- 3.780 |  214 | whoosh-windy       | 1.076x | 0.35 |  -31.0 |  -42.8 | S02 ar voltando da fresta (muito baixo)
+ 4.070- 4.570 |  245 | shimmer-touch      | 0.961x | 0.50 |  -20.5 |  -39.2 | S02 redemoinho de ar (muito baixo)
+ 4.600- 4.940 |  282 | whoosh-transition  | 0.951x | 0.34 |  -29.5 |  -47.8 | whoosh de corte (começa em 276, corte em 282)
+ 4.750- 5.100 |  288 | whoosh-arrow       | 1.147x | 0.35 |  -30.5 |  -48.5 | S03 push-in com a inspiração (baixo)
+ 5.307- 5.607 |  322 | liquid-bubble      | 1.032x | 0.30 |  -29.0 |  -43.4 | S03 primeira nuvem (muito baixo)
+ 6.507- 6.807 |  394 | liquid-bubble      | 0.917x | 0.30 |  -29.6 |  -48.0 | S03 nuvens se juntando (muito baixo)
+ 7.967- 8.307 |  484 | whoosh-arrow       | 1.136x | 0.34 |  -28.6 |  -45.5 | whoosh de corte (começa em 478, corte em 484)
+ 8.120- 8.470 |  490 | whoosh-swoosh      | 1.103x | 0.35 |  -30.5 |  -43.4 | S04 T2 até a maquete (baixo)
+ 9.087- 9.387 |  549 | shower-door-slide  | 0.988x | 0.30 |  -29.2 |  -42.0 | S04 porta aberta (muito baixo)
+ 9.627- 9.747 |  578 | camera-click       | 1.174x | 0.12 |  -29.0 |  -50.1 | S04 medidores acendendo (muito baixo)
+10.000-10.340 |  606 | whoosh-swoosh      | 1.022x | 0.34 |  -29.5 |  -41.4 | whoosh de corte (começa em 600, corte em 606)
+10.150-10.454 |  612 | whoosh-fast        | 1.059x | 0.30 |  -30.5 |  -46.7 | S05 coluna começa a subir (baixo)
+10.940-11.333 |  672 | riser-short        | 0.944x | 0.39 |  -28.4 |  -41.8 | S05 coluna subindo (baixo)
+11.757-12.207 |  706 | glass-hit          | 1.130x | 0.45 |  -20.8 |  -32.5 | S05 coluna baixa do quarto aberto (muito baixo) (-2.3 dB: soma com o evento do mesmo quadro)
+12.183-12.523 |  737 | whoosh-fast        | 0.907x | 0.34 |  -29.0 |  -44.7 | whoosh de corte (começa em 731, corte em 737)
+12.340-12.690 |  743 | whoosh-windy       | 1.015x | 0.35 |  -30.5 |  -41.9 | S06 T3 de volta ao quarto (baixo)
+13.547-13.947 |  813 | heartbeat-single   | 0.901x | 0.40 |  -21.5 |  -33.7 | S06 sono ficando raso (muito baixo)
+14.147-14.547 |  849 | heartbeat-single   | 1.086x | 0.40 |  -22.3 |  -34.6 | S06 despertares (muito baixo)
+15.433-15.773 |  932 | whoosh-windy       | 1.092x | 0.34 |  -29.5 |  -41.3 | whoosh de corte (começa em 926, corte em 932)
+15.580-15.930 |  938 | whoosh-swoosh      | 0.971x | 0.35 |  -30.5 |  -43.1 | S07 giro até a porta (baixo)
+16.037-16.387 |  966 | rumble-bass        | 1.157x | 0.35 |  -32.0 |  -40.9 | S07 brilho laranja na fresta (muito baixo)
+16.587-17.037 |  996 | glass-hit          | 1.042x | 0.45 |  -21.0 |  -32.5 | S07 E SE TIVER UM INCÊNDIO? (muito baixo) (-2.5 dB: soma com o evento do mesmo quadro)
+17.500-17.840 | 1056 | whoosh-air         | 0.978x | 0.34 |  -29.5 |  -43.9 | whoosh de corte (começa em 1050, corte em 1056)
+17.650-18.000 | 1062 | whoosh-air         | 0.928x | 0.35 |  -30.5 |  -44.9 | S08 T5 até o corte lateral (baixo)
+18.657-18.907 | 1120 | impact-movie       | 1.113x | 0.25 |  -28.2 |  -38.6 | S08 calor batendo na porta (baixo)
+19.157-19.507 | 1153 | rumble-bass        | 0.999x | 0.35 |  -29.5 |  -38.3 | S08 fumaça presa do lado de fora (baixo)
+19.717-20.057 | 1189 | whoosh-transition  | 1.163x | 0.34 |  -29.0 |  -48.3 | whoosh de corte (começa em 1183, corte em 1189)
+19.860-20.760 | 1213 | shimmer-whoosh     | 1.000x | 0.90 |  -18.8 |  -33.9 | S09 retorno da música: a porta vira escudo (20,22 s): o mais alto
+19.870-20.220 | 1195 | whoosh-transition  | 0.884x | 0.35 |  -36.7 |  -56.1 | S09 T6 de volta ao quarto (baixo) (-6.2 dB: soma com o evento do mesmo quadro)
+20.183-20.433 | 1214 | impact-movie       | 0.955x | 0.25 |  -34.4 |  -44.6 | S09 impacto do payoff (baixo) (-6.2 dB: soma com o evento do mesmo quadro)
+20.827-21.277 | 1250 | glass-hit          | 1.140x | 0.45 |  -20.8 |  -32.5 | S09 MAIS PROTEGIDO, MAIS TEMPO (muito baixo) (-2.8 dB: soma com o evento do mesmo quadro)
+23.117-23.457 | 1393 | whoosh-arrow       | 1.049x | 0.34 |  -29.0 |  -45.6 | whoosh de corte (começa em 1387, corte em 1393)
+23.270-23.620 | 1399 | whoosh-arrow       | 1.026x | 0.35 |  -30.5 |  -48.2 | S10 T7 órbita de volta (baixo)
+24.277-24.577 | 1460 | shower-door-slide  | 0.911x | 0.30 |  -28.6 |  -41.3 | S10 porta, voltando ao som do quadro 0 (muito baixo)
+
+Soma das durações dos cortes: 14.08 s em 39 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-8,07 s   A spooky_waltz 1,00x, trilha 23.333-31.400 s, LPF 6000 Hz, 0 dB
+ 8,07-17,03 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 17,03-19,82 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 19,82-20,22 s A spooky_waltz 1,06x, trilha desde 29.58 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 20,22-23,22 s A (continua) 1,06x, tudo volta: sem filtro, +2 dB
+ 23,22-25,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -14.6 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

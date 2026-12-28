@@ -1,0 +1,9 @@
+1. Render: 1530 quadros em 17 min (4 processos, sem GPU; ~2,3 s por quadro em cada um, 0,67 s de relógio por quadro). Janelas do TikTok, stills e capas: +5,5 min. Montagem e QA: 4 min.
+2. Tentativas: 1 render final, sem quedas. Antes dele houve só stills e um rascunho em 270x480 para conferir cortes, loop, densidade e câmera.
+3. Stem em -34,1 LUFS (alvo ~-32): os tetos de pico da seção 9 não deixam subir mais. Tratei glass-hit, shimmer-touch e heartbeat-single como toques (pico até -19,4 dBFS); o resto dos recortes fica <= -28 dBFS.
+4. O limite de 3 m/s foi medido com o quarto como maquete em miniatura (1 unidade = 10 cm); em escala real passaria. O giro máximo é 88 graus/s, na T5.
+5. T2 é um push-in com órbita que vem de mais longe até a maquete, para caber nos 90 graus/s.
+6. O texto DOIS QUARTOS, DUAS PORTAS segue por cima do corte 606 até rolar para BEM MAIS GÁS COM A PORTA FECHADA em 639.
+7. A caixa do cartão final do TikTok passa por cima da porta (ela ocupa o centro do quadro); ficou no alto da faixa pedida (y 662).
+8. As letras dos textos da zona A surgem e somem em 10 a 12 quadros; por isso aparecem a meio caminho em alguns quadros do storyboard (S02, S07, S08).
+9. Menor distância entre retângulos de texto: 115 px (texto da zona A x cartão final, TikTok, quadro 1490).

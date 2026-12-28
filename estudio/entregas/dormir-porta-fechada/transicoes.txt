@@ -1,0 +1,28 @@
+Transições de câmera contínuas T1-T7 (quadros reais no código, src/video/dormir-porta-fechada/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); T2 é um push-in com órbita que assenta na maquete em 525.
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/porta_camera.mjs; o quarto é uma maquete em miniatura, 1 un = 10 cm):
+  S01 0-139: giro máx. 0.0 graus/s (quadro 9); deslocamento máx. 0.077 m/s (quadro 126)
+  S02 140-281: giro máx. 80.8 graus/s (quadro 155); deslocamento máx. 2.080 m/s (quadro 155)
+  S03 282-483: giro máx. 26.4 graus/s (quadro 464); deslocamento máx. 0.143 m/s (quadro 464)
+  S04 484-605: giro máx. 80.4 graus/s (quadro 498); deslocamento máx. 2.510 m/s (quadro 498)
+  S05 606-736: giro máx. 13.7 graus/s (quadro 660); deslocamento máx. 0.764 m/s (quadro 721)
+  S06 737-931: giro máx. 81.2 graus/s (quadro 751); deslocamento máx. 1.267 m/s (quadro 750)
+  S07 932-1055: giro máx. 83.1 graus/s (quadro 945); deslocamento máx. 0.984 m/s (quadro 945)
+  S08 1056-1188: giro máx. 88.4 graus/s (quadro 1070); deslocamento máx. 1.436 m/s (quadro 1070)
+  S09 1189-1392: giro máx. 85.2 graus/s (quadro 1202); deslocamento máx. 0.972 m/s (quadro 1202)
+  S10 1393-1529: giro máx. 82.5 graus/s (quadro 1410); deslocamento máx. 1.158 m/s (quadro 1409)
+  T1 143-182: giro máx. 80.8 graus/s (quadro 155); deslocamento máx. 2.080 m/s (quadro 155)
+  T2 487-525: giro máx. 80.4 graus/s (quadro 498); deslocamento máx. 2.510 m/s (quadro 498)
+  T3 740-776: giro máx. 81.2 graus/s (quadro 751); deslocamento máx. 1.267 m/s (quadro 750)
+  T4 935-968: giro máx. 83.1 graus/s (quadro 945); deslocamento máx. 0.984 m/s (quadro 945)
+  T5 1059-1095: giro máx. 88.4 graus/s (quadro 1070); deslocamento máx. 1.436 m/s (quadro 1070)
+  T6 1192-1225: giro máx. 85.2 graus/s (quadro 1202); deslocamento máx. 0.972 m/s (quadro 1202)
+  T7 1396-1441: giro máx. 82.5 graus/s (quadro 1410); deslocamento máx. 1.158 m/s (quadro 1409)
+
+T1   143- 182  (0:02.383-0:03.033, 39 quadros)  S02: órbita e recuo da porta até o quarto inteiro
+T2   487- 525  (0:08.117-0:08.750, 38 quadros)  S04: push-in e órbita até a maquete dos dois quartos
+T3   740- 776  (0:12.333-0:12.933, 36 quadros)  S06: órbita de volta para dentro do quarto fechado
+T4   935- 968  (0:15.583-0:16.133, 33 quadros)  S07: giro da cama até a porta fechada vista de dentro
+T5  1059-1095  (0:17.650-0:18.250, 36 quadros)  S08: atravessa a parede até o corte lateral
+T6  1192-1225  (0:19.867-0:20.417, 33 quadros)  S09: volta para dentro do quarto, de frente para a porta
+T7  1396-1441  (0:23.267-0:24.017, 45 quadros)  S10: órbita de volta ao enquadramento do quadro 0 (loop)

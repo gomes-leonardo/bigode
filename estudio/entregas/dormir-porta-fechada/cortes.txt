@@ -1,0 +1,14 @@
+Cortes secos do Short dormir-porta-fechada (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.33) = 11.63 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 140  0:02.333  S01 -> S02  detectado no quadro 140 (MAE 29.9, histograma 0.17)  OK
+ 282  0:04.700  S02 -> S03  detectado no quadro 282 (MAE 43.9, histograma 0.15)  OK
+ 484  0:08.067  S03 -> S04  detectado no quadro 484 (MAE 65.6, histograma 0.49)  OK
+ 606  0:10.100  S04 -> S05  detectado no quadro 606 (MAE 29.8, histograma 0.17)  OK
+ 737  0:12.283  S05 -> S06  detectado no quadro 737 (MAE 42.3, histograma 0.26)  OK
+ 932  0:15.533  S06 -> S07  detectado no quadro 932 (MAE 32.6, histograma 0.25)  OK
+1056  0:17.600  S07 -> S08  detectado no quadro 1056 (MAE 77.3, histograma 0.65)  OK
+1189  0:19.817  S08 -> S09  detectado no quadro 1189 (MAE 63.1, histograma 0.51)  OK
+1393  0:23.217  S09 -> S10  detectado no quadro 1393 (MAE 37.1, histograma 0.19)  OK
+
+Detecções fora dos cortes pedidos: 0

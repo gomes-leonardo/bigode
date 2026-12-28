@@ -1,0 +1,9 @@
+1. Render: 1650 quadros em 19 min 21 s (4 processos, sem GPU; ~2,55 s por quadro em cada um, 0,70 s de relógio por quadro). Janelas do TikTok: +5 min. Montagem e QA: 5,5 min.
+2. Tentativas: 1 render final, sem quedas. Antes dele houve só stills e rascunhos em 270x480 para conferir cortes, loop, densidade e câmera.
+3. Stem em -33,5 LUFS (alvo ~-32): os tetos de pico da seção 9 não deixam subir mais. Ambíguo: tratei glass-hit, shimmer-touch e heartbeat como toques (pico até -19,4 dBFS); whooshes, clique, rumble, impact, gota, bolhas e glass-break ficam <= -28 dBFS.
+4. T3: a órbita pedida de 20 graus com a curva pedida passa de 90 graus/s; ficou em 17 graus (87 graus/s).
+5. T4: o mergulho começa em 762 e já está quase parado em 802 (assenta em 824), para nenhum salto cair fora da janela; na batida 796 a câmera já está descendo ao poro.
+6. No mergulho da T4 a câmera passa perto do olho do Palito por ~0,3 s; é passagem, não plano de close de rosto.
+7. A detecção acha 11 saltos em 790-800, todos dentro da T4 (aviso previsto, não corte).
+8. Menor distância entre retângulos de texto: 250 px (texto da zona A x cartão final, TikTok, quadro 1615).
+9. S05: a legenda fica em y 1435 enquanto o Palito aparece (758-795) e volta a y 1298 na troca de palavra. O texto nativo do TikTok sai entre 120 e 132.

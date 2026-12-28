@@ -1,0 +1,54 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.040- 0.310 |    1 | rumble-bass        | 1.049x | 0.35 |  -32.0 |  -40.8 | S01 tração na raiz (muito baixo)
+ 1.007- 1.457 |   61 | glass-hit          | 0.934x | 0.45 |  -21.5 |  -32.9 | S01 linhas de tensão acendem (muito baixo)
+ 1.990- 2.490 |  120 | shimmer-touch      | 1.120x | 0.50 |  -21.5 |  -39.6 | S01 raiz esticada brilhando (muito baixo)
+ 2.367- 2.707 |  148 | whoosh-air         | 1.065x | 0.34 |  -29.0 |  -43.7 | whoosh de corte (começa em 142, corte em 148)
+ 2.510- 2.910 |  152 | whoosh-air         | 1.005x | 0.40 |  -30.5 |  -45.7 | S02 T1 órbita e recuo
+ 3.140- 3.590 |  189 | glass-hit          | 0.890x | 0.45 |  -20.8 |  -32.0 | S02 poeira batendo nos cílios (muito baixo) (-1.3 dB: soma com o evento do mesmo quadro)
+ 3.740- 4.040 |  225 | water-drop-cave    | 1.076x | 0.30 |  -29.0 |  -56.1 | S02 gota de suor + BLOQUEIA POEIRA E VENTO (muito baixo)
+ 4.330- 4.680 |  268 | whoosh-windy       | 0.961x | 0.35 |  -30.0 |  -41.9 | S02 vento desviado pela barreira
+ 5.767- 6.107 |  352 | whoosh-transition  | 0.951x | 0.34 |  -29.5 |  -47.8 | whoosh de corte (começa em 346, corte em 352)
+ 5.920- 6.320 |  357 | whoosh-transition  | 1.147x | 0.40 |  -30.5 |  -51.6 | S03 T2 push-in até o folículo
+ 7.173- 7.473 |  431 | impact-movie       | 1.032x | 0.30 |  -32.3 |  -42.8 | S03 bulbo vivo se solta (baixo) (-4.1 dB: soma com o evento do mesmo quadro)
+ 7.173- 7.623 |  431 | glass-hit          | 0.917x | 0.45 |  -21.1 |  -32.4 | S03 ARRANCA A RAIZ VIVA (baixo) (-4.1 dB: soma com o evento do mesmo quadro)
+ 7.757- 8.107 |  469 | rumble-bass        | 1.103x | 0.35 |  -29.5 |  -38.3 | S03 anéis de microtrauma (baixo)
+ 9.200- 9.540 |  558 | whoosh-arrow       | 1.136x | 0.34 |  -28.6 |  -45.5 | whoosh de corte (começa em 552, corte em 558)
+ 9.350- 9.750 |  563 | whoosh-arrow       | 0.988x | 0.40 |  -30.5 |  -49.5 | S04 T3 subida até a borda
+ 9.990-10.390 |  600 | heartbeat-single   | 1.174x | 0.40 |  -21.5 |  -33.8 | S04 halo pulsando no poro (muito baixo)
+10.590-11.040 |  636 | glass-hit          | 1.059x | 0.45 |  -20.5 |  -32.0 | S04 ENTRADA NA PÁLPEBRA (muito baixo) (-2.0 dB: soma com o evento do mesmo quadro)
+12.567-12.907 |  760 | whoosh-swoosh      | 1.022x | 0.34 |  -29.5 |  -41.4 | whoosh de corte (começa em 754, corte em 760)
+12.710-13.110 |  764 | whoosh-swoosh      | 0.944x | 0.40 |  -30.5 |  -43.9 | S05 T4 Palito e mergulho
+13.857-14.157 |  835 | liquid-bubble      | 1.130x | 0.30 |  -29.0 |  -43.8 | S05 bactérias entrando no poro (muito baixo)
+14.507-14.807 |  871 | impact-movie       | 1.015x | 0.30 |  -32.2 |  -42.7 | S05 terçol se formando (baixo) (-4.0 dB: soma com o evento do mesmo quadro)
+14.507-14.957 |  871 | glass-hit          | 0.901x | 0.45 |  -21.0 |  -32.3 | S05 BACTÉRIAS E TERÇOL (baixo) (-4.0 dB: soma com o evento do mesmo quadro)
+16.033-16.373 |  968 | whoosh-fast        | 0.907x | 0.34 |  -29.0 |  -44.7 | whoosh de corte (começa em 962, corte em 968)
+16.180-16.458 |  973 | whoosh-fast        | 1.086x | 0.28 |  -30.5 |  -46.8 | S06 T5 folículo saudável
+16.807-17.307 | 1009 | shimmer-touch      | 0.971x | 0.50 |  -19.5 |  -37.8 | S06 bulbo novo em azul-menta (baixo)
+18.023-18.143 | 1082 | camera-click       | 1.157x | 0.12 |  -31.6 |  -52.1 | S06 arco temporal acendendo (muito baixo) (-2.1 dB: soma com o evento do mesmo quadro)
+18.023-18.473 | 1082 | glass-hit          | 1.042x | 0.45 |  -20.6 |  -32.0 | S06 SEIS A DEZ SEMANAS (muito baixo) (-2.1 dB: soma com o evento do mesmo quadro)
+19.500-19.840 | 1176 | whoosh-windy       | 1.092x | 0.34 |  -29.5 |  -41.3 | whoosh de corte (começa em 1170, corte em 1176)
+19.650-20.050 | 1181 | whoosh-windy       | 0.928x | 0.40 |  -30.5 |  -41.8 | S07 T6 até o fundo do canal
+20.190-20.540 | 1215 | rumble-bass        | 1.113x | 0.35 |  -29.5 |  -38.3 | S07 puxadas repetidas (baixo)
+20.840-21.190 | 1251 | glass-break        | 0.999x | 0.35 |  -31.1 |  -46.6 | S07 cicatriz endurecendo (baixo) (-2.9 dB: soma com o evento do mesmo quadro)
+20.840-21.290 | 1251 | glass-hit          | 0.884x | 0.45 |  -20.9 |  -32.1 | S07 CICATRIZ NA RAIZ (muito baixo) (-2.9 dB: soma com o evento do mesmo quadro)
+22.533-22.873 | 1358 | whoosh-air         | 0.978x | 0.34 |  -36.9 |  -51.3 | whoosh de corte (começa em 1352, corte em 1358) (-7.4 dB: soma com o evento do mesmo quadro)
+22.676-23.576 | 1382 | shimmer-whoosh     | 1.000x | 0.90 |  -18.4 |  -33.4 | S08 retorno da música: o cílio torto curva para o olho (23,03 s): o mais alto
+22.680-23.030 | 1363 | whoosh-air         | 1.069x | 0.35 |  -37.9 |  -52.8 | S08 T7 giro até o olho (-7.4 dB: soma com o evento do mesmo quadro)
+23.000-23.250 | 1383 | impact-movie       | 1.140x | 0.25 |  -35.6 |  -45.9 | S08 impacto do payoff (baixo) (-7.4 dB: soma com o evento do mesmo quadro)
+23.623-24.073 | 1418 | glass-hit          | 1.026x | 0.45 |  -20.6 |  -32.0 | S08 TORTO OU NUNCA MAIS (baixo) (-3.6 dB: soma com o evento do mesmo quadro)
+25.150-25.490 | 1515 | whoosh-transition  | 1.163x | 0.34 |  -29.0 |  -48.3 | whoosh de corte (começa em 1509, corte em 1515)
+25.300-25.700 | 1520 | whoosh-transition  | 0.911x | 0.40 |  -30.5 |  -51.0 | S09 T8 órbita de volta
+26.307-26.657 | 1582 | rumble-bass        | 1.096x | 0.35 |  -32.0 |  -40.8 | S09 tração de novo (muito baixo)
+
+Soma das durações dos cortes: 15.32 s em 40 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-9,30 s   A spooky_waltz 1,00x, trilha 23.333-32.633 s, LPF 6000 Hz, 0 dB
+ 9,30-22,00 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 22,00-22,63 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 22,63-23,03 s A spooky_waltz 1,06x, trilha desde 29.58 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 23,03-25,25 s A (continua) 1,06x, tudo volta: sem filtro, +2 dB
+ 25,25-27,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -15.3 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

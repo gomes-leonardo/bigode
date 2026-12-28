@@ -1,0 +1,24 @@
+Cortes secos do Short arrancar-cilios (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.18) = 10.90 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 148  0:02.467  S01 -> S02  detectado no quadro 148 (MAE 60.8, histograma 0.31)  OK
+ 352  0:05.867  S02 -> S03  detectado no quadro 352 (MAE 72.0, histograma 0.36)  OK
+ 558  0:09.300  S03 -> S04  detectado no quadro 558 (MAE 26.6, histograma 0.21)  OK
+ 760  0:12.667  S04 -> S05  detectado no quadro 760 (MAE 96.1, histograma 0.62)  OK
+ 968  0:16.133  S05 -> S06  detectado no quadro 968 (MAE 35.3, histograma 0.38)  OK
+1176  0:19.600  S06 -> S07  detectado no quadro 1176 (MAE 36.9, histograma 0.21)  OK
+1358  0:22.633  S07 -> S08  detectado no quadro 1358 (MAE 68.0, histograma 0.68)  OK
+1515  0:25.250  S08 -> S09  detectado no quadro 1515 (MAE 43.6, histograma 0.38)  OK
+
+Detecções fora dos cortes pedidos: 11
+  790 S05 MAE 29.5, histograma 0.11 dentro de T4 (763-802), movimento de câmera, não é corte
+  791 S05 MAE 28.3, histograma 0.11 dentro de T4 (763-802), movimento de câmera, não é corte
+  792 S05 MAE 26.3, histograma 0.14 dentro de T4 (763-802), movimento de câmera, não é corte
+  793 S05 MAE 25.0, histograma 0.17 dentro de T4 (763-802), movimento de câmera, não é corte
+  794 S05 MAE 23.4, histograma 0.16 dentro de T4 (763-802), movimento de câmera, não é corte
+  795 S05 MAE 22.8, histograma 0.16 dentro de T4 (763-802), movimento de câmera, não é corte
+  796 S05 MAE 23.1, histograma 0.16 dentro de T4 (763-802), movimento de câmera, não é corte
+  797 S05 MAE 22.1, histograma 0.17 dentro de T4 (763-802), movimento de câmera, não é corte
+  798 S05 MAE 20.8, histograma 0.16 dentro de T4 (763-802), movimento de câmera, não é corte
+  799 S05 MAE 18.6, histograma 0.16 dentro de T4 (763-802), movimento de câmera, não é corte
+  800 S05 MAE 15.6, histograma 0.10 dentro de T4 (763-802), movimento de câmera, não é corte

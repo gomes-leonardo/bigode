@@ -1,0 +1,29 @@
+Transições de câmera contínuas T1-T8 (quadros reais no código, src/video/arrancar-cilios/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1); T4 é um mergulho contínuo com chegada longa, que assenta em 824.
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/cilios_camera.mjs; borda e folículo 1 un = 2,8 mm, olho 1 un = 12 mm):
+  S01 0-147: giro máx. 0.0 graus/s (quadro 48); deslocamento máx. 0.009 m/s (quadro 133)
+  S02 148-351: giro máx. 83.0 graus/s (quadro 163); deslocamento máx. 0.434 m/s (quadro 164)
+  S03 352-557: giro máx. 84.3 graus/s (quadro 367); deslocamento máx. 0.134 m/s (quadro 367)
+  S04 558-759: giro máx. 87.4 graus/s (quadro 572); deslocamento máx. 0.086 m/s (quadro 572)
+  S05 760-967: giro máx. 49.5 graus/s (quadro 781); deslocamento máx. 2.914 m/s (quadro 772)
+  S06 968-1175: giro máx. 85.8 graus/s (quadro 982); deslocamento máx. 0.090 m/s (quadro 982)
+  S07 1176-1357: giro máx. 85.2 graus/s (quadro 1190); deslocamento máx. 0.134 m/s (quadro 1189)
+  S08 1358-1514: giro máx. 86.5 graus/s (quadro 1461); deslocamento máx. 0.095 m/s (quadro 1371)
+  S09 1515-1649: giro máx. 86.1 graus/s (quadro 1532); deslocamento máx. 0.117 m/s (quadro 1532)
+  T1 151-190: giro máx. 83.0 graus/s (quadro 163); deslocamento máx. 0.434 m/s (quadro 164)
+  T2 355-394: giro máx. 84.3 graus/s (quadro 367); deslocamento máx. 0.134 m/s (quadro 367)
+  T3 561-597: giro máx. 87.4 graus/s (quadro 572); deslocamento máx. 0.086 m/s (quadro 572)
+  T4 763-802: giro máx. 49.5 graus/s (quadro 781); deslocamento máx. 2.914 m/s (quadro 772)
+  T5 971-1007: giro máx. 85.8 graus/s (quadro 982); deslocamento máx. 0.090 m/s (quadro 982)
+  T6 1179-1215: giro máx. 85.2 graus/s (quadro 1190); deslocamento máx. 0.134 m/s (quadro 1189)
+  T7 1361-1394: giro máx. 80.1 graus/s (quadro 1371); deslocamento máx. 0.095 m/s (quadro 1371)
+  T8 1518-1563: giro máx. 86.1 graus/s (quadro 1532); deslocamento máx. 0.117 m/s (quadro 1532)
+
+T1   151- 190  (0:02.517-0:03.167, 39 quadros)  órbita e recuo da borda da pálpebra até o perfil 3D do olho
+T2   355- 394  (0:05.917-0:06.567, 39 quadros)  push-in através da pálpebra até o corte do folículo
+T3   561- 597  (0:09.350-0:09.950, 36 quadros)  órbita de 17 graus subindo até a borda externa da pálpebra
+T4   763- 802  (0:12.717-0:13.367, 39 quadros)  plano médio do Palito e mergulho 3D em direção ao poro
+T5   971-1007  (0:16.183-0:16.783, 36 quadros)  órbita revelando o folículo saudável
+T6  1179-1215  (0:19.650-0:20.250, 36 quadros)  push-in até o fundo do canal folicular
+T7  1361-1394  (0:22.683-0:23.233, 33 quadros)  giro revelando a borda cicatrizada, o fio torto e o folículo vazio
+T8  1518-1563  (0:25.300-0:26.050, 45 quadros)  órbita de volta ao enquadramento do quadro 0 (loop)

@@ -27,7 +27,7 @@ export class Mao {
     const m = solido({ cor: COR.pele, k: 0.90, rug: 0.40, esp: 0.42, sss: 0.55, unis: this.u, decl: "varying vec3 vM;uniform float uNo,uCon,uRx;uniform vec3 uAm,uLa;", extra: `if(uRx>.995)discard;vec3 vm=clamp(vM,0.,1.);cor=mix(cor,cor*vec3(1.05,.93,.90),vm.x*.45);cor=mix(cor,cor*vec3(1.08,1.03,1.02)+.03,vm.y);rug=mix(rug,.20,vm.y);esp=mix(esp,.7,vm.y);
 cor=mix(cor,uLa,vm.x*uNo*.62);em+=uLa*vm.x*uNo*.16;em+=cor*.045;float fc=pow(clamp(1.-dot(n,v),0.,1.),2.4);em+=uAm*uCon*(1.9*fc+.05);` });
     // no raio-X a porcelana se dissolve em vidro sem salto: alfa cai por igual
-    Object.assign(m, PRE); m.transparent = true; m.vertexShader = SKIN; m.fragmentShader = m.fragmentShader.replace("gl_FragColor=vec4(c+em,1.);", "float al=1.-uRx;vec3 fi=c+em;if(!(fi.r+fi.g+fi.b<14.))fi=cor*.4;gl_FragColor=vec4(fi*al,al);");
+    Object.assign(m, PRE); m.transparent = true; m.vertexShader = SKIN; m.fragmentShader = m.fragmentShader.replace("gl_FragColor=vec4(c+em,1.);", "float al=1.-uRx;vec3 fi=c+em;float so=fi.r+fi.g+fi.b;fi=so>=0.?min(fi,vec3(4.)):cor*.6;gl_FragColor=vec4(fi*al,al);");
     this.pele = new THREE.Mesh(geo, m); this.pele.renderOrder = 6; comSombra(this.pele);
     // vidro do raio-X: borda clara, miolo quase transparente
     const vx = new THREE.ShaderMaterial({ ...PRE, depthWrite: false, uniforms: { ...G, ...this.u, uGl: { value: lin("#7FB2F0") } }, vertexShader: SKIN, fragmentShader: `precision highp float;varying vec3 vP,vN,vO,vM;uniform vec3 uGl,uCam,uKeyDir,uMe,uAm;uniform float uRx,uSau,uCon;uniform vec2 uVar;void main(){vec3 n=normalize(vN),v=normalize(uCam-vP);float nv=max(dot(n,v),0.);float f=pow(1.-nv,1.9);float s=pow(max(dot(n,normalize(uKeyDir+v)),0.),60.);float va=exp(-pow((vP.y-uVar.x)/.55,2.))*uVar.y;

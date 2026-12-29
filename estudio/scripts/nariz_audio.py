@@ -198,7 +198,7 @@ HB = lambda t, nota, pk: ev(t, "heartbeat-single", pico_em("heartbeat-single"), 
 GB = lambda t, nota, pk: ev(t, "glass-break", pico_em("glass-break", 0.0, 0.30), 0.35, pk, nota, fi=0.003, fo=0.20)
 DR = lambda t, nota, pk: ev(t, "water-drop-cave", pico_em("water-drop-cave"), 0.30, pk, nota, fi=0.004, fo=0.18)
 LB = lambda t, nota, pk: curto(t, "liquid-bubble", pico_em("liquid-bubble"), 0.30, pk, nota, fi=0.02, fo=0.15)
-RS = lambda t, nota, pk: ev(t, "riser-short", pico_em("riser-short"), 0.40, pk, nota, fi=0.12, fo=0.08)
+RS = lambda t, nota, pk: ev(t, "riser-short", pico_em("riser-short"), 0.40, pk, nota, fi=0.12, fo=0.08, al="fim")
 # S01
 CC(0.012, "S01 aperto metálico da pinça (muito baixo)", pk=-30.5)
 GH(Q(69) + Q1, "S01 pulso do anel âmbar (muito baixo)", pk=-31.0)

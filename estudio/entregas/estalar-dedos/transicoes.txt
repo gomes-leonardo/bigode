@@ -1,0 +1,33 @@
+Transições de câmera contínuas T1-T9 (quadros reais no código, src/video/estalar-dedos/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/estalar_camera.mjs; mãos, consultório e fileira 1 un = 18 mm; corte da articulação e líquido 3 mm):
+  S01 0-136: giro máx. 0.0 graus/s (quadro 1); deslocamento máx. 0.137 m/s (quadro 130)
+  S02 137-286: giro máx. 85.0 graus/s (quadro 152); deslocamento máx. 1.533 m/s (quadro 278)
+  S03 287-408: giro máx. 85.8 graus/s (quadro 300); deslocamento máx. 0.254 m/s (quadro 300)
+  S04 409-598: giro máx. 55.7 graus/s (quadro 423); deslocamento máx. 0.180 m/s (quadro 422)
+  S05 599-807: giro máx. 63.7 graus/s (quadro 612); deslocamento máx. 0.129 m/s (quadro 612)
+  S06 808-938: giro máx. 33.7 graus/s (quadro 823); deslocamento máx. 2.995 m/s (quadro 823)
+  S07 939-1076: giro máx. 26.5 graus/s (quadro 1063); deslocamento máx. 1.072 m/s (quadro 1063)
+  S08 1077-1213: giro máx. 56.8 graus/s (quadro 1091); deslocamento máx. 2.012 m/s (quadro 1091)
+  S09 1214-1389: giro máx. 46.8 graus/s (quadro 1232); deslocamento máx. 1.697 m/s (quadro 1232)
+  S10 1390-1490: giro máx. 43.9 graus/s (quadro 1406); deslocamento máx. 2.568 m/s (quadro 1406)
+  S11 1491-1589: giro máx. 86.9 graus/s (quadro 1507); deslocamento máx. 0.949 m/s (quadro 1507)
+  T1 140-179: giro máx. 85.0 graus/s (quadro 152); deslocamento máx. 1.287 m/s (quadro 152)
+  T2 290-324: giro máx. 85.8 graus/s (quadro 300); deslocamento máx. 0.254 m/s (quadro 300)
+  T3 412-448: giro máx. 55.7 graus/s (quadro 423); deslocamento máx. 0.180 m/s (quadro 422)
+  T4 602-635: giro máx. 63.7 graus/s (quadro 612); deslocamento máx. 0.129 m/s (quadro 612)
+  T5 811-850: giro máx. 33.7 graus/s (quadro 823); deslocamento máx. 2.995 m/s (quadro 823)
+  T6 1080-1116: giro máx. 56.8 graus/s (quadro 1091); deslocamento máx. 2.012 m/s (quadro 1091)
+  T7 1219-1262: giro máx. 46.8 graus/s (quadro 1232); deslocamento máx. 1.697 m/s (quadro 1232)
+  T8 1393-1435: giro máx. 43.9 graus/s (quadro 1406); deslocamento máx. 2.568 m/s (quadro 1406)
+  T9 1494-1536: giro máx. 86.9 graus/s (quadro 1507); deslocamento máx. 0.949 m/s (quadro 1507)
+
+T1   140- 179  (0:02.333-0:02.983, 39 quadros)  órbita da lateral do dedo puxado para a palma aberta
+T2   290- 324  (0:04.833-0:05.400, 34 quadros)  mergulho pela pele translúcida até o corte da articulação
+T3   412- 448  (0:06.867-0:07.467, 36 quadros)  entrada pela cápsula até o espaço entre os ossos
+T4   602- 635  (0:10.033-0:10.583, 33 quadros)  push-in até o centro do líquido sinovial
+T5   811- 850  (0:13.517-0:14.167, 39 quadros)  saída da articulação e recuo revelando a mesa do consultório
+T6  1080-1116  (0:18.000-0:18.600, 36 quadros)  a câmera sobe e abre: mão esquerda com o contador e a mão direita ao fundo
+T7  1219-1262  (0:20.317-0:21.033, 43 quadros)  a câmera sobe e recua abrindo o quadro para as duas mãos lado a lado
+T8  1393-1435  (0:23.217-0:23.917, 42 quadros)  recuo revelando a fileira de mãos
+T9  1494-1536  (0:24.900-0:25.600, 42 quadros)  órbita suave de volta ao enquadramento do quadro 0 (o T8 da seção 5)

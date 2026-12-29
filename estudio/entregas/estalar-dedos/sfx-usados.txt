@@ -1,0 +1,51 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+ 0.002- 0.252 |    1 | impact-movie       | 1.120x | 0.25 |  -29.0 |  -39.9 | S01 estalo do gancho (baixo)
+ 1.157- 1.607 |   70 | glass-hit          | 1.005x | 0.45 |  -21.2 |  -32.7 | S01 pulso do anel âmbar (muito baixo) (-1.2 dB: soma com o evento do mesmo quadro)
+ 1.850- 2.200 |  119 | whoosh-air         | 0.890x | 0.35 |  -30.5 |  -44.7 | S01 avanço da câmera (muito baixo)
+ 2.183- 2.523 |  137 | whoosh-air         | 1.065x | 0.34 |  -29.0 |  -43.7 | whoosh de corte (começa em 131, corte em 137)
+ 2.360- 2.710 |  143 | whoosh-transition  | 1.076x | 0.35 |  -30.5 |  -51.1 | S02 T1 órbita para a palma
+ 3.490- 3.840 |  213 | rumble-bass        | 0.961x | 0.35 |  -32.0 |  -40.8 | S02 selo de alerta (muito baixo)
+ 4.683- 5.023 |  287 | whoosh-transition  | 0.951x | 0.34 |  -29.5 |  -47.8 | whoosh de corte (começa em 281, corte em 287)
+ 4.860- 5.210 |  293 | whoosh-arrow       | 1.147x | 0.35 |  -30.5 |  -49.2 | S03 T2 mergulho pela pele
+ 5.873- 6.123 |  353 | glass-break        | 1.032x | 0.25 |  -30.5 |  -45.0 | S03 rachadura que se desfaz (muito baixo)
+ 6.717- 7.057 |  409 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 403, corte em 409)
+ 6.890- 7.240 |  415 | whoosh-swoosh      | 0.917x | 0.35 |  -30.5 |  -43.3 | S04 T3 entrada pela cápsula
+ 8.090- 8.490 |  486 | heartbeat-single   | 1.103x | 0.40 |  -20.0 |  -32.3 | S04 descida do ponteiro (muito baixo)
+ 9.883-10.223 |  599 | whoosh-swoosh      | 1.022x | 0.34 |  -28.6 |  -40.5 | whoosh de corte (começa em 593, corte em 599)
+10.060-10.362 |  605 | whoosh-fast        | 0.988x | 0.30 |  -30.5 |  -46.4 | S05 T4 push-in no líquido
+10.563-10.863 |  637 | liquid-bubble      | 1.174x | 0.30 |  -30.0 |  -45.0 | S05 bolha nascendo (muito baixo)
+11.873-12.123 |  713 | impact-movie       | 1.059x | 0.25 |  -28.2 |  -39.0 | S05 estouro da bolha (baixo)
+13.367-13.707 |  808 | whoosh-fast        | 0.907x | 0.34 |  -29.0 |  -44.7 | whoosh de corte (começa em 802, corte em 808)
+13.550-13.900 |  815 | whoosh-windy       | 0.944x | 0.35 |  -30.5 |  -41.8 | S06 T5 recuo até a mesa
+14.673-14.793 |  881 | camera-click       | 1.130x | 0.12 |  -31.0 |  -51.3 | S06 estalo da mão esquerda (muito baixo)
+15.550-15.890 |  939 | whoosh-windy       | 1.092x | 0.34 |  -29.5 |  -41.3 | whoosh de corte (começa em 933, corte em 939)
+15.730-16.080 |  946 | whoosh-swoosh      | 1.015x | 0.35 |  -30.5 |  -43.5 | S07 corte para o calendário
+16.757-16.877 | 1006 | camera-click       | 0.901x | 0.12 |  -31.0 |  -51.1 | S07 folhas do calendário (muito baixo)
+17.850-18.190 | 1077 | whoosh-air         | 0.978x | 0.34 |  -29.0 |  -43.4 | whoosh de corte (começa em 1071, corte em 1077)
+18.030-18.380 | 1084 | whoosh-air         | 1.086x | 0.35 |  -30.5 |  -45.4 | S08 corte para o contador
+18.540-18.660 | 1113 | camera-click       | 0.971x | 0.12 |  -31.0 |  -50.9 | S08 tambores girando (muito baixo)
+19.057-19.507 | 1144 | glass-hit          | 1.157x | 0.45 |  -21.1 |  -32.7 | S08 contador parando (muito baixo) (-3.1 dB: soma com o evento do mesmo quadro)
+20.133-20.473 | 1214 | whoosh-transition  | 1.163x | 0.34 |  -29.5 |  -48.8 | whoosh de corte (começa em 1208, corte em 1214)
+20.340-20.690 | 1222 | whoosh-transition  | 1.042x | 0.35 |  -30.5 |  -50.9 | S09 subida e abertura para as duas mãos
+22.823-23.323 | 1370 | shimmer-touch      | 0.928x | 0.50 |  -30.5 |  -49.3 | S09 selo azul-menta de OK (muito baixo) (-11.5 dB: soma com o evento do mesmo quadro)
+23.067-23.407 | 1390 | whoosh-arrow       | 1.049x | 0.34 |  -40.5 |  -57.1 | whoosh de corte (começa em 1384, corte em 1390) (-11.5 dB: soma com o evento do mesmo quadro)
+23.210-24.110 | 1414 | shimmer-whoosh     | 1.000x | 0.90 |  -18.9 |  -34.0 | S10 retorno da música: selos de OK acendem (23,57 s): o mais alto
+23.250-23.600 | 1397 | whoosh-arrow       | 1.113x | 0.35 |  -42.0 |  -60.6 | S10 recuo até a fileira (-11.5 dB: soma com o evento do mesmo quadro)
+23.533-23.783 | 1415 | impact-movie       | 0.884x | 0.25 |  -39.7 |  -49.7 | S10 impacto do payoff (baixo) (-11.5 dB: soma com o evento do mesmo quadro)
+24.490-24.940 | 1470 | glass-hit          | 1.069x | 0.45 |  -21.5 |  -32.8 | S10 selo do mito se desfazendo (muito baixo) (-3.0 dB: soma com o evento do mesmo quadro)
+24.750-25.090 | 1491 | whoosh-swoosh      | 0.934x | 0.34 |  -32.0 |  -43.9 | whoosh de corte (começa em 1485, corte em 1491) (-3.0 dB: soma com o evento do mesmo quadro)
+24.930-25.242 | 1498 | whoosh-fast        | 0.955x | 0.31 |  -30.5 |  -46.6 | S11 órbita de volta
+25.760-26.210 | 1546 | glass-hit          | 1.140x | 0.45 |  -21.0 |  -32.7 | S11 chegada ao enquadramento do quadro 0 (muito baixo) (-2.5 dB: soma com o evento do mesmo quadro)
+
+Soma das durações dos cortes: 12.77 s em 37 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-9,98 s   A spooky_waltz 1,00x, trilha 23.333-33.316 s, LPF 6000 Hz, 0 dB
+ 9,98-22,54 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 22,54-23,17 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 23,17-23,57 s A spooky_waltz 1,06x, trilha desde 29.58 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 23,57-24,85 s A (continua) 1,06x, volta cheia: +2 dB no ataque, sem filtro, assentando em -1 dB com LPF 4500 Hz até o fim do trecho
+ 24,85-26,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -14.0 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

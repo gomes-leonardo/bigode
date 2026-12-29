@@ -1,0 +1,8 @@
+Render: 527 s de relógio para os 1590 quadros (0,33 s/quadro efetivo, 4 processos sem GPU, --gl=angle); TikTok, capas e stills em mais 153 s.
+Tentativas: 2. O 1º render passou no QA, mas tinha furinhos escuros nos reflexos da pele (ex.: quadros 918 e 1540); corrigi só isso e renderizei de novo. Nenhuma parte caiu.
+Menor folga entre textos: 115 px (mínimo pedido 60), medida em código nas duas versões.
+Transições: a seção 4 põe T6/T7/T8 em S08/S09/S10 e a seção 5 em S09/S10/S11. Fiz as duas leituras: movimento nas janelas da seção 4 e órbita de volta ao quadro 0 em 1494-1536 (T9 em transicoes.txt).
+Não atendido: stem em -34,2 LUFS (alvo ~-32). Subir mais furaria o teto de -18 dBFS do shimmer-whoosh ou a faixa de -36 da música.
+Não atendido à risca: "dedos entrelaçados" no quadro 0. As duas mãos se tocam na pinça que puxa o indicador; entrelaçar esconderia a junta e o anel.
+Detecções fora dos cortes: quadro 320 (dentro da T2) e o estouro da bolha perto de 720 (MAE ~11, limiar 10). Não há corte ali.
+Contador: para em 36000 no quadro 1143 e segue devagar até 36003 ("mais de 36 mil"). As mãos partem de uma malha CC0 do MakeHuman.

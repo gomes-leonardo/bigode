@@ -1,0 +1,55 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+ 0.002- 0.122 |    1 | camera-click       | 1.120x | 0.12 |  -30.5 |  -51.6 | S01 aperto metálico da pinça (muito baixo)
+ 1.157- 1.607 |   70 | glass-hit          | 1.005x | 0.45 |  -20.8 |  -32.2 | S01 pulso do anel âmbar (muito baixo) (-0.8 dB: soma com o evento do mesmo quadro)
+ 1.850- 2.200 |  119 | whoosh-air         | 0.890x | 0.35 |  -30.5 |  -44.7 | S01 avanço da câmera (muito baixo)
+ 2.483- 2.823 |  155 | whoosh-air         | 1.065x | 0.34 |  -29.0 |  -43.7 | whoosh de corte (começa em 149, corte em 155)
+ 2.630- 2.980 |  160 | whoosh-transition  | 1.076x | 0.35 |  -30.5 |  -51.1 | S02 T1 mergulho no canal
+ 3.890- 4.390 |  234 | shimmer-touch      | 0.961x | 0.50 |  -20.0 |  -38.7 | S02 fios prendendo as partículas (muito baixo) (-1.1 dB: soma com o evento do mesmo quadro)
+ 5.170- 5.620 |  311 | glass-hit          | 1.147x | 0.45 |  -20.7 |  -32.2 | S02 brilho limpo dos pulmões (muito baixo) (-2.2 dB: soma com o evento do mesmo quadro)
+ 5.733- 6.073 |  350 | whoosh-transition  | 0.951x | 0.34 |  -29.5 |  -47.8 | whoosh de corte (começa em 344, corte em 350)
+ 5.890- 6.240 |  355 | whoosh-arrow       | 1.032x | 0.35 |  -30.5 |  -49.0 | S03 T2 órbita até o folículo
+ 6.940- 7.190 |  417 | impact-movie       | 0.917x | 0.25 |  -32.5 |  -43.3 | S03 desprendimento da raiz (baixo) (-4.3 dB: soma com o evento do mesmo quadro)
+ 6.940- 7.390 |  417 | glass-hit          | 1.103x | 0.45 |  -21.3 |  -32.8 | S03 PUXADO PELA RAIZ (muito baixo) (-4.3 dB: soma com o evento do mesmo quadro)
+ 7.650- 7.990 |  465 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 459, corte em 465)
+ 7.800- 8.150 |  470 | whoosh-swoosh      | 0.988x | 0.35 |  -30.5 |  -43.6 | S04 corte para a microferida
+ 8.257- 8.607 |  499 | rumble-bass        | 1.174x | 0.35 |  -32.0 |  -40.9 | S04 pulso da microferida (muito baixo)
+ 9.600- 9.940 |  582 | whoosh-swoosh      | 1.022x | 0.34 |  -28.6 |  -40.5 | whoosh de corte (começa em 576, corte em 582)
+ 9.750-10.034 |  587 | whoosh-fast        | 1.059x | 0.28 |  -30.5 |  -46.7 | S05 T3 recuo até o busto
+10.617-11.017 |  661 | riser-short        | 0.944x | 0.40 |  -28.5 |  -42.5 | S05 acendimento do triângulo (baixo)
+11.757-12.207 |  706 | glass-hit          | 1.130x | 0.45 |  -20.6 |  -32.2 | S05 pulso do contorno (muito baixo) (-3.6 dB: soma com o evento do mesmo quadro)
+12.567-12.907 |  760 | whoosh-fast        | 0.907x | 0.34 |  -29.0 |  -44.7 | whoosh de corte (começa em 754, corte em 760)
+12.720-13.070 |  765 | whoosh-windy       | 1.015x | 0.35 |  -30.5 |  -41.6 | S06 T4 órbita para o perfil
+14.123-14.523 |  848 | heartbeat-single   | 0.901x | 0.40 |  -20.0 |  -32.2 | S06 pulso da rede de vasos (muito baixo)
+14.890-15.190 |  897 | liquid-bubble      | 1.086x | 0.30 |  -30.0 |  -44.7 | S06 fluxo venoso (muito baixo)
+15.933-16.273 |  962 | whoosh-windy       | 1.092x | 0.34 |  -29.5 |  -41.3 | whoosh de corte (começa em 956, corte em 962)
+16.090-16.440 |  967 | whoosh-air         | 0.971x | 0.35 |  -30.5 |  -45.1 | S07 corte para o poro aberto
+16.623-16.923 | 1001 | liquid-bubble      | 1.157x | 0.30 |  -29.0 |  -43.9 | S07 bactérias entrando (muito baixo)
+17.800-18.140 | 1074 | whoosh-air         | 0.978x | 0.34 |  -29.0 |  -43.4 | whoosh de corte (começa em 1068, corte em 1074)
+17.950-18.300 | 1079 | whoosh-transition  | 1.042x | 0.35 |  -30.5 |  -50.9 | S08 T5 subida pela veia
+18.490-18.890 | 1113 | rumble-bass        | 0.928x | 0.40 |  -29.5 |  -38.3 | S08 alerta perto do cérebro (baixo)
+19.867-20.207 | 1198 | whoosh-transition  | 1.163x | 0.34 |  -29.5 |  -48.8 | whoosh de corte (começa em 1192, corte em 1198)
+20.010-20.360 | 1202 | whoosh-arrow       | 1.113x | 0.35 |  -30.5 |  -49.1 | S09 T6 mergulho no vaso
+21.423-21.673 | 1286 | impact-movie       | 0.999x | 0.25 |  -28.2 |  -39.0 | S09 travamento do coágulo (baixo)
+22.073-22.473 | 1325 | heartbeat-single   | 0.884x | 0.40 |  -20.1 |  -32.2 | S09 anéis de pressão (muito baixo) (-0.1 dB: soma com o evento do mesmo quadro)
+23.183-23.523 | 1397 | whoosh-arrow       | 1.049x | 0.34 |  -30.0 |  -46.6 | whoosh de corte (começa em 1391, corte em 1397) (-1.0 dB: soma com o evento do mesmo quadro)
+23.326-24.226 | 1421 | shimmer-whoosh     | 1.000x | 0.90 |  -18.9 |  -34.0 | S10 retorno da música: a pinça recua e o aparador entra (23,69 s): o mais alto
+23.340-23.690 | 1402 | whoosh-swoosh      | 1.069x | 0.35 |  -31.5 |  -44.8 | S10 T7 saída para o corte do nariz (-1.0 dB: soma com o evento do mesmo quadro)
+23.650-23.900 | 1422 | impact-movie       | 1.140x | 0.25 |  -29.2 |  -39.5 | S10 impacto do payoff (baixo) (-1.0 dB: soma com o evento do mesmo quadro)
+24.440-24.560 | 1467 | camera-click       | 1.026x | 0.12 |  -29.5 |  -50.0 | S10 corte limpo da ponta do fio (muito baixo)
+25.340-25.840 | 1521 | shimmer-touch      | 0.911x | 0.50 |  -20.0 |  -38.7 | S10 escudo azul-menta na raiz (muito baixo) (-1.1 dB: soma com o evento do mesmo quadro)
+26.567-26.907 | 1600 | whoosh-swoosh      | 0.934x | 0.34 |  -29.0 |  -40.9 | whoosh de corte (começa em 1594, corte em 1600)
+26.710-26.986 | 1604 | whoosh-fast        | 1.096x | 0.28 |  -30.5 |  -46.6 | S11 T8 órbita de volta
+27.750-28.200 | 1666 | glass-hit          | 0.982x | 0.45 |  -20.9 |  -32.2 | S11 chegada ao enquadramento do quadro 0 (muito baixo) (-2.4 dB: soma com o evento do mesmo quadro)
+
+Soma das durações dos cortes: 14.80 s em 41 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-9,70 s   A spooky_waltz 1,00x, trilha 23.333-33.033 s, LPF 6000 Hz, 0 dB
+ 9,70-22,66 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 22,66-23,28 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 23,28-23,69 s A spooky_waltz 1,06x, trilha desde 29.58 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 23,69-26,66 s A (continua) 1,06x, volta cheia: +2 dB no ataque, sem filtro, assentando em -1 dB com LPF 4500 Hz até o fim do trecho
+ 26,66-28,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -15.2 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

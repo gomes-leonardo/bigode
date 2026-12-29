@@ -1,0 +1,23 @@
+Transições de câmera contínuas T1-T8 (quadros reais no código, src/video/arrancar-pelo-nariz/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/nariz_camera.mjs; corte do nariz 1 un = 6 mm, folículo 2,8 mm, busto 25 mm, canal e vaso 5 mm):
+  S01 0-154: giro máx. 0.0 graus/s (quadro 30); deslocamento máx. 0.049 m/s (quadro 145)
+  S02 155-349: giro máx. 47.6 graus/s (quadro 170); deslocamento máx. 0.200 m/s (quadro 170)
+  S03 350-464: giro máx. 80.0 graus/s (quadro 363); deslocamento máx. 0.167 m/s (quadro 363)
+  S04 465-581: giro máx. 53.8 graus/s (quadro 546); deslocamento máx. 0.054 m/s (quadro 546)
+  S05 582-759: giro máx. 79.8 graus/s (quadro 747); deslocamento máx. 2.058 m/s (quadro 598)
+  S06 760-961: giro máx. 80.2 graus/s (quadro 774); deslocamento máx. 0.918 m/s (quadro 774)
+  S07 962-1073: giro máx. 46.1 graus/s (quadro 1023); deslocamento máx. 0.081 m/s (quadro 1023)
+  S08 1074-1197: giro máx. 80.7 graus/s (quadro 1087); deslocamento máx. 1.941 m/s (quadro 1087)
+  S09 1198-1396: giro máx. 71.7 graus/s (quadro 1212); deslocamento máx. 0.483 m/s (quadro 1212)
+  S10 1397-1599: giro máx. 39.2 graus/s (quadro 1410); deslocamento máx. 0.644 m/s (quadro 1411)
+  S11 1600-1709: giro máx. 87.4 graus/s (quadro 1616); deslocamento máx. 0.315 m/s (quadro 1616)
+  T1 158-197: giro máx. 47.6 graus/s (quadro 170); deslocamento máx. 0.200 m/s (quadro 170)
+  T2 353-386: giro máx. 80.0 graus/s (quadro 363); deslocamento máx. 0.167 m/s (quadro 363)
+  T3 585-624: giro máx. 68.6 graus/s (quadro 597); deslocamento máx. 2.058 m/s (quadro 598)
+  T4 763-799: giro máx. 80.2 graus/s (quadro 774); deslocamento máx. 0.918 m/s (quadro 774)
+  T5 1077-1110: giro máx. 80.7 graus/s (quadro 1087); deslocamento máx. 1.941 m/s (quadro 1087)
+  T6 1201-1237: giro máx. 71.7 graus/s (quadro 1212); deslocamento máx. 0.483 m/s (quadro 1212)
+  T7 1400-1433: giro máx. 39.2 graus/s (quadro 1410); deslocamento máx. 0.644 m/s (quadro 1411)
+  T8 1603-1645: giro máx. 87.4 graus/s (quadro 1616); deslocamento máx. 0.315 m/s (quadro 1616)
+

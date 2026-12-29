@@ -1,0 +1,10 @@
+1. Render final: 1710 quadros em 1022 s (0,60 s/quadro de relógio, 4 processos, sem GPU); janelas do TikTok (245 quadros) em 138 s.
+2. Tentativas: 1 render final, sem quedas. Antes dele só stills e um rascunho 270x480 a cada 2 quadros para o QA.
+3. Menor distância entre textos: 115 px (mínimo 60), entre a zona A e o cartão final do TikTok; legendas com no máximo 2 palavras.
+4. Não cumprido à risca: o stem ficou em -34,0 LUFS (alvo ~-32). Subir mais quebraria os tetos de pico da música (-30) e do shimmer-whoosh (-18).
+5. Áudio, S10: o pedido dá LPF 4500/-1 dB e também "sem filtro, +2 dB" para o mesmo trecho. Volta cheia por 1,2 s em 23,69 s e assenta em 4500/-1 dB até 25,69 s.
+6. Whooshes: cada corte tem o seu, 6 quadros antes; o das transições T1-T8 entra no início do movimento, no horário escrito na linha "Som".
+7. Impactos somados no mesmo quadro foram abaixados para o shimmer-whoosh continuar o som mais alto (lista em sfx-usados.txt).
+8. Detecções extras em cortes.txt (1210-1217) são o mergulho rápido da câmera na T6, não cortes.
+9. Cabeça: malha base CC0 do MakeHuman, média de várias formas, em vidro fosco, sem expressão; não representa ninguém.
+10. Capas 1, 2 e 3 = quadros 0, 700 e 1150. Nada foi publicado nem agendado.

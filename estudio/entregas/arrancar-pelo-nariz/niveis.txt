@@ -1,0 +1,19 @@
+NÍVEIS DO STEM SEM VOZ (48 kHz, estéreo, 28,500 s = 1368000 amostras)
+Referência da voz: -14.0 dBFS RMS nas janelas de fala (voice.json do vídeo); a voz entra depois no mux.
+
+Música sozinha: -36.7 LUFS integrado (alvo ~-38, faixa -40..-36) OK
+Pico da música: -30.6 dBFS (teto -30) OK
+Música nas janelas de fala: -39.5 dBFS RMS -> 25.5 dB abaixo da voz (mínimo 22) OK
+Pior decil (janelas de 250 ms na fala, percentil 90): -38.6 dBFS -> 24.6 dB abaixo (mínimo 18) OK
+Loop da música: diferença entre a última e a primeira amostra -58.2 dBFS (emenda contínua: o fim toca a trilha até o ponto do quadro 0)
+
+SFX sozinho: -34.3 LUFS integrado; 41 eventos
+Mediana do RMS dos eventos de SFX: -43.4 dBFS -> 29.4 dB abaixo da voz (mínimo 14) OK
+Pico máximo de whooshes, cliques e recortes curtos (rumble, impact, gota, bolhas, vidro quebrando): -28.2 dBFS (teto -28) OK
+shimmer-whoosh em 23.683 s: pico do evento -18.9 dBFS, pico do barramento de SFX na janela dele -18.3 dBFS (teto -18) OK
+O mais alto do vídeo: fora da janela do shimmer-whoosh o maior pico do barramento é -20.0 dBFS (em 14.15 s) e o maior RMS de 400 ms é -31.7 dBFS, contra -31.2 dBFS na janela dele OK
+Eventos do mesmo quadro que somavam acima disso e desceram por igual: 12 (whoosh-arrow 1397 -1.0 dB, glass-hit 70 -0.8 dB, shimmer-touch 234 -1.1 dB, glass-hit 311 -2.2 dB, impact-movie 417 -4.3 dB, glass-hit 417 -4.3 dB, glass-hit 706 -3.6 dB, heartbeat-single 1325 -0.1 dB, whoosh-swoosh 1402 -1.0 dB, impact-movie 1422 -1.0 dB, shimmer-touch 1521 -1.1 dB, glass-hit 1666 -2.4 dB)
+
+Stem (música + SFX): -34.0 LUFS integrado (alvo ~-32; sem normalizar para -18), true peak -17.4 dBTP (teto -3) OK
+Limiter final em -3,6 dBFS no fim do stem: sem redução (true peak da soma -17.4 dBTP); stem - (música + SFX) = -138.5 dBFS (stem = soma)
+Ducking: -3 dB com rampa de 10 quadros antes de cada impacto (glass-hit nos textos), volta em 15 quadros; a música não cai entre as falas.

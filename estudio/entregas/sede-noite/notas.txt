@@ -2,7 +2,7 @@ Render final: 1 tentativa, 0 quedas; 1470 quadros em 1007 s (16 min 47 s), 4 pro
 TikTok: só os quadros 0-155 e 1380-1469 renderizados (246 quadros, 297 s); 156-1379 vêm do mesmo render do YouTube. crf 18 nos dois.
 Antes do render: 1 rascunho em 25% (270x480) e quadros soltos, só para QA. Menor distância entre textos: 130,6 px.
 Não atingido em cheio: stem em -34,0 LUFS (alvo ~-32); os tetos de pico da música e dos SFX seguram o nível. Não normalizei.
-Exceção de nível: glass-hit e shimmer-touch têm pico de até -20 dBFS (acima dos -28 de recorte curto), com RMS >= 14 dB abaixo da voz.
+Exceção de nível: glass-hit, shimmer-touch e heartbeat-single têm pico de até -20 dBFS (acima dos -28 de recorte curto), com RMS >= 14 dB abaixo da voz.
 Decisão, queda da música: o pedido cita 18,73 s e "últimos 0,6 s da S07"; usei 19,30 s até a volta em 20,30 s.
 Decisão, texto da S06: "AR SECO" (e não "AR SECO NO QUARTO").
 Decisão, cores: âmbar e laranja entram mais escuros no código para chegar à tela no tom pedido depois da curva de tom.

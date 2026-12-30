@@ -1,0 +1,27 @@
+Transições de câmera contínuas T1-T7 (quadros reais no código, src/video/sede-noite/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/sede_camera.mjs; 1 un = 10 cm):
+  S01 0-155: giro máx. 0.0 graus/s (quadro 0); deslocamento máx. 0.108 m/s (quadro 146)
+  S02 156-268: giro máx. 80.0 graus/s (quadro 169); deslocamento máx. 0.904 m/s (quadro 169)
+  S03 269-456: giro máx. 71.5 graus/s (quadro 282); deslocamento máx. 1.108 m/s (quadro 282)
+  S04 457-642: giro máx. 87.5 graus/s (quadro 473); deslocamento máx. 2.765 m/s (quadro 474)
+  S05 643-822: giro máx. 82.3 graus/s (quadro 656); deslocamento máx. 2.497 m/s (quadro 656)
+  S06 823-985: giro máx. 2.9 graus/s (quadro 829); deslocamento máx. 0.052 m/s (quadro 823)
+  S07 986-1193: giro máx. 71.5 graus/s (quadro 1000); deslocamento máx. 2.158 m/s (quadro 999)
+  S08 1194-1363: giro máx. 50.1 graus/s (quadro 1210); deslocamento máx. 2.415 m/s (quadro 1211)
+  S09 1364-1469: giro máx. 83.7 graus/s (quadro 1380); deslocamento máx. 1.022 m/s (quadro 1380)
+  T1 159-193: giro máx. 80.0 graus/s (quadro 169); deslocamento máx. 0.904 m/s (quadro 169)
+  T2 272-307: giro máx. 71.5 graus/s (quadro 282); deslocamento máx. 1.108 m/s (quadro 282)
+  T3 461-500: giro máx. 87.5 graus/s (quadro 473); deslocamento máx. 2.765 m/s (quadro 474)
+  T4 646-679: giro máx. 82.3 graus/s (quadro 656); deslocamento máx. 2.497 m/s (quadro 656)
+  T5 989-1027: giro máx. 71.5 graus/s (quadro 1000); deslocamento máx. 2.158 m/s (quadro 999)
+  T6 1197-1240: giro máx. 50.1 graus/s (quadro 1210); deslocamento máx. 2.415 m/s (quadro 1211)
+  T7 1367-1410: giro máx. 83.7 graus/s (quadro 1380); deslocamento máx. 1.022 m/s (quadro 1380)
+
+T1   159- 193  (0:02.650-0:03.217, 34 quadros)  câmera sobe e gira até a vista de cima do copo
+T2   272- 307  (0:04.533-0:05.117, 35 quadros)  câmera mergulha do copo para dentro do corte da boca
+T3   461- 500  (0:07.683-0:08.333, 39 quadros)  câmera recua do corte e sobe em direção ao cérebro
+T4   646- 679  (0:10.767-0:11.317, 33 quadros)  câmera desce do cérebro e orbita para o corte de perfil
+T5   989-1027  (0:16.483-0:17.117, 38 quadros)  câmera entra pelo corte de perfil até o macro dos dentes
+T6  1197-1240  (0:19.950-0:20.667, 43 quadros)  câmera sai do macro dos dentes e recua revelando a cabeceira
+T7  1367-1410  (0:22.783-0:23.500, 43 quadros)  órbita de volta ao enquadramento do quadro 0 (loop)

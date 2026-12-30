@@ -1,0 +1,13 @@
+Cortes secos do Short sede-noite (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 1.64) = 10.00 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 156  0:02.600  S01 -> S02  detectado no quadro 156 (MAE 49.9, histograma 0.46)  OK
+ 269  0:04.483  S02 -> S03  detectado no quadro 269 (MAE 97.7, histograma 0.80)  OK
+ 457  0:07.617  S03 -> S04  detectado no quadro 457 (MAE 107.7, histograma 0.62)  OK
+ 643  0:10.717  S04 -> S05  detectado no quadro 643 (MAE 68.6, histograma 0.27)  OK
+ 823  0:13.717  S05 -> S06  detectado no quadro 823 (MAE 29.2, histograma 0.10)  OK
+ 986  0:16.433  S06 -> S07  detectado no quadro 986 (MAE 50.1, histograma 0.19)  OK
+1194  0:19.900  S07 -> S08  detectado no quadro 1194 (MAE 61.3, histograma 0.61)  OK
+1364  0:22.733  S08 -> S09  detectado no quadro 1364 (MAE 42.1, histograma 0.25)  OK
+
+Detecções fora dos cortes pedidos: 0

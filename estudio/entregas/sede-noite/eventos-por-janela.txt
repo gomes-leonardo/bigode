@@ -1,0 +1,61 @@
+== NA TIMELINE DO CÓDIGO ==
+Eventos por janela de 10 s na timeline do código (cortes + batidas de src/video/sede-noite/linha.ts; com a volta do
+loop depois de 24,5 s). Total: 8 cortes + 33 batidas = 41 instantes distintos.
+
+ 0 s a 10 s: 17 cortes+batidas; maior intervalo 0.73 s
+ 1 s a 11 s: 18 cortes+batidas; maior intervalo 0.73 s
+ 2 s a 12 s: 18 cortes+batidas; maior intervalo 0.73 s
+ 3 s a 13 s: 17 cortes+batidas; maior intervalo 0.73 s
+ 4 s a 14 s: 17 cortes+batidas; maior intervalo 0.73 s
+ 5 s a 15 s: 17 cortes+batidas; maior intervalo 0.73 s
+ 6 s a 16 s: 17 cortes+batidas; maior intervalo 0.73 s
+ 7 s a 17 s: 17 cortes+batidas; maior intervalo 0.73 s
+ 8 s a 18 s: 17 cortes+batidas; maior intervalo 0.73 s
+ 9 s a 19 s: 16 cortes+batidas; maior intervalo 0.75 s
+10 s a 20 s: 17 cortes+batidas; maior intervalo 0.75 s
+11 s a 21 s: 17 cortes+batidas; maior intervalo 0.75 s
+12 s a 22 s: 16 cortes+batidas; maior intervalo 0.75 s
+13 s a 23 s: 17 cortes+batidas; maior intervalo 0.75 s
+14 s a 24 s: 17 cortes+batidas; maior intervalo 0.75 s
+15 s a 25 s: 15 cortes+batidas; maior intervalo 1.05 s
+16 s a 26 s: 15 cortes+batidas; maior intervalo 1.15 s
+17 s a 27 s: 16 cortes+batidas; maior intervalo 1.15 s
+18 s a 28 s: 16 cortes+batidas; maior intervalo 1.15 s
+19 s a 29 s: 18 cortes+batidas; maior intervalo 1.15 s
+20 s a 30 s: 17 cortes+batidas; maior intervalo 1.15 s
+21 s a 31 s: 17 cortes+batidas; maior intervalo 1.15 s
+22 s a 32 s: 17 cortes+batidas; maior intervalo 1.15 s
+23 s a 33 s: 17 cortes+batidas; maior intervalo 1.15 s
+24 s a 34 s: 16 cortes+batidas; maior intervalo 1.10 s
+
+== MEDIDO NO STEM ENTREGUE ==
+Eventos grandes por janela de 10 s (uma linha por segundo de início; com a volta do loop depois de 24,5 s).
+Evento = pico local da fração das 60 células (grade 6x10) com luma média mudando >= 10 em 6 quadros, amostrada a cada 2 quadros; altura >= 15% da tela, picos a >= 6 quadros, proeminência >= 0,03.
+Total no vídeo: 80 eventos em 24,5 s. Maior intervalo entre eventos: 0.97 s (depois do quadro 1456). Meta: >= 15 por janela e intervalo <= 1,2 s; QA: >= 13 e <= 1,6 s.
+Intervalos acima de 1,2 s: nenhum.
+
+ 0 s a 10 s: 32 eventos; maior intervalo dentro da janela 0.73 s  OK
+ 1 s a 11 s: 35 eventos; maior intervalo dentro da janela 0.57 s  OK
+ 2 s a 12 s: 36 eventos; maior intervalo dentro da janela 0.57 s  OK
+ 3 s a 13 s: 35 eventos; maior intervalo dentro da janela 0.53 s  OK
+ 4 s a 14 s: 34 eventos; maior intervalo dentro da janela 0.53 s  OK
+ 5 s a 15 s: 32 eventos; maior intervalo dentro da janela 0.53 s  OK
+ 6 s a 16 s: 33 eventos; maior intervalo dentro da janela 0.53 s  OK
+ 7 s a 17 s: 35 eventos; maior intervalo dentro da janela 0.53 s  OK
+ 8 s a 18 s: 35 eventos; maior intervalo dentro da janela 0.53 s  OK
+ 9 s a 19 s: 35 eventos; maior intervalo dentro da janela 0.53 s  OK
+10 s a 20 s: 36 eventos; maior intervalo dentro da janela 0.50 s  OK
+11 s a 21 s: 33 eventos; maior intervalo dentro da janela 0.63 s  OK
+12 s a 22 s: 33 eventos; maior intervalo dentro da janela 0.70 s  OK
+13 s a 23 s: 33 eventos; maior intervalo dentro da janela 0.70 s  OK
+14 s a 24 s: 33 eventos; maior intervalo dentro da janela 0.70 s  OK
+15 s a 25 s: 31 eventos; maior intervalo dentro da janela 0.73 s  OK
+16 s a 26 s: 30 eventos; maior intervalo dentro da janela 0.97 s  OK
+17 s a 27 s: 29 eventos; maior intervalo dentro da janela 0.97 s  OK
+18 s a 28 s: 29 eventos; maior intervalo dentro da janela 0.97 s  OK
+19 s a 29 s: 30 eventos; maior intervalo dentro da janela 0.97 s  OK
+20 s a 30 s: 31 eventos; maior intervalo dentro da janela 0.97 s  OK
+21 s a 31 s: 31 eventos; maior intervalo dentro da janela 0.97 s  OK
+22 s a 32 s: 32 eventos; maior intervalo dentro da janela 0.97 s  OK
+23 s a 33 s: 31 eventos; maior intervalo dentro da janela 0.97 s  OK
+24 s a 34 s: 32 eventos; maior intervalo dentro da janela 0.97 s  OK

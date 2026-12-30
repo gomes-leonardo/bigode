@@ -1,0 +1,47 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+ 0.002- 0.452 |    1 | glass-hit          | 1.049x | 0.45 |  -20.8 |  -32.1 | S01 brilho do copo do gancho (muito baixo) (-1.8 dB: soma com o evento do mesmo quadro)
+ 1.257- 1.557 |   76 | water-drop-cave    | 0.934x | 0.30 |  -28.4 |  -55.3 | S01 gota escorrendo e água ondulando (muito baixo)
+ 2.000- 2.350 |  128 | whoosh-air         | 1.120x | 0.35 |  -30.5 |  -45.4 | S01 avanço da câmera (muito baixo)
+ 2.500- 2.840 |  156 | whoosh-air         | 1.065x | 0.34 |  -29.0 |  -43.7 | whoosh de corte (começa em 150, corte em 156)
+ 2.680- 3.030 |  163 | whoosh-transition  | 1.005x | 0.35 |  -30.5 |  -50.7 | S02 T1 subida até a vista de cima
+ 3.123- 3.423 |  188 | water-drop-cave    | 0.890x | 0.30 |  -28.2 |  -55.5 | S02 gota caindo na água (muito baixo)
+ 3.590- 4.040 |  216 | glass-hit          | 1.076x | 0.45 |  -20.6 |  -32.1 | S02 texto NEM SEMPRE É FALTA DE ÁGUA (muito baixo) (-2.1 dB: soma com o evento do mesmo quadro)
+ 4.383- 4.723 |  269 | whoosh-transition  | 0.951x | 0.34 |  -29.5 |  -47.8 | whoosh de corte (começa em 263, corte em 269)
+ 4.560- 4.910 |  275 | whoosh-arrow       | 0.961x | 0.35 |  -30.5 |  -48.9 | S03 T2 mergulho no corte da boca
+ 5.023- 5.323 |  305 | liquid-bubble      | 1.147x | 0.30 |  -29.0 |  -43.9 | S03 gotinhas de saliva (muito baixo)
+ 5.723- 6.123 |  344 | heartbeat-single   | 1.032x | 0.40 |  -20.0 |  -32.3 | S03 descida do medidor (muito baixo)
+ 7.517- 7.857 |  457 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 451, corte em 457)
+ 7.710- 8.060 |  464 | whoosh-swoosh      | 0.917x | 0.35 |  -30.5 |  -43.3 | S04 T3 subida até o cérebro
+ 9.623-10.123 |  578 | shimmer-touch      | 1.103x | 0.50 |  -20.0 |  -38.1 | S04 cérebro acendendo (muito baixo) (-1.6 dB: soma com o evento do mesmo quadro)
+10.617-10.957 |  643 | whoosh-swoosh      | 1.022x | 0.34 |  -28.6 |  -40.5 | whoosh de corte (começa em 637, corte em 643)
+10.790-11.092 |  649 | whoosh-fast        | 0.988x | 0.30 |  -30.5 |  -46.4 | S05 T4 descida até o perfil
+11.850-12.250 |  714 | whoosh-windy       | 1.174x | 0.40 |  -30.5 |  -42.0 | S05 fluxo de ar pela boca (muito baixo)
+13.617-13.957 |  823 | whoosh-fast        | 0.907x | 0.34 |  -29.0 |  -44.7 | whoosh de corte (começa em 817, corte em 823)
+13.790-14.140 |  829 | whoosh-windy       | 1.059x | 0.35 |  -30.5 |  -41.8 | S06 corte de perfil com os ícones
+14.123-14.473 |  851 | rumble-bass        | 0.944x | 0.35 |  -32.0 |  -40.8 | S06 nariz entupido (muito baixo)
+14.673-14.973 |  884 | rumble-bass        | 1.130x | 0.30 |  -32.0 |  -40.9 | S06 ondas de ronco (muito baixo)
+15.283-15.583 |  920 | whoosh-air         | 1.015x | 0.30 |  -30.5 |  -44.6 | S06 ar seco do ar-condicionado (muito baixo)
+16.333-16.673 |  986 | whoosh-windy       | 1.092x | 0.34 |  -29.5 |  -41.3 | whoosh de corte (começa em 980, corte em 986)
+16.510-16.860 |  992 | whoosh-air         | 0.901x | 0.35 |  -30.5 |  -44.8 | S07 T5 entrada até o macro dos dentes
+18.440-18.560 | 1107 | camera-click       | 1.086x | 0.12 |  -31.0 |  -51.2 | S07 relógio com a lua (muito baixo)
+19.800-20.140 | 1194 | whoosh-air         | 0.978x | 0.34 |  -29.3 |  -43.7 | whoosh de corte (começa em 1188, corte em 1194) (-0.3 dB: soma com o evento do mesmo quadro)
+19.943-20.843 | 1218 | shimmer-whoosh     | 1.000x | 0.90 |  -18.9 |  -34.0 | S08 retorno da música: o copo cheio brilha (20,30 s): o mais alto
+19.980-20.330 | 1201 | whoosh-transition  | 0.971x | 0.35 |  -30.8 |  -51.1 | S08 T6 recuo até a cabeceira (-0.3 dB: soma com o evento do mesmo quadro)
+20.290-20.540 | 1220 | impact-movie       | 1.042x | 0.25 |  -28.5 |  -38.7 | S08 impacto do payoff (baixo) (-0.3 dB: soma com o evento do mesmo quadro)
+22.190-22.690 | 1332 | shimmer-touch      | 0.928x | 0.50 |  -20.0 |  -38.9 | S08 selo menta de OK (muito baixo) (-1.1 dB: soma com o evento do mesmo quadro)
+22.633-22.973 | 1364 | whoosh-transition  | 1.163x | 0.34 |  -29.5 |  -48.8 | whoosh de corte (começa em 1358, corte em 1364)
+22.820-23.092 | 1371 | whoosh-fast        | 1.113x | 0.27 |  -30.5 |  -46.3 | S09 T7 órbita de volta
+23.720-24.170 | 1424 | glass-hit          | 0.999x | 0.45 |  -20.8 |  -32.1 | S09 chegada ao enquadramento do quadro 0 (muito baixo) (-2.3 dB: soma com o evento do mesmo quadro)
+
+Soma das durações dos cortes: 12.01 s em 33 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-4,48 s   A spooky_waltz 1,00x, trilha 23.333-27.816 s, LPF 6000 Hz, 0 dB
+ 4,48-19,30 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 19,30-19,90 s D (continua) cai à metade nos últimos 0,6 s da S07: -6 dB, LPF 1200 Hz
+ 19,90-20,30 s A spooky_waltz 1,06x, trilha desde 29.58 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 20,30-22,73 s A (continua) 1,06x, volta cheia: +2 dB no ataque, sem filtro, assentando em -1 dB com LPF 4500 Hz até o fim do trecho
+ 22,73-24,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -14.2 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

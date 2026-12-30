@@ -1,0 +1,44 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+ 0.002- 0.252 |    1 | impact-movie       | 1.049x | 0.25 |  -29.0 |  -39.8 | S01 estalo do gancho (baixo)
+ 1.273- 1.723 |   77 | glass-hit          | 0.934x | 0.45 |  -20.8 |  -32.2 | S01 linhas de tensão pulsam (muito baixo) (-0.8 dB: soma com o evento do mesmo quadro)
+ 2.050- 2.400 |  131 | whoosh-air         | 1.120x | 0.35 |  -30.5 |  -45.4 | S01 avanço da câmera (muito baixo)
+ 2.567- 2.907 |  160 | whoosh-air         | 1.065x | 0.34 |  -29.0 |  -43.7 | whoosh de corte (começa em 154, corte em 160)
+ 2.740- 3.090 |  166 | whoosh-transition  | 1.005x | 0.35 |  -30.5 |  -50.7 | S02 T1 mergulho até a raiz
+ 3.940- 4.290 |  240 | rumble-bass        | 0.890x | 0.35 |  -32.0 |  -40.8 | S02 setas puxando a raiz (muito baixo)
+ 4.690- 4.810 |  282 | camera-click       | 1.076x | 0.12 |  -31.0 |  -51.6 | S02 ponteiros do relógio (muito baixo)
+ 6.017- 6.357 |  367 | whoosh-transition  | 0.951x | 0.34 |  -29.5 |  -47.8 | whoosh de corte (começa em 361, corte em 367)
+ 6.190- 6.540 |  373 | whoosh-arrow       | 0.961x | 0.35 |  -30.5 |  -48.9 | S03 T2 por baixo do couro cabeludo
+ 7.373- 7.623 |  443 | glass-break        | 1.147x | 0.25 |  -30.5 |  -45.8 | S03 fios se partindo (muito baixo)
+ 9.400- 9.740 |  570 | whoosh-arrow       | 1.136x | 0.34 |  -29.0 |  -45.9 | whoosh de corte (começa em 564, corte em 570)
+ 9.590- 9.940 |  577 | whoosh-swoosh      | 1.032x | 0.35 |  -30.5 |  -43.7 | S04 T3 órbita até o perfil
+11.690-11.810 |  702 | camera-click       | 0.917x | 0.12 |  -31.0 |  -50.6 | S04 folhas do calendário (muito baixo)
+12.867-13.207 |  778 | whoosh-swoosh      | 1.022x | 0.34 |  -28.6 |  -40.5 | whoosh de corte (começa em 772, corte em 778)
+13.050-13.324 |  785 | whoosh-fast        | 1.103x | 0.27 |  -30.5 |  -46.7 | S05 chegada ao folículo com o anel
+13.957-14.407 |  838 | glass-hit          | 0.988x | 0.45 |  -20.8 |  -32.2 | S05 rótulo ALOPECIA POR TRAÇÃO (muito baixo) (-2.8 dB: soma com o evento do mesmo quadro)
+15.017-15.357 |  907 | whoosh-fast        | 0.907x | 0.34 |  -29.0 |  -44.7 | whoosh de corte (começa em 901, corte em 907)
+15.210-15.560 |  914 | whoosh-windy       | 1.174x | 0.35 |  -30.5 |  -41.9 | S06 T4 recuo para a linha do tempo
+17.273-17.623 | 1040 | rumble-bass        | 1.059x | 0.35 |  -32.0 |  -40.8 | S06 selo PODE SER PERMANENTE (muito baixo)
+18.433-18.773 | 1112 | whoosh-windy       | 1.092x | 0.34 |  -29.5 |  -41.3 | whoosh de corte (começa em 1106, corte em 1112)
+18.576-19.476 | 1136 | shimmer-whoosh     | 1.000x | 0.90 |  -18.9 |  -34.0 | S07 retorno da música: ondas de dor âmbar (18,93 s): o mais alto
+18.620-18.970 | 1119 | whoosh-air         | 0.944x | 0.35 |  -30.5 |  -45.0 | S07 T5 órbita de volta ao busto
+18.983-19.233 | 1142 | impact-movie       | 1.015x | 0.25 |  -28.2 |  -38.4 | S07 impacto do payoff (baixo)
+20.530-20.830 | 1234 | whoosh-swoosh      | 0.901x | 0.30 |  -30.5 |  -43.0 | S07 o elástico se solta
+21.633-21.973 | 1304 | whoosh-air         | 0.978x | 0.34 |  -29.0 |  -43.4 | whoosh de corte (começa em 1298, corte em 1304)
+21.810-22.160 | 1310 | whoosh-transition  | 1.086x | 0.35 |  -30.5 |  -50.8 | S08 cabelo solto
+22.807-23.307 | 1369 | shimmer-touch      | 0.971x | 0.50 |  -20.0 |  -38.3 | S08 selo azul-menta de OK (muito baixo) (-1.1 dB: soma com o evento do mesmo quadro)
+23.867-24.207 | 1438 | whoosh-transition  | 1.163x | 0.34 |  -29.5 |  -48.8 | whoosh de corte (começa em 1432, corte em 1438)
+24.060-24.323 | 1445 | whoosh-fast        | 1.157x | 0.26 |  -30.5 |  -46.6 | S09 T6 órbita de volta
+25.100-25.550 | 1507 | glass-hit          | 1.042x | 0.45 |  -20.7 |  -32.2 | S09 chegada ao enquadramento do quadro 0 (muito baixo) (-2.2 dB: soma com o evento do mesmo quadro)
+
+Soma das durações dos cortes: 10.45 s em 30 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-6,12 s   A spooky_waltz 1,00x, trilha 23.333-29.450 s, LPF 6000 Hz, 0 dB
+ 6,12-17,93 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 17,93-18,53 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 18,53-18,93 s A spooky_waltz 1,06x, trilha desde 29.58 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 18,93-23,97 s A (continua) 1,06x, volta cheia: +2 dB no ataque, sem filtro, assentando em -1 dB com LPF 4500 Hz
+ 23,97-26,00 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -13.8 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

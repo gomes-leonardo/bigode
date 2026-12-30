@@ -1,0 +1,9 @@
+Render: 1219 s de relógio para os 1560 quadros (0,78 s/quadro efetivo, 4 processos sem GPU, --gl=angle); TikTok, capas e stills em mais ~9 min.
+Tentativas: 1 render completo + 2 trechos refeitos e emendados. 438-475: o clarão dos fios partindo parecia mancha cinza. 907-1111 (S06): a linha do tempo corria rápido demais (~70 px/quadro) e a checagem de flash acusou. Nenhuma parte caiu.
+Menor folga entre textos: 115 px (mínimo pedido 60), medida em código nas duas versões.
+S05: o rótulo 3D ALOPECIA POR TRAÇÃO é o próprio texto da zona A, para não repetir a frase na tela. S06: NOITE APÓS NOITE fica na zona A e PODE SER PERMANENTE é o selo 3D.
+S06 mostra 4 noites (4 luas), não mais, para dar tempo de ler o folículo diminuindo.
+S04: o perfil é de manequim liso, sem olhos nem boca, mas o contorno do nariz aparece no perfil.
+S08: além das 6 transições pedidas, a câmera recua entre 1306 e 1372 para abrir espaço para a trança (máx. 83,8 graus/s, sem corte).
+Não atendido: stem em -34,2 LUFS (alvo ~-32). Subir mais furaria o teto de -18 dBFS do shimmer-whoosh ou a faixa de -36 da música.
+Não atendido à risca: o cartão final do TikTok (y 640-990) cobre parte do cabelo; nessa faixa o topo da cabeça ocupa o centro. Ele fica a 60 px ou mais da legenda.

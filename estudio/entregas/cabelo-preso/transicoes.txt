@@ -1,0 +1,25 @@
+Transições de câmera contínuas T1-T6 (quadros reais no código, src/video/cabelo-preso/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/preso_camera.mjs; busto 1 un = 100 mm; couro cabeludo, corte e linha do tempo 1 un = 1 mm):
+  S01 0-159: giro máx. 0.0 graus/s (quadro 0); deslocamento máx. 0.333 m/s (quadro 151)
+  S02 160-366: giro máx. 84.2 graus/s (quadro 175); deslocamento máx. 0.094 m/s (quadro 174)
+  S03 367-569: giro máx. 85.5 graus/s (quadro 380); deslocamento máx. 0.098 m/s (quadro 380)
+  S04 570-777: giro máx. 86.8 graus/s (quadro 586); deslocamento máx. 1.482 m/s (quadro 586)
+  S05 778-906: giro máx. 30.5 graus/s (quadro 879); deslocamento máx. 0.024 m/s (quadro 879)
+  S06 907-1111: giro máx. 56.0 graus/s (quadro 924); deslocamento máx. 0.120 m/s (quadro 925)
+  S07 1112-1303: giro máx. 88.0 graus/s (quadro 1129); deslocamento máx. 2.021 m/s (quadro 1129)
+  S08 1304-1437: giro máx. 83.8 graus/s (quadro 1326); deslocamento máx. 2.349 m/s (quadro 1327)
+  S09 1438-1559: giro máx. 83.3 graus/s (quadro 1457); deslocamento máx. 1.679 m/s (quadro 1457)
+  T1 163-202: giro máx. 84.2 graus/s (quadro 175); deslocamento máx. 0.094 m/s (quadro 174)
+  T2 370-403: giro máx. 85.5 graus/s (quadro 380); deslocamento máx. 0.098 m/s (quadro 380)
+  T3 574-614: giro máx. 86.8 graus/s (quadro 586); deslocamento máx. 1.482 m/s (quadro 586)
+  T4 911-955: giro máx. 56.0 graus/s (quadro 924); deslocamento máx. 0.120 m/s (quadro 925)
+  T5 1115-1163: giro máx. 88.0 graus/s (quadro 1129); deslocamento máx. 2.021 m/s (quadro 1129)
+  T6 1442-1492: giro máx. 83.3 graus/s (quadro 1457); deslocamento máx. 1.679 m/s (quadro 1457)
+
+T1   163- 202  (0:02.717-0:03.367, 39 quadros)  a câmera mergulha da nuca até a raiz dos fios
+T2   370- 403  (0:06.167-0:06.717, 33 quadros)  a câmera entra por baixo do couro cabeludo até o corte dos folículos
+T3   574- 614  (0:09.567-0:10.233, 40 quadros)  a câmera sobe da raiz e orbita até o perfil do busto
+T4   911- 955  (0:15.183-0:15.917, 44 quadros)  a câmera recua do folículo e revela a linha do tempo
+T5  1115-1163  (0:18.583-0:19.383, 48 quadros)  a câmera orbita da linha do tempo de volta para o busto de costas
+T6  1442-1492  (0:24.033-0:24.867, 50 quadros)  órbita suave retornando ao enquadramento exato do quadro 0

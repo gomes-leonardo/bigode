@@ -1,0 +1,13 @@
+Cortes secos do Short cabelo-preso (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 3.16) = 15.80 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 160  0:02.667  S01 -> S02  detectado no quadro 160 (MAE 47.9, histograma 0.28)  OK
+ 367  0:06.117  S02 -> S03  detectado no quadro 367 (MAE 86.6, histograma 0.58)  OK
+ 570  0:09.500  S03 -> S04  detectado no quadro 570 (MAE 60.4, histograma 0.32)  OK
+ 778  0:12.967  S04 -> S05  detectado no quadro 778 (MAE 67.0, histograma 0.46)  OK
+ 907  0:15.117  S05 -> S06  detectado no quadro 907 (MAE 49.8, histograma 0.23)  OK
+1112  0:18.533  S06 -> S07  detectado no quadro 1112 (MAE 62.0, histograma 0.34)  OK
+1304  0:21.733  S07 -> S08  detectado no quadro 1304 (MAE 40.6, histograma 0.12)  OK
+1438  0:23.967  S08 -> S09  detectado no quadro 1438 (MAE 37.7, histograma 0.16)  OK
+
+Detecções fora dos cortes pedidos: 0

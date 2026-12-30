@@ -30,8 +30,8 @@ const TI = (id: string) => TRANS.find((t) => t.id === id)!;
 /** plano com transição: ini -> fim com a curva de câmera na janela T; depois deriva devagar de fim para fim2 até o próximo corte */
 const plano = (f: number, id: string, ini: Cam, fim: Cam, fim2: Cam): Cam => { const t = TI(id), i = NOMES.indexOf(t.plano), a = CORTES[i - 1], b = CORTES[i] ?? TOTAL; return mixCam(ini, mixCam(fim, fim2, clamp((f - a) / (b - a))), EASE_CAM(clamp((f - t.ini) / (t.fim - t.ini)))); };
 const vai = (f: number, a: number, b: number) => EASE_CAM(clamp((f - a) / (b - a)));
-export const PASSO = 6.7, NEST = 6; // linha do tempo: distância entre noites e quantas
-export const trilho = (f: number) => vai(f, 936, 1046) * (NEST - 1) * PASSO; // passeio pelas noites
+export const PASSO = 6.7, NEST = 4; // linha do tempo: distância entre noites e quantas
+export const trilho = (f: number) => smooth(926, 1044, f) * (NEST - 1) * PASSO; // passeio pelas noites
 export const camera = (f: number): Cam => {
   switch (planoDe(f)) {
     case "S01": return camLoop(f);

@@ -1,0 +1,40 @@
+// Quarto à noite do Short: travesseiro branco macio que cede e ondula com o vento, cama com lençol e cabeceira estofada, criado-mudo e
+// relógio de mesa com a lua que corre num arco. Topo do colchão e do criado-mudo em y = 0.
+import * as THREE from "three";
+import { AX, BZ, HT, SY, fundoTrav, topoTrav, type OpTrav } from "../celular-travesseiro/cama";
+import { fbm3, ruido3 } from "../oleo/base";
+import { CV, METAL, RoundedBoxGeometry, T, VERT, cxr, madeira, perfil, semente, sm, solido, tecido, torno } from "./base";
+import { criaDespertador } from "../sede-noite/quarto";
+
+const OT: OpTrav = { px: 0, pz: 0, yaw: 0, topoCel: 0, folga: 0 };
+const lado = (u: number, v: number): [number, number] => [AX * u * (1 - 0.06 * (1 - v * v)), BZ * v * (1 - 0.075 * (1 - u * u))];
+const casca = (f: (u: number, v: number) => number, NX = 240, NZ = 200) => { const p: number[] = [], uv: number[] = [], id: number[] = [], esp = (t: number) => Math.sin(((t * 2 - 1) * Math.PI) / 2); for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const u = esp(i / NX), v = esp(j / NZ), [x, z] = lado(u, v); p.push(x, f(u, v), z); uv.push(u, v); if (i < NX && j < NZ) { const k = j * (NX + 1) + i; id.push(k, k + NX + 1, k + 1, k + 1, k + NX + 1, k + NX + 2); } } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(id); g.computeVertexNormals(); return g; };
+/** travesseiro: uBa = (x, z, raio, fundo) do vento que afunda; uOn = (força, fase, direção x, direção z) das ondas na fronha. Meia largura 3,55 */
+export const criaTravesseiro = () => {
+  const g = new THREE.Group(), u = { uBa: { value: new THREE.Vector4(0, 0, 1.5, 0) }, uOn: { value: new THREE.Vector4(0, 0, 0.8, 0.6) }, uBr: { value: 0 } };
+  const m = solido({ cor: CV.branco, k: 0.90, rug: 0.88, esp: 0.08, sss: 0.10, unis: u, decl: "uniform float uBr;", lado: THREE.DoubleSide, extra: "float dc=length(uCam-vP);float per=1.-smoothstep(5.,9.,dc);vec2 qt=vO.xz*52.;n=normalize(n+vec3(cos(qt.x*3.14),0.,cos(qt.y*3.14))*.06*per+(vec3(vn(vO*7.),vn(vO*7.+3.),vn(vO*7.+6.))-.5)*.10);cor*=.95+.08*vn(vO*2.2);float nx=max(dot(n,v),0.);em+=cor*pow(1.-nx,2.4)*(uCeu+uFrente)*.8+cor*vec3(.5,.75,1.)*uBr*.20;" });
+  m.vertexShader = "varying vec3 vP,vN,vO;varying vec2 vUv;uniform vec4 uBa,uOn;float al(vec2 p,float y){float t=smoothstep(.55,1.15,y);vec2 d=(p-uBa.xy)/uBa.z;float e=exp(-dot(d,d));float s=dot(p,uOn.zw);float l=dot(p,vec2(-uOn.w,uOn.z));float on=uOn.x*sin(s*2.7-uOn.y+.55*sin(l*1.1))*(.35+.65*e);return t*(-uBa.w*e+on);}void main(){vUv=uv;vO=position;vec3 q=position;float h=al(q.xz,position.y);float e=.05;float hx=al(q.xz+vec2(e,0.),position.y)-h,hz=al(q.xz+vec2(0.,e),position.y)-h;q.y+=h;vec3 n=normal;if(n.y>0.)n=normalize(n-vec3(hx,0.,hz)/e*n.y);vec4 k=modelMatrix*vec4(q,1.);vP=k.xyz;vN=mat3(modelMatrix)*n;gl_Position=projectionMatrix*viewMatrix*k;}";
+  g.add(T(casca((a, b) => topoTrav(OT, a, b)), m), T(casca((a, b) => fundoTrav(OT, a, b)), m));
+  const pts: THREE.Vector3[] = [], K = 60; for (let e = 0; e < 4; e++) for (let i = 0; i < K; i++) { const t = Math.sin(((-1 + (2 * i) / K) * Math.PI) / 2); const [a, b] = e === 0 ? [t, 1] : e === 1 ? [1, -t] : e === 2 ? [-t, -1] : [-1, t]; const [x, z] = lado(a, b); pts.push(new THREE.Vector3(x, SY, z)); }
+  g.add(T(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 700, 0.062, 10, true), solido({ cor: "#DCE6F6", k: 0.8, rug: 0.8, esp: 0.1 }))); return { g, u, topo: (SY + HT) };
+};
+/** cama: colchão com lençol de dobras macias, manta dobrada na frente e cabeceira estofada; x de x0 a x0+larg */
+export const criaCama = () => {
+  const g = new THREE.Group(); const X0 = 0, L = 4.6, Z0 = -0.55, C = 7.2; const xm = X0 + L / 2, zm = Z0 + C / 2;
+  g.add(cxr(L + 0.10, 0.30, C + 0.1, xm, -1.02, zm, semente(madeira("#8A6A55", 0.70, 0), 2), 0.05)); g.add(cxr(L - 0.02, 0.74, C, xm, -0.42, zm, tecido("#AFC0E2", 0.42), 0.14, 8));
+  // lençol: topo com dobras, borda arredondada e caimento na lateral esquerda
+  const NX = 260, NZ = 260, p: number[] = [], uv: number[] = [], id: number[] = [], R = 0.15; for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const z = Z0 + 0.02 + (C - 0.05) * (j / NZ), s = -0.62 + (L + 0.6) * (i / NX); const a = Math.min(1, Math.max(0, (R - s) / (R * 1.5708))) * 1.5708, e = Math.max(0, R - s - R * 1.5708); const x = s > R ? s : R - R * Math.sin(a) - 0.03, y0 = s > R ? 0 : -R * (1 - Math.cos(a)) - e; const cr = (1 - Math.min(1, Math.abs(ruido3(s * 0.9 + z * 0.45, 2.2, z * 0.62 - s * 0.35)) * 3.6)) ** 2; const h = (0.050 * cr + 0.040 * fbm3(s * 1.3, 8, z * 1.3, 3)) * sm(0, 0.5, s + 0.1); p.push(x - (e > 0 ? (0.03 + 0.035 * Math.sin(z * 5.2 + Math.sin(z * 1.7))) * sm(0, 0.2, e) : 0), y0 + h - 0.02, z); uv.push(s * 0.3, z * 0.3); if (i < NX && j < NZ) { const k = j * (NX + 1) + i; id.push(k, k + NX + 1, k + 1, k + 1, k + NX + 1, k + NX + 2); } }
+  const ge = new THREE.BufferGeometry(); ge.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); ge.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); ge.setIndex(id); ge.computeVertexNormals(); g.add(T(ge, tecido("#5F7DC0", 0.52, "float li=abs(fract(vO.x*2.6)-.5);cor*=1.+.16*smoothstep(.40,.46,li);")));
+  // cabeceira em gomos
+  for (let i = 0; i < 7; i++) g.add(cxr(L / 7 - 0.015, 1.55, 0.30, X0 + (L / 7) * (i + 0.5), 0.12, Z0 - 0.20, tecido("#4A62A8", 0.60), 0.13, 8)); g.add(cxr(L + 0.12, 0.10, 0.36, xm, 0.93, Z0 - 0.20, semente(madeira("#A9805F", 0.8, 0), 5), 0.04)); return g;
+};
+/** criado-mudo com gaveta; tampo em y = 0, centro do tampo na origem */
+export const criaCriado = () => { const g = new THREE.Group(); const w = (s: number, k = 0.76, e = 0) => semente(madeira("#D0A67C", k, e), s); g.add(cxr(1.78, 0.11, 1.90, 0, -0.055, 0, w(1), 0.045, 8), cxr(1.62, 1.55, 1.72, 0, -0.90, 0, w(2, 0.58), 0.04)); for (const y of [-0.48, -1.16]) { g.add(cxr(1.44, 0.58, 0.07, 0, y, 0.87, w(3 + y, 0.70), 0.03)); const b = T(new THREE.SphereGeometry(0.065, 36, 24), METAL("#D9DEE8")); b.position.set(0, y, 0.955); g.add(b); } return g; };
+/** relógio de mesa com um arco cromado por onde corre a lua (crescente); k = 0..1 no arco. R = 1 no aro do relógio */
+export const criaRelogio = () => {
+  const D = criaDespertador(), g = new THREE.Group(); g.add(D.g); const R = 1.92, C = -0.05; const arc = new THREE.CatmullRomCurve3(Array.from({ length: 41 }, (_, i) => { const a = Math.PI * (1.04 - 1.08 * (i / 40)); return new THREE.Vector3(R * Math.cos(a), C + R * Math.sin(a), 0); }));
+  g.add(T(new THREE.TubeGeometry(arc, 90, 0.028, 12), METAL("#D3DBEA"))); for (const s of [-1, 1]) { const b = T(new THREE.SphereGeometry(0.075, 28, 20), METAL("#D3DBEA")); b.position.set(R * Math.cos(Math.PI * 0.04) * s, C - R * Math.sin(Math.PI * 0.04), 0); g.add(b); } g.add(cxr(3.95, 0.10, 0.70, 0, -1.27, 0, solido({ cor: "#5F86D6", k: 0.7, rug: 0.3, esp: 0.8 }), 0.05)); for (const s of [-1, 1]) { const p = T(new THREE.CylinderGeometry(0.03, 0.03, 1.0, 16), METAL("#D3DBEA")); p.position.set(s * R * Math.cos(Math.PI * 0.04), -0.76, 0); g.add(p); }
+  const u = { uL: { value: 1 } }; const sh = new THREE.Shape(); sh.absarc(0, 0, 0.44, 0.95, Math.PI * 2 - 0.95 + 0.0, false); const x = 0.44 * Math.cos(0.95), y = 0.44 * Math.sin(0.95); const cx = 0.30, r2 = Math.hypot(x - cx, y); sh.absarc(cx, 0, r2, -Math.atan2(y, x - cx), Math.atan2(y, x - cx), true); const lg = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 8, curveSegments: 60 }).translate(0, 0, -0.03); const lua = T(lg, solido({ cor: "#F3EBC8", k: 0.95, rug: 0.4, esp: 0.5, unis: u, decl: "uniform float uL;", extra: "em+=cor*(.40+.35*uL);" })); g.add(lua);
+  return { g, u: D.u, uL: u.uL, lua, poe: (k: number) => { const a = Math.PI * (1.0 - 1.0 * k); lua.position.set(R * Math.cos(a), C + R * Math.sin(a), 0.12); lua.rotation.z = 0.5 - 0.5 * k; } };
+};
+void VERT; void RoundedBoxGeometry; void torno; void perfil;

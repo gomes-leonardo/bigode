@@ -1,0 +1,15 @@
+Cortes secos do Short cabelo-cacheado-frizz (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 5.32) = 26.58 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 207  0:03.450  S01 -> S02  detectado no quadro 207 (MAE 46.6, histograma 0.21)  OK
+ 411  0:06.850  S02 -> S03  detectado no quadro 411 (MAE 62.0, histograma 0.43)  OK
+ 612  0:10.200  S03 -> S04  detectado no quadro 612 (MAE 55.7, histograma 0.26)  OK
+ 816  0:13.600  S04 -> S05  detectado no quadro 816 (MAE 52.5, histograma 0.21)  OK
+1023  0:17.050  S05 -> S06  detectado no quadro 1023 (MAE 56.1, histograma 0.38)  OK
+1224  0:20.400  S06 -> S07  detectado no quadro 1224 (MAE 56.5, histograma 0.31)  OK
+1356  0:22.600  S07 -> S08  detectado no quadro 1356 (MAE 39.6, histograma 0.21)  OK
+1536  0:25.600  S08 -> S09  detectado no quadro 1536 (MAE 44.8, histograma 0.28)  OK
+
+Detecções fora dos cortes pedidos: 2
+  1038 S06 MAE 38.1, histograma 0.10 dentro de T4 (1027-1073), movimento de câmera, não é corte
+  1039 S06 MAE 33.3, histograma 0.14 dentro de T4 (1027-1073), movimento de câmera, não é corte

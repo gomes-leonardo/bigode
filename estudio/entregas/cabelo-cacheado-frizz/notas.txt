@@ -1,0 +1,10 @@
+Render: 2702 s de relógio para os 1650 quadros (1,64 s/quadro efetivo, 4 processos sem GPU, --gl=angle); janelas do TikTok, capas e stills em mais 752 s.
+Tentativas: 1 render completo + 1 trecho de 12 quadros (399-410) refeito duas vezes e emendado: a luz subia rápido demais antes do corte de 411 e a checagem de flash acusou. Nenhuma parte caiu.
+Antes do final, rascunhos em baixa resolução só para medir densidade, cortes, flash e loop.
+crf 21,8 em vez de 18: com 18 o arquivo passava de 100 MB (limite 60).
+Menor folga entre textos: 97 px (mínimo pedido 60), medida em código nas duas versões.
+Não atendido: stem em -34,3 LUFS (alvo ~-32). Subir mais furaria o teto de -18 dBFS do shimmer-whoosh ou a faixa de -36 da música.
+Decisão: glass-hit e shimmer-touch ("muito baixo" no pedido) ficam com pico perto de -20 dBFS para o stem não cair ainda mais; o shimmer-whoosh segue o mais alto.
+Quando a luz passa pela capinha, o cabelo clareia para dourado por instantes; fora disso fica no marrom-cobre pedido.
+Na versão TikTok o cartão final cobre parte da mecha (a faixa y 640-990 fica no centro dela).
+S07: a gotinha de óleo aparece sobre a palma das duas mãos, abaixo da legenda, para não encostar no texto.

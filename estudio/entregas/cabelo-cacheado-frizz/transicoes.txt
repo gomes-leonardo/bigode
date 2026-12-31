@@ -1,0 +1,25 @@
+Transições de câmera contínuas T1-T6 (quadros reais no código, src/video/cabelo-cacheado-frizz/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/cacheado_camera.mjs; 1 un = 1 cm):
+  S01 0-206: giro máx. 0.0 graus/s (quadro 34); deslocamento máx. 0.155 m/s (quadro 186)
+  S02 207-410: giro máx. 81.8 graus/s (quadro 225); deslocamento máx. 0.862 m/s (quadro 225)
+  S03 411-611: giro máx. 80.3 graus/s (quadro 427); deslocamento máx. 0.924 m/s (quadro 427)
+  S04 612-815: giro máx. 87.5 graus/s (quadro 629); deslocamento máx. 1.270 m/s (quadro 631)
+  S05 816-1022: giro máx. 21.5 graus/s (quadro 931); deslocamento máx. 0.446 m/s (quadro 933)
+  S06 1023-1223: giro máx. 54.1 graus/s (quadro 1041); deslocamento máx. 1.174 m/s (quadro 1041)
+  S07 1224-1355: giro máx. 18.2 graus/s (quadro 1337); deslocamento máx. 0.225 m/s (quadro 1337)
+  S08 1356-1535: giro máx. 83.0 graus/s (quadro 1372); deslocamento máx. 1.636 m/s (quadro 1372)
+  S09 1536-1649: giro máx. 81.8 graus/s (quadro 1554); deslocamento máx. 0.837 m/s (quadro 1554)
+  T1 211-258: giro máx. 81.8 graus/s (quadro 225); deslocamento máx. 0.862 m/s (quadro 225)
+  T2 415-455: giro máx. 80.3 graus/s (quadro 427); deslocamento máx. 0.924 m/s (quadro 427)
+  T3 616-661: giro máx. 87.5 graus/s (quadro 629); deslocamento máx. 1.270 m/s (quadro 631)
+  T4 1027-1073: giro máx. 54.1 graus/s (quadro 1041); deslocamento máx. 1.174 m/s (quadro 1041)
+  T5 1359-1401: giro máx. 83.0 graus/s (quadro 1372); deslocamento máx. 1.636 m/s (quadro 1372)
+  T6 1540-1586: giro máx. 81.8 graus/s (quadro 1554); deslocamento máx. 0.837 m/s (quadro 1554)
+
+T1   211- 258  (0:03.517-0:04.300, 47 quadros)  a câmera orbita em volta da mecha e se aproxima da capinha
+T2   415- 455  (0:06.917-0:07.583, 40 quadros)  a câmera entra na capinha até o macro dos fios grudados
+T3   616- 661  (0:10.267-0:11.017, 45 quadros)  a câmera sai do macro e abre o quadro mostrando as mãos
+T4  1027-1073  (0:17.117-0:17.883, 46 quadros)  a câmera sai do halo de frizz e vai até a mecha nova secando
+T5  1359-1401  (0:22.650-0:23.350, 42 quadros)  a câmera recua e abre o quadro mostrando a mecha inteira
+T6  1540-1586  (0:25.667-0:26.433, 46 quadros)  órbita suave retornando ao enquadramento exato do quadro 0

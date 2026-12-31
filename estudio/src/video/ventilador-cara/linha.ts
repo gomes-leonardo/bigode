@@ -102,5 +102,7 @@ export const BATIDAS: { f: number; o: string }[] = [
 ];
 /** onda de luz suave em cada batida (sobe em 9 quadros, desce em 24), apagada na emenda do loop */
 export const luzBat = (f: number) => { let k = 0; for (const b of BATIDAS) k = Math.max(k, pulso(f, b.f, 9, 24)); return k * (f > 1600 ? 1 - smooth(1662, 1678, f) : 1); };
+/** faixas de luz: cada uma termina antes da batida seguinte (nunca some no meio do caminho); batida colada na próxima não tem faixa */
+const FAIXAS_LUZ = BATIDAS.map((b, i) => ({ f: b.f, d: Math.min(34, (BATIDAS[i + 1]?.f ?? TOTAL) - b.f) })).filter((x) => x.d >= 14);
 /** faixa de luz que corre pela cena em cada batida: posição -1..1 e força (apagada na emenda do loop) */
-export const faixaBat = (f: number): [number, number] => { let r: [number, number] = [-9, 0]; for (const b of BATIDAS) { const g = f - b.f; if (g >= 0 && g < 34) { const t = g / 34; r = [-1 + 2 * t, Math.sin(Math.PI * t) ** 0.8]; } } return [r[0], r[1] * smooth(2, 20, Math.min(f, TOTAL - f))]; };
+export const faixaBat = (f: number): [number, number] => { let r: [number, number] = [-9, 0]; for (const b of FAIXAS_LUZ) { const g = f - b.f; if (g >= 0 && g < b.d) { const t = g / b.d; r = [-1 + 2 * t, Math.sin(Math.PI * t) ** 1.2]; } } return [r[0], r[1] * smooth(2, 20, Math.min(f, TOTAL - f))]; };

@@ -153,8 +153,13 @@ def main():
     lin_c += ["", f"Detecções fora dos cortes pedidos: {len(extras)}"] + [
         f"  {q} {plano(q)} MAE {viz[q]:.1f}, histograma {hc[q]:.2f}{onde(q)}" for q in extras]
     open(f"{pasta}/cortes.txt", "w").write("\n".join(lin_c) + "\n")
-    linha(f"cortes: {len(CORTES) - perdidos}/{len(CORTES)} detectados a +-6 quadros; {len(extras)} detecção(ões) fora dos cortes",
-          perdidos == 0)
+    fora = [q for q in extras if not any(a <= q <= b for _, a, b in TRANS)]
+    linha(f"cortes: {len(CORTES) - perdidos}/{len(CORTES)} detectados a +-6 quadros; {len(extras) - len(fora)} detecção(ões) dentro das "
+          f"transições de câmera (aviso) e {len(fora)} fora delas {fora or ''}", perdidos == 0 and not fora)
+    # salto de um quadro só (pisca ou algo que aparece/some de repente): muito acima dos 6 vizinhos
+    saltos = [q for q in range(3, N - 3) if viz[q] > 4 and viz[q] > 2.2 * np.median(np.r_[viz[q - 3:q], viz[q + 1:q + 4]])
+              and all(abs(q - c) > 1 for c in CORTES)]
+    linha(f"saltos de um quadro só fora dos cortes: {len(saltos)} {saltos or ''}", not saltos)
 
     # flash
     flashes = []

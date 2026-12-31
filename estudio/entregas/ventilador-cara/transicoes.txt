@@ -1,0 +1,25 @@
+Transições de câmera contínuas T1-T6 (quadros reais no código, src/video/ventilador-cara/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/venti_camera.mjs; 1 un = 10 cm):
+  S01 0-206: giro máx. 0.0 graus/s (quadro 11); deslocamento máx. 0.124 m/s (quadro 190)
+  S02 207-414: giro máx. 84.7 graus/s (quadro 225); deslocamento máx. 1.241 m/s (quadro 226)
+  S03 415-619: giro máx. 79.5 graus/s (quadro 430); deslocamento máx. 2.208 m/s (quadro 431)
+  S04 620-826: giro máx. 51.5 graus/s (quadro 637); deslocamento máx. 1.071 m/s (quadro 638)
+  S05 827-1003: giro máx. 11.8 graus/s (quadro 827); deslocamento máx. 0.131 m/s (quadro 827)
+  S06 1004-1189: giro máx. 69.9 graus/s (quadro 1021); deslocamento máx. 1.118 m/s (quadro 1021)
+  S07 1190-1374: giro máx. 2.3 graus/s (quadro 1373); deslocamento máx. 0.051 m/s (quadro 1190)
+  S08 1375-1555: giro máx. 46.5 graus/s (quadro 1391); deslocamento máx. 1.972 m/s (quadro 1391)
+  S09 1556-1679: giro máx. 84.7 graus/s (quadro 1575); deslocamento máx. 1.770 m/s (quadro 1575)
+  T1 211-259: giro máx. 84.7 graus/s (quadro 225); deslocamento máx. 1.241 m/s (quadro 226)
+  T2 418-459: giro máx. 79.5 graus/s (quadro 430); deslocamento máx. 2.208 m/s (quadro 431)
+  T3 623-670: giro máx. 51.5 graus/s (quadro 637); deslocamento máx. 1.071 m/s (quadro 638)
+  T4 1008-1051: giro máx. 69.9 graus/s (quadro 1021); deslocamento máx. 1.118 m/s (quadro 1021)
+  T5 1378-1420: giro máx. 46.5 graus/s (quadro 1391); deslocamento máx. 1.972 m/s (quadro 1391)
+  T6 1560-1610: giro máx. 84.7 graus/s (quadro 1575); deslocamento máx. 1.770 m/s (quadro 1575)
+
+T1   211- 259  (0:03.517-0:04.317, 48 quadros)  câmera orbita da frente para a lateral do ventilador
+T2   418- 459  (0:06.967-0:07.650, 41 quadros)  câmera segue as fitas de vento até o corte do rosto
+T3   623- 670  (0:10.383-0:11.167, 47 quadros)  câmera se aproxima do nariz e desce até a boca
+T4  1008-1051  (0:16.800-0:17.517, 43 quadros)  câmera sai do corte do rosto e vai até as pás do ventilador
+T5  1378-1420  (0:22.967-0:23.667, 42 quadros)  câmera recua e mostra a distância entre o ventilador e a cama
+T6  1560-1610  (0:26.000-0:26.833, 50 quadros)  órbita suave de volta ao enquadramento do quadro 0 (loop)

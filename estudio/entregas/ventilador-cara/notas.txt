@@ -1,0 +1,9 @@
+Render: 2 tentativas completas, 0 quedas; a final fez 1680 quadros em 809 s (13 min 29 s), 4 processos, 1,8 a 1,9 s por quadro em cada um (0,48 s efetivos).
+Por que 2 (o pedido era 1): na 1ª o céu da janela piscava contra a parede na S02 (falso corte no quadro 386), sumia na S08, e faixas de luz sumiam de um quadro para o outro. Corrigido no código e rerrenderizado uma vez.
+TikTok: só os quadros 0-217 e 1590-1679 (308 quadros, cerca de 200 s); 218-1589 vêm do render do YouTube. crf 18 nos dois.
+Antes do render: rascunhos em baixa resolução e quadros soltos, só para QA. Menor distância entre textos: 130,6 px (hook x cartão final do TikTok).
+Não atingido em cheio: stem em -34,4 LUFS (alvo ~-32); os tetos de pico da música e dos SFX seguram o nível. Não normalizei.
+Exceção de nível: glass-hit e shimmer-touch passam dos -28 dBFS de recorte curto (até ~-20 dBFS), mas com RMS >= 14 dB abaixo da voz.
+Decisão, queda da música: o pedido cita 21,43 s e "últimos 0,6 s da S07"; usei 22,31 s até a volta em 23,31 s.
+Decisão, zoom-punch único em 23,31 s (quadro 1399), junto com a volta da música, dentro da T5.
+Aviso: o detector acusa os quadros 1016-1021 dentro da T4 (câmera saindo do rosto para as pás); é movimento de câmera, não corte.

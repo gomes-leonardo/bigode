@@ -1,0 +1,17 @@
+Cortes secos do Short ventilador-cara (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.21) = 11.03 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 207  0:03.450  S01 -> S02  detectado no quadro 207 (MAE 65.4, histograma 0.33)  OK
+ 415  0:06.917  S02 -> S03  detectado no quadro 415 (MAE 84.0, histograma 0.52)  OK
+ 620  0:10.333  S03 -> S04  detectado no quadro 620 (MAE 56.6, histograma 0.27)  OK
+ 827  0:13.783  S04 -> S05  detectado no quadro 827 (MAE 77.3, histograma 0.25)  OK
+1004  0:16.733  S05 -> S06  detectado no quadro 1004 (MAE 61.2, histograma 0.45)  OK
+1190  0:19.833  S06 -> S07  detectado no quadro 1190 (MAE 61.5, histograma 0.25)  OK
+1375  0:22.917  S07 -> S08  detectado no quadro 1375 (MAE 43.7, histograma 0.28)  OK
+1556  0:25.933  S08 -> S09  detectado no quadro 1556 (MAE 39.8, histograma 0.20)  OK
+
+Detecções fora dos cortes pedidos: 4
+  1016 S06 MAE 15.5, histograma 0.10 dentro de T4 (1008-1051), movimento de câmera, não é corte
+  1019 S06 MAE 21.8, histograma 0.11 dentro de T4 (1008-1051), movimento de câmera, não é corte
+  1020 S06 MAE 24.3, histograma 0.10 dentro de T4 (1008-1051), movimento de câmera, não é corte
+  1021 S06 MAE 27.2, histograma 0.10 dentro de T4 (1008-1051), movimento de câmera, não é corte

@@ -1,0 +1,51 @@
+// Quarto 3D à noite: parede com a porta do banheiro entreaberta, banheiro aceso atrás dela, cama com coberta azul-noite e travesseiro
+// branco, janela com a lua do outro lado, medidor de sono com ondas, relógio e a pequena luz noturna de tomada.
+import * as THREE from "three";
+import { criaPorta, cx, semSombra, tecido } from "../dormir-porta-fechada/base";
+import { PAREDE, PISO } from "../dormir-porta-fechada/quarto";
+import { criaCama, criaTravesseiro } from "../ventilador-cara/quarto";
+import { criaDespertador, criaJanela } from "../sede-noite/quarto";
+import { CB, Fios, METAL, T, comBanho, cxr, lin, madeira, perfil, semente, solido, torno, troca, type P3 } from "./base";
+
+export const SALA = { x0: -1.95, x1: 1.75, h: 3.3, z1: 4.7 };
+export const criaQuarto = (trv: P3) => {
+  const g = new THREE.Group(), { x0, x1, h, z1 } = SALA, w = x1 - x0, xm = (x0 + x1) / 2; const pl = (ge: THREE.BufferGeometry, m: THREE.ShaderMaterial) => { const k = semSombra(new THREE.Mesh(ge, m)); g.add(k); return k; };
+  const P = criaPorta(); P.g.traverse((x) => { const m = (x as THREE.Mesh).material as THREE.ShaderMaterial | undefined; if (m?.uniforms?.uSem) { const c = m.uniforms.uCor.value as THREE.Color, k = c.r / lin("#D9B38C").r; c.copy(lin("#8C9CCB")).multiplyScalar(k * 0.62); } }); g.add(P.g);
+  const sh = new THREE.Shape(); ([[x0, 0], [-0.53, 0], [-0.53, 2.115], [0.53, 2.115], [0.53, 0], [x1, 0], [x1, h], [x0, h]] as [number, number][]).forEach(([a, b], i) => (i ? sh.lineTo(a, b) : sh.moveTo(a, b))); const pa = PAREDE(2.1); const ban = new THREE.Group(); g.add(ban); pa.side = THREE.DoubleSide; pl(new THREE.ShapeGeometry(sh), pa);
+  pl(new THREE.PlaneGeometry(z1 + 0.02, h).rotateY(Math.PI / 2).translate(x0 + 0.004, h / 2, z1 / 2), PAREDE(1.9)); pl(new THREE.PlaneGeometry(z1 + 0.02, h).rotateY(-Math.PI / 2).translate(x1 - 0.004, h / 2, z1 / 2), PAREDE(1.9)); pl(new THREE.PlaneGeometry(w, h).rotateY(Math.PI).translate(xm, h / 2, z1), PAREDE(1.9));
+  g.add(T(new THREE.PlaneGeometry(w, z1).rotateX(-Math.PI / 2).translate(xm, 0, z1 / 2), PISO(0.95)));
+  const rod = () => solido({ cor: "#8FA0CC", k: 0.55, rug: 0.4, esp: 0.4 }); for (const [a, b] of [[x0, -0.63], [0.63, x1]]) g.add(cx(b - a, 0.11, 0.022, (a + b) / 2, 0.055, 0.011, rod(), 0.006)); g.add(cx(0.022, 0.11, z1, x0 + 0.011, 0.055, z1 / 2, rod(), 0.006), cx(w, 0.11, 0.022, xm, 0.055, z1 - 0.011, rod(), 0.006));
+  // quadrinho na parede, à direita da porta, com a lua e as colinas
+  g.add(cx(0.44, 0.56, 0.030, 1.10, 1.50, 0.016, semente(madeira("#8C9CCB", 0.5), 3), 0.008), cx(0.36, 0.48, 0.012, 1.10, 1.50, 0.030, solido({ cor: "#7F93C6", k: 0.7, rug: 0.4, esp: 0.4, extra: "float a=smoothstep(.0,.01,vO.y+.07+.04*sin(vO.x*13.+1.));float b=smoothstep(.0,.01,vO.y+.13+.035*sin(vO.x*17.+3.));cor=mix(vec3(.07,.12,.30),vec3(.20,.30,.60),a);cor=mix(vec3(.04,.07,.20),cor,b);cor=mix(cor,vec3(.85,.9,1.),smoothstep(.052,.046,length(vO.xy-vec2(.06,.10))));" }), 0.003));
+  // banheiro aceso: azulejos, piso e a bancada com espelho (só se vê pela fresta)
+  const bz = -0.03; const az = () => solido({ cor: "#FFF3D6", k: 0.62, rug: 0.35, esp: 0.5, lado: THREE.DoubleSide, extra: "vec2 q=abs(n.x)>.5?vP.zy:abs(n.y)>.5?vP.xz:vP.xy;vec2 a=abs(fract(q*6.5)-.5);cor*=1.-.20*smoothstep(.46,.49,max(a.x,a.y));" }); ban.add(pl(new THREE.PlaneGeometry(2.4, 2.6).translate(0.1, 1.3, -2.3), az()), pl(new THREE.PlaneGeometry(2.3, 2.6).rotateY(-Math.PI / 2).translate(1.1, 1.3, -1.15 + bz), az()), pl(new THREE.PlaneGeometry(2.3, 2.6).rotateY(Math.PI / 2).translate(-1.1, 1.3, -1.15 + bz), az()), pl(new THREE.PlaneGeometry(2.4, 2.3).rotateX(-Math.PI / 2).translate(0.1, 0.002, -1.15), az())); ban.add(semSombra(cx(0.9, 0.10, 0.45, 0.45, 0.86, -2.05, solido({ cor: "#FFFFFF", k: 0.9, rug: 0.2, esp: 0.8 }), 0.04)), semSombra(cx(0.55, 0.75, 0.03, 0.45, 1.55, -2.27, solido({ cor: "#DCE9F6", k: 0.9, rug: 0.1, esp: 1 }), 0.03)));
+  // janela com a lua na parede oposta
+  const J = criaJanela(); J.g.scale.setScalar(0.46); J.g.rotation.y = Math.PI; J.g.position.set(-0.10, 1.72, z1 - 0.07); g.add(J.g);
+  // cama: cabeceira à direita, lateral com caimento virada para a porta
+  const S = 0.28, cama = criaCama(); cama.scale.setScalar(S); cama.rotation.y = -Math.PI / 2; cama.position.set(trv[0] + 0.17, trv[1] - 0.005, trv[2] - 0.60); troca(cama, "smoothstep(2.2,4.6,dc)", "smoothstep(.7,1.6,dc)"); troca(cama, "smoothstep(4.,11.,length(uCam-vP))", "smoothstep(1.2,3.,length(uCam-vP))"); cama.traverse((x) => { const m = (x as THREE.Mesh).material as THREE.ShaderMaterial | undefined; if (m?.fragmentShader?.includes("li=abs(fract(vO.x*2.6)")) { (m.uniforms.uCor.value as THREE.Color).copy(lin(CB.coberta)).multiplyScalar(0.95); m.fragmentShader = m.fragmentShader.replace("float li=abs(fract(vO.x*2.6)-.5);cor*=1.+.16*smoothstep(.40,.46,li);", "vec2 mt=abs(fract(vec2(vO.x+vO.z,vO.x-vO.z)*.95)-.5);float co=min(.5-mt.x,.5-mt.y);cor*=1.-.34*smoothstep(.045,.0,co);cor*=1.+.16*smoothstep(.05,.34,co);"); } }); g.add(cama);
+  for (const z of [0.10, 1.18]) for (const x of [-1.62, 0.20]) g.add(cx(0.07, 0.16, 0.07, trv[0] + x, 0.08, trv[2] - 0.60 + z, madeira("#5A64A0", 0.5), 0.012));
+  // dobra do lençol claro sobre a coberta, perto do travesseiro
+  { const NX = 30, NZ = 120, p: number[] = [], uv: number[] = [], id: number[] = []; for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const u = i / NX, v = j / NZ, z = trv[2] - 0.60 + 1.30 * v; const o = 0.010 * Math.sin(z * 9 + 1) + 0.006 * Math.sin(z * 23); const x = trv[0] - 0.55 + 0.19 * u + o; const y = trv[1] + 0.006 + 0.026 * Math.sin(Math.PI * Math.min(1, u * 1.02)) ** 0.5 + 0.005 * Math.sin(z * 17 + u * 3) - 0.05 * Math.max(0, 0.05 - v) ** 0.5; p.push(x, y, z); uv.push(u, v); if (i < NX && j < NZ) { const k = j * (NX + 1) + i; id.push(k, k + NX + 1, k + 1, k + 1, k + NX + 1, k + NX + 2); } } const ge = new THREE.BufferGeometry(); ge.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); ge.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); ge.setIndex(id); ge.computeVertexNormals(); g.add(T(ge, tecido("#AFC0E2", 0.45))); }
+  const tv = criaTravesseiro(); tv.g.scale.set(0.100, 0.092, 0.100); tv.g.rotation.y = Math.PI / 2 - 0.16; tv.g.position.set(trv[0], trv[1] - 0.012, trv[2]); troca(tv.g, "smoothstep(5.,9.,dc)", "smoothstep(.9,2.0,dc)"); g.add(tv.g);
+  // luz noturna de tomada
+  const no = criaNoturna(); g.add(no.g); comBanho(g); return { g, ban, porta: P, trav: tv, jan: J, not: no };
+};
+/** luz noturna de tomada: base clara arredondada e cúpula leitosa; uK = brilho (fraco) */
+export const criaNoturna = () => {
+  const g = new THREE.Group(), u = { uK: { value: 0 } }; g.add(cxr(0.115, 0.16, 0.024, 0, 0, 0.012, solido({ cor: "#DCE4F4", k: 0.7, rug: 0.4, esp: 0.5 }), 0.011, 8)); g.add(cxr(0.075, 0.05, 0.05, 0, -0.045, 0.045, solido({ cor: "#DCE4F4", k: 0.75, rug: 0.35, esp: 0.5 }), 0.016, 8));
+  const c = T(new THREE.SphereGeometry(0.05, 56, 40).scale(1, 1.15, 0.85), solido({ cor: "#F2EDE0", k: 0.75, rug: 0.4, esp: 0.4, sss: 0.3, unis: u, decl: "uniform float uK;", extra: "float nn=max(dot(n,v),0.);em+=vec3(1.,.66,.26)*uK*(.35+.75*nn);" }), false); c.position.set(0, 0.03, 0.055); g.add(c); return { g, u };
+};
+/** medidor de sono: painel arredondado com tela azul-noite, grade e a onda em tubo 3D. Largura 1, base em y = 0 */
+export const criaMedidorSono = () => {
+  const g = new THREE.Group(), u = { uB: { value: 0 }, uN: { value: 1 } }; g.add(cxr(1.0, 0.74, 0.12, 0, 0.47, 0, solido({ cor: "#C7D4EE", k: 0.72, rug: 0.32, esp: 0.6 }), 0.055, 10)); g.add(cxr(0.90, 0.64, 0.05, 0, 0.47, 0.045, solido({ cor: "#0A1230", k: 0.6, rug: 0.35, esp: 0.5, unis: u, decl: "uniform float uB;", extra: "vec2 a=abs(fract(vO.xy*12.5+.5)-.5);em+=vec3(.10,.20,.48)*smoothstep(.055,.02,min(a.x,a.y))*(.22+.22*uB);em+=vec3(.01,.02,.06)*(1.+1.2*uB);" }), 0.024, 8));
+  for (const s of [-1, 1]) g.add(cxr(0.07, 0.11, 0.24, s * 0.32, 0.055, 0.02, solido({ cor: "#7C8FC4", k: 0.7, rug: 0.35, esp: 0.6 }), 0.03)); const b = T(new THREE.SphereGeometry(0.018, 24, 16), solido({ cor: CB.claro, k: 1, emis: CB.claro, emisK: 0.7 }), false); b.position.set(0.44, 0.805, 0.062); g.add(b);
+  // barrinhas da profundidade do sono
+  const ba = [0, 1, 2, 3, 4, 5, 6].map((i) => { const k = cxr(0.075, 0.10, 0.03, -0.33 + i * 0.11, 0, 0.085, solido({ cor: "#5F86D6", k: 0.9, rug: 0.3, esp: 0.6, emis: "#5F86D6", emisK: 0.25 }), 0.012); g.add(k); return k; });
+  const on = new Fios(2, 200, 12, solido({ cor: CB.claro, k: 1, rug: 0.25, esp: 0.7, unis: u, decl: "uniform float uB;", extra: "em+=uCor*(.75+.5*uB)*(1.-.62*step(.5,vUv.y));" }), false); on.m.material = on.m.material as THREE.ShaderMaterial; g.add(on.m);
+  /** amp 0..1 = altura das ondas; fase em radianos */
+  const poe = (amp: number, fase: number) => { for (let i = 0; i < 2; i++) on.poe(i, (t, o) => { const x = -0.41 + 0.82 * t, j = Math.max(0, Math.sin(Math.PI * t)) ** 0.35; o[0] = x; o[1] = 0.56 + (i ? 0.5 : 1) * j * amp * (0.155 * Math.sin(x * 17 - fase + i * 1.3) + 0.035 * Math.sin(x * 41 - fase * 2 + i)); o[2] = 0.098 - 0.012 * i; }, (t) => (i ? 0.008 : 0.0155) * Math.min(1, Math.sin(Math.PI * Math.min(1, Math.max(0, t * 0.98 + 0.01))) * 9)); on.fim(); ba.forEach((k, i) => { const a = (0.28 + 0.72 * amp) * (0.55 + 0.45 * Math.sin(fase * 0.5 + i * 0.9)) * (0.35 + 0.65 * amp); k.scale.y = 0.15 + 1.05 * a; k.position.y = 0.20 + 0.05 * k.scale.y; }); }; return { g, u, poe };
+};
+export const criaRelogio = () => { const d = criaDespertador(); return d; };
+/** pequeno sol: esfera com raios arredondados em volta; raio do disco 1 */
+export const criaSol = () => { const g = new THREE.Group(), r = new THREE.Group(), u = { uB: { value: 0 } }; const m = () => solido({ cor: CB.amarelo, k: 0.95, rug: 0.35, esp: 0.6, unis: u, decl: "uniform float uB;", extra: "float nn=max(dot(n,v),0.);em+=uCor*(.30+.35*uB+.25*pow(1.-nn,2.));" }); g.add(T(new THREE.SphereGeometry(1, 72, 52), m(), false)); for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, k = T(new THREE.CapsuleGeometry(i % 2 ? 0.095 : 0.125, i % 2 ? 0.20 : 0.42, 10, 26), m(), false); k.position.set(Math.cos(a) * (i % 2 ? 1.42 : 1.55), Math.sin(a) * (i % 2 ? 1.42 : 1.55), 0); k.rotation.z = a - Math.PI / 2; r.add(k); } g.add(r); return { g, r, u }; };
+void METAL; void torno; void perfil;

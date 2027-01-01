@@ -1,0 +1,9 @@
+Render: 580 s de relógio para os 1620 quadros (0,36 s/quadro efetivo, 4 processos sem GPU, --gl=angle); janelas do TikTok em mais 223 s, capas e stills em 22 s.
+Tentativas: 1 render completo, nenhuma parte caiu. Antes dele, stills e 1 rascunho em baixa resolução para medir cortes, flash e densidade.
+Menor folga entre textos: 73 px (mínimo pedido 60), medida em código nas duas versões. Codificação em crf 18.
+Não atendido: stem em -34,3 LUFS (alvo ~-32). Subir mais furaria os tetos de pico dos SFX ou a faixa da música.
+Queda da música: o pedido trazia dois trechos diferentes; ela cai em 20,30 s, segue baixa até 21,30 s e volta ali com o shimmer-whoosh.
+Voz x imagem: pelo voice.json a L06 vai até 23,1 s, mas o corte pedido para a S08 é em 20,90 s; a legenda segue a voz e por isso diz "pode prejudicar a audição" já sobre a cena do timer.
+S03 e S04: a parede do quarto some para mostrar a rua atrás da cortina de som; o travesseiro, a cama e o celular ficam no lugar.
+Na versão TikTok o cartão final cobre parte do topo do celular (a faixa y 640-990 passa por ele).
+Cama, criado-mudo, janela e relógio vêm dos kits ventilador-cara e sede-noite (branch claude/bold-maxwell-4o7egw), copiados para esta branch.

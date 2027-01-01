@@ -1,0 +1,25 @@
+Transições de câmera contínuas T1-T6 (quadros reais no código, src/video/som-de-chuva/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/somchuva_camera.mjs; 1 un = 10 cm):
+  S01 0-170: giro máx. 0.0 graus/s (quadro 4); deslocamento máx. 0.163 m/s (quadro 160)
+  S02 171-377: giro máx. 70.0 graus/s (quadro 189); deslocamento máx. 1.356 m/s (quadro 190)
+  S03 378-575: giro máx. 72.1 graus/s (quadro 393); deslocamento máx. 1.218 m/s (quadro 393)
+  S04 576-677: giro máx. 4.1 graus/s (quadro 676); deslocamento máx. 0.118 m/s (quadro 576)
+  S05 678-860: giro máx. 60.9 graus/s (quadro 694); deslocamento máx. 1.423 m/s (quadro 694)
+  S06 861-1052: giro máx. 73.5 graus/s (quadro 878); deslocamento máx. 2.098 m/s (quadro 878)
+  S07 1053-1253: giro máx. 3.1 graus/s (quadro 1153); deslocamento máx. 0.056 m/s (quadro 1148)
+  S08 1254-1457: giro máx. 42.9 graus/s (quadro 1272); deslocamento máx. 1.567 m/s (quadro 1273)
+  S09 1458-1619: giro máx. 61.7 graus/s (quadro 1483); deslocamento máx. 1.094 m/s (quadro 1483)
+  T1 175-223: giro máx. 70.0 graus/s (quadro 189); deslocamento máx. 1.356 m/s (quadro 190)
+  T2 381-421: giro máx. 72.1 graus/s (quadro 393); deslocamento máx. 1.218 m/s (quadro 393)
+  T3 682-724: giro máx. 60.9 graus/s (quadro 694); deslocamento máx. 1.423 m/s (quadro 694)
+  T4 865-909: giro máx. 73.5 graus/s (quadro 878); deslocamento máx. 2.098 m/s (quadro 878)
+  T5 1258-1305: giro máx. 42.9 graus/s (quadro 1272); deslocamento máx. 1.567 m/s (quadro 1273)
+  T6 1463-1529: giro máx. 61.7 graus/s (quadro 1483); deslocamento máx. 1.094 m/s (quadro 1483)
+
+T1   175- 223  (0:02.917-0:03.717, 48 quadros)  a câmera sobe e passa a ver a cama de cima
+T2   381- 421  (0:06.350-0:07.017, 40 quadros)  a câmera desce até a altura das ondas sonoras
+T3   682- 724  (0:11.367-0:12.067, 42 quadros)  a câmera sai da cortina de som e vai até a folha com gotas
+T4   865- 909  (0:14.417-0:15.150, 44 quadros)  a câmera sai da folha e vai até o gráfico de sono
+T5  1258-1305  (0:20.967-0:21.750, 47 quadros)  a câmera recua e abre o quadro com o celular na mesinha e a cama
+T6  1463-1529  (0:24.383-0:25.483, 66 quadros)  órbita suave retornando ao enquadramento exato do quadro 0

@@ -1,0 +1,13 @@
+Cortes secos do Short som-de-chuva (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.17) = 10.87 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 171  0:02.850  S01 -> S02  detectado no quadro 171 (MAE 57.8, histograma 0.27)  OK
+ 378  0:06.300  S02 -> S03  detectado no quadro 378 (MAE 58.8, histograma 0.29)  OK
+ 576  0:09.600  S03 -> S04  detectado no quadro 576 (MAE 43.3, histograma 0.18)  OK
+ 678  0:11.300  S04 -> S05  detectado no quadro 678 (MAE 50.6, histograma 0.29)  OK
+ 861  0:14.350  S05 -> S06  detectado no quadro 861 (MAE 46.2, histograma 0.35)  OK
+1053  0:17.550  S06 -> S07  detectado no quadro 1053 (MAE 66.5, histograma 0.51)  OK
+1254  0:20.900  S07 -> S08  detectado no quadro 1254 (MAE 46.0, histograma 0.12)  OK
+1458  0:24.300  S08 -> S09  detectado no quadro 1458 (MAE 52.4, histograma 0.24)  OK
+
+Detecções fora dos cortes pedidos: 0

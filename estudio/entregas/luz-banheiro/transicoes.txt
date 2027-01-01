@@ -1,0 +1,25 @@
+Transições de câmera contínuas T1-T6 (quadros reais no código, src/video/luz-banheiro/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/luzb_camera.mjs; escala do quarto 1 un = 1 m):
+  S01 0-185: giro máx. 0.0 graus/s (quadro 17); deslocamento máx. 0.719 m/s (quadro 169)
+  S02 186-383: giro máx. 8.7 graus/s (quadro 317); deslocamento máx. 2.803 m/s (quadro 204)
+  S03 384-581: giro máx. 86.2 graus/s (quadro 400); deslocamento máx. 0.332 m/s (quadro 400)
+  S04 582-779: giro máx. 81.9 graus/s (quadro 599); deslocamento máx. 1.016 m/s (quadro 600)
+  S05 780-971: giro máx. 14.0 graus/s (quadro 780); deslocamento máx. 0.106 m/s (quadro 780)
+  S06 972-1157: giro máx. 42.5 graus/s (quadro 989); deslocamento máx. 2.583 m/s (quadro 989)
+  S07 1158-1343: giro máx. 1.8 graus/s (quadro 1158); deslocamento máx. 0.239 m/s (quadro 1158)
+  S08 1344-1541: giro máx. 8.0 graus/s (quadro 1362); deslocamento máx. 2.984 m/s (quadro 1362)
+  S09 1542-1679: giro máx. 25.2 graus/s (quadro 1563); deslocamento máx. 2.985 m/s (quadro 1563)
+  T1 190-236: giro máx. 1.9 graus/s (quadro 204); deslocamento máx. 2.803 m/s (quadro 204)
+  T2 388-427: giro máx. 86.2 graus/s (quadro 400); deslocamento máx. 0.332 m/s (quadro 400)
+  T3 586-629: giro máx. 81.9 graus/s (quadro 599); deslocamento máx. 1.016 m/s (quadro 600)
+  T4 976-1019: giro máx. 42.5 graus/s (quadro 989); deslocamento máx. 2.583 m/s (quadro 989)
+  T5 1348-1393: giro máx. 8.0 graus/s (quadro 1362); deslocamento máx. 2.984 m/s (quadro 1362)
+  T6 1546-1603: giro máx. 25.2 graus/s (quadro 1563); deslocamento máx. 2.985 m/s (quadro 1563)
+
+T1   190- 236  (0:03.167-0:03.933, 46 quadros)  câmera passa pela fresta da porta e segue a faixa de luz até a cama
+T2   388- 427  (0:06.467-0:07.117, 39 quadros)  câmera atravessa a pálpebra junto com a luz
+T3   586- 629  (0:09.767-0:10.483, 43 quadros)  câmera segue o sinal de luz do olho até o cérebro
+T4   976-1019  (0:16.267-0:16.983, 43 quadros)  câmera sai do cérebro e volta para a cama
+T5  1348-1393  (0:22.467-0:23.217, 45 quadros)  câmera recua e abre o quadro mostrando a luz noturna baixa e a cama
+T6  1546-1603  (0:25.767-0:26.717, 57 quadros)  órbita suave de volta ao enquadramento do quadro 0 (loop)

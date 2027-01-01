@@ -1,0 +1,9 @@
+1. Render final: 1680 quadros em 788 s (0,47 s/quadro; 1,3 a 1,9 s/quadro em cada um dos 4 processos). TikTok (0-188 e 1590-1679): 189 s.
+2. Tentativas: 1 render completo + correção só dos quadros 300-383 (S02), refeitos 2 vezes (na 1ª o ajuste não tinha entrado): o QA lia um falso corte no 349, causado pela faixa de luar no close do olho. Nada foi refeito por gosto.
+3. Antes do render: stills e 2 rascunhos em baixa resolução, só para conferir o código.
+4. Payoff: o pedido cita 22,80 s (música/zoom-punch) e 22,99 s (batida). O acendimento e o zoom começam em 22,80 s (1368) e a luz está cheia em ~1380.
+5. Queda da música: o pedido cita 20,90 e "últimos 0,6 s da S07". Usei 21,80-22,80 s.
+6. Stem em -34,3 LUFS (pedido ~-32): subir mais passaria dos tetos de pico dos SFX e da música, que tiveram prioridade.
+7. Menor folga entre textos: 130,6 px (zona A x cartão final do TikTok).
+8. TikTok: depois do texto nativo (sai em 120-132), o gancho grande entra no quadro 134 e segue igual até o corte.
+9. Luz do banheiro: a faixa é calculada pela fresta real da porta (40 graus); ela afina e some sozinha quando a porta fecha.

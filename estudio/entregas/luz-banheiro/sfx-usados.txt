@@ -1,0 +1,43 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+ 0.000- 0.400 |    3 | whoosh-air         | 1.049x | 0.40 |  -28.3 |  -43.5 | S01 avanço da luz do gancho (curto e baixo)
+ 1.490- 1.940 |   90 | glass-hit          | 0.934x | 0.45 |  -20.8 |  -32.1 | S01 texto do gancho pulsa (muito baixo) (-2.3 dB: soma com o evento do mesmo quadro)
+ 2.390- 2.740 |  151 | whoosh-air         | 1.120x | 0.35 |  -28.9 |  -43.8 | S01 avanço da câmera (muito baixo)
+ 3.000- 3.340 |  186 | whoosh-air         | 1.065x | 0.34 |  -28.3 |  -43.0 | whoosh de corte (começa em 180, corte em 186)
+ 3.190- 3.540 |  193 | whoosh-transition  | 1.005x | 0.35 |  -28.9 |  -49.1 | S02 T1 câmera passa pela fresta
+ 5.390- 5.510 |  324 | camera-click       | 0.890x | 0.12 |  -31.0 |  -50.5 | S02 olho fechado (muito baixo)
+ 6.300- 6.640 |  384 | whoosh-transition  | 0.951x | 0.34 |  -28.3 |  -46.6 | whoosh de corte (começa em 378, corte em 384)
+ 6.490- 6.840 |  391 | whoosh-arrow       | 1.076x | 0.35 |  -28.9 |  -47.5 | S03 T2 câmera atravessa a pálpebra
+ 7.673- 8.173 |  461 | shimmer-touch      | 0.961x | 0.50 |  -20.1 |  -38.7 | S03 luz atravessando a pálpebra (muito baixo) (-0.1 dB: soma com o evento do mesmo quadro)
+ 9.600- 9.940 |  582 | whoosh-arrow       | 1.136x | 0.34 |  -28.3 |  -45.2 | whoosh de corte (começa em 576, corte em 582)
+ 9.790-10.140 |  589 | whoosh-swoosh      | 1.147x | 0.35 |  -28.9 |  -42.3 | S04 T3 câmera segue o sinal até o cérebro
+11.073-11.423 |  668 | rumble-bass        | 1.032x | 0.35 |  -32.0 |  -40.8 | S04 cérebro acendendo (muito baixo)
+12.900-13.240 |  780 | whoosh-swoosh      | 1.022x | 0.34 |  -28.3 |  -40.2 | whoosh de corte (começa em 774, corte em 780)
+13.110-13.433 |  788 | whoosh-fast        | 0.917x | 0.32 |  -28.9 |  -45.1 | S05 corte na glândula
+14.557-14.857 |  877 | rumble-bass        | 1.103x | 0.30 |  -32.0 |  -40.9 | S05 melatonina freada (muito baixo)
+16.100-16.440 |  972 | whoosh-fast        | 0.907x | 0.34 |  -28.3 |  -44.0 | whoosh de corte (começa em 966, corte em 972)
+16.290-16.640 |  979 | whoosh-windy       | 0.988x | 0.35 |  -28.9 |  -40.2 | S06 T4 câmera sai do cérebro e volta para a cama
+18.240-18.360 | 1095 | camera-click       | 1.174x | 0.12 |  -31.0 |  -52.1 | S06 relógio (muito baixo)
+19.200-19.540 | 1158 | whoosh-windy       | 1.092x | 0.34 |  -28.3 |  -40.1 | whoosh de corte (começa em 1152, corte em 1158)
+19.400-19.750 | 1166 | whoosh-air         | 1.059x | 0.35 |  -28.9 |  -43.8 | S07 corte na porta entreaberta
+20.617-20.867 | 1240 | glass-break        | 0.944x | 0.25 |  -30.0 |  -44.3 | S07 luz sumindo (muito baixo)
+22.300-22.640 | 1344 | whoosh-air         | 0.978x | 0.34 |  -28.3 |  -42.7 | whoosh de corte (começa em 1338, corte em 1344)
+22.443-23.343 | 1368 | shimmer-whoosh     | 1.000x | 0.90 |  -18.9 |  -34.0 | S08 retorno da música: luz noturna acende (22,80 s): o mais alto
+22.490-22.840 | 1351 | whoosh-transition  | 1.130x | 0.35 |  -28.9 |  -49.7 | S08 T5 recuo até ver a luz noturna e a cama
+22.820-23.070 | 1372 | impact-movie       | 0.901x | 0.25 |  -28.2 |  -38.3 | S08 impacto do payoff (baixo)
+24.990-25.490 | 1500 | shimmer-touch      | 1.086x | 0.50 |  -20.0 |  -38.2 | S08 selo menta de OK (muito baixo) (-1.1 dB: soma com o evento do mesmo quadro)
+25.600-25.940 | 1542 | whoosh-transition  | 1.163x | 0.34 |  -28.3 |  -47.6 | whoosh de corte (começa em 1536, corte em 1542)
+25.800-26.107 | 1550 | whoosh-fast        | 0.971x | 0.31 |  -28.9 |  -44.9 | S09 T6 órbita de volta
+26.980-27.430 | 1619 | glass-hit          | 1.157x | 0.45 |  -20.5 |  -32.1 | S09 chegada ao quadro 0 (muito baixo) (-2.0 dB: soma com o evento do mesmo quadro)
+
+Soma das durações dos cortes: 10.39 s em 29 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-6,40 s   A spooky_waltz 1,00x, trilha 23.333-29.733 s, LPF 6000 Hz, 0 dB
+ 6,40-21,80 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 21,80-22,40 s D (continua) cai à metade nos últimos 0,6 s da S07: -6 dB, LPF 1200 Hz
+ 22,40-22,80 s A spooky_waltz 1,06x, trilha desde 29.58 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 22,80-25,70 s A (continua) 1,06x, volta cheia: +2 dB no ataque, sem filtro, assentando em -1 dB com LPF 4500 Hz até o fim do trecho
+ 25,70-28,00 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -14.2 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

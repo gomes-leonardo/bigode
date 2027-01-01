@@ -1,0 +1,13 @@
+Cortes secos do Short luz-banheiro (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.27) = 11.36 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 186  0:03.100  S01 -> S02  detectado no quadro 186 (MAE 60.9, histograma 0.27)  OK
+ 384  0:06.400  S02 -> S03  detectado no quadro 384 (MAE 86.6, histograma 0.37)  OK
+ 582  0:09.700  S03 -> S04  detectado no quadro 582 (MAE 53.4, histograma 0.26)  OK
+ 780  0:13.000  S04 -> S05  detectado no quadro 780 (MAE 81.2, histograma 0.23)  OK
+ 972  0:16.200  S05 -> S06  detectado no quadro 972 (MAE 95.3, histograma 0.35)  OK
+1158  0:19.300  S06 -> S07  detectado no quadro 1158 (MAE 51.8, histograma 0.21)  OK
+1344  0:22.400  S07 -> S08  detectado no quadro 1344 (MAE 31.4, histograma 0.13)  OK
+1542  0:25.700  S08 -> S09  detectado no quadro 1542 (MAE 51.1, histograma 0.25)  OK
+
+Detecções fora dos cortes pedidos: 0

@@ -118,7 +118,7 @@ export const ZonaA: React.FC<{ f: number; variante: Variante }> = ({ f, variante
           return (
             <div key={i} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: `translateY(${v.dy}px) scale(${v.esc})`, opacity: v.a }}>
               {v.t.linhas.map((l, j) => (
-                <div key={j} style={{ fontFamily: FONTE, fontWeight: 800, fontSize: tam, lineHeight: `${tam * ENTRE_A}px`, color: v.t.cor, letterSpacing: 0, whiteSpace: "pre" }}>{v.t.gancho && /COM FORÇA/.test(l) ? l.split(/(COM FORÇA)/).map((p, q) => (/^COM FORÇA$/.test(p) ? <span key={q} style={{ display: "inline-block", transform: `scale(${1 + 0.12 * pulso(f, 69, 9, 24)})`, whiteSpace: "pre" }}>{p}</span> : p)) : l}</div>
+                <div key={j} style={{ fontFamily: FONTE, fontWeight: 800, fontSize: tam, lineHeight: `${tam * ENTRE_A}px`, color: v.t.cor, letterSpacing: 0, whiteSpace: "pre" }}>{v.t.gancho && /COM FORÇA/.test(l) ? l.split(/(COM FORÇA\?)/).map((p, q) => (/^COM FORÇA\?$/.test(p) ? <span key={q} style={{ display: "inline-block", transform: `scale(${1 + 0.06 * pulso(f, 69, 9, 24)})`, whiteSpace: "pre" }}>{p}</span> : p)) : l}</div>
               ))}
             </div>
           );

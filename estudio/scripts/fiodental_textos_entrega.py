@@ -16,7 +16,7 @@ tc = lambda q: f"{int(q / FPS // 60)}:{q / FPS % 60:06.3f}"
 
 lin = ["Transições de câmera contínuas T1-T5 (quadros reais no código, src/video/fio-dental-forca/linha.ts; 60 fps).",
        "Curva cubic-bezier(0.45, 0, 0.15, 1).",
-       "Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/fiodental_camera.mjs; cabeça: 1 un = 10 cm; macros: 1 un = 0,2 mm):"]
+       "Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/fiodental_camera.mjs; escala de maquete: 1 un = 0,05 m):"]
 import subprocess
 lin += ["  " + x for x in subprocess.run(["node", str(RAIZ / "scripts/fiodental_camera.mjs")], capture_output=True, text=True, check=True).stdout.splitlines()] + [""]
 for t, a, b, d in trans:

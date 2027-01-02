@@ -43,7 +43,7 @@ class Mundo {
   }
   linhas(g: number, f0: number, du: number) { const F = this.forca; F.g.visible = true; const X = [-0.46, 0.46, -0.84, 0.84, -1.22, 1.22]; F.l.forEach((k, i) => { const a = mola(g, f0 + (i >> 1) * 4, 16, 0.6), s = smooth(f0 + du, f0 + du + 14, g); k.visible = a > 0.01 && s < 0.99; const q = i >> 1; k.position.set(X[i], 2.45 - 0.28 * q - 0.55 * ca(g, f0, du) + 0.10 * Math.sin((g - i * 3) / 4.2) - 0.5 * s, 1.34 - 0.10 * q); const e = Math.max(0.001, a * (1 - s)); k.scale.set(1.7 * e, (1.15 - 0.16 * q) * e, 1.7 * e); }); }
   limpa(f: number) {
-    const h = 3.3 - 1.45 * ob(f, 231, 22) - 0.22 * ob(f, 255, 20) - 0.40 * ca(f, 277, 20) - 0.28 * ca(f, 296, 16); const ra = pulso(f, 255, 8, 30); this.passa({ h: h + 0.012 * osc(f, 11), x: -0.05 * ra, desl: 0.28 * ra * osc(f - 255, 16), gira: 0.16 * ra * osc(f - 255, 16), sobe: 0.2 * pulso(f, 231, 8, 24) });
+    const h = 3.3 - 1.45 * smooth(229, 253, f) - 0.22 * ob(f, 255, 20) - 0.40 * ca(f, 277, 20) - 0.28 * ca(f, 296, 16); const ra = pulso(f, 255, 8, 30); this.passa({ h: h + 0.012 * osc(f, 11), x: -0.05 * ra, desl: 0.28 * ra * osc(f - 255, 16), gira: 0.16 * ra * osc(f - 255, 16), sobe: 0.2 * pulso(f, 231, 8, 24) });
     const cr = (i: number) => mola(f, 201 + i * 2, 20, 0.6); this.b.placa(0, mola(f, 198, 24, 0.75), lerp(2.7, 1.28, ca(f, 275, 26))); this.b.placa(1, mola(f, 200, 24, 0.75), 2.7); this.restos.g.visible = f > 200; this.restos.poe(cr, (i) => clamp((f - [262, 270, 283, 9999, 9999, 236, 9999][i]) / 34), f); this.las.I.m.visible = true; this.las.poe(f, 277, 16, (i) => [-0.06, 1.75 - 0.03 * i, 0.55], -0.6);
   }
   desce(f: number) {

@@ -1,0 +1,25 @@
+Transições de câmera contínuas T1-T5 (quadros reais no código, src/video/fio-dental-forca/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/fiodental_camera.mjs; escala de maquete: 1 un = 0,05 m):
+  S01 0-167: giro máx. 1.8 graus/s (quadro 65); deslocamento máx. 0.681 m/s (quadro 152)
+  S02 168-311: giro máx. 87.2 graus/s (quadro 182); deslocamento máx. 1.849 m/s (quadro 181)
+  S03 312-455: giro máx. 32.2 graus/s (quadro 394); deslocamento máx. 0.296 m/s (quadro 394)
+  S04 456-605: giro máx. 88.3 graus/s (quadro 470); deslocamento máx. 2.330 m/s (quadro 469)
+  S05 606-743: giro máx. 26.5 graus/s (quadro 726); deslocamento máx. 0.744 m/s (quadro 727)
+  S06 744-875: giro máx. 89.7 graus/s (quadro 758); deslocamento máx. 1.606 m/s (quadro 758)
+  S07 876-1019: giro máx. 30.8 graus/s (quadro 965); deslocamento máx. 0.611 m/s (quadro 965)
+  S08 1020-1163: giro máx. 64.3 graus/s (quadro 1034); deslocamento máx. 1.776 m/s (quadro 1034)
+  S09 1164-1301: giro máx. 32.2 graus/s (quadro 1250); deslocamento máx. 0.522 m/s (quadro 1250)
+  S10 1302-1427: giro máx. 9.6 graus/s (quadro 1302); deslocamento máx. 0.334 m/s (quadro 1302)
+  S11 1428-1529: giro máx. 87.2 graus/s (quadro 1443); deslocamento máx. 1.889 m/s (quadro 1443)
+  T1 171-207: giro máx. 87.2 graus/s (quadro 182); deslocamento máx. 1.849 m/s (quadro 181)
+  T2 459-495: giro máx. 88.3 graus/s (quadro 470); deslocamento máx. 2.330 m/s (quadro 469)
+  T3 747-783: giro máx. 89.7 graus/s (quadro 758); deslocamento máx. 1.606 m/s (quadro 758)
+  T4 1023-1059: giro máx. 64.3 graus/s (quadro 1034); deslocamento máx. 1.776 m/s (quadro 1034)
+  T5 1431-1470: giro máx. 87.2 graus/s (quadro 1443); deslocamento máx. 1.889 m/s (quadro 1443)
+
+T1   171- 207  (0:02.850-0:03.450, 36 quadros)  a câmera contorna os dentes e vem para a frente, mostrando o espaço entre eles
+T2   459- 495  (0:07.650-0:08.250, 36 quadros)  a câmera atravessa a frente da gengiva e mostra o corte 3D por dentro
+T3   747- 783  (0:12.450-0:13.050, 36 quadros)  a câmera sobe e gira até olhar os dentes de cima
+T4  1023-1059  (0:17.050-0:17.650, 36 quadros)  a câmera desce junto com o fio até a lateral do dente
+T5  1431-1470  (0:23.850-0:24.500, 39 quadros)  órbita suave retornando ao enquadramento exato do quadro 0

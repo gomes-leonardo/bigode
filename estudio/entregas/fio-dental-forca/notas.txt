@@ -1,0 +1,10 @@
+1. Tempo de render: 1530 quadros em 680 s (11,3 min), 4 processos em paralelo: 1,62-1,76 s por quadro em cada processo, 0,44 s por quadro no total. Janelas do TikTok (0-169 e 1440-1529): mais 133 s.
+2. Tentativas: 1 render final completo + 3 correções parciais de erro, emendadas sem recodificar: YouTube 0-381 (o A encostava no ? do gancho), YouTube 192-287 (salto do fio no 234, lido como corte) e TikTok 85-169 (mesmo salto na saída do texto nativo, 121); ~4,5 min a mais. Antes, 1 rascunho 270x480.
+3. Não cumprido, corte 1428 (S10 -> S11): está no quadro certo, com salto claro (MAE 18,8; limite 10), mas o histograma muda 0,096 e meu QA pede 0,10. Por isso qa.txt diz 9/10 e FALHOU. Não re-renderizei.
+4. Não cumprido, densidade: a meta de intervalo é 1,2 s e há um de 1,23 s na emenda do loop (1496 a 40); dentro do QA (1,6 s). Mínimo de 34 eventos por janela de 10 s no meu medidor.
+5. Stem em -34,3 LUFS, abaixo do alvo de ~-32: os tetos de pico de música e SFX vieram primeiro. Música a -37,2 LUFS e nada foi normalizado.
+6. Os 6 saltos detectados fora dos cortes (471-476) são a câmera da T2 entrando na gengiva, dentro da janela planejada 459-495.
+7. Menor distância entre textos: 89,6 px (texto de cima x cartão final do TikTok, quadro 1459); mínimo pedido 60 px. Legendas com no máximo 2 palavras.
+8. Decisões: limites de câmera medidos na escala de maquete (1 unidade = 0,05 m; máx. 89,7 graus/s e 2,33 m/s); o vizinho vira vidro na S08 para a curva em C aparecer.
+9. Decisões: a marca vermelha é um risco pequeno com uma gotinha parada, sem sangue escorrendo; o osso da S04 é liso e claro. Não há rosto, boca nem mãos.
+10. CRF 18 (22,8 MB por vídeo); música e SFX só de arquivos gravados; sem voz, nada publicado nem agendado.

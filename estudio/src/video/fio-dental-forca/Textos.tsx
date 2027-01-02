@@ -222,7 +222,7 @@ export const caixaTikTok = () => {
 export const TextoNativoTikTok: React.FC<{ f: number }> = ({ f }) => {
   if (f >= 132) return null;
   const c = caixaTikTok();
-  const s = EASE_OBJ(clamp((f - 120) / 12));
+  const s = smooth(119, 132, f);
   return (
     <div style={{ position: "absolute", left: c.x0, top: c.y0, width: c.x1 - c.x0, height: c.y1 - c.y0, transform: `translateY(${-90 * s}px)`, opacity: 1 - s, background: "#FFFFFF", borderRadius: 16, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
       {TT_LINHAS.map((l, i) => (

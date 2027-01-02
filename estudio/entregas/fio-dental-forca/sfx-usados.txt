@@ -1,0 +1,49 @@
+SFX USADOS (biblioteca estudio/sfx/, Mixkit Sound Effects Free License; não republicar os arquivos isolados). Sem ambience, nada sintetizado.
+corte no vídeo (s) | quadro do pico/impacto | arquivo | velocidade | corte (s) | pico (dBFS) | RMS (dBFS) | o quê
+
+-0.010- 0.390 |    0 | whoosh-air         | 1.120x | 0.40 |  -28.6 |  -44.2 | S01 o fio vibra esticado sobre os dentes (baixo)
+ 1.157- 1.607 |   70 | glass-hit          | 1.005x | 0.45 |  -20.7 |  -32.2 | S01 texto-gancho pulsa (muito baixo) (-0.7 dB: soma com o evento do mesmo quadro)
+ 1.980- 2.330 |  121 | whoosh-air         | 0.890x | 0.35 |  -30.5 |  -44.8 | S01 o fio se prepara para descer (muito baixo)
+ 2.700- 3.040 |  168 | whoosh-air         | 1.065x | 0.34 |  -28.3 |  -43.0 | whoosh de corte (começa em 162, corte em 168)
+ 2.880- 3.230 |  175 | whoosh-transition  | 1.076x | 0.35 |  -28.6 |  -49.2 | S02 T1 a câmera vem para a frente do espaço (baixo)
+ 3.880- 4.130 |  235 | whoosh-fast        | 0.961x | 0.25 |  -30.5 |  -46.0 | S02 o fio passa entre os dentes (muito baixo)
+ 5.100- 5.440 |  312 | whoosh-transition  | 0.951x | 0.34 |  -28.3 |  -46.6 | whoosh de corte (começa em 306, corte em 312)
+ 5.280- 5.630 |  319 | whoosh-arrow       | 1.147x | 0.35 |  -28.6 |  -47.3 | S03 o fio forçado no ponto de contato (baixo)
+ 7.107- 7.307 |  427 | impact-movie       | 1.032x | 0.20 |  -30.5 |  -42.2 | S03 o fio bate na gengiva (muito baixo)
+ 7.500- 7.840 |  456 | whoosh-arrow       | 1.136x | 0.34 |  -28.3 |  -45.2 | whoosh de corte (começa em 450, corte em 456)
+ 7.680- 8.030 |  463 | whoosh-swoosh      | 0.917x | 0.35 |  -28.6 |  -41.4 | S04 T2 a câmera entra no corte (baixo)
+ 8.607- 8.907 |  520 | rumble-bass        | 1.103x | 0.30 |  -32.0 |  -40.9 | S04 a gengiva fina cede (muito baixo)
+10.000-10.340 |  606 | whoosh-swoosh      | 1.022x | 0.34 |  -28.3 |  -40.2 | whoosh de corte (começa em 600, corte em 606)
+10.180-10.482 |  613 | whoosh-fast        | 0.988x | 0.30 |  -28.6 |  -44.5 | S05 volta ao impacto (baixo)
+11.057-11.307 |  664 | glass-break        | 1.174x | 0.25 |  -31.0 |  -46.3 | S05 a marca aparece (muito baixo)
+12.300-12.640 |  744 | whoosh-fast        | 0.907x | 0.34 |  -28.3 |  -44.0 | whoosh de corte (começa em 738, corte em 744)
+12.480-12.830 |  751 | whoosh-windy       | 1.059x | 0.35 |  -28.6 |  -39.9 | S06 T3 a câmera sobe (baixo)
+13.807-14.307 |  829 | shimmer-touch      | 0.944x | 0.50 |  -20.0 |  -38.8 | S06 o fio encosta no dente (muito baixo) (-1.1 dB: soma com o evento do mesmo quadro)
+14.500-14.840 |  876 | whoosh-windy       | 1.092x | 0.34 |  -28.3 |  -40.1 | whoosh de corte (começa em 870, corte em 876)
+14.680-15.030 |  883 | whoosh-air         | 1.130x | 0.35 |  -28.6 |  -43.6 | S07 vista inclinada (baixo)
+15.580-15.830 |  937 | whoosh-swoosh      | 1.015x | 0.25 |  -30.5 |  -43.0 | S07 o vai e vem do fio (muito baixo)
+16.900-17.240 | 1020 | whoosh-air         | 0.978x | 0.34 |  -28.3 |  -42.7 | whoosh de corte (começa em 1014, corte em 1020)
+17.080-17.430 | 1027 | whoosh-transition  | 0.901x | 0.35 |  -28.6 |  -48.6 | S08 T4 desce com o fio (baixo)
+18.407-18.857 | 1105 | glass-hit          | 1.086x | 0.45 |  -20.7 |  -32.2 | S08 a letra C (muito baixo) (-0.7 dB: soma com o evento do mesmo quadro)
+19.300-19.640 | 1164 | whoosh-transition  | 1.163x | 0.34 |  -28.3 |  -47.6 | whoosh de corte (começa em 1158, corte em 1164)
+19.443-20.343 | 1188 | shimmer-whoosh     | 1.000x | 0.90 |  -18.9 |  -34.0 | S09 retorno da música com o payoff (19,80 s): o mais alto
+19.480-19.830 | 1171 | whoosh-arrow       | 0.971x | 0.35 |  -28.6 |  -47.0 | S09 entram os dentes limpos (baixo)
+19.820-20.070 | 1190 | impact-movie       | 1.042x | 0.25 |  -28.2 |  -39.0 | S09 impacto do payoff (baixo)
+21.257-21.757 | 1276 | shimmer-touch      | 0.928x | 0.50 |  -20.0 |  -38.9 | S09 selo azul-menta de OK (muito baixo) (-1.1 dB: soma com o evento do mesmo quadro)
+21.600-21.940 | 1302 | whoosh-arrow       | 1.049x | 0.34 |  -28.3 |  -44.9 | whoosh de corte (começa em 1296, corte em 1302)
+21.780-22.130 | 1309 | whoosh-swoosh      | 1.113x | 0.35 |  -28.6 |  -42.0 | S10 entra o celular (baixo)
+22.657-23.107 | 1360 | glass-hit          | 0.999x | 0.45 |  -20.9 |  -32.2 | S10 ícone de compartilhar (muito baixo) (-0.9 dB: soma com o evento do mesmo quadro)
+23.700-24.040 | 1428 | whoosh-swoosh      | 0.934x | 0.34 |  -28.3 |  -40.2 | whoosh de corte (começa em 1422, corte em 1428)
+23.880-24.214 | 1435 | whoosh-fast        | 0.884x | 0.33 |  -28.6 |  -44.7 | S11 T5 órbita de volta (baixo)
+24.707-25.157 | 1483 | glass-hit          | 1.069x | 0.45 |  -20.8 |  -32.2 | S11 chegada ao enquadramento do quadro 0 (muito baixo) (-2.3 dB: soma com o evento do mesmo quadro)
+
+Soma das durações dos cortes: 12.79 s em 35 eventos (maior corte 0.90 s).
+
+MÚSICA (Aureolus_Omicron, CC0): segmentos (nível-base ~-38 LUFS; nivelador lento circular)
+ 0,00-5,20 s   A spooky_waltz 1,00x, trilha 23.333-28.533 s, LPF 6000 Hz, 0 dB
+ 5,20-18,80 s  D sad_tune 0,94x, trilha desde 10.12 s, LPF 4000 Hz, -1 dB, crossfade 0,2 s no corte
+ 18,80-19,40 s D (continua) cai à metade: -6 dB, LPF 1200 Hz
+ 19,40-19,80 s A spooky_waltz 1,06x, trilha desde 29.58 s, ainda na queda (-6 dB, LPF 1200 Hz), crossfade 0,2 s no corte
+ 19,80-23,80 s A (continua) 1,06x, volta cheia: +2 dB no ataque, sem filtro, assentando em -1 dB com LPF 4500 Hz
+ 23,80-25,50 s A spooky_waltz 1,00x, LPF 6000 Hz, 0 dB, crossfade 0,2 s, termina em 23.333 s da trilha = ponto do quadro 0 (loop)
+ Ganho final da música -16.5 dB sobre a trilha e limiter de pico em -30,6 dBFS (pré-rolagem de 1 s igual ao fim).

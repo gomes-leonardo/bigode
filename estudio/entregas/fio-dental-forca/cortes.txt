@@ -1,0 +1,21 @@
+Cortes secos do Short fio-dental-forca (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 1.62) = 10.00 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 168  0:02.800  S01 -> S02  detectado no quadro 168 (MAE 38.5, histograma 0.15)  OK
+ 312  0:05.200  S02 -> S03  detectado no quadro 312 (MAE 16.5, histograma 0.13)  OK
+ 456  0:07.600  S03 -> S04  detectado no quadro 456 (MAE 63.5, histograma 0.37)  OK
+ 606  0:10.100  S04 -> S05  detectado no quadro 606 (MAE 32.7, histograma 0.51)  OK
+ 744  0:12.400  S05 -> S06  detectado no quadro 744 (MAE 61.8, histograma 0.31)  OK
+ 876  0:14.600  S06 -> S07  detectado no quadro 876 (MAE 57.9, histograma 0.24)  OK
+1020  0:17.000  S07 -> S08  detectado no quadro 1020 (MAE 85.0, histograma 0.46)  OK
+1164  0:19.400  S08 -> S09  detectado no quadro 1164 (MAE 45.9, histograma 0.21)  OK
+1302  0:21.700  S09 -> S10  detectado no quadro 1302 (MAE 45.7, histograma 0.26)  OK
+1428  0:23.800  S10 -> S11  NÃO detectado (maior MAE da janela 18.8 no quadro 1428, histograma 0.10)
+
+Detecções fora dos cortes pedidos: 6
+  471 S04 MAE 18.1, histograma 0.11 dentro de T2 (459-495), movimento de câmera, não é corte
+  472 S04 MAE 22.7, histograma 0.22 dentro de T2 (459-495), movimento de câmera, não é corte
+  473 S04 MAE 21.7, histograma 0.23 dentro de T2 (459-495), movimento de câmera, não é corte
+  474 S04 MAE 20.5, histograma 0.15 dentro de T2 (459-495), movimento de câmera, não é corte
+  475 S04 MAE 16.1, histograma 0.18 dentro de T2 (459-495), movimento de câmera, não é corte
+  476 S04 MAE 13.6, histograma 0.13 dentro de T2 (459-495), movimento de câmera, não é corte

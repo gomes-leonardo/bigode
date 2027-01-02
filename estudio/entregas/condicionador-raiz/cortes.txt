@@ -1,0 +1,15 @@
+Cortes secos do Short condicionador-raiz (primeiro quadro do plano novo, quadro = round(s x 60), 60 fps).
+Detecção no stem entregue: MAE(q-1,q) >= max(10, 5 x mediana 2.86) = 14.32 e mudança de histograma de luma >= 0,10, a +-6 quadros do corte.
+
+ 150  0:02.500  S01 -> S02  detectado no quadro 150 (MAE 85.8, histograma 0.54)  OK
+ 294  0:04.900  S02 -> S03  detectado no quadro 294 (MAE 60.9, histograma 0.37)  OK
+ 444  0:07.400  S03 -> S04  detectado no quadro 444 (MAE 52.5, histograma 0.21)  OK
+ 600  0:10.000  S04 -> S05  detectado no quadro 600 (MAE 88.2, histograma 0.52)  OK
+ 756  0:12.600  S05 -> S06  detectado no quadro 756 (MAE 24.6, histograma 0.13)  OK
+ 912  0:15.200  S06 -> S07  detectado no quadro 912 (MAE 46.8, histograma 0.50)  OK
+1068  0:17.800  S07 -> S08  detectado no quadro 1068 (MAE 59.5, histograma 0.36)  OK
+1224  0:20.400  S08 -> S09  detectado no quadro 1224 (MAE 36.9, histograma 0.23)  OK
+1380  0:23.000  S09 -> S10  detectado no quadro 1380 (MAE 21.0, histograma 0.12)  OK
+1494  0:24.900  S10 -> S11  detectado no quadro 1494 (MAE 25.1, histograma 0.11)  OK
+
+Detecções fora dos cortes pedidos: 0

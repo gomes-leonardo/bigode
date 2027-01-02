@@ -1,0 +1,10 @@
+Render final: 1620 quadros em 31,6 min com 4 processos (1,17 s por quadro de relógio; 3,0 a 4,7 s por quadro em cada processo). TikTok (242 quadros): mais 7 min.
+Tentativas: 1 render final em 1080x1920, sem quedas; antes dele, stills de teste e 1 rascunho em 216x384 só para as medições.
+CRF 19 nos dois mp4: com crf 18 deu 60,3 MB (limite 60); com 19, 51,5 MB (YouTube) e 51,4 MB (TikTok). Só a compressão foi refeita.
+Menor distância entre textos: 69,6 px (texto da zona A x cartão final, TikTok, quadro 1530); mínimo pedido 60 px.
+Visual abaixo do ideal: pontas secas do S07 com escamas bem marcadas; creme da raiz (S01/S11) com contorno um pouco recortado; óleo mais amarelo que #E8B23A na luz da cena.
+Linha do repartido: resta um recorte pequeno no alto da cabeça, visível no S01, S05 e S11.
+Stem a -33,6 LUFS (alvo ~-32): os tetos de pico da música e dos SFX foram respeitados em vez de subir o volume.
+Música no payoff: volta cheia (+2 dB, sem filtro) e assenta em -1 dB com LPF 4500 Hz em cerca de 1 s, para manter a distância da voz.
+Câmera: S10 começa mais aberto e S06 mais longe, para os cortes 1380 e 756 ficarem nítidos; só há 1 zoom-punch (1248).
+Escala usada na conta de m/s: cabeça 1 un = 10 cm; planos ampliados 1 un = 0,2 mm.

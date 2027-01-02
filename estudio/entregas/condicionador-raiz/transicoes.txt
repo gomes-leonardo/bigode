@@ -1,0 +1,25 @@
+Transições de câmera contínuas T1-T5 (quadros reais no código, src/video/condicionador-raiz/linha.ts; 60 fps).
+Curva cubic-bezier(0.45, 0, 0.15, 1).
+Limites do pedido: giro <= 90 graus/s e deslocamento <= 3 m/s. Máximos calculados quadro a quadro (scripts/condicionador_camera.mjs; cabeça: 1 un = 10 cm; macros: 1 un = 0,2 mm):
+  S01 0-149: giro máx. 0.6 graus/s (quadro 3); deslocamento máx. 0.353 m/s (quadro 139)
+  S02 150-293: giro máx. 82.9 graus/s (quadro 262); deslocamento máx. 0.036 m/s (quadro 163)
+  S03 294-443: giro máx. 15.2 graus/s (quadro 416); deslocamento máx. 0.005 m/s (quadro 415)
+  S04 444-599: giro máx. 89.8 graus/s (quadro 590); deslocamento máx. 0.012 m/s (quadro 458)
+  S05 600-755: giro máx. 13.5 graus/s (quadro 738); deslocamento máx. 0.217 m/s (quadro 738)
+  S06 756-911: giro máx. 84.9 graus/s (quadro 770); deslocamento máx. 1.766 m/s (quadro 770)
+  S07 912-1067: giro máx. 16.3 graus/s (quadro 1041); deslocamento máx. 0.004 m/s (quadro 1041)
+  S08 1068-1223: giro máx. 80.4 graus/s (quadro 1082); deslocamento máx. 2.974 m/s (quadro 1082)
+  S09 1224-1379: giro máx. 17.0 graus/s (quadro 1324); deslocamento máx. 0.415 m/s (quadro 1324)
+  S10 1380-1493: giro máx. 9.1 graus/s (quadro 1380); deslocamento máx. 0.849 m/s (quadro 1380)
+  S11 1494-1619: giro máx. 82.2 graus/s (quadro 1509); deslocamento máx. 1.531 m/s (quadro 1509)
+  T1 153-189: giro máx. 81.6 graus/s (quadro 164); deslocamento máx. 0.036 m/s (quadro 163)
+  T2 447-483: giro máx. 79.5 graus/s (quadro 458); deslocamento máx. 0.012 m/s (quadro 458)
+  T3 759-795: giro máx. 84.9 graus/s (quadro 770); deslocamento máx. 1.766 m/s (quadro 770)
+  T4 1071-1107: giro máx. 80.4 graus/s (quadro 1082); deslocamento máx. 2.974 m/s (quadro 1082)
+  T5 1497-1536: giro máx. 82.2 graus/s (quadro 1509); deslocamento máx. 1.531 m/s (quadro 1509)
+
+T1   153- 189  (0:02.550-0:03.150, 36 quadros)  a câmera mergulha entre os fios e se aproxima de um único fio ampliado
+T2   447- 483  (0:07.450-0:08.050, 36 quadros)  a câmera sobe do folículo acompanhando o óleo até o começo do fio
+T3   759- 795  (0:12.650-0:13.250, 36 quadros)  a câmera orbita do topo da cabeça para o lado e desce pelo comprimento até as pontas
+T4  1071-1107  (0:17.850-0:18.450, 36 quadros)  a câmera recua das pontas ampliadas e mostra o cabelo inteiro
+T5  1497-1536  (0:24.950-0:25.600, 39 quadros)  órbita suave retornando ao enquadramento exato do quadro 0
